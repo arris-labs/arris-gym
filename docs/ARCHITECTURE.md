@@ -20,7 +20,7 @@ src/arris_gym/
   rescore/   per-benchmark adapters, the re-scored table (`arris-gym rescore`)
   _cli.py    the `arris-gym` command; _markdown.py, the code span fidelity and rescore share
 tools/oracle/  its own uv env: CadQuery/OCP, run and never imported
-tools/benchcad/  Vision2Code capture and offline comparison (ADR-0032)
+tools/benchcad/  Vision2Code prediction capture and offline replay (ADR-0032)
 ```
 
 Later cycles add `describe/`, `synth/`, `train/` (behind the `[train]` extra)
@@ -825,6 +825,14 @@ The [BenchCAD](../tests/fixtures/c2/benchcad/README.md) and
 [CAD-Recode](../tests/fixtures/c2/cadrecode/README.md) READMEs record the
 tested commit, replay commands and full digests.
 
+The Vision2Code replay on x86-64 and aarch64 matches the local Gym and
+comparison digests, canonical comparison JSON and both rendered tables.
+Each replay counts all 300 frozen predictions. Every Gym row ends at the
+program stage, and there are zero timeouts. The four-record timing smoke
+exercises the Gym scoring stage on both architectures.
+[Baseline evidence](../tests/fixtures/benchcad-vision2code/baseline/README.md#ci-replay-evidence)
+· [Timing evidence](../tests/fixtures/benchcad-vision2code/timing/README.md#ci-evidence)
+
 ## The oracle
 
 `tools/oracle/` is its own `uv` environment holding CadQuery and OCP. It takes
@@ -840,10 +848,12 @@ which runs BenchCAD's own scorer on the field metrics' pairs (ADR-0010).
 
 The Vision2Code pilot calls the pinned BenchCAD export, voxel IoU,
 four-view, prompt and extraction helpers in disposable jobs using the same
-oracle environment. The one-shot model runs in a separate environment with
-the system and user text and the canonical render as its inputs. The official
-record ID joins both grades to the same frozen STEP and extracted program
-(ADR-0032).
+oracle environment. Export gets the extracted program and private writable
+scratch. Scoring gets the exported candidate and the frozen target as
+read-only STEP inputs in a separate job. The one-shot model runs in its own
+environment with the system and user text and the canonical render as its
+inputs. The official record ID joins both grades to the same frozen STEP
+and extracted program (ADR-0032).
 
 The oracle worker selects the last `show_object` argument, else module-level
 `result`, else module-level `r`, by presence even when invalid, exactly as
@@ -1262,14 +1272,14 @@ on x86-64 and aarch64 (ADR-0031).
 - `tools/rescore_diff.py A B` names the rows two tables differ at and the first
   stage each differs at.
 
-The Vision2Code replay reuses the re-scored table for frozen model
-predictions. Its manifest defines the
-official record IDs and the target for each of them (ADR-0032). The tool
-joins the Gym rows to frozen upstream grades in official ID order. Its
+The Vision2Code replay reads the frozen bundle offline and reuses the
+re-scored table for the captured predictions. The Vision2Code manifest
+defines the official record IDs and their targets (ADR-0032). The tool
+joins the Gym rows to frozen upstream grades in official ID order. The
 comparison digest covers the canonical rows, aggregates and input pins.
-The comparison excludes worker diagnostics, which the Gym table and the
-frozen upstream rows carry verbatim.
+The Gym table and the frozen upstream rows retain worker diagnostics.
 [Replay instructions](../tools/benchcad/README.md#offline-replay)
+· [Pilot report](reports/benchcad-vision2code-baseline.md)
 
 ## Inspection
 

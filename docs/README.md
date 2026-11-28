@@ -11,6 +11,7 @@ competition, differentiators, chosen stack, the decisions taken at kickoff.
 | [architecture](ARCHITECTURE.md) | Modules and the layer rule, `ExecResult` and the status model, the sandbox's process, timeout and memory model, the dialect boundary, the reward and its versioning, determinism rules, the oracle |
 | [roadmap](ROADMAP.md) | Cycles with acceptance as numbers; the named cycles not yet opened |
 | [benchmark survey](BENCHMARK-SURVEY.md) | The benchmarks, models and RL work surveyed, with sources; most numbers unverified |
+| [BenchCAD Vision2Code pilot](reports/benchcad-vision2code-baseline.md) | Frozen 300-record comparison, ranked failures and cross-architecture replay evidence |
 | [arris API](ARRIS_API.md) | Generated from the pinned wheel's stubs: what arris offers, never edited by hand |
 | [adr/](adr/README.md) | Architecture decision records |
 | [glossary](../GLOSSARY.md) | The project's words, one meaning each, and the synonyms they replace |

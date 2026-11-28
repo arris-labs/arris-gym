@@ -153,7 +153,10 @@ benchmark results, counting every failure.
 
 **Status: open since 2026-11-28.** The 300-program BenchCAD slice
 reproduces its committed table on x86-64 and aarch64 with four workers
-and a 60 s score deadline (ADR-0031).
+and a 60 s score deadline (ADR-0031). The frozen 300-record Vision2Code
+pilot also reproduces across both architectures. BenchCAD scored two
+programs and Gym scored zero, leaving no paired geometry scores.
+[Vision2Code pilot report](reports/benchcad-vision2code-baseline.md)
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
 Text2CAD-Bench if its data is released and the licence permits use. Decide

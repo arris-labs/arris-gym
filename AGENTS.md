@@ -34,9 +34,10 @@ and aarch64 (ADR-0001 to ADR-0011). **0.1.0 published** (2026-11-10).
 unclassified rows and timeouts, and matching fidelity digests on x86-64
 and aarch64 against committed oracle reports (ADR-0030).
 **0.2.0 published** (2026-11-28). **0.3.0 release prepared** (2026-11-28).
-**C3 open.** The 300-program BenchCAD slice replays with zero timeouts
-on both CI architectures (ADR-0031). **Next:** re-score BenchCAD model
-outputs for the first technical report.
+**C3 open.** The 300-record BenchCAD Vision2Code pilot reproduces on both
+CI architectures. Two predictions scored upstream and zero scored in Gym
+([pilot report](docs/reports/benchcad-vision2code-baseline.md)).
+**Next:** capture a BenchCAD prediction set with paired geometry scores.
 
 ## Rules that are not derivable from the code
 
