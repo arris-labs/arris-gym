@@ -108,12 +108,13 @@ algorithm, isolation guarantee or semantic rule to establish.
   Use `tools/rescore_diff.py` and compare the canonical comparison table and
   rendered tables byte for byte. Record run IDs, digests and timeout rows.
   [CI replay evidence](../../tests/fixtures/benchcad-vision2code/baseline/README.md#ci-replay-evidence)
-- [ ] Step 7 **[2]** — Write the slice report and inspect the largest metric
+- [x] Step 7 **[2]** — Write the slice report and inspect the largest metric
   gaps and most frequent failures. Use reduced fixtures for defects and file
   actionable kernel findings in `../arris/docs/ideas/` with reproductions,
   record IDs and input hashes. Cite the paper for any published benchmark
   numbers and identify the pinned regrader's metric.
-  [BenchCAD paper](https://arxiv.org/html/2605.10865v2)
+  [Pilot report and reproductions](../reports/benchcad-vision2code-baseline.md)
+  · [BenchCAD paper](https://arxiv.org/html/2605.10865v2)
 
 ## Acceptance
 
