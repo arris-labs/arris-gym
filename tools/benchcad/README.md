@@ -61,9 +61,11 @@ uv run --locked python tools/benchcad/vision2code.py generate \
 
 The destination must be new. For a smoke, pass `--record-id ID` once per
 selected ID and use a separate destination. The command writes one row per
-completed attempt in official record ID order, keeping blank responses and
-generation or extraction failures. A worker process failure exits with an
-error and leaves the completed rows for diagnosis.
+attempted ID in official record ID order, keeping blank responses and
+generation or extraction failures. If the worker process or its protocol
+fails during generation, the command writes a `generation_failed` row for
+the current ID before exiting with the worker error. Replay counts any
+remaining unattempted IDs as missing.
 
 ## Offline replay
 

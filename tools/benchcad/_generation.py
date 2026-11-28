@@ -20,7 +20,7 @@ def _capture_predictions(
     extract: Callable[[str], bytes],
     record_ids: Sequence[str] | None = None,
 ) -> None:
-    """Write one validated row per selected ID. A model failure returns None."""
+    """Capture each attempted ID, including the failure before a worker error propagates."""
     manifest = _Manifest.model_validate_json((bundle / "manifest.json").read_bytes())
     tasks = _by_id(manifest.tasks, "manifest")
     selected = sorted(tasks) if record_ids is None else sorted(record_ids)
@@ -49,7 +49,12 @@ def _capture_predictions(
 
     with out.open("x", encoding="utf-8", newline="\n") as predictions:
         for record_id in selected:
-            raw = generate(system, user, renders[record_id])
+            generation_error: OSError | RuntimeError | ValueError | None = None
+            try:
+                raw = generate(system, user, renders[record_id])
+            except (OSError, RuntimeError, ValueError) as exc:
+                raw = None
+                generation_error = exc
             program = None
             failure: Literal["generation_failed", "extraction_failed"] | None = None
             if raw is None:
@@ -76,3 +81,5 @@ def _capture_predictions(
             )
             predictions.write(row.model_dump_json() + "\n")
             predictions.flush()
+            if generation_error is not None:
+                raise generation_error

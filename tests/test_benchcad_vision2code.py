@@ -25,6 +25,7 @@ from arris_gym import Sandbox, Status
 from arris_gym.census import CorpusProgram, benchcad
 from arris_gym.rescore import RescoreEntry, RescoreTable, Stage, rescore
 from arris_gym.sandbox import Dialect
+from benchcad import _qwen
 from benchcad._bundle import _Prediction
 from benchcad._generation import _capture_predictions
 from benchcad.vision2code import Upstream, _slice_programs, open_upstream
@@ -267,6 +268,8 @@ def bundle(tmp_path: Path) -> Path:
     root = tmp_path / "bundle"
     targets = root / "targets"
     targets.mkdir(parents=True)
+    renders = root / "renders"
+    renders.mkdir()
     target_box = _replay_box_step()
     prediction_box = _BOX.decode()
     prediction_cases = [
@@ -285,6 +288,7 @@ def bundle(tmp_path: Path) -> Path:
         target_hash = _hash(step)
         start = step.find("DATA;")
         (targets / f"{name}.step").write_bytes(step.encode())
+        (renders / f"{name}.png").write_bytes(f"render of {name}".encode())
         tasks.append(
             {
                 "record_id": name,
@@ -368,10 +372,6 @@ def test_generation_sees_only_prompt_and_render_and_captures_each_outcome(
     bundle: Path, tmp_path: Path
 ) -> None:
     renders = bundle / "renders"
-    renders.mkdir()
-    for task in json.loads((bundle / "manifest.json").read_bytes())["tasks"]:
-        record_id = task["record_id"]
-        (renders / f"{record_id}.png").write_bytes(f"render of {record_id}".encode())
     system_text, user_text = "Describe the shape — as code", "Recreate this part"
     responses = {"blank": "", "box": "```python\nprogram\n```", "extraction-failed": "☃"}
     calls = []
@@ -422,6 +422,43 @@ def test_generation_sees_only_prompt_and_render_and_captures_each_outcome(
             record_ids=selected,
         )
     assert calls == []
+
+
+def test_generation_captures_attempt_before_reporting_worker_exit(
+    bundle: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    worker = tmp_path / "worker.py"
+    worker.write_text(
+        "import json, sys\n"
+        "assert json.loads(sys.stdin.readline())['user'] == 'Build a unit box'\n"
+        "sys.exit(17)\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(_qwen, "__file__", str(worker))
+    out = tmp_path / "captured.jsonl"
+
+    def extract(raw: str) -> bytes:
+        pytest.fail(f"extracted a response after the worker exited: {raw!r}")
+
+    with (
+        pytest.raises(RuntimeError, match="generation worker exited with status 17"),
+        _qwen._model_process(Path(sys.executable)) as generate,
+    ):
+        _capture_predictions(
+            bundle,
+            out,
+            prompt=lambda target, render: ("You write CAD programs", "Build a unit box"),
+            generate=generate,
+            extract=extract,
+            record_ids=["box", "blank"],
+        )
+
+    (line,) = out.read_bytes().splitlines()
+    row = _Prediction.model_validate_json(line)
+    assert row.record_id == "blank"
+    assert row.failure == "generation_failed"
+    assert row.raw_response is None
+    assert row.program is None
 
 
 def _run_replay(bundle: Path, out: Path, *args: str) -> subprocess.CompletedProcess[str]:
