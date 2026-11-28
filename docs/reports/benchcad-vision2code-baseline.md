@@ -111,7 +111,7 @@ centroid `(0.5, 0.5, 0.75)`. Each target imported as one solid with genus 1.
 Their different topology and original dimensions remain visible in the
 measures even though the upstream metric normalizes the bounding boxes.
 
-| Official record ID | Upstream voxel IoU | Target volume | Target faces | Full target STEP SHA-256 |
+| Official record ID | Frozen and local upstream voxel IoU | Target volume | Target faces | Full target STEP SHA-256 |
 |---|---:|---:|---:|---|
 | `lobed_knob_001614_s20260505` | 0.6551 | 84,794.8655 | 13 | `578a5f8bd87311ba7e7fd121762e5b477916ed9b229b2d4f357fcd3951d406c8` |
 | `lobed_knob_008661_s20260505` | 0.6197 | 81,811.6565 | 12 | `3e7a93ac59ab88cbcc1e0afa4109976a3286a61c1a495dbba36165b75fcb3d31` |
@@ -121,8 +121,10 @@ Gym assigned both rows `program/unsupported_api` with message
 translation and reaches that same status with it. The captured upstream
 candidate exports share STEP data-section SHA-256
 `7a7139d7d83c1a000170602a248d36120a4a0544cb6c8e47c9d87d72485d30c3`.
-Fresh local grades using the pinned worker reproduced both voxel IoUs and
-the candidate data-section hash.
+The `step7-local-regrade` run on 2026-11-28 at 19:59:01 UTC used x86-64,
+Gym commit `e2f24eb`, and the SHA-256-verified frozen bundle listed below.
+The isolated worker at the ADR-0032 pin reproduced the two voxel IoUs
+in the table and the shared candidate data-section hash from fresh exports.
 The evidence locates the difference in `cq` subset reach. Ranking numerical
 metric gaps would require pairs that reach both scoring paths.
 
@@ -176,6 +178,31 @@ the cross-architecture replay. [CI jobs, output hashes and replay evidence](../.
 | Upstream grades | `1a45042a101c0847574acc0f2a3771660eb1087fb66dd76441c0d22fc830c19e` |
 | Comparison digest | `63c6626e60116b3ac0eee622a4db118e49a44793475a496db3b1eebc5119dbba` |
 | Gym digest | `97da9681dc822f042a87530fc11ff905ea73e8c34ebb65b7ddbf8d6212eed72a` |
+
+To repeat `step7-local-regrade` at `e2f24eb`, use the extracted `$bundle`,
+the locked oracle environment and a local BenchCAD checkout at
+`.scratch/benchcad-v2c-upstream`. [Oracle setup](../../tools/benchcad/README.md)
+
+```sh
+PYTHONPATH=tools uv run --locked python - "$bundle" <<'PY'
+import sys
+from pathlib import Path
+
+from arris_gym.sandbox._target import step_sha256
+from benchcad._bundle import _load
+from benchcad.vision2code import open_upstream
+
+_, rows = _load(Path(sys.argv[1]))
+with open_upstream(Path(".scratch/benchcad-v2c-upstream")) as upstream:
+    for record_id in ("lobed_knob_001614_s20260505", "lobed_knob_008661_s20260505"):
+        row = rows[record_id]
+        grade, candidate = upstream._grade_capture(
+            row.target.encode("utf-8"), row.prediction.program.encode("utf-8")
+        )
+        assert grade == row.upstream and candidate is not None
+        print(record_id, grade.iou, step_sha256(candidate.decode("utf-8")))
+PY
+```
 
 The reference programs come from the BenchCAD authors' `code_gen` corpus
 at `5919f578ab09ec283603a082fab07c7639ab56eb` (CC BY 4.0). The bundled STEP
