@@ -452,6 +452,12 @@ The model pin, prompt, render hash, decoding settings and raw response for
 one official record ID, with its extracted program or capture failure. Both
 graders use the same captured program.
 
+**One-shot generation**:
+One model generation per official record ID within a configuration. The
+model receives the prompt text and the frozen render. The response is
+finalized before grading or execution feedback. Each configuration produces
+its own captured predictions.
+
 **Vision2Code comparison**:
 The ordered join of each manifest row, its frozen prediction outcome, the
 upstream grade and the Gym row, with aggregates and a canonical digest.

@@ -51,10 +51,9 @@ counts tell us whether generation improved.
   · [ADR-0010](../adr/0010-the-field-metrics-agree-with-benchcads-scorer-within-a-floor-and-a-tenth.md)
   · [Architecture](../ARCHITECTURE.md#the-re-scored-table)
 
-**Proposed glossary entry.** *One-shot generation* is one model generation
-per official record ID within a configuration. The model receives prompt text
-and the frozen render. The captured response is finalized before grading or
-execution feedback. Each configuration produces its own captured predictions.
+The [glossary](../../GLOSSARY.md#corpora-and-fidelity) defines *one-shot
+generation* per official record ID and configuration. Each response is
+finalized before grading or execution feedback.
 
 ## Options
 
@@ -101,10 +100,9 @@ works. C3 still has zero paired scores for a numerical grader comparison.
 
 Choose A. It tests the dominant failure at the current token budget and
 shows whether a separate budget test is worth running. Reserve the other 270
-IDs for confirmation with a frozen configuration. Advance if the probe
-improves all-task upstream voxel IoU and
-produces paired scores on distinct candidates across families. Predeclare the
-minimum paired count before running the probe. If upstream shape scores rise
+IDs for confirmation with a frozen configuration. Set the minimum gains in
+all-task upstream voxel IoU and paired coverage before running the probe.
+If upstream shape scores rise
 and Gym still stops on an upstream-supported form, the evidence can inform a
 separate subset decision. If repeated candidates dominate among executable
 programs, test a different checkpoint.
@@ -116,9 +114,24 @@ Round 1
 ❓ **Q1 — First intervention** — Start with A, the instrumented same-model prompt comparison? B tests the token ceiling first, C changes the model first, and D parks the idea.
 ➡️ **A.** It measures whether compact output improves execution and shape scores under the existing grading contract.
 
-A new ADR should record any adopted capture protocol for the report beside
-ADR-0032. *Later* — settle the threshold for expanding the probe and the cap
-or model pin if that option is selected. API spending is a separate decision
-if an API model is proposed.
+Round 2
+
+❓ **Q2 — Expansion threshold** — Adopt A and expand to the other 270 IDs
+only if the compact prompt raises mean upstream voxel IoU by at least 0.05
+over the control on all 30 tasks, and yields paired scores with positive
+upstream IoU on at least six distinct Gym candidate body digests, with at
+least one qualifying pair from each family? B expands on any positive
+all-task mean gain plus one qualifying pair per family.
+
+➡️ **A.** Six distinct candidates give the grader comparison more to work
+with than one success per family. A gain of 0.05 on 30 tasks requires 1.5
+total IoU points of improvement, so a single task cannot clear the mean
+threshold on its own. This is a threshold for spending another run on the
+chosen configuration. The remaining 270 tasks provide confirmation.
+
+A new ADR should record the adopted capture protocol beside ADR-0032.
 
 ## Decision
+
+- Q1 — “yes” (A). Compare the compact prompt with the instrumented default
+  using the pinned Qwen checkpoint and the same 2,048-token ceiling.
