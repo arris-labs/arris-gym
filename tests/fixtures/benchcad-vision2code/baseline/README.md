@@ -55,5 +55,24 @@ and both rendered tables matched byte for byte.
 | `comparison.md` | `c48ca7ba68e1e5e2eac1ca3d85a965abf789c65506799ab87b094a0c0f755024` |
 | `rescore.md` | `28cee84033bc5f980289f0d7245b381b7b1e3650a68bc8b6bf5ccbd8845cf095` |
 
+## CI replay evidence
+
+Both jobs at `033cc20521ff426e7f8d9b1c638698e52cf2ba03` verified the frozen
+archive SHA-256 and replayed offline with four workers and a 60 s score
+deadline. Each artifact contains the replay tables and `machine.txt`.
+[Run 46182315148, attempt 1](https://github.com/arris-labs/arris-gym/actions/runs/46182315148/attempts/1)
+
+| Architecture | Replay wall time (s) | Artifact | Job |
+|---|---:|---|---|
+| x86-64 | 11.26 | `vision2code-replay-ubuntu-latest` | [141094412711](https://github.com/arris-labs/arris-gym/actions/runs/46182315148/job/141094412711) |
+| AArch64 | 8.11 | `vision2code-replay-ubuntu-24.04-arm` | [141094412471](https://github.com/arris-labs/arris-gym/actions/runs/46182315148/job/141094412471) |
+
+Both jobs produced all 300 manifest IDs with zero Gym and zero upstream
+timeout rows. They matched the local replay's Gym and comparison digests
+above. `tools/rescore_diff.py` reported equality on all three pairwise
+comparisons. The canonical `comparison.json` and the rendered
+`comparison.md` and `rescore.md` matched byte for byte across both CI
+jobs and the local replay from the stored archive.
+
 See the [pilot instructions](../../../../tools/benchcad/README.md#offline-replay)
 to rebuild the tables.

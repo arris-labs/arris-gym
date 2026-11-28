@@ -104,9 +104,10 @@ algorithm, isolation guarantee or semantic rule to establish.
   all 300 IDs on both paths. Verify program and target hashes against the
   manifest, freeze the upstream rows, reconcile counts and record the first
   comparison digest. Verify a replay from the stored artifacts.
-- [ ] Step 6 **[2]** **[CI]** **[conductor-run]** — Replay on x86-64 and AArch64.
+- [x] Step 6 **[2]** **[CI]** **[conductor-run]** — Replay on x86-64 and AArch64.
   Use `tools/rescore_diff.py` and compare the canonical comparison table and
   rendered tables byte for byte. Record run IDs, digests and timeout rows.
+  [CI replay evidence](../../tests/fixtures/benchcad-vision2code/baseline/README.md#ci-replay-evidence)
 - [ ] Step 7 **[2]** — Write the slice report and inspect the largest metric
   gaps and most frequent failures. Use reduced fixtures for defects and file
   actionable kernel findings in `../arris/docs/ideas/` with reproductions,
