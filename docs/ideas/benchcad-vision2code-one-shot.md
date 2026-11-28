@@ -1,6 +1,6 @@
 # Idea: BenchCAD Vision2Code one-shot generation
 
-- Status: Open
+- Status: Accepted (A)
 - Raised: 2026-11-28
 - Prompt (verbatim from the human): “improve BenchCAD Vision2Code one-shot generation”
 
@@ -100,10 +100,9 @@ works. C3 still has zero paired scores for a numerical grader comparison.
 
 Choose A. It tests the dominant failure at the current token budget and
 shows whether a separate budget test is worth running. Reserve the other 270
-IDs for confirmation with a frozen configuration. Set the minimum gains in
-all-task upstream voxel IoU and paired coverage before running the probe.
-If upstream shape scores rise
-and Gym still stops on an upstream-supported form, the evidence can inform a
+IDs for confirmation with a frozen configuration if the probe meets the
+agreed threshold. If upstream shape scores rise and Gym still stops on an
+upstream-supported form, the evidence can inform a
 separate subset decision. If repeated candidates dominate among executable
 programs, test a different checkpoint.
 
@@ -135,3 +134,8 @@ A new ADR should record the adopted capture protocol beside ADR-0032.
 
 - Q1 — “yes” (A). Compare the compact prompt with the instrumented default
   using the pinned Qwen checkpoint and the same 2,048-token ceiling.
+- Q2 — “yes” (A). Expand to the remaining 270 IDs if the compact prompt
+  gains at least 0.05 mean upstream voxel IoU over the control across all 30
+  probe tasks and produces positive upstream IoU paired with Gym scores on
+  at least six distinct Gym candidate body digests, with at least one
+  qualifying pair per family.
