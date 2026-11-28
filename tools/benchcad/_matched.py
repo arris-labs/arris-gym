@@ -22,6 +22,7 @@ from benchcad._bundle import (
     _Sha256,
     _Task,
 )
+from benchcad._grading import _stage_api_arms
 
 _FIXTURES = Path(__file__).resolve().parents[2] / "tests/fixtures/benchcad-vision2code"
 _PILOT = _FIXTURES / "baseline/bundle.tar.gz"
@@ -120,12 +121,20 @@ def _check_local_arms(bundle: Path, manifest: _Manifest) -> None:
             raise ValueError(f"Bonsai model or generation metadata differs at {record_id}")
 
 
-def _prepare_matched(out: Path, *, pilot: Path = _PILOT, frozen: Path = _MATCHED) -> None:
-    """Verify and materialize shared inputs and both local replay bundles in a new directory."""
+def _prepare_matched(
+    out: Path,
+    *,
+    pilot: Path = _PILOT,
+    frozen: Path = _MATCHED,
+    include_api_arms: bool = False,
+) -> None:
+    """Materialize verified controls and optionally all frozen API arms in a new directory."""
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as temporary:
         staging = Path(temporary) / "matched"
         _stage_matched(staging, pilot, frozen)
+        if include_api_arms:
+            _stage_api_arms(staging, staging, frozen)
         out.mkdir(exist_ok=False)
         staging.replace(out)
 

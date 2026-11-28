@@ -88,7 +88,7 @@ semantic work. **[3]** unproven behavior requiring verification.
   against the selected manifest. Stop accepting new calls at the budget
   limit and account for any unattempted IDs. Freeze the captures and their
   hashes before grading. Exercise failure paths with offline responses.
-- [ ] Step 4 **[2]** **[conductor-run]** — Grade the captured programs with
+- [x] Step 4 **[2]** **[conductor-run]** — Grade the captured programs with
   the pinned upstream helper and replay all six bundles with
   `vision2code.py replay --workers 4 --score-timeout 60`. Verify that
   completed grades bind to the exact frozen inputs. Preserve typed statuses

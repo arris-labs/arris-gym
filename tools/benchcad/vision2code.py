@@ -34,8 +34,9 @@ from benchcad._bundle import _ORACLE_LOCK, _UPSTREAM_COMMIT, _sha
 from benchcad._bundle import UpstreamGrade as UpstreamGrade
 from benchcad._capture import _DEFAULT_WORKERS, _capture_matched
 from benchcad._generation import _capture_predictions
+from benchcad._grading import _grade_matched
 from benchcad._isolation import _job
-from benchcad._matched import _prepare_matched
+from benchcad._matched import _MATCHED, _prepare_matched
 from benchcad._qwen import _model_process
 from benchcad._replay import _replay
 from benchcad._responses import _connect, _respond, _validate_api_key
@@ -289,6 +290,16 @@ def _main() -> None:
         "prepare-matched", help="validate and materialize the matched tasks and local arms offline"
     )
     matched.add_argument("--out", type=Path, required=True)
+    matched.add_argument(
+        "--include-api-arms", action="store_true", help="include the four frozen API replay bundles"
+    )
+    grade = commands.add_parser(
+        "grade-matched", help="grade the captured API programs with the pinned upstream helper"
+    )
+    grade.add_argument("--upstream", type=Path, required=True)
+    grade.add_argument("--bundle", type=Path, required=True)
+    grade.add_argument("--out", type=Path, required=True)
+    grade.add_argument("--workers", type=int, default=1)
     capture = commands.add_parser(
         "capture-matched", help="capture the four API arms against the frozen matched tasks"
     )
@@ -343,8 +354,16 @@ def _main() -> None:
             parser.error(str(exc))
     elif args.command == "prepare-matched":
         try:
-            _prepare_matched(args.out)
+            _prepare_matched(args.out, include_api_arms=args.include_api_arms)
         except (ValueError, OSError, tarfile.TarError) as exc:
+            parser.error(str(exc))
+    elif args.command == "grade-matched":
+        try:
+            with open_upstream(args.upstream) as upstream:
+                _grade_matched(
+                    args.bundle, args.out, _MATCHED, grade=upstream.grade, workers=args.workers
+                )
+        except (ValueError, OSError, RuntimeError, subprocess.CalledProcessError) as exc:
             parser.error(str(exc))
     else:
         try:

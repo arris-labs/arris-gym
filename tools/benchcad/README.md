@@ -195,3 +195,34 @@ uv run --locked python tools/benchcad/vision2code.py replay \
 uv run --locked python tools/benchcad/vision2code.py replay \
   --bundle "$bundle/bonsai" --out "${bundle}-bonsai-replay" --workers 4 --score-timeout 60
 ```
+
+### Matched API grades
+
+Grade the four API arms from their recorded programs and the prepared
+targets. The grader checks the frozen capture manifest, prediction file
+and per-record text hashes before dispatch. Each upstream export and
+voxel measurement runs in its own isolated job with a 60 s deadline
+per job. The generated bundles retain the controls' historical upstream
+grades alongside the fresh API grades. Use a new output directory.
+
+```sh
+uv run --locked python tools/benchcad/vision2code.py grade-matched \
+  --upstream .scratch/benchcad-upstream --bundle .scratch/benchcad-matched \
+  --out .scratch/benchcad-matched-graded --workers 4
+```
+
+Each API arm's `upstream.jsonl` binds the outcome, IoU and any
+diagnostic to the captured program and target SHA-256. The frozen
+matched fixtures keep those rows beside the API predictions. To
+reassemble and replay all six arms using the frozen grades, run the
+following commands in the main environment.
+
+```sh
+bundle=.scratch/benchcad-matched-frozen
+uv run --locked python tools/benchcad/vision2code.py prepare-matched \
+  --include-api-arms --out "$bundle"
+for arm in qwen bonsai gpt-6-luna gpt-6.1-terra gpt-6.2-sol gpt-6.2-astra; do
+  uv run --locked python tools/benchcad/vision2code.py replay \
+    --bundle "$bundle/$arm" --out "${bundle}-replay/$arm" --workers 4 --score-timeout 60
+done
+```

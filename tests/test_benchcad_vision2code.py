@@ -128,6 +128,22 @@ def test_regrader_parity(upstream: Upstream, box: bytes) -> None:
 
 
 @pytest.mark.oracle
+@pytest.mark.xfail(
+    reason="pinned upstream voxel subdivision exceeds the isolated address-space limit",
+    raises=AssertionError,
+    strict=True,
+)
+def test_upstream_lobed_cap_identity(upstream: Upstream) -> None:
+    """A valid lobed cap has unit normalized voxel IoU against itself."""
+    fixture = _FIXTURE.parent.parent / "regression" / "benchcad-voxelization-lobed-cap"
+    program = (fixture / "oracle.py").read_bytes()
+    grade = upstream.grade(upstream.export(program), program)
+    if grade.outcome != "scored":
+        pytest.fail(str(grade))
+    assert grade.iou == 1.0
+
+
+@pytest.mark.oracle
 def test_upstream_box_round_trip_retains_the_surface_term(box: bytes) -> None:
     entry = RescoreEntry(
         name="upstream box",

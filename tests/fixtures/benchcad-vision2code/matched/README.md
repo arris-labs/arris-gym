@@ -56,3 +56,43 @@ dispatch order. Each model directory holds the captured predictions and
 the original response body bytes in `responses.jsonl.gz` in official
 record ID order. The archives keep the BenchCAD source and licence
 alongside the target hash for every record.
+
+## Grading evidence
+
+Each API arm's `upstream.jsonl` records all 30 observed upstream grades
+with hashes of the exact extracted programs and frozen STEP targets. The
+controls reuse their recorded upstream grades. Every arm's
+`rescore.json.gz` contains the typed Gym score rows from
+`vision2code.py replay --workers 4 --score-timeout 60`, with verbatim
+diagnostics, original-coordinate IoU, field metrics and reward. The archived
+Gym program hashes identify the text run by Gym, including the empty
+program used for missing or blank predictions.
+
+For Luna's `lobed_knob_001098_s20260505`, both candidates are single
+solids with six lobes and a bore. The measured candidate and target widths
+are 0.96 and 80 respectively. On an isolated diagnostic replay at the
+grading run's 2.5 GiB address limit, the pinned upstream scorer returned
+1.0000 on the frozen target against itself. For the captured program and
+the same target it caught a `MemoryError` while voxelizing the
+candidate and returned 0.0000. The frozen grade preserves that return
+value. The upstream grade label `scored` also covers such returns. The
+reduced case compares the same two-lobe solid against itself.
+[Voxelization regression](../../regression/benchcad-voxelization-lobed-cap/README.md)
+
+Terra's `lobed_knob_006797_s20260505` has upstream voxel IoU 0.9833
+and Gym `voxel_iou_64` 0.967308. The candidate is about 1 unit wide and
+the target is about 100. Gym's original-coordinate IoU is zero.
+
+For Sol's `venturi_tube_006884_s20260505`, the largest difference among
+pairs with positive upstream IoU, upstream returned 0.2943 and Gym
+`voxel_iou_64` was 0.485567. The inspected Gym and upstream candidates
+both have a thin through-bore, one solid, genus one and volume
+0.00705400648. The two field measurements differ even with matching
+candidate bounds and face kinds.
+
+Luna's three Gym `OpProfileError` rows have intersecting input
+profiles. In the stand `phone_stand_009177_s20260505`, the positive
+vertical lip crosses the base edge at its start. In
+`venturi_tube_000123_s20260507` and `venturi_tube_001886_s20260505`, each
+closing bore edge cuts through the waisted outer profile. The archived
+rows retain the refusal and the upstream grade for each.
