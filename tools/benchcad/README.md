@@ -67,6 +67,28 @@ fails during generation, the command writes a `generation_failed` row for
 the current ID before exiting with the worker error. Replay counts any
 remaining unattempted IDs as missing.
 
+### Responses API probes
+
+After approval for paid API calls, supply `OPENAI_API_KEY` in the
+environment and run the four synthetic PNG probes in a new directory.
+For a local Mihomo HTTP listener, set
+`HTTPS_PROXY=http://127.0.0.1:7890` in the same environment.
+Pass the approved probe budget in USD. The command requires an estimated
+$0.284160 reservation for the four calls.
+
+```sh
+uv run --locked python tools/benchcad/probe_responses.py \
+  .scratch/benchcad-responses-probe --budget-usd APPROVED_PROBE_BUDGET
+```
+
+The directory contains the synthetic PNG and one response record per
+requested model. Each record keeps the request and render hashes, returned
+model ID and available usage, and the exact HTTP response body as base64.
+Inspect the returned controls, status and answer before official capture.
+The wire checks run offline with `uv run --locked pytest
+tests/test_benchcad_responses.py`.
+[ADR-0033](../../docs/adr/0033-capture-matched-vision2code-predictions-with-stateless-api-calls.md)
+
 ## Offline replay
 
 From the repository root, unpack the [frozen 300-record bundle](../../tests/fixtures/benchcad-vision2code/baseline/README.md)
