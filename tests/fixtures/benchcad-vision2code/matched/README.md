@@ -38,3 +38,21 @@ sets of recovered STEP files match the pilot target hashes.
 | Bonsai | 10/30 | 0/30 | `c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa` |
 
 See the [offline replay commands](../../../../tools/benchcad/README.md#matched-local-controls).
+
+## Responses API captures
+
+Each of the four API models returned 30 completed responses. The pinned
+extractor returned a program for every model and record ID.
+The capture reserved $9.093120 against the approved $10 budget, including
+$0.568320 for the probe batches. Every admitted call returned a recorded
+outcome. The API models' output is recorded under the OpenAI API terms.
+[Capture protocol](../../../../docs/adr/0033-capture-matched-vision2code-predictions-with-stateless-api-calls.md) ·
+[OpenAI API terms](https://openai.com/policies/services-agreement/)
+
+`capture.json` pins the manifest, prompt, reservations, and each
+configuration's response archive and prediction hashes. `reservations.jsonl`
+keeps the budget reservation for each model and official record ID in
+dispatch order. Each model directory holds the captured predictions and
+the original response body bytes in `responses.jsonl.gz` in official
+record ID order. The archives keep the BenchCAD source and licence
+alongside the target hash for every record.

@@ -84,7 +84,7 @@ semantic work. **[3]** unproven behavior requiring verification.
 - [x] Step 2 **[2]** — Freeze and validate the matched manifest and local
   arms. Reproduce both local comparison digests and test rejection of
   changed IDs, program, render or target hashes.
-- [ ] Step 3 **[2]** **[conductor-run]** — Capture the four fresh arms
+- [x] Step 3 **[2]** **[conductor-run]** — Capture the four fresh arms
   against the selected manifest. Stop accepting new calls at the budget
   limit and account for any unattempted IDs. Freeze the captures and their
   hashes before grading. Exercise failure paths with offline responses.

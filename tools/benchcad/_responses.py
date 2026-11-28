@@ -144,6 +144,11 @@ def _connect() -> http.client.HTTPConnection:
     return connection
 
 
+def _validate_api_key(api_key: str) -> None:
+    if not api_key or any(not 33 <= ord(char) <= 126 for char in api_key):
+        raise ValueError("a valid OPENAI_API_KEY is required")
+
+
 def _respond(
     model: str,
     system: str,
@@ -154,8 +159,7 @@ def _respond(
     connect: Callable[[], http.client.HTTPConnection] = _connect,
 ) -> _Attempt:
     """Submit one request and retain its response without replaying a failure."""
-    if not api_key or any(not 33 <= ord(char) <= 126 for char in api_key):
-        raise ValueError("a valid OPENAI_API_KEY is required")
+    _validate_api_key(api_key)
     image_url = "data:image/png;base64," + base64.b64encode(render).decode("ascii")
     body = json.dumps(
         {

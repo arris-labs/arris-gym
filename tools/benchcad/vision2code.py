@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -14,6 +15,8 @@ import tempfile
 import tomllib
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
+from decimal import Decimal
+from functools import partial
 from pathlib import Path
 from typing import Literal
 
@@ -29,11 +32,13 @@ if __name__ == "__main__" and __package__ is None:
 
 from benchcad._bundle import _ORACLE_LOCK, _UPSTREAM_COMMIT, _sha
 from benchcad._bundle import UpstreamGrade as UpstreamGrade
+from benchcad._capture import _DEFAULT_WORKERS, _capture_matched
 from benchcad._generation import _capture_predictions
 from benchcad._isolation import _job
 from benchcad._matched import _prepare_matched
 from benchcad._qwen import _model_process
 from benchcad._replay import _replay
+from benchcad._responses import _connect, _respond, _validate_api_key
 
 _SOURCES = (
     "Vision2Code/pipeline/prompt.py",
@@ -284,6 +289,15 @@ def _main() -> None:
         "prepare-matched", help="validate and materialize the matched tasks and local arms offline"
     )
     matched.add_argument("--out", type=Path, required=True)
+    capture = commands.add_parser(
+        "capture-matched", help="capture the four API arms against the frozen matched tasks"
+    )
+    capture.add_argument("--upstream", type=Path, required=True)
+    capture.add_argument("--bundle", type=Path, required=True)
+    capture.add_argument("--out", type=Path, required=True)
+    capture.add_argument("--budget-usd", type=Decimal, required=True)
+    capture.add_argument("--prior-reserved-usd", type=Decimal, required=True)
+    capture.add_argument("--workers", type=int, default=_DEFAULT_WORKERS)
     replay = commands.add_parser("replay", help="re-score a frozen bundle offline")
     replay.add_argument("--bundle", type=Path, required=True)
     replay.add_argument("--out", type=Path, required=True)
@@ -308,6 +322,24 @@ def _main() -> None:
                     record_ids=args.record_id,
                 )
         except (ValueError, OSError, RuntimeError) as exc:
+            parser.error(str(exc))
+    elif args.command == "capture-matched":
+        try:
+            api_key = os.environ.get("OPENAI_API_KEY", "")
+            _validate_api_key(api_key)
+            _connect().close()  # Validate local configuration before reserving a call.
+            with open_upstream(args.upstream) as upstream:
+                _capture_matched(
+                    args.bundle,
+                    args.out,
+                    budget=args.budget_usd,
+                    prior=args.prior_reserved_usd,
+                    workers=args.workers,
+                    prompt=upstream._prompt,
+                    respond=partial(_respond, api_key=api_key),
+                    extract=upstream.extract,
+                )
+        except (ValueError, OSError, RuntimeError, subprocess.CalledProcessError) as exc:
             parser.error(str(exc))
     elif args.command == "prepare-matched":
         try:

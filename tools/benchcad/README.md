@@ -89,6 +89,44 @@ The wire checks run offline with `uv run --locked pytest
 tests/test_benchcad_responses.py`.
 [ADR-0033](../../docs/adr/0033-capture-matched-vision2code-predictions-with-stateless-api-calls.md)
 
+### Matched Responses API capture
+
+Prepare the matched bundle before starting the paid run. Supply the
+approved total budget, including any probe reservations. Set
+`OPENAI_API_KEY` and the approved proxy in the environment before launch.
+The capture requires a new output directory.
+
+```sh
+uv run --locked python tools/benchcad/vision2code.py prepare-matched \
+  --out .scratch/benchcad-matched
+uv run --locked python tools/benchcad/vision2code.py capture-matched \
+  --upstream .scratch/benchcad-upstream --bundle .scratch/benchcad-matched \
+  --out .scratch/benchcad-matched-responses --workers 8 \
+  --budget-usd APPROVED_TOTAL_BUDGET --prior-reserved-usd PROBE_RESERVATIONS
+```
+
+The command checks the committed manifest, both asset hashes for every
+task, and the pinned default prompt before dispatch. It reserves the
+estimated maximum per call before dispatch and keeps each reservation
+through HTTP and transport failures. At the first call that would
+exceed the limit, it finishes outstanding calls and records the remaining
+IDs as budget skips. Each sent call has one attempt. The live
+`reservations.jsonl` journal marks calls admitted for dispatch, and
+`MODEL/attempts/ID.json` holds each received outcome as it arrives. A
+reservation without an attempt file in an interrupted run has uncertain
+delivery.
+
+The completed output contains `capture.json` with manifest, prompt,
+reservation, response archive and prediction hashes. Each arm has
+`responses.jsonl.gz` and `predictions.jsonl` in official record ID
+order. The archive retains the original response body and available
+telemetry, typed transport and HTTP outcomes, and budget skips. The
+pinned extractor receives any returned assistant text, including partial
+text. Predictions use the requested model for `model` and the returned
+model for `model_revision`, with `unavailable` when no model ID was
+returned. Both files contain all 30 IDs. The archive distinguishes budget
+skips from attempted generation failures. [OpenAI API terms](https://openai.com/policies/services-agreement/)
+
 ## Offline replay
 
 From the repository root, unpack the [frozen 300-record bundle](../../tests/fixtures/benchcad-vision2code/baseline/README.md)
