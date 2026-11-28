@@ -81,7 +81,7 @@ semantic work. **[3]** unproven behavior requiring verification.
   returned model, accepted controls and available telemetry. Set the
   approved spend limit including probes before official capture. Record
   the protocol in an ADR.
-- [ ] Step 2 **[2]** — Freeze and validate the matched manifest and local
+- [x] Step 2 **[2]** — Freeze and validate the matched manifest and local
   arms. Reproduce both local comparison digests and test rejection of
   changed IDs, program, render or target hashes.
 - [ ] Step 3 **[2]** **[conductor-run]** — Capture the four fresh arms

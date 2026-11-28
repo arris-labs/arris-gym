@@ -1,0 +1,422 @@
+{
+  "lobed_knob_008476_s20260505": {
+    "family": "lobed_knob",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 1085,
+      "prompt_tokens": 512,
+      "total_tokens": 1597,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "phone_stand_010322_s20260505": {
+    "family": "phone_stand",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 848,
+      "prompt_tokens": 512,
+      "total_tokens": 1360,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "venturi_tube_006810_s20260505": {
+    "family": "venturi_tube",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 964,
+      "prompt_tokens": 512,
+      "total_tokens": 1476,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "lobed_knob_001098_s20260505": {
+    "family": "lobed_knob",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 422,
+      "prompt_tokens": 512,
+      "total_tokens": 934,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "lobed_knob_002911_s20260505": {
+    "family": "lobed_knob",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 683,
+      "prompt_tokens": 512,
+      "total_tokens": 1195,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "lobed_knob_005851_s20260505": {
+    "family": "lobed_knob",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 339,
+      "prompt_tokens": 512,
+      "total_tokens": 851,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "lobed_knob_006797_s20260505": {
+    "family": "lobed_knob",
+    "parsed": false,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 1083,
+      "prompt_tokens": 512,
+      "total_tokens": 1595,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "lobed_knob_007888_s20260505": {
+    "family": "lobed_knob",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 426,
+      "prompt_tokens": 512,
+      "total_tokens": 938,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "lobed_knob_008148_s20260505": {
+    "family": "lobed_knob",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 882,
+      "prompt_tokens": 512,
+      "total_tokens": 1394,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "lobed_knob_008970_s20260505": {
+    "family": "lobed_knob",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 202,
+      "prompt_tokens": 512,
+      "total_tokens": 714,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "lobed_knob_009650_s20260505": {
+    "family": "lobed_knob",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 345,
+      "prompt_tokens": 512,
+      "total_tokens": 857,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "lobed_knob_011510_s20260505": {
+    "family": "lobed_knob",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 155,
+      "prompt_tokens": 512,
+      "total_tokens": 667,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "phone_stand_000985_s20260505": {
+    "family": "phone_stand",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 662,
+      "prompt_tokens": 512,
+      "total_tokens": 1174,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "phone_stand_003541_s20260505": {
+    "family": "phone_stand",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 291,
+      "prompt_tokens": 512,
+      "total_tokens": 803,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "phone_stand_004217_s20260505": {
+    "family": "phone_stand",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 179,
+      "prompt_tokens": 512,
+      "total_tokens": 691,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "phone_stand_004478_s20260505": {
+    "family": "phone_stand",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 461,
+      "prompt_tokens": 512,
+      "total_tokens": 973,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "phone_stand_004697_s20260505": {
+    "family": "phone_stand",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 578,
+      "prompt_tokens": 512,
+      "total_tokens": 1090,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "phone_stand_005924_s20260505": {
+    "family": "phone_stand",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 265,
+      "prompt_tokens": 512,
+      "total_tokens": 777,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "phone_stand_007788_s20260505": {
+    "family": "phone_stand",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 285,
+      "prompt_tokens": 512,
+      "total_tokens": 797,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "phone_stand_007980_s20260505": {
+    "family": "phone_stand",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 1286,
+      "prompt_tokens": 512,
+      "total_tokens": 1798,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "phone_stand_009177_s20260505": {
+    "family": "phone_stand",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 264,
+      "prompt_tokens": 512,
+      "total_tokens": 776,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "venturi_tube_000123_s20260507": {
+    "family": "venturi_tube",
+    "parsed": false,
+    "finish": "length",
+    "usage": {
+      "completion_tokens": 2048,
+      "prompt_tokens": 512,
+      "total_tokens": 2560,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "venturi_tube_000483_s20260507": {
+    "family": "venturi_tube",
+    "parsed": false,
+    "finish": "length",
+    "usage": {
+      "completion_tokens": 2048,
+      "prompt_tokens": 512,
+      "total_tokens": 2560,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "venturi_tube_000887_s20260505": {
+    "family": "venturi_tube",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 284,
+      "prompt_tokens": 512,
+      "total_tokens": 796,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "venturi_tube_001886_s20260505": {
+    "family": "venturi_tube",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 1160,
+      "prompt_tokens": 512,
+      "total_tokens": 1672,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "venturi_tube_002456_s20260505": {
+    "family": "venturi_tube",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 1430,
+      "prompt_tokens": 512,
+      "total_tokens": 1942,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "venturi_tube_002867_s20260505": {
+    "family": "venturi_tube",
+    "parsed": false,
+    "finish": "length",
+    "usage": {
+      "completion_tokens": 2048,
+      "prompt_tokens": 512,
+      "total_tokens": 2560,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "venturi_tube_006562_s20260505": {
+    "family": "venturi_tube",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 414,
+      "prompt_tokens": 512,
+      "total_tokens": 926,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "venturi_tube_006884_s20260505": {
+    "family": "venturi_tube",
+    "parsed": true,
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 1457,
+      "prompt_tokens": 512,
+      "total_tokens": 1969,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  },
+  "venturi_tube_009069_s20260505": {
+    "family": "venturi_tube",
+    "parsed": false,
+    "finish": "length",
+    "usage": {
+      "completion_tokens": 2048,
+      "prompt_tokens": 512,
+      "total_tokens": 2560,
+      "prompt_tokens_details": {
+        "cached_tokens": 224
+      }
+    },
+    "reasoning_chars": 0
+  }
+}

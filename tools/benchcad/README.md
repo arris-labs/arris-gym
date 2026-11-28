@@ -139,3 +139,21 @@ SHA-256 of sorted-key, compact JSON with ASCII escapes, excluding the
 digest field and trailing newline. The comparison omits diagnostic
 messages and timings. The Gym JSON and frozen upstream rows retain
 diagnostic messages, and run timing belongs with the run evidence.
+
+### Matched local controls
+
+From the repository root, prepare the [matched selection](../../tests/fixtures/benchcad-vision2code/matched/README.md)
+in a new directory. The command verifies the selected manifest, copies its
+STEP targets and PNGs from the frozen pilot, and checks each control's
+prediction and grade hashes. The root holds the shared manifest, targets
+and renders. The `qwen` and `bonsai` subdirectories each hold a ready-to-replay
+bundle.
+
+```sh
+bundle=.scratch/benchcad-matched
+uv run --locked python tools/benchcad/vision2code.py prepare-matched --out "$bundle"
+uv run --locked python tools/benchcad/vision2code.py replay \
+  --bundle "$bundle/qwen" --out "${bundle}-qwen-replay" --workers 4 --score-timeout 60
+uv run --locked python tools/benchcad/vision2code.py replay \
+  --bundle "$bundle/bonsai" --out "${bundle}-bonsai-replay" --workers 4 --score-timeout 60
+```

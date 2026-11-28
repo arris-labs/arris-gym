@@ -9,6 +9,7 @@ import math
 import re
 import subprocess
 import sys
+import tarfile
 import tempfile
 import tomllib
 from collections.abc import Iterator, Sequence
@@ -30,6 +31,7 @@ from benchcad._bundle import _ORACLE_LOCK, _UPSTREAM_COMMIT, _sha
 from benchcad._bundle import UpstreamGrade as UpstreamGrade
 from benchcad._generation import _capture_predictions
 from benchcad._isolation import _job
+from benchcad._matched import _prepare_matched
 from benchcad._qwen import _model_process
 from benchcad._replay import _replay
 
@@ -278,6 +280,10 @@ def _main() -> None:
     generate.add_argument("--model-python", type=Path, required=True)
     generate.add_argument("--out", type=Path, required=True)
     generate.add_argument("--record-id", action="append", help="generate only these IDs")
+    matched = commands.add_parser(
+        "prepare-matched", help="validate and materialize the matched tasks and local arms offline"
+    )
+    matched.add_argument("--out", type=Path, required=True)
     replay = commands.add_parser("replay", help="re-score a frozen bundle offline")
     replay.add_argument("--bundle", type=Path, required=True)
     replay.add_argument("--out", type=Path, required=True)
@@ -302,6 +308,11 @@ def _main() -> None:
                     record_ids=args.record_id,
                 )
         except (ValueError, OSError, RuntimeError) as exc:
+            parser.error(str(exc))
+    elif args.command == "prepare-matched":
+        try:
+            _prepare_matched(args.out)
+        except (ValueError, OSError, tarfile.TarError) as exc:
             parser.error(str(exc))
     else:
         try:

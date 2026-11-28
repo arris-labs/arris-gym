@@ -1,0 +1,8 @@
+{
+  "server_id": "bonsai-2-27b",
+  "weights": "Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+  "weights_sha256": "e0fc5f3d47b9c926d52677d303b19df356a2376614b3e1cb9973865fc04ca431",
+  "projector": "Ternary-Bonsai-2.5-27B-mmproj-Q8_0.gguf",
+  "projector_sha256": "6807ede61d570bb86ba34b756a0fa109edc33668604de867c6ea6d8f1d631903",
+  "server_sha256": "0d6982a59b8dfa43c301e6d472dd1a8abd63ade7066e8e72fc636d00b5aec7d2"
+}

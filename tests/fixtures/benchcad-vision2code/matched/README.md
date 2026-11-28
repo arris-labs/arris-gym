@@ -1,0 +1,40 @@
+# Matched BenchCAD Vision2Code inputs
+
+The 30 tasks are the ten smallest SHA-256 digests of UTF-8 official record
+IDs per family in the [frozen pilot bundle](../baseline/README.md), with ties
+broken by ID. The selected tasks are stored in official record ID order.
+The pilot supplies each selected target STEP and canonical four-view PNG.
+The BenchCAD authors' pinned `code_gen` corpus is CC-BY-4.0. See the pilot
+for attribution, revision, and transformations.
+
+The Qwen control reuses the frozen pilot's `Qwen/Qwen3-VL-4B-Instruct`
+predictions and upstream grades for these IDs. Both selected JSONL files
+match the recovered Qwen arm byte for byte. The Bonsai control keeps the
+recovered `prism-ml/Ternary-Bonsai-2.5-27B-GGUF` capture under its recorded
+Apache-2.0 model licence. Its model metadata names the served alias
+`bonsai-2-27b`, the PTQ1_0 weights, the Q8_0 projector, and the hashes of
+those two artifacts and the server binary. Its predictions used a
+2,048-token cap, temperature 0, seed 42 and thinking disabled.
+
+Bonsai's prediction and upstream JSONL, model metadata and generation
+summary come from `.scratch/benchcad-bonsai.jENTaG/`. The response archive
+contains the server response objects as recorded there. The summary
+retains finish reasons and usage. The Qwen capture has no per-request
+usage record. Both recovered manifests match the chosen tasks and both
+sets of recovered STEP files match the pilot target hashes.
+
+| File | SHA-256 |
+|---|---|
+| `manifest.json` | `036ecb199b2c4843920e949eff3f142ae3132dd00af94484917ee3a1e3efbd10` |
+| `bonsai/generation.json` | `22501ba8e65a364e8a6691a2a04c194ee119da39852439385a307179d013c4dd` |
+| `bonsai/model.json` | `e73b0f34bbdb54b1bab97d05c2dd1b9f1d5a5355a1d6d78f205c976ed0fdf549` |
+| `bonsai/predictions.jsonl` | `aa6411484761fffb65ffae925b796844566bbc55a8dbeec61c8cedc77c638770` |
+| `bonsai/responses.tar.gz` | `ab02c1d3ee976f9e931b46bd41b07a5778d50a5175a42059316d12c18e71a6d0` |
+| `bonsai/upstream.jsonl` | `007d44b344224957522fe18bd344bc6b7bbca15af1351fe2e92253b025decf76` |
+
+| Control | Upstream scored | Paired scores | Comparison digest |
+|---|---:|---:|---|
+| Qwen | 0/30 | 0/30 | `87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe` |
+| Bonsai | 10/30 | 0/30 | `c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa` |
+
+See the [offline replay commands](../../../../tools/benchcad/README.md#matched-local-controls).
