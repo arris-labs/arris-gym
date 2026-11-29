@@ -106,7 +106,7 @@ CadQuery semantic. **[conductor-run]** marks a background run over 110 s.
   that qualifies. Exercise a gain of exactly 0.05, a sum one unit of upstream
   precision below the boundary, five versus six digests, and a missing family.
   Test that confirmation dispatch rejects missing, failing and altered evidence.
-- [ ] Step 5 **[2]** **[conductor-run]** — Capture both 30-task arms on the same
+- [x] Step 5 **[2]** **[conductor-run]** — Capture both 30-task arms on the same
   host. Check free space, the cached model/runtime and a synthetic PNG smoke.
   Time isolated grading of a known slow lobed knob at the intended worker count.
   Record CPU placement. Run `grade-qwen`, `replay` at four workers and a 60 s score
@@ -148,8 +148,9 @@ CadQuery semantic. **[conductor-run]** marks a background run over 110 s.
 
 ## Open questions
 
-- ⚠ OPEN: The agent settles the grading worker count and CPU placement in step
-  5 from the concurrent grading diagnostic and records the chosen settings.
+- Settled in step 5: Grade with four workers on four separate cores, using
+  logical CPUs 28–31. The four-way upstream diagnostic scored 0.7694 per
+  worker within 13.3 s. See the [run evidence](../../tests/fixtures/benchcad-vision2code/qwen-prompt/README.md#local-run-evidence).
 - ⚠ OPEN: If a Gym row approaches the score deadline, the agent settles replay
   settings from timing on both architectures in step 7 and re-freezes local
   replay digests under those settings before checking the full matrix.

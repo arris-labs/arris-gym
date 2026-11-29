@@ -1,0 +1,340 @@
+{
+  "pins": {
+    "code_gen_revision": "5919f578ab09ec283603a082fab07c7639ab56eb",
+    "oracle_lock_sha256": "761df055d6b5e6868ad5601e8bc5164e8d805cc00aab4a7ca2a8bc4a52d6cef7",
+    "upstream_commit": "77fd16a80a4e5fc39964ee23b6cc3225beefac8f"
+  },
+  "tasks": [
+    {
+      "family": "lobed_knob",
+      "licence": "CC-BY-4.0",
+      "record_id": "lobed_knob_001098_s20260505",
+      "reference_sha256": "a169cd34f823a48e57cf66143056912e31a07434b3b91392efe426b47b27f76c",
+      "render_sha256": "4a3f706456574f78d365b15b6a3aa746dbf1714d1dae139b0534cb2feb7e8ef0",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "lobed_knob_001098_s20260505",
+      "step_sha256": "7d5c93d1f3d2a87c8564ac5399497ca31661ef4c02f80ceb819ffc8ce07eaae9",
+      "target_sha256": "3eaf247eae7fdaee41e537f36bfa098997444d3c2b286b77050f903622cef9f1"
+    },
+    {
+      "family": "lobed_knob",
+      "licence": "CC-BY-4.0",
+      "record_id": "lobed_knob_002911_s20260505",
+      "reference_sha256": "64a65b58b25f45951f538a4244e696ac5a04d2690a00575bd0d0bd177a731271",
+      "render_sha256": "00a7ee5edfeb3e61637ab4870f19a106bd3851a17950108b84f8d6c7216350ed",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "lobed_knob_002911_s20260505",
+      "step_sha256": "3cd9dd976c814dedfd856cb07b8e618e49b0e40e3c5a0a257367d5db167ed547",
+      "target_sha256": "fba7ecc0f7ce677bc392220b93d6d2d814d230364a301375c279531d9648f561"
+    },
+    {
+      "family": "lobed_knob",
+      "licence": "CC-BY-4.0",
+      "record_id": "lobed_knob_005851_s20260505",
+      "reference_sha256": "307f3fb4ba299176fe8f85bf1544195f59df48ddf529d3a463dc23ebd4194888",
+      "render_sha256": "317e4ad53a1de82b95017e5b30a14f52996a81d9d0c3fcbfb45319d10b42d6ed",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "lobed_knob_005851_s20260505",
+      "step_sha256": "32f4aaaf1b9dfb555a7b4f39ce41c53d2297fe9aa785e9534de1ae76ab68c17a",
+      "target_sha256": "99d0422223aac91e2e030e4b28097aaae48de5aceb177788eb216fe6d7a6226e"
+    },
+    {
+      "family": "lobed_knob",
+      "licence": "CC-BY-4.0",
+      "record_id": "lobed_knob_006797_s20260505",
+      "reference_sha256": "8cd3768b573b6cf00c7e8f54463e2a9b690d68926608ca8c9cdb1b25d98d0373",
+      "render_sha256": "5706f447a1d8635f8bc1ede95b9d3995d74a7e0de11420bc4ddd4c950a6ebfb3",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "lobed_knob_006797_s20260505",
+      "step_sha256": "6570ab668c6879317787be218765147ad26bd88a3fa2737670ab3c0450c9f97e",
+      "target_sha256": "0ba128f056f09710daebad193c120bb0428c14148f8710a6fc76ab005eb5c1b9"
+    },
+    {
+      "family": "lobed_knob",
+      "licence": "CC-BY-4.0",
+      "record_id": "lobed_knob_007888_s20260505",
+      "reference_sha256": "01c5c3e62b49e887061d8c83846d37b9b6f8354d62fd61866cadf4e454923b90",
+      "render_sha256": "49bd5df50c50c51aae187a9708963740af071306c80730749bebec2d22bc901c",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "lobed_knob_007888_s20260505",
+      "step_sha256": "020f196c324a27cfa3f83de22c77ec91820aa465c00c5aeb1248c9c7559472e8",
+      "target_sha256": "e1a11160b0a0c6269f4c5caebef8a690572e67fa7b98311863d74cd5bb408989"
+    },
+    {
+      "family": "lobed_knob",
+      "licence": "CC-BY-4.0",
+      "record_id": "lobed_knob_008148_s20260505",
+      "reference_sha256": "1798282b9e01752a8725ae097551be09580c77420ba263681ee47d1d92908657",
+      "render_sha256": "a43be67598322bd7af6be98fa031b920bbd7061c0bdab0c02477ce202e396198",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "lobed_knob_008148_s20260505",
+      "step_sha256": "3a64499826683f917dbece256fef15b5a31b671c20f6ba5df80e941b5aa88f63",
+      "target_sha256": "d9478bbf45ee806574a51393086967a0be839f535b5335d467b6b6be18ac42ee"
+    },
+    {
+      "family": "lobed_knob",
+      "licence": "CC-BY-4.0",
+      "record_id": "lobed_knob_008476_s20260505",
+      "reference_sha256": "ff1ea9c9bcf3effd888aedda4491a26040973f611d1f1117afaecdb1d57c6b90",
+      "render_sha256": "d8ad59baab3b6c7dd1b25b5718811ac6bfbbc805fc137b6f905ba32f79e12432",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "lobed_knob_008476_s20260505",
+      "step_sha256": "09cf0a150711f82130aa89c944a7f23f2e8f3d10379013f7ba3e79b33355a3b7",
+      "target_sha256": "92c7cd38557339d48dba694b9f219f60da6c44e0a61de4c358b05970797ba8a2"
+    },
+    {
+      "family": "lobed_knob",
+      "licence": "CC-BY-4.0",
+      "record_id": "lobed_knob_008970_s20260505",
+      "reference_sha256": "21846d16aa6996abf2d51e05f24bc81ed343f030e4a46d8a2b696213456e0607",
+      "render_sha256": "3617c7d0cd2e95b21460d829b1d9441d3b3d27dcaa8f03ad892062cb6377c716",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "lobed_knob_008970_s20260505",
+      "step_sha256": "8fb9e685d7ef5e0d8cd8614644a6aabf29598be8a740ae20fdd3ac65d4f636b9",
+      "target_sha256": "babbb8fa504d1403f83507139435af86740a339e88cef25a416ada568d5af45a"
+    },
+    {
+      "family": "lobed_knob",
+      "licence": "CC-BY-4.0",
+      "record_id": "lobed_knob_009650_s20260505",
+      "reference_sha256": "be327cfa3bf278dde7b42f8fdb5b0ac8d0bd07d0d6a7886b5b4bad530865df9e",
+      "render_sha256": "e191712375c39a5e134a3e98e1217debf2ea0d5635a0cf5684f1b357bfb753ba",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "lobed_knob_009650_s20260505",
+      "step_sha256": "5903c956b9be3ae19110a692c1f5f18de9eb006b1968465812db647356cb0d94",
+      "target_sha256": "e786866f4cb77a686d0f36a82335e66d607d1abe75a83b1e0d4b556849b95c18"
+    },
+    {
+      "family": "lobed_knob",
+      "licence": "CC-BY-4.0",
+      "record_id": "lobed_knob_011510_s20260505",
+      "reference_sha256": "47a1fcfa7a9a947f011410da25bdfd76337c0b300b2bd05ab7e9e804a37f7e7a",
+      "render_sha256": "a194588abb920a31462752941477412c93e7f28264b74254dbfdeabd7ea01a21",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "lobed_knob_011510_s20260505",
+      "step_sha256": "0f5529b5596836756e61f64de3c7c73f898101048e8182d068aa81b091246824",
+      "target_sha256": "88e4ebded9739842b1cf5bed6f243d46a13f8663fc485d8f8b7dc216f8bf9f54"
+    },
+    {
+      "family": "phone_stand",
+      "licence": "CC-BY-4.0",
+      "record_id": "phone_stand_000985_s20260505",
+      "reference_sha256": "a37623150326e10e0c5d0bd9e6ed283595debe18b7121628cbc0c2ac35129c0f",
+      "render_sha256": "d50187d517baa1fb4e87e74fa07b5276cbb811d489fbcb168a530f83ea9e43e3",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "phone_stand_000985_s20260505",
+      "step_sha256": "7624dffe0e51d945d05609f999f1044c62a9c6eb2d1b4a483115d9a4be596865",
+      "target_sha256": "eaf535baded714142288e55fd635f051c7b3b2023c259f76025e4b4e4ee2ce0c"
+    },
+    {
+      "family": "phone_stand",
+      "licence": "CC-BY-4.0",
+      "record_id": "phone_stand_003541_s20260505",
+      "reference_sha256": "3437dcb09ac94c35ae3155c05f643d2bc678c6de071653dbe725309caffc37f6",
+      "render_sha256": "0f429d1e823577a24cd2be0f9342d3eae5b12f8c6ad1368d312821717bac5c89",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "phone_stand_003541_s20260505",
+      "step_sha256": "1b126dba784ecf15866d92d38dc7cfed2db7908c67c7d8ae419eeb4a9b001cd1",
+      "target_sha256": "43e0510398ed21900a4f5fffc6ae6d1bbd4be98a14ab6ee4908c266924b05202"
+    },
+    {
+      "family": "phone_stand",
+      "licence": "CC-BY-4.0",
+      "record_id": "phone_stand_004217_s20260505",
+      "reference_sha256": "cb7fd8ede5b7673ed387e620f3ad651c447d584cf1af4a6a766988bc2ffb9344",
+      "render_sha256": "74467f8a8496140d933a41a44f6ab21fa1dc04476390841072d6775338052087",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "phone_stand_004217_s20260505",
+      "step_sha256": "c5e2c3c4c1fcaa0e5dfda7fbae9a98de53d5328325ccf23cae3f8c153be3deba",
+      "target_sha256": "cfd13c41a7854e7514c224e52278d6e5d6a01af4a10feeb0433b7608f1bba168"
+    },
+    {
+      "family": "phone_stand",
+      "licence": "CC-BY-4.0",
+      "record_id": "phone_stand_004478_s20260505",
+      "reference_sha256": "671aebab6913078fa2e037e74b5ab281c21432227edd0d8b65e3b1bd6fc6ef49",
+      "render_sha256": "a562a1a613e54377cd923c5a8959a425935496b81110a5cb1ac8a57548b51ca2",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "phone_stand_004478_s20260505",
+      "step_sha256": "fcd403d63aec54a02812c2a9ab1e1fdffa2550573013ccd60d2c84baa04cba61",
+      "target_sha256": "61f5978fd3d885c964d7eede2d40ffad3ccf87fc73766ee5f183484e19f309aa"
+    },
+    {
+      "family": "phone_stand",
+      "licence": "CC-BY-4.0",
+      "record_id": "phone_stand_004697_s20260505",
+      "reference_sha256": "4b191f988d3ce5423cf37179c90a72c166da02161447aaed9dd9d3eb1134fc48",
+      "render_sha256": "6c65e544d96b7bf61c6b39778fa5d84429a3f4f9596fcb50c39a9d99819d9976",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "phone_stand_004697_s20260505",
+      "step_sha256": "565b1c69225149a566b636b445475ee65071478db6d8047b009d8407f0409ecc",
+      "target_sha256": "3c502a50f5aea4a3d6d95e139a36b6080d3ff3b787a475ca046fd9e50acd02d5"
+    },
+    {
+      "family": "phone_stand",
+      "licence": "CC-BY-4.0",
+      "record_id": "phone_stand_005924_s20260505",
+      "reference_sha256": "59763b2570ac70224ea7481fa038c4f7d5e94c840460510f40c8ff85708ab0c4",
+      "render_sha256": "9194bfcd4378f69de1c9533b8aa7cd5e7e034b93a99b76b5d3d862fc95df8c72",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "phone_stand_005924_s20260505",
+      "step_sha256": "bbbcae17fc9e02c062b3c7579e6babfc066b870e8138637434b3eb2065c8e7a9",
+      "target_sha256": "44eaa6218b3c25c1626f71f86ef23c89bd0b54086da1a25fad155f6830c52c7d"
+    },
+    {
+      "family": "phone_stand",
+      "licence": "CC-BY-4.0",
+      "record_id": "phone_stand_007788_s20260505",
+      "reference_sha256": "ccd3e399bad74028c78a3c3a56d2e0826e2b8b3fa230d0f04750320c26fb642c",
+      "render_sha256": "b569882e3421ae1f60affec8509c55dc3640bd7d5d5e2162168f34092c638a69",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "phone_stand_007788_s20260505",
+      "step_sha256": "565a0fe58c8a3b1ba163bc63ec0b115915206ee120ca54e2173d46d4ea0ac440",
+      "target_sha256": "c13fac0a840bdb5fdcf2a5fdd26c247d3c14d5e610d8de8e751da80c4850896c"
+    },
+    {
+      "family": "phone_stand",
+      "licence": "CC-BY-4.0",
+      "record_id": "phone_stand_007980_s20260505",
+      "reference_sha256": "160b38aae1629330880ac6365292cbe6bf1e8c0230108e06114305b026f2b07c",
+      "render_sha256": "b921edd1a46d0d8011e355b19160541f8840c513be1b9492f7eda0e1c3e96177",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "phone_stand_007980_s20260505",
+      "step_sha256": "789307223fb4efb81a76a76c2fb042807f04ecbbf4e3f61119f5021be21d2f50",
+      "target_sha256": "5adc8262d257941cbb93c6538f2642a3262463aeacc2446bd85b6b54ae8a5085"
+    },
+    {
+      "family": "phone_stand",
+      "licence": "CC-BY-4.0",
+      "record_id": "phone_stand_009177_s20260505",
+      "reference_sha256": "d7ea46c0a459d5284dcb53cadfe7ff16977ee3f134ee23564dcf98a85d021175",
+      "render_sha256": "76d4e9b191a69b8b3c6851e66b056cac55dd2dc690cc9f8d700e1119ed54929d",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "phone_stand_009177_s20260505",
+      "step_sha256": "9ddee31afeba4987ba9b53082b34a9b7f373fb419c419711423779ec5abab3db",
+      "target_sha256": "053a9eaf2a5fca393d7e6a8b186ba1d051fcd4175a583f05116cef31ea45e072"
+    },
+    {
+      "family": "phone_stand",
+      "licence": "CC-BY-4.0",
+      "record_id": "phone_stand_010322_s20260505",
+      "reference_sha256": "75cd769e3ce50ad3eee06632ef541d78c3819031e21d14068d4ba2feaf4cce97",
+      "render_sha256": "752f89118fde4eceabac6803ab451e7350adb3016f6b72cbe3abc59315d91ce4",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "phone_stand_010322_s20260505",
+      "step_sha256": "a3e349684e21795936c9e3c5040c7a83e5464cd3e9a5b85383601e0d7b782c76",
+      "target_sha256": "731b531af027a988163abd375543fabd904c5fef2fc5f146570474c554c40257"
+    },
+    {
+      "family": "venturi_tube",
+      "licence": "CC-BY-4.0",
+      "record_id": "venturi_tube_000123_s20260507",
+      "reference_sha256": "28a70956bc40fc360fdd7befce8342bdf6fa7aaf89ff25695ea67b590a103c58",
+      "render_sha256": "35d7fe303def6e0b04dd6355239e86cbe868d0b8541f16b99cfc6dfb789c0e03",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "venturi_tube_000123_s20260507",
+      "step_sha256": "d84e1cd1326897e8814bb2c2c752ba482e0a011aa0b53c10a8a7648685421a13",
+      "target_sha256": "9f0d05385cb14bdf6ca9ea90a9c2e04576b29008d0c83964c4f131e542a7c46a"
+    },
+    {
+      "family": "venturi_tube",
+      "licence": "CC-BY-4.0",
+      "record_id": "venturi_tube_000483_s20260507",
+      "reference_sha256": "ab22cf8a89ef66524124b43e86a43e68f451d84af497131b2bf1b86ad9558f38",
+      "render_sha256": "7a59774f11d0b6d21eba78b3d2b216c2b083d540cb76a02275932ddbf3b7ce2f",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "venturi_tube_000483_s20260507",
+      "step_sha256": "ab462edd5a1a72b21a5ab8484b1f728b2e37bb63356069be5baeb433bacb0867",
+      "target_sha256": "6c6291f544dde6f2539d2dd283dece443f8c67fa3700e33e9d4b8dcdf73c2d55"
+    },
+    {
+      "family": "venturi_tube",
+      "licence": "CC-BY-4.0",
+      "record_id": "venturi_tube_000887_s20260505",
+      "reference_sha256": "a73c496485ae49b38a6dc097bba161d175dc4cd1b6f0593f6652e27861d6f2ba",
+      "render_sha256": "e38405d6a59981265c74622a3dbe87f1bceeddc35b5033b06b0c8a5bfd32d657",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "venturi_tube_000887_s20260505",
+      "step_sha256": "cf130b1ce0966cdb129e44a8e2a62a84754cd226491eb95b5c41542602db1a9e",
+      "target_sha256": "5b3330822fa6594c15982cdeda62887c60cd31aa43ae3550f801425e1d6c1225"
+    },
+    {
+      "family": "venturi_tube",
+      "licence": "CC-BY-4.0",
+      "record_id": "venturi_tube_001886_s20260505",
+      "reference_sha256": "2ab83f3210171db5df716a3180efd4d4b202ab3c94c05506aeaa7cf6c7343287",
+      "render_sha256": "29b51825ca75b6af8fd4f1ba4d9dc56f320e3ecd0ac01f154902e8fe5fb99c5f",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "venturi_tube_001886_s20260505",
+      "step_sha256": "b2937d716da895235c82531c955c7d2bad2f8771978e60b244f609b97c3e4119",
+      "target_sha256": "eef728bfcb5c3c157215d15a8c11b6b78b6c33334979f1e10558095ec662aeec"
+    },
+    {
+      "family": "venturi_tube",
+      "licence": "CC-BY-4.0",
+      "record_id": "venturi_tube_002456_s20260505",
+      "reference_sha256": "49ffd8dca08aa9fd5ef10fc279fb5efe3ca3e3ec674957bf03529e8e4e712c9e",
+      "render_sha256": "605eeb4b15caa2d606934647dba5560cd2422201c197c5734ef9ed84acb648aa",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "venturi_tube_002456_s20260505",
+      "step_sha256": "fd9e7f97531b5b31e9a0ac150545dc5cca481a47b37142d7fce24bff182d7154",
+      "target_sha256": "d6162e46d1361dd14da4d94aa9a5ab66b325335feaa6586dcfa86c9d734abf18"
+    },
+    {
+      "family": "venturi_tube",
+      "licence": "CC-BY-4.0",
+      "record_id": "venturi_tube_002867_s20260505",
+      "reference_sha256": "fdc1379ee11010afcf57a2564b6637595191753e8c5592c58993727857e4ec68",
+      "render_sha256": "a56fbffcc8f9ed9346f7f9d626136dba22b72828d8696c9afde93e4687726340",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "venturi_tube_002867_s20260505",
+      "step_sha256": "e5b816ae746ba3861c89e726314648dc933c575b45afcff3b53d94d9b308cb96",
+      "target_sha256": "3390c71457989e7f8e5e6fccea27dda5f23db25aaeeba6ce24e9ef017032f966"
+    },
+    {
+      "family": "venturi_tube",
+      "licence": "CC-BY-4.0",
+      "record_id": "venturi_tube_006562_s20260505",
+      "reference_sha256": "366bcde509fe2853342f2b5a864f31ac7cb3f1fb822df6832ab7c8be346b8f6d",
+      "render_sha256": "9d683fa6daee42ac7e44976b0f4a19d1fa6044ec57dbacfb85f158ce267292a9",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "venturi_tube_006562_s20260505",
+      "step_sha256": "dca72d87ff07e11701558043e8c35f24928ed4dcca60f7c64fb5f634cd847143",
+      "target_sha256": "014f78e6b8b260b364d742d8bb7dc1fdbe078ecaba394e1d0d10bc1d884503b8"
+    },
+    {
+      "family": "venturi_tube",
+      "licence": "CC-BY-4.0",
+      "record_id": "venturi_tube_006810_s20260505",
+      "reference_sha256": "eca578a20b45e273fb76e79e97c8acc0b56290339b87fd708da0dad1e7975fe0",
+      "render_sha256": "891e86881e1ee94f7835f1814bac8dbd47392d0e132c7e26ffce5430229662f8",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "venturi_tube_006810_s20260505",
+      "step_sha256": "4a80745e82d9e58aaae5f205370354885e69113cf6ecc6e13fe232d1609024d2",
+      "target_sha256": "05a85532f039a67116505069ecf07896a9aa38ab5c70f568d0871696515e702c"
+    },
+    {
+      "family": "venturi_tube",
+      "licence": "CC-BY-4.0",
+      "record_id": "venturi_tube_006884_s20260505",
+      "reference_sha256": "323a5a67c7fc0e8e4169326cb1243e10ea6f1f96f4cb3ec6a9000d63d044db55",
+      "render_sha256": "19fce811f253aadcc6f96916bd94eb849063a05728fbce35becc70f34cc5c5c7",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "venturi_tube_006884_s20260505",
+      "step_sha256": "eacddd0349e2bf9a05e9ecabc0455a3eabf340de42a3c17d61c20de5299d750d",
+      "target_sha256": "4495ff88b677299302e0dbe4f81d6341453779170abf7eb80993ac837930a36e"
+    },
+    {
+      "family": "venturi_tube",
+      "licence": "CC-BY-4.0",
+      "record_id": "venturi_tube_009069_s20260505",
+      "reference_sha256": "2e74a663c3d3d3e82be9dd02f80b5fd06faa42ccfd90aae844963cb57596dc8d",
+      "render_sha256": "2885c62f85403d7dcf3947215ebf3ab8216d674d665e7984146b928198c19772",
+      "source": "BenchCAD/BenchCAD",
+      "stem": "venturi_tube_009069_s20260505",
+      "step_sha256": "4547d196cbe6e8053ed7e96232076f0390f15bdddf58dd7c52b7b00b4e48dd36",
+      "target_sha256": "ea93eb003e487cf46595aa7144c4d8b69ab5e8a4439df9467fcbe0ac0b18ac94"
+    }
+  ],
+  "version": 1
+}
