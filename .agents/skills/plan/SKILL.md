@@ -55,8 +55,13 @@ and the human can read in two minutes: under ~150 lines and ~10 steps.
      an isolation guarantee or a CadQuery semantic whose correctness has to
      be established here. A step that settles a rule the design leaves open
      (how an ambiguous selector maps, what a multi-solid result scores) is
-     [3]. A step that adds a public operation or a path program text reaches
-     brings its `hypothesis` property. A step whose only test is a CI run
+     [3]. A step that establishes a concurrency guarantee for stopping paid
+     dispatch is [3]. A step that adds or changes a paid dispatch stop uses
+     a recording transport to check that an overage during the next
+     reservation write or while a reserved request is queued prevents
+     that request from reaching the transport. Put these tests before
+     the live run. A step that adds a public operation or a path program
+     text reaches brings its `hypothesis` property. A step whose only test is a CI run
      (another runner, a workflow) carries **[CI]** after its grade: it needs
      a push, so the plan's header says it runs on `plan/<slug>`. A step
      that needs a run past 110 s (a corpus-wide pass, a tool over every

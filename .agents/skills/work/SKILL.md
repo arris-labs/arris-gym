@@ -26,6 +26,10 @@ question, a second miss). Reporting after one step and waiting for another
    which actions the human will take and which the agent may take. Continue
    authorized local preparation while approval is pending. If a needed
    action falls outside the approved scope, ask about that action.
+   Before the first paid call, verify that the step adding or changing
+   the paid dispatch stop has committed with a green gate, including
+   offline tests for an overage during reservation and while a reserved
+   request is queued.
 2. Implement the step with its test or fixture (each guarantee a docstring
    or ADR states, such as a round-trip, an order or "independent of X", gets
    a test that tries to break it, a `hypothesis` property for a round-trip), the docs it changes and a
@@ -107,7 +111,8 @@ question, a second miss). Reporting after one step and waiting for another
 1. Read the plan; for each unchecked step note its tier: its grade, or the
    tier it names (`**[1, tier 3]**`). Confirm the **[CI]** authorization as
    in *Do*. The conductor handles approved external actions and watches the
-   resulting runs. For pending live runs, recover the approved budget, prior
+   resulting runs. Apply the paid dispatch checks in *Do* before starting
+   live calls. For pending live runs, recover the approved budget, prior
    reservations, required proxy and credential source from the handoff. Keep
    credential values out of prompts and hand-backs. Pause at an action that
    still needs the human.
