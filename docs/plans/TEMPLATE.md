@@ -30,7 +30,9 @@ only test is a CI run, which needs a push, so the plan runs on
 
 - [ ] Step 1 **[1]** — …
 - [ ] Step 2 **[1]** — …
-Each step is one commit-sized unit with its own test or fixture.
+Each step is one commit-sized unit with its own test or fixture. For a measured
+deliverable, name the command, the frozen input it reads, and the paths or
+digests of the evidence it produces.
 
 ## Acceptance
 The executable check that closes the plan: which fixtures, which numbers (statuses, measures, rewards, fidelity rows, digests), which property tests.
