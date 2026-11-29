@@ -31,7 +31,7 @@ landed and runs `/retire-plan`, whose review and hard fixes are
 subagents. Tier 2 is enough. The same holds for a `/close-cycle` session,
 whose review is a subagent.
 
-## ChatGPT (OpenAI models)
+## Codex (OpenAI models)
 
 | Tier | Model | Reasoning effort |
 | --- | --- | --- |
@@ -39,10 +39,12 @@ whose review is a subagent.
 | 2 | `gpt-6.2-sol` | `medium` |
 | 3 | `gpt-6.2-sol` | `high` |
 
-Effort is pinned here rather than inherited: a tier-3 step is the one that
-needs the deepest reasoning, and the session's setting may be lower. The
-conductor for this harness is not built yet; until it
-is, a step runs in a fresh session on its tier's model and effort.
+The conductor uses `spawn_agent` with `fork_turns: "none"` and the
+`model` and `reasoning_effort` for the batch or review tier. Give the
+fresh agent the step or review scope, the plan and skill paths, and the
+hand-back requirements. The agent that starts the gate waits for its exit
+status and reports it at hand-back. If the agent hands back a staged
+commit, the conductor starts its gate and collects the exit status.
 
 ## Other harnesses
 

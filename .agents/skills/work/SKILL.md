@@ -130,8 +130,9 @@ question, a second miss). Reporting after one step and waiting for another
    (each step's box ticked in its own commit). Stage with `git add <paths>`.
    Follow *Do* for the background commit and its exit status. If you cannot
    receive completion, hand back the staged paths, the exact commit message
-   and any batch steps still pending. Otherwise return the commit id and
-   anything surprising, or the question that stopped you." A step that
+   and any batch steps still pending. Otherwise return the commit id,
+   gate exit status and anything surprising, or the question that stopped
+   you." A step that
    needs a run over 110 s (a corpus re-run) is split in the plan. The
    conductor runs it in the background and a subagent records its outputs
    in the next step. The conductor writes no code and alone talks to the human.
