@@ -447,6 +447,12 @@ ADR-0032).
 The versioned record of official record IDs, sources, licences, input hashes
 and upstream pins that defines the denominator of a BenchCAD replay.
 
+**Held-out task**:
+A Vision2Code task whose official record ID was excluded from the earlier
+matched comparison and unused by the configurations being extended. The
+pilot may already hold its frozen inputs and predictions from other
+configurations.
+
 **Captured prediction**:
 The model pin, prompt, render hash, decoding settings and raw response for
 one official record ID, with its extracted program or capture failure. Both

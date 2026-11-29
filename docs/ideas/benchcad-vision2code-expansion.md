@@ -117,8 +117,23 @@ six configurations, and D keeps the current result.
 ➡️ **A.** Confirm whether useful pairs and score gaps recur with the current
 graders on new IDs from the same three families.
 
-*Later.* If an API expansion is chosen, the human decides the spend cap
-after the capture estimate is refreshed. The plan records the selection
-and reporting contract in an ADR alongside ADR-0034.
+Round 2
+
+❓ **Q2 — API spend cap** — Approve a $22 USD cap for the 180 official
+generations and the probes for Terra and Astra? You can specify a different
+cap or park the paid capture.
+
+➡️ **$22 USD.** At the verified Standard rates, reserving 4,096 input tokens
+at the 30-minute cache-write rate and 4,096 output tokens per call gives
+$2.3296 for Terra and $18.6368 for Astra. Each amount covers 90 official calls
+and one probe. The $20.9664 total leaves $1.0336 under the proposed cap.
+[Terra pricing](https://developers.openai.com/api/docs/models/gpt-6.1-terra#pricing) ·
+[Astra pricing](https://developers.openai.com/api/docs/models/gpt-6.2-astra#pricing)
+
+The plan records the selection and reporting contract in an ADR alongside
+ADR-0034.
 
 ## Decision
+
+- Q1 — “yes” (A). Compare Terra and Astra on the next 30 official record IDs
+  per family in the original SHA-256 order, for 90 held-out tasks per model.
