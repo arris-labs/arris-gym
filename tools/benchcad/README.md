@@ -69,6 +69,15 @@ remaining unattempted IDs as missing.
 
 ### Qwen prompt comparison inputs
 
+The frozen 30-task probe compares fresh default and compact captures. The
+compact prompt increases successful parses from 2 to 26 and reduces
+token-cap stops from 26 to nine. Both graders return zero scores for both
+arms. The failed gate skips the 270-task confirmation. Offline CI at four
+workers and a 60 s score deadline reproduces both Gym tables and all
+comparison outputs on x86-64 and aarch64.
+[Report](../../docs/reports/benchcad-vision2code-qwen-prompt.md) ·
+[Capture and replay hashes, timing and CI evidence](../../tests/fixtures/benchcad-vision2code/qwen-prompt/README.md)
+
 Prepare the probe's 30 matched tasks or the 270-task confirmation cohort
 offline from the committed pilot archive. The command verifies the
 canonical manifest and each selected STEP and PNG before writing the output

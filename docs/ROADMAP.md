@@ -169,6 +169,13 @@ held-out tasks shared by Terra and Astra. Terra has 49 paired scores and
 IoU gap is 0.071668 for Terra and 0.031391 for Astra.
 [Expansion report](reports/benchcad-vision2code-expansion.md)
 
+The Qwen prompt probe reproduces 60 rows on both architectures. The compact
+prompt parses on 26 of 30 tasks, up from 2 of 30 with the default, and
+reaches the token ceiling on 9 of 30, down from 26 of 30. Both graders
+score zero programs in both arms. The compact arm gains zero upstream
+voxel IoU, so the 270-task confirmation is skipped (ADR-0036).
+[Qwen prompt report](reports/benchcad-vision2code-qwen-prompt.md)
+
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
 Text2CAD-Bench if its data is released and the licence permits use. Decide
 how to handle compound STEP targets before expanding BenchCAD beyond

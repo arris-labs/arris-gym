@@ -1304,6 +1304,19 @@ Gym and comparison digests on x86-64 and aarch64.
 [Expansion replay instructions](../tools/benchcad/README.md#expanded-model-comparison)
 · [Expansion report](reports/benchcad-vision2code-expansion.md)
 
+The Qwen prompt comparison captures fresh default and compact predictions
+for the same 30 matched tasks (ADR-0036). `prepare-qwen` verifies the
+canonical PNGs and frozen STEPs. `capture-qwen` binds generated token counts
+and stop reasons to each prediction's manifest and configuration.
+`grade-qwen` binds isolated compile outcomes and upstream grades to the
+captured bytes. `compare-qwen` joins those records to the Gym table and
+writes the probe decision. `capture-qwen` verifies that decision and its
+evidence before dispatching any confirmation. The 60 frozen
+probe rows reproduce on x86-64 and aarch64. Both arms yield zero scores
+from both graders, and the confirmation is skipped.
+[Commands and run evidence](../tools/benchcad/README.md#qwen-prompt-comparison-inputs)
+· [Qwen prompt report](reports/benchcad-vision2code-qwen-prompt.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a

@@ -37,7 +37,11 @@ and aarch64 against committed oracle reports (ADR-0030).
 **C3 open.** The BenchCAD Vision2Code expansion reproduces 180 rows on both
 CI architectures, with 87 paired scores and 81 useful pairs.
 [Expansion report](docs/reports/benchcad-vision2code-expansion.md)
-**Next:** plan the accepted Qwen prompt comparison.
+The Qwen prompt probe reproduces 60 rows on both architectures. The compact
+prompt improves parsing from 2/30 to 26/30. Both graders score zero programs,
+and the confirmation gate fails.
+[Qwen prompt report](docs/reports/benchcad-vision2code-qwen-prompt.md)
+**Next:** evaluate `Workplane.translate` for the `cq` subset.
 
 ## Rules that are not derivable from the code
 
