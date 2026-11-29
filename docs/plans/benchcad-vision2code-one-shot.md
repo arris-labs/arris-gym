@@ -80,7 +80,7 @@ CadQuery semantic. **[conductor-run]** marks a background run over 110 s.
   archive. Test the exact 30/270 split, canonical manifests, asset hashes, and
   rejection of altered inputs. Freeze both prompt texts and verify the default
   against the pinned builder and the pilot capture.
-- [ ] Step 2 **[3]** — Instrument the existing Qwen worker and add
+- [x] Step 2 **[3]** — Instrument the existing Qwen worker and add
   `capture-qwen --upstream CHECKOUT --bundle DIR --model-python PY --arm
   default|compact --out DIR`. Test with a recording worker and frozen inputs.
   Cover EOS at and below the cap, cap without EOS, missing telemetry, worker

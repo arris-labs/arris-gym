@@ -20,3 +20,14 @@ instructions.
 | Confirmation `manifest.json` | `26c6dbe4f2185230d361691847b38cb79817c7dd10d7111703bf354d2320f05f` |
 | `default.json` | `eb94505e1d3e73fa17a54abc4f84e7d3765e9b31dd194633d9cc2823c90391f0` |
 | `compact.json` | `36d5882cb649734b8aa201755a97d90a775951b43055771387240ed53c6e2215` |
+
+Each arm's `predictions.jsonl` keeps the raw response, extracted program
+and any generation or extraction failure. Its `telemetry.jsonl` records
+the corresponding `generated_tokens` and `stop_reason`. `eos` includes the
+terminal token and takes precedence at the 2,048-token ceiling. `token_cap`
+means the ceiling was reached without EOS. `unexpected` records other stop
+conditions. Both fields are null when token telemetry is unavailable.
+Extraction failures keep any observed token telemetry. `capture.json`
+binds the two JSONL files to the manifest, prompt and pinned generation
+configuration. A complete capture can include generation and extraction
+failures.

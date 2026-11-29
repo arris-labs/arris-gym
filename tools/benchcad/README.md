@@ -86,6 +86,29 @@ listed above. The compact prompt retains the four camera views and
 normalization hints and asks for plain Python.
 [Frozen prompts and input hashes](../../tests/fixtures/benchcad-vision2code/qwen-prompt/README.md)
 
+Use a prepared probe bundle and the pinned model environment to capture an
+arm. Each arm needs a new output directory.
+
+```sh
+uv run --locked --offline python tools/benchcad/vision2code.py capture-qwen \
+  --upstream .scratch/benchcad-v2c-upstream --bundle .scratch/benchcad-qwen-probe \
+  --model-python .scratch/benchcad-vlm/bin/python --arm default \
+  --out .scratch/benchcad-qwen-capture/default
+```
+
+Run the compact arm with `--arm compact` and its own output directory.
+Both arms send the frozen system and user texts and the canonical PNG
+for each task. The pinned extractor supplies the program bytes recorded
+with the raw response. The capture runs without grading.
+
+Each output directory holds the frozen `manifest.json`, `predictions.jsonl`,
+`telemetry.jsonl` and `capture.json`. The metadata binds both JSONL files,
+the manifest, the prompt, the model and its runtime. The JSONL files have
+one row per attempted ID in official record ID order. A worker exit
+ends dispatch and preserves the attempted rows with `complete: false`.
+Keep that directory with the run evidence. Confirmation requires the
+compact arm and verified passing probe evidence supplied with `--decision`.
+
 ### Responses API probes
 
 After approval for paid API calls, supply `OPENAI_API_KEY` in the

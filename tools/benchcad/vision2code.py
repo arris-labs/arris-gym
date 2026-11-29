@@ -39,8 +39,9 @@ from benchcad._generation import _capture_predictions
 from benchcad._grading import _grade_matched
 from benchcad._isolation import _job
 from benchcad._matched import _COHORTS, _EXPANSION, _MATCHED, _prepare_matched
-from benchcad._qwen import _model_process
-from benchcad._qwen_inputs import _QWEN_COHORTS, _prepare_qwen
+from benchcad._qwen import _model_process, _telemetry_model_process
+from benchcad._qwen_capture import _capture_qwen, _Worker
+from benchcad._qwen_inputs import _QWEN_ARMS, _QWEN_COHORTS, _prepare_qwen
 from benchcad._replay import _replay
 from benchcad._responses import _MODELS, _connect, _respond, _validate_api_key
 
@@ -190,6 +191,12 @@ def open_upstream(checkout: Path, *, timeout: float = _SMOKE_TIMEOUT) -> Iterato
         yield Upstream(root, timeout)
 
 
+@contextmanager
+def _open_qwen_worker(checkout: Path, model_python: Path) -> Iterator[_Worker]:
+    with open_upstream(checkout) as upstream, _telemetry_model_process(model_python) as generate:
+        yield generate, upstream.extract
+
+
 def _slice_programs(
     stems: Sequence[str], programs: list[CorpusProgram], oracle_rows: Path
 ) -> list[CorpusProgram]:
@@ -304,6 +311,17 @@ def _main() -> None:
     )
     qwen.add_argument("--cohort", choices=_QWEN_COHORTS, required=True)
     qwen.add_argument("--out", type=Path, required=True)
+    qwen_capture = commands.add_parser(
+        "capture-qwen", help="capture a frozen Qwen prompt arm with token telemetry"
+    )
+    qwen_capture.add_argument("--upstream", type=Path, required=True)
+    qwen_capture.add_argument("--bundle", type=Path, required=True)
+    qwen_capture.add_argument("--model-python", type=Path, required=True)
+    qwen_capture.add_argument("--arm", choices=_QWEN_ARMS, required=True)
+    qwen_capture.add_argument("--out", type=Path, required=True)
+    qwen_capture.add_argument(
+        "--decision", type=Path, help="passing probe decision for confirmation"
+    )
     compare = commands.add_parser(
         "compare-matched", help="aggregate the frozen matched cohort offline"
     )
@@ -389,6 +407,17 @@ def _main() -> None:
         try:
             _prepare_qwen(args.out, cohort=args.cohort)
         except (ValueError, OSError, tarfile.TarError) as exc:
+            parser.error(str(exc))
+    elif args.command == "capture-qwen":
+        try:
+            _capture_qwen(
+                args.bundle,
+                args.out,
+                arm=args.arm,
+                worker=_open_qwen_worker(args.upstream, args.model_python),
+                decision=args.decision,
+            )
+        except (ValueError, OSError, RuntimeError, subprocess.CalledProcessError) as exc:
             parser.error(str(exc))
     elif args.command == "compare-matched":
         try:

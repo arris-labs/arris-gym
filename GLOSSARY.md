@@ -486,6 +486,16 @@ The Qwen prompt comparison's **probe** uses the 30 matched IDs. Its
 **confirmation** uses the 270 remaining pilot IDs with the compact prompt
 if the probe passes the gate (ADR-0036).
 
+**Arm**:
+One configuration in a matched Vision2Code comparison. The Qwen prompt
+comparison has a default arm and a compact arm (ADR-0036).
+
+**Qwen generation telemetry**:
+The generated token count and stop reason for one Qwen prediction. The
+count excludes the input prefix and includes a terminal special token.
+The stop reason is EOS, token cap, or unexpected. Both values are absent
+when generation telemetry is unavailable (ADR-0036).
+
 **Rate snapshot**:
 The dated Standard token prices used for reservations and cost estimates
 in the Vision2Code expansion (ADR-0035).
