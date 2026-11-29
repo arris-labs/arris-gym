@@ -226,3 +226,26 @@ for arm in qwen bonsai gpt-6-luna gpt-6.1-terra gpt-6.2-sol gpt-6.2-astra; do
     --bundle "$bundle/$arm" --out "${bundle}-replay/$arm" --workers 4 --score-timeout 60
 done
 ```
+
+### Matched model comparison
+
+Aggregate the six arms with the frozen upstream grades, capture telemetry
+and committed Gym tables. This command reads the recorded evidence
+offline and writes a new directory with `comparison.json` and
+`comparison.md`. The JSON contains 180 joined rows in configuration and
+official record ID order, including outcomes, score fields, input hashes,
+token telemetry and the arm digests. A pair requires an upstream `scored`
+grade and a Gym score with geometry IoU and field metrics. A useful pair
+also requires positive normalized voxel IoU from both graders.
+
+```sh
+uv run --locked --offline python tools/benchcad/vision2code.py compare-matched \
+  --out .scratch/benchcad-matched-comparison
+```
+
+To check freshly re-scored tables, run the six offline replays above
+and pass their parent directory as `--replays "${bundle}-replay"`. The
+command verifies each Gym digest against the committed table and checks
+each comparison against the joined inputs. The two modes produce identical
+comparison files. The committed report is the generated Markdown.
+[Comparison report](../../docs/reports/benchcad-vision2code-model-comparison.md)

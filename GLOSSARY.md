@@ -461,3 +461,12 @@ its own captured predictions.
 **Vision2Code comparison**:
 The ordered join of each manifest row, its frozen prediction outcome, the
 upstream grade and the Gym row, with aggregates and a canonical digest.
+
+**Paired score**:
+A Vision2Code comparison row with an upstream `scored` grade and a Gym
+score containing geometry IoU and field metrics. It includes an upstream
+metric return of zero.
+
+**Useful pair**:
+A paired score whose upstream voxel IoU and Gym `voxel_iou_64` are both
+positive. Both metrics measure overlap after normalizing each body.

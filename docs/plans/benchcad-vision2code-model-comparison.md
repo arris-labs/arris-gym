@@ -66,6 +66,9 @@ CadQuery-compatible subset or reward are outside this plan.
   helper and Gym workers. Each grade binds to the same extracted program
   hash and frozen target hash. Public API and module boundaries stay as
   specified in the architecture.
+- Add `vision2code.py compare-matched --out DIR` to regenerate the 180-row
+  report from frozen grades, Gym tables and capture telemetry offline.
+  `--replays DIR` checks fresh replay outputs against those inputs.
 
 ## Steps
 
@@ -93,7 +96,7 @@ semantic work. **[3]** unproven behavior requiring verification.
   `vision2code.py replay --workers 4 --score-timeout 60`. Verify that
   completed grades bind to the exact frozen inputs. Preserve typed statuses
   and score rows. Inspect surprising scores and shrink execution regressions.
-- [ ] Step 5 **[2]** **[conductor-run]** — Generate the comparison report and
+- [x] Step 5 **[2]** **[conductor-run]** — Generate the comparison report and
   verify offline replay digests on x86-64 and aarch64 with frozen upstream
   grades. Compare all-task upstream voxel IoU with zero for failures,
   paired counts by family, and upstream and Gym normalized `voxel_iou_64`

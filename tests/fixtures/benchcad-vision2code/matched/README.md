@@ -96,3 +96,21 @@ vertical lip crosses the base edge at its start. In
 `venturi_tube_000123_s20260507` and `venturi_tube_001886_s20260505`, each
 closing bore edge cuts through the waisted outer profile. The archived
 rows retain the refusal and the upstream grade for each.
+
+## Replay verification
+
+A fresh local x86-64 replay of all six arms matched every comparison
+and Gym digest in the report. Each arm used four workers, a 60 s score
+deadline and the frozen upstream grades. Both graders recorded zero
+timeouts in the 180 rows. The joined JSON digest is
+`2df4c2839c70ead6e5d634b4059534a7cda0ea74cb7675d21886ca0af619ec96`.
+[Report and arm digests](../../../../docs/reports/benchcad-vision2code-model-comparison.md#offline-reproduction)
+
+GitHub Actions replayed the frozen bundles at diagnostic commit
+`cfe794b02ea46b509959016a0470b1e1563e7054`. The `ubuntu-latest` job ran on
+x86-64 and `ubuntu-24.04-arm` ran on aarch64. Each job verified all six
+comparison and all six Gym digests with four workers and the 60 s score
+deadline. The two artifacts' digest records matched byte for byte and
+showed zero timeouts in both graders. Aggregating each artifact's replay
+tables produced JSON and Markdown byte-identical to the local comparison.
+[Replay run and artifacts](https://github.com/arris-labs/arris-gym/actions/runs/46206416666)

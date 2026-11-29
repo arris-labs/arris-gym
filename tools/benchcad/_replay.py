@@ -14,7 +14,7 @@ from arris_gym._markdown import code_span
 from arris_gym.rescore import RescoreEntry, RescoreTable, rescore
 from arris_gym.reward._scoring import DEFAULT_SCORE_TIMEOUT
 from arris_gym.sandbox import Dialect, Status
-from benchcad._bundle import _Input, _json, _load, _Outcome, _PredictionOutcome, _sha
+from benchcad._bundle import _Input, _json, _load, _Outcome, _Pins, _PredictionOutcome, _sha
 
 _NORMALIZATION = (
     "BenchCAD centers each tessellated body at its own bounding-box center "
@@ -132,6 +132,14 @@ def _term(value: float | None) -> str:
     return "—" if value is None else f"{value:.6f}"
 
 
+def _report(pins: _Pins, inputs: dict[str, _Input], table: RescoreTable) -> dict[str, JsonValue]:
+    report = _comparison(inputs, table)
+    report["version"] = 1
+    report["pins"] = pins.model_dump(mode="json")
+    report["digest"] = _sha(_json(report).encode("utf-8"))
+    return report
+
+
 def _markdown(inputs: dict[str, _Input], table: RescoreTable, report: dict[str, JsonValue]) -> str:
     aggregates = report["aggregates"]
     assert isinstance(aggregates, dict)
@@ -210,10 +218,7 @@ def _replay(
         workers=workers,
         score_timeout=score_timeout,
     )
-    report = _comparison(inputs, table)
-    report["version"] = 1
-    report["pins"] = pins.model_dump(mode="json")
-    report["digest"] = _sha(_json(report).encode("utf-8"))
+    report = _report(pins, inputs, table)
 
     out.mkdir(parents=True, exist_ok=False)
     (out / "rescore.json").write_text(table.to_json() + "\n", encoding="utf-8")

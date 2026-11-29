@@ -33,6 +33,7 @@ if __name__ == "__main__" and __package__ is None:
 from benchcad._bundle import _ORACLE_LOCK, _UPSTREAM_COMMIT, _sha
 from benchcad._bundle import UpstreamGrade as UpstreamGrade
 from benchcad._capture import _DEFAULT_WORKERS, _capture_matched
+from benchcad._comparison import _compare_matched
 from benchcad._generation import _capture_predictions
 from benchcad._grading import _grade_matched
 from benchcad._isolation import _job
@@ -293,6 +294,11 @@ def _main() -> None:
     matched.add_argument(
         "--include-api-arms", action="store_true", help="include the four frozen API replay bundles"
     )
+    compare = commands.add_parser(
+        "compare-matched", help="aggregate the six frozen matched arms offline"
+    )
+    compare.add_argument("--out", type=Path, required=True)
+    compare.add_argument("--replays", type=Path, help="check and use the six fresh replay outputs")
     grade = commands.add_parser(
         "grade-matched", help="grade the captured API programs with the pinned upstream helper"
     )
@@ -355,6 +361,11 @@ def _main() -> None:
     elif args.command == "prepare-matched":
         try:
             _prepare_matched(args.out, include_api_arms=args.include_api_arms)
+        except (ValueError, OSError, tarfile.TarError) as exc:
+            parser.error(str(exc))
+    elif args.command == "compare-matched":
+        try:
+            _compare_matched(args.out, replays=args.replays)
         except (ValueError, OSError, tarfile.TarError) as exc:
             parser.error(str(exc))
     elif args.command == "grade-matched":
