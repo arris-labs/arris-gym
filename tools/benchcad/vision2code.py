@@ -37,7 +37,7 @@ from benchcad._comparison import _compare_matched
 from benchcad._generation import _capture_predictions
 from benchcad._grading import _grade_matched
 from benchcad._isolation import _job
-from benchcad._matched import _MATCHED, _prepare_matched
+from benchcad._matched import _COHORTS, _MATCHED, _prepare_matched
 from benchcad._qwen import _model_process
 from benchcad._replay import _replay
 from benchcad._responses import _connect, _respond, _validate_api_key
@@ -288,11 +288,14 @@ def _main() -> None:
     generate.add_argument("--out", type=Path, required=True)
     generate.add_argument("--record-id", action="append", help="generate only these IDs")
     matched = commands.add_parser(
-        "prepare-matched", help="validate and materialize the matched tasks and local arms offline"
+        "prepare-matched", help="validate and materialize a matched cohort offline"
     )
+    matched.add_argument("--cohort", choices=_COHORTS, default="matched")
     matched.add_argument("--out", type=Path, required=True)
     matched.add_argument(
-        "--include-api-arms", action="store_true", help="include the four frozen API replay bundles"
+        "--include-api-arms",
+        action="store_true",
+        help="include the cohort's frozen API replay bundles",
     )
     compare = commands.add_parser(
         "compare-matched", help="aggregate the six frozen matched arms offline"
@@ -307,13 +310,20 @@ def _main() -> None:
     grade.add_argument("--out", type=Path, required=True)
     grade.add_argument("--workers", type=int, default=1)
     capture = commands.add_parser(
-        "capture-matched", help="capture the four API arms against the frozen matched tasks"
+        "capture-matched", help="capture the API arms against a frozen matched cohort"
     )
+    capture.add_argument("--cohort", choices=_COHORTS, default="matched")
     capture.add_argument("--upstream", type=Path, required=True)
     capture.add_argument("--bundle", type=Path, required=True)
     capture.add_argument("--out", type=Path, required=True)
     capture.add_argument("--budget-usd", type=Decimal, required=True)
-    capture.add_argument("--prior-reserved-usd", type=Decimal, required=True)
+    capture.add_argument(
+        "--prior-reserved-usd", type=Decimal, help="prior reservation for the original cohort"
+    )
+    capture.add_argument(
+        "--rate-snapshot", type=Path, help="same dated rates as the expansion probes"
+    )
+    capture.add_argument("--probes", type=Path, help="the expansion probe output directory")
     capture.add_argument("--workers", type=int, default=_DEFAULT_WORKERS)
     replay = commands.add_parser("replay", help="re-score a frozen bundle offline")
     replay.add_argument("--bundle", type=Path, required=True)
@@ -355,12 +365,15 @@ def _main() -> None:
                     prompt=upstream._prompt,
                     respond=partial(_respond, api_key=api_key),
                     extract=upstream.extract,
+                    cohort=args.cohort,
+                    rate_snapshot=args.rate_snapshot,
+                    probes=args.probes,
                 )
         except (ValueError, OSError, RuntimeError, subprocess.CalledProcessError) as exc:
             parser.error(str(exc))
     elif args.command == "prepare-matched":
         try:
-            _prepare_matched(args.out, include_api_arms=args.include_api_arms)
+            _prepare_matched(args.out, cohort=args.cohort, include_api_arms=args.include_api_arms)
         except (ValueError, OSError, tarfile.TarError) as exc:
             parser.error(str(exc))
     elif args.command == "compare-matched":

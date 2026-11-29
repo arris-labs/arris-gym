@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from benchcad._matched import _MATCHED, _PILOT, _prepare_matched
+from benchcad._matched import _EXPANSION, _MATCHED, _PILOT, _prepare_matched
 from benchcad._replay import _replay
 
 _EXPECTED = {
@@ -153,4 +153,62 @@ def test_matched_rejects_changed_local_capture(tmp_path: Path, change: str, erro
     out = tmp_path / "new"
     with pytest.raises(ValueError, match=error):
         _prepare_matched(out, frozen=frozen)
+    assert not out.exists()
+
+
+def test_expansion_is_the_next_thirty_pinned_tasks_per_family(
+    matched: Path,
+    tmp_path: Path,
+) -> None:
+    out = tmp_path / "expansion"
+    _prepare_matched(out, cohort="expansion")
+    manifest = (out / "manifest.json").read_bytes()
+    assert manifest == (_EXPANSION / "manifest.json").read_bytes()
+    baseline = (matched / "manifest.json").read_bytes()
+    assert baseline == (_MATCHED / "manifest.json").read_bytes()
+    baseline_ids = {row["record_id"] for row in json.loads(baseline)["tasks"]}
+    expansion_ids = {row["record_id"] for row in json.loads(manifest)["tasks"]}
+    assert baseline_ids.isdisjoint(expansion_ids)
+
+    with tarfile.open(_PILOT, "r:gz") as archive:
+        stream = archive.extractfile("manifest.json")
+        assert stream is not None
+        with stream:
+            pilot = json.load(stream)
+    original = []
+    expansion = []
+    for family in ("lobed_knob", "phone_stand", "venturi_tube"):
+        tasks = [task for task in pilot["tasks"] if task["family"] == family]
+        ranked = sorted(
+            tasks,
+            key=lambda task: (
+                hashlib.sha256(task["record_id"].encode()).digest(),
+                task["record_id"],
+            ),
+        )
+        original.extend(ranked[:10])
+        expansion.extend(ranked[10:40])
+    assert len(expansion) == len(expansion_ids) == 90
+    assert json.loads(baseline)["tasks"] == sorted(original, key=lambda task: task["record_id"])
+    assert json.loads(manifest)["tasks"] == sorted(expansion, key=lambda task: task["record_id"])
+    assert json.loads(manifest)["pins"] == pilot["pins"]
+    assert sorted(path.name for path in out.iterdir()) == ["manifest.json", "renders", "targets"]
+    for task in expansion:
+        record_id = task["record_id"]
+        target = (out / "targets" / f"{record_id}.step").read_bytes()
+        render = (out / "renders" / f"{record_id}.png").read_bytes()
+        assert hashlib.sha256(target).hexdigest() == task["target_sha256"]
+        assert hashlib.sha256(render).hexdigest() == task["render_sha256"]
+
+
+@pytest.mark.parametrize("field", ["render_sha256", "target_sha256", "reference_sha256"])
+def test_expansion_rejects_changed_manifest_hashes(tmp_path: Path, field: str) -> None:
+    frozen = tmp_path / "frozen"
+    frozen.mkdir()
+    manifest = json.loads((_EXPANSION / "manifest.json").read_bytes())
+    manifest["tasks"][0][field] = "0" * 64
+    (frozen / "manifest.json").write_text(json.dumps(manifest))
+    out = tmp_path / "out"
+    with pytest.raises(ValueError, match="expansion manifest differs from the pilot selection"):
+        _prepare_matched(out, frozen=frozen, cohort="expansion")
     assert not out.exists()

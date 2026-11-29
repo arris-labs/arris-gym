@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import base64
+import gzip
 import http.client
 import json
+import shutil
 import sys
 import tarfile
 from collections.abc import Iterator
 from contextlib import contextmanager
 from decimal import Decimal
+from functools import partial
 from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -20,6 +23,9 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from benchcad import probe_responses
+from benchcad._bundle import UpstreamGrade, _Grade, _Manifest, _Prediction, _read_rows
+from benchcad._capture import _capture_matched, _CaptureRow
+from benchcad._matched import _MATCHED, _Cohort, _prepare_matched
 from benchcad._responses import (
     _MODELS,
     _Attempt,
@@ -27,6 +33,7 @@ from benchcad._responses import (
     _RequestMetadata,
     _reserve_cost,
     _respond,
+    _Response,
 )
 
 _BASELINE = Path(__file__).parent / "fixtures/benchcad-vision2code/baseline/bundle.tar.gz"
@@ -386,3 +393,324 @@ def test_expansion_probes_journal_reservations_before_dispatch(
     with pytest.raises(SystemExit, match="2"):
         probe_responses._main()
     assert sent == models
+
+
+@pytest.fixture(scope="module")
+def expansion_bundle(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    out = tmp_path_factory.mktemp("benchcad-expansion") / "bundle"
+    _prepare_matched(out, cohort="expansion")
+    return out
+
+
+@pytest.fixture
+def expansion_probes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path]:
+    rates = tmp_path / "rates.json"
+    rates.write_text(json.dumps({"as_of": "2026-11-29", "models": _expansion_rates()}))
+    probes = tmp_path / "probes"
+    monkeypatch.setenv("OPENAI_API_KEY", _FAKE_KEY)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "probe_responses",
+            str(probes),
+            "--cohort",
+            "expansion",
+            "--budget-usd",
+            "22",
+            "--rate-snapshot",
+            str(rates),
+        ],
+    )
+
+    def respond(model: str, system: str, user: str, png: bytes, *, api_key: str) -> _Attempt:
+        payload = json.dumps(
+            {
+                "model": model,
+                "status": "completed",
+                "service_tier": "default",
+                "usage": {"input_tokens": 31},
+                "output": [],
+            }
+        ).encode()
+        return _Attempt(
+            request=_RequestMetadata(
+                model=model, request_sha256="0" * 64, render_sha256=sha256(png).hexdigest()
+            ),
+            http_status=200,
+            payload=payload,
+            response=_Response.model_validate_json(payload),
+        )
+
+    monkeypatch.setattr(probe_responses, "_respond", respond)
+    probe_responses._main()
+    return rates, probes
+
+
+def _pilot_prompt() -> tuple[str, str]:
+    with tarfile.open(_BASELINE, "r:gz") as archive:
+        stream = archive.extractfile("predictions.jsonl")
+        assert stream is not None
+        with stream:
+            prompt = json.loads(json.loads(stream.readline())["prompt"])
+    return str(prompt["system"]), str(prompt["user"])
+
+
+@pytest.mark.parametrize("cohort", ["matched", "expansion"])
+def test_capture_reproduces_the_pinned_wire_contract_on_both_cohorts(
+    cohort: _Cohort,
+    expansion_bundle: Path,
+    expansion_probes: tuple[Path, Path],
+    tmp_path: Path,
+) -> None:
+    expansion = cohort == "expansion"
+    rates, probes = expansion_probes
+    bundle = expansion_bundle
+    models: tuple[str, ...] = ("gpt-6.1-terra", "gpt-6.2-astra")
+    if not expansion:
+        bundle = tmp_path / "matched"
+        _prepare_matched(bundle)
+        models = _MODELS
+    system, user = _pilot_prompt()
+    tasks = _Manifest.model_validate_json((bundle / "manifest.json").read_bytes()).tasks
+    incomplete = json.dumps(
+        {
+            "model": "gpt-6.1-terra",
+            "status": "incomplete",
+            "incomplete_details": {"reason": "max_output_tokens"},
+            "output": [
+                {
+                    "type": "message",
+                    "role": "assistant",
+                    "content": [{"type": "output_text", "text": "result ="}],
+                }
+            ],
+            "usage": {"input_tokens": 600, "output_tokens": 4096},
+        }
+    ).encode()
+    replies = [(200, incomplete), None] + [(503, b"busy")] * (len(tasks) * len(models) - 2)
+    out = tmp_path / "capture"
+
+    with _recorder(replies) as (port, requests):
+
+        def connect() -> http.client.HTTPConnection:
+            return http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+
+        _capture_matched(
+            bundle,
+            out,
+            budget=Decimal("22" if expansion else "10"),
+            workers=1,
+            prior=None if expansion else Decimal("0.568320"),
+            rate_snapshot=rates if expansion else None,
+            probes=probes if expansion else None,
+            cohort=cohort,
+            prompt=lambda _target, _render: (system, user),
+            respond=partial(_respond, api_key=_FAKE_KEY, connect=connect),
+            extract=lambda raw: raw.encode(),
+        )
+
+    assert len(requests) == (180 if expansion else 120)
+    measured = [(task, model) for task in tasks for model in models]
+    for (task, model), (_, _, data) in zip(measured, requests, strict=True):
+        render = (bundle / "renders" / f"{task.record_id}.png").read_bytes()
+        body = json.loads(data)
+        assert body == {
+            "model": model,
+            "input": [
+                {"role": "system", "content": [{"type": "input_text", "text": system}]},
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "input_image",
+                            "detail": "high",
+                            "image_url": "data:image/png;base64,"
+                            + base64.b64encode(render).decode(),
+                        },
+                        {"type": "input_text", "text": user},
+                    ],
+                },
+            ],
+            "reasoning": {"effort": "low"},
+            "max_output_tokens": 4096,
+            "tool_choice": "none",
+            "store": False,
+            "service_tier": "default",
+        }
+    summary = json.loads((out / "capture.json").read_bytes())
+    assert set(summary["arms"]) == set(models)
+    entries = [json.loads(line) for line in (out / "reservations.jsonl").read_text().splitlines()]
+    assert [(entry["record_id"], entry["model"]) for entry in entries] == [
+        (task.record_id, model) for task, model in measured
+    ]
+    for model in models:
+        evidence = gzip.decompress((out / model / "responses.jsonl.gz").read_bytes()).splitlines()
+        responses = [_CaptureRow.model_validate_json(line) for line in evidence]
+        assert [response.record_id for response in responses] == [task.record_id for task in tasks]
+        assert all(response.skipped is None for response in responses)
+        first = responses[0].attempt
+        assert first is not None
+        if model == models[0]:
+            assert first.response is not None
+            assert first.response._text == "result ="
+        elif model == models[1]:
+            assert first.delivery_uncertain
+            assert first.failure == "transport_error"
+        if not expansion:
+            original = gzip.decompress(
+                (_MATCHED / model / "responses.jsonl.gz").read_bytes()
+            ).splitlines()
+            assert [json.loads(row)["attempt"]["request"] for row in evidence] == [
+                json.loads(row)["attempt"]["request"] for row in original
+            ]
+    if expansion:
+        assert Decimal(summary["prior_reserved_usd"]) == Decimal("0.230400")
+        assert Decimal(summary["total_reserved_usd"]) == Decimal("20.966400")
+        assert (out / "rates.json").read_bytes() == rates.read_bytes()
+        assert summary["rates_sha256"] == sha256(rates.read_bytes()).hexdigest()
+        assert (out / "probes/reservations.jsonl").read_bytes() == (
+            probes / "reservations.jsonl"
+        ).read_bytes()
+        assert all(
+            digest == sha256((out / "probes" / name).read_bytes()).hexdigest()
+            for name, digest in summary["probes_sha256"].items()
+        )
+
+        # Attach synthetic upstream rows to exercise the offline replay bundles
+        # that preparation can materialize after both graders finish.
+        for model in models:
+            arm = out / model
+            predictions = _read_rows(arm / "predictions.jsonl", _Prediction)
+            grades = [
+                _Grade(
+                    record_id=task.record_id,
+                    target_sha256=task.target_sha256,
+                    program_sha256=prediction.program_sha256,
+                    grade=UpstreamGrade(
+                        outcome="missing" if prediction.program is None else "export_error",
+                        iou=0.0,
+                    ),
+                )
+                for task, prediction in zip(tasks, predictions, strict=True)
+            ]
+            (arm / "upstream.jsonl").write_text(
+                "".join(row.model_dump_json() + "\n" for row in grades)
+            )
+        replay_bundles = tmp_path / "replay-bundles"
+        _prepare_matched(replay_bundles, frozen=out, cohort=cohort, include_api_arms=True)
+        assert {
+            path.name for path in replay_bundles.iterdir() if (path / "upstream.jsonl").exists()
+        } == set(models)
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ("rates", "rate snapshot differs"),
+        ("probe", "exceeding the 4096-token estimate"),
+        ("journal", "probe reservations differ"),
+        ("budget", r"requires a total \$20.966400 reservation"),
+        ("render", "render file hash differs"),
+        ("started", "already admitted an expansion capture"),
+    ],
+)
+def test_capture_rejects_expansion_preflight_failures_before_dispatch(
+    expansion_bundle: Path,
+    expansion_probes: tuple[Path, Path],
+    tmp_path: Path,
+    change: str,
+    message: str,
+) -> None:
+    rates, probes = expansion_probes
+    bundle = expansion_bundle
+    budget = Decimal("22")
+    match change:
+        case "rates":
+            rates.write_bytes(rates.read_bytes() + b"\n")
+        case "probe":
+            attempt = probes / "gpt-6.1-terra.json"
+            entry = json.loads(attempt.read_bytes())
+            entry["response"]["usage"]["input_tokens"] = 4097
+            attempt.write_text(json.dumps(entry))
+        case "journal":
+            path = probes / "reservations.jsonl"
+            path.write_bytes(path.read_bytes().splitlines()[0] + b"\n")
+        case "budget":
+            budget = Decimal("20.966399")
+        case "render":
+            bundle = tmp_path / "bad-render"
+            shutil.copytree(expansion_bundle, bundle)
+            min((bundle / "renders").iterdir()).write_bytes(b"changed")
+        case "started":
+            (probes / "capture-started").touch()
+    out = tmp_path / "capture"
+
+    def respond(*_args: str | bytes) -> _Attempt:
+        pytest.fail("a preflight failure dispatched an official attempt")
+
+    with pytest.raises(ValueError, match=message):
+        _capture_matched(
+            bundle,
+            out,
+            budget=budget,
+            workers=1,
+            cohort="expansion",
+            rate_snapshot=rates,
+            probes=probes,
+            prompt=lambda _target, _render: _pilot_prompt(),
+            respond=respond,
+            extract=str.encode,
+        )
+    assert not out.exists()
+
+
+def test_capture_records_budget_skips_when_observed_input_exceeds_the_estimate(
+    expansion_bundle: Path, expansion_probes: tuple[Path, Path], tmp_path: Path
+) -> None:
+    rates, probes = expansion_probes
+    out = tmp_path / "capture"
+    called: list[str] = []
+
+    def respond(model: str, system: str, user: str, render: bytes) -> _Attempt:
+        called.append(model)
+        assert model == "gpt-6.1-terra"
+        payload = json.dumps(
+            {
+                "status": "incomplete",
+                "model": model,
+                "output": [],
+                "usage": {"input_tokens": 4097},
+            }
+        ).encode()
+        return _Attempt(
+            request=_RequestMetadata(
+                model=model, request_sha256="0" * 64, render_sha256=sha256(render).hexdigest()
+            ),
+            http_status=200,
+            payload=payload,
+            response=_Response.model_validate_json(payload),
+        )
+
+    with pytest.raises(ValueError, match="exceeding the 4096-token estimate"):
+        _capture_matched(
+            expansion_bundle,
+            out,
+            budget=Decimal("22"),
+            workers=1,
+            cohort="expansion",
+            rate_snapshot=rates,
+            probes=probes,
+            prompt=lambda _target, _render: _pilot_prompt(),
+            respond=respond,
+            extract=str.encode,
+        )
+    assert called == ["gpt-6.1-terra"]
+    assert (probes / "capture-started").exists()
+    summary = json.loads((out / "capture.json").read_bytes())
+    assert "4097 input tokens" in summary["budget_stop"]
+    assert Decimal(summary["total_reserved_usd"]) == Decimal("0.256000")
+    for model, attempted in (("gpt-6.1-terra", 1), ("gpt-6.2-astra", 0)):
+        rows = gzip.decompress((out / model / "responses.jsonl.gz").read_bytes()).splitlines()
+        assert len(rows) == 90
+        assert all(json.loads(row)["skipped"] == "budget" for row in rows[attempted:])

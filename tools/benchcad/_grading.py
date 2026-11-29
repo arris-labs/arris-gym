@@ -39,6 +39,9 @@ class _CaptureSummary(_Frozen):
     prior_reserved_usd: str
     total_reserved_usd: str
     arms: dict[str, _ArmSummary]
+    rates_sha256: _Sha256 | None = None
+    probes_sha256: dict[str, _Sha256] | None = None
+    budget_stop: str | None = None
 
 
 def _stage_api_arms(
@@ -48,6 +51,7 @@ def _stage_api_arms(
     *,
     grade: _Grader | None = None,
     workers: int = 1,
+    models: tuple[str, ...] = _MODELS,
 ) -> None:
     """Validate all captured inputs before grading or attaching the frozen grade rows."""
     if workers < 1:
@@ -59,7 +63,7 @@ def _stage_api_arms(
         manifest_bytes
     ):
         raise ValueError("matched manifest differs from the frozen capture")
-    if capture.arms.keys() != set(_MODELS):
+    if capture.arms.keys() != set(models):
         raise ValueError("matched capture model IDs differ from the planned API arms")
 
     tasks = _by_id(manifest.tasks, "manifest")
@@ -70,7 +74,7 @@ def _stage_api_arms(
             raise ValueError(f"target file hash differs at {record_id}")
         targets[record_id] = target
     predictions: dict[str, tuple[bytes, list[_Prediction]]] = {}
-    for model in _MODELS:
+    for model in models:
         summary = capture.arms[model]
         raw = (frozen / model / "predictions.jsonl").read_bytes()
         if _sha(raw) != summary.predictions_sha256:

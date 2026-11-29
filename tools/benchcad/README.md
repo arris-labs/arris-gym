@@ -144,8 +144,32 @@ telemetry, typed transport and HTTP outcomes, and budget skips. The
 pinned extractor receives any returned assistant text, including partial
 text. Predictions use the requested model for `model` and the returned
 model for `model_revision`, with `unavailable` when no model ID was
-returned. Both files contain all 30 IDs. The archive distinguishes budget
-skips from attempted generation failures. [OpenAI API terms](https://openai.com/policies/services-agreement/)
+returned. Both files contain every task in the selected cohort. The
+archive distinguishes budget skips from attempted generation failures. [OpenAI API terms](https://openai.com/policies/services-agreement/)
+
+For the expansion, prepare the 90-task selection offline, then pass the
+probe directory and the same rate snapshot to capture. The capture counts
+both probe reservations and verifies that the two probes returned the
+requested models, Standard processing and input usage within the estimate.
+It checks that the full remaining run fits before dispatch and stops
+admitting calls if an attempt exceeds the input estimate. Use the original
+probe directory for this run. Once it admits a capture, it records that
+fact to prevent a second capture after interruption.
+
+```sh
+uv run --locked --offline python tools/benchcad/vision2code.py prepare-matched \
+  --cohort expansion --out .scratch/benchcad-expansion
+uv run --locked python tools/benchcad/vision2code.py capture-matched \
+  --cohort expansion --upstream .scratch/benchcad-upstream \
+  --bundle .scratch/benchcad-expansion --out .scratch/benchcad-expansion-capture \
+  --rate-snapshot .scratch/benchcad-expansion-rates.json \
+  --probes .scratch/benchcad-expansion-probes --budget-usd 22
+```
+
+For expansion capture, `capture.json` also records the hashes of
+`rates.json` and the files archived under `probes/`. If observed input
+usage exceeds the estimate, both arms keep their attempted rows and budget
+skips, and `capture.json` records why admissions stopped.
 
 ## Offline replay
 

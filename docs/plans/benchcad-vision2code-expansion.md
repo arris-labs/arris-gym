@@ -46,7 +46,9 @@ the CadQuery-compatible subset or scoring.
   The approved estimate reserves 4,096 input tokens at the 30-minute
   cache-write rate and the full output cap, totaling $20.9664 at decision
   rates. Verify live rates before any paid call and give both commands the
-  same dated rate snapshot for reservations. Count existing reservations
+  same dated rate snapshot through `--rate-snapshot`. The expansion
+  `capture-matched` uses `--probes` to read the probe reservations and
+  attempt records. Count existing reservations
   for this run, including probes and uncertain delivery, against the cap
   before dispatch. Recheck the full remaining reservation after the probes
   and check observed usage against the input estimate. Use one attempt per
@@ -78,7 +80,7 @@ here. Each grade is its execution tier under `.agents/tiers.md`.
   budget preflight and two-model selection to `probe_responses.py`. Test
   the approved rates, a higher-rate snapshot, probe charges and an
   interrupted attempt offline.
-- [ ] Step 2 **[2]** — Freeze the expansion manifest via `prepare-matched`
+- [x] Step 2 **[2]** — Freeze the expansion manifest via `prepare-matched`
   and thread the cohort through capture. Test ranks, ordering, disjointness,
   hash rejection and the two arm IDs using the pilot archive and a recording
   transport. Check that the original selection and payloads reproduce.

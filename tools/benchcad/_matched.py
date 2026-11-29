@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 import tarfile
 import tempfile
 from collections import defaultdict
 from pathlib import Path
+from typing import Literal
 
 from pydantic import JsonValue, TypeAdapter
 
+from benchcad._budget import _EXPANSION_MODELS
 from benchcad._bundle import (
     _by_id,
     _Frozen,
@@ -27,7 +30,11 @@ from benchcad._grading import _stage_api_arms
 _FIXTURES = Path(__file__).resolve().parents[2] / "tests/fixtures/benchcad-vision2code"
 _PILOT = _FIXTURES / "baseline/bundle.tar.gz"
 _MATCHED = _FIXTURES / "matched"
+_EXPANSION = _FIXTURES / "expansion"
+_Cohort = Literal["matched", "expansion"]
+_COHORTS = ("matched", "expansion")
 _PER_FAMILY = 10
+_EXPANSION_END_RANK = 40
 _FAMILIES = ("lobed_knob", "phone_stand", "venturi_tube")
 _BONSAI_MODEL = "prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
 _BONSAI_DECODING = {
@@ -61,12 +68,13 @@ def _member(archive: tarfile.TarFile, name: str) -> bytes:
         return stream.read()
 
 
-def _select_matched(pilot: _Manifest) -> _Manifest:
+def _select_matched(pilot: _Manifest, *, cohort: _Cohort = "matched") -> _Manifest:
     by_family: dict[str, list[_Task]] = defaultdict(list)
     for task in _by_id(pilot.tasks, "pilot manifest").values():
         by_family[task.family].append(task)
+    start, stop = (_PER_FAMILY, _EXPANSION_END_RANK) if cohort == "expansion" else (0, _PER_FAMILY)
     if sorted(by_family) != list(_FAMILIES) or any(
-        len(tasks) < _PER_FAMILY for tasks in by_family.values()
+        len(tasks) < stop for tasks in by_family.values()
     ):
         raise ValueError("the pilot manifest lacks the matched selection's families or counts")
     selected = [
@@ -74,7 +82,7 @@ def _select_matched(pilot: _Manifest) -> _Manifest:
         for tasks in by_family.values()
         for task in sorted(
             tasks, key=lambda row: (_sha(row.record_id.encode("utf-8")), row.record_id)
-        )[:_PER_FAMILY]
+        )[start:stop]
     ]
     return pilot.model_copy(
         update={"tasks": tuple(sorted(selected, key=lambda row: row.record_id))}
@@ -125,27 +133,47 @@ def _prepare_matched(
     out: Path,
     *,
     pilot: Path = _PILOT,
-    frozen: Path = _MATCHED,
+    frozen: Path | None = None,
+    cohort: _Cohort = "matched",
     include_api_arms: bool = False,
 ) -> None:
-    """Materialize verified controls and optionally all frozen API arms in a new directory."""
+    """Materialize verified inputs and optionally the cohort's frozen API replay bundles."""
+    expansion = cohort == "expansion"
+    if frozen is None:
+        frozen = _EXPANSION if expansion else _MATCHED
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as temporary:
         staging = Path(temporary) / "matched"
-        _stage_matched(staging, pilot, frozen)
+        _stage_matched(staging, pilot, frozen, cohort)
         if include_api_arms:
-            _stage_api_arms(staging, staging, frozen)
+            if expansion:
+                _stage_api_arms(staging, staging, frozen, models=_EXPANSION_MODELS)
+            else:
+                _stage_api_arms(staging, staging, frozen)
         out.mkdir(exist_ok=False)
         staging.replace(out)
 
 
-def _stage_matched(staging: Path, pilot: Path, frozen: Path) -> None:
+def _manifest_bytes(manifest: _Manifest) -> bytes:
+    return (json.dumps(manifest.model_dump(mode="json"), indent=2, sort_keys=True) + "\n").encode()
+
+
+def _stage_matched(staging: Path, pilot: Path, frozen: Path, cohort: _Cohort) -> None:
     manifest_path = frozen / "manifest.json"
-    manifest = _Manifest.model_validate_json(manifest_path.read_bytes())
+    manifest_bytes = manifest_path.read_bytes()
+    manifest = _Manifest.model_validate_json(manifest_bytes)
     with tarfile.open(pilot, "r:gz") as archive:
         pilot_manifest = _Manifest.model_validate_json(_member(archive, "manifest.json"))
-        if manifest != _select_matched(pilot_manifest):
-            raise ValueError("the matched manifest differs from the pilot selection")
+        selected = _select_matched(pilot_manifest, cohort=cohort)
+        if manifest != selected:
+            raise ValueError(f"the {cohort} manifest differs from the pilot selection")
+        if cohort == "expansion":
+            baseline = _Manifest.model_validate_json((_MATCHED / "manifest.json").read_bytes())
+            baseline_ids = _by_id(baseline.tasks, "matched manifest")
+            if baseline_ids.keys() & _by_id(selected.tasks, "expansion manifest").keys():
+                raise ValueError("the expansion overlaps the committed matched selection")
+            if manifest_bytes != _manifest_bytes(selected):
+                raise ValueError("the expansion manifest differs from its canonical bytes")
 
         (staging / "targets").mkdir(parents=True)
         (staging / "renders").mkdir()
@@ -163,6 +191,9 @@ def _stage_matched(staging: Path, pilot: Path, frozen: Path) -> None:
             if _sha(data) != expected:
                 raise ValueError(f"pilot file hash differs at {name}")
             (staging / name).write_bytes(data)
+
+        if cohort == "expansion":
+            return
 
         qwen = staging / "qwen"
         qwen.mkdir()
