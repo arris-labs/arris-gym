@@ -30,6 +30,7 @@ from arris_gym.reward._scoring import DEFAULT_SCORE_TIMEOUT
 if __name__ == "__main__" and __package__ is None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from benchcad._budget import _EXPANSION_MODELS
 from benchcad._bundle import _ORACLE_LOCK, _UPSTREAM_COMMIT, _sha
 from benchcad._bundle import UpstreamGrade as UpstreamGrade
 from benchcad._capture import _DEFAULT_WORKERS, _capture_matched
@@ -37,10 +38,10 @@ from benchcad._comparison import _compare_matched
 from benchcad._generation import _capture_predictions
 from benchcad._grading import _grade_matched
 from benchcad._isolation import _job
-from benchcad._matched import _COHORTS, _MATCHED, _prepare_matched
+from benchcad._matched import _COHORTS, _EXPANSION, _MATCHED, _prepare_matched
 from benchcad._qwen import _model_process
 from benchcad._replay import _replay
-from benchcad._responses import _connect, _respond, _validate_api_key
+from benchcad._responses import _MODELS, _connect, _respond, _validate_api_key
 
 _SOURCES = (
     "Vision2Code/pipeline/prompt.py",
@@ -305,6 +306,7 @@ def _main() -> None:
     grade = commands.add_parser(
         "grade-matched", help="grade the captured API programs with the pinned upstream helper"
     )
+    grade.add_argument("--cohort", choices=_COHORTS, default="matched")
     grade.add_argument("--upstream", type=Path, required=True)
     grade.add_argument("--bundle", type=Path, required=True)
     grade.add_argument("--out", type=Path, required=True)
@@ -383,9 +385,16 @@ def _main() -> None:
             parser.error(str(exc))
     elif args.command == "grade-matched":
         try:
+            expansion = args.cohort == "expansion"
             with open_upstream(args.upstream) as upstream:
                 _grade_matched(
-                    args.bundle, args.out, _MATCHED, grade=upstream.grade, workers=args.workers
+                    args.bundle,
+                    args.out,
+                    _EXPANSION if expansion else _MATCHED,
+                    grade=upstream.grade,
+                    workers=args.workers,
+                    models=_EXPANSION_MODELS if expansion else _MODELS,
+                    controls=() if expansion else ("qwen", "bonsai"),
                 )
         except (ValueError, OSError, RuntimeError, subprocess.CalledProcessError) as exc:
             parser.error(str(exc))

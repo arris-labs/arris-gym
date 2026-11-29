@@ -258,6 +258,19 @@ uv run --locked python tools/benchcad/vision2code.py grade-matched \
   --out .scratch/benchcad-matched-graded --workers 4
 ```
 
+Use `--cohort expansion` to grade the frozen 90-task Terra and Astra
+captures. Prepare the shared input bundle with the same cohort. The two
+output bundles contain fresh upstream grades for those captures.
+
+```sh
+uv run --locked --offline python tools/benchcad/vision2code.py prepare-matched \
+  --cohort expansion --out .scratch/benchcad-expansion/bundles
+uv run --locked --offline python tools/benchcad/vision2code.py grade-matched \
+  --cohort expansion --upstream .scratch/benchcad-upstream \
+  --bundle .scratch/benchcad-expansion/bundles \
+  --out .scratch/benchcad-expansion/graded --workers 4
+```
+
 Each API arm's `upstream.jsonl` binds the outcome, IoU and any
 diagnostic to the captured program and target SHA-256. The frozen
 matched fixtures keep those rows beside the API predictions. To

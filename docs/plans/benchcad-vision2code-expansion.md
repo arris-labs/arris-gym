@@ -89,7 +89,7 @@ here. Each grade is its execution tier under `.agents/tiers.md`.
   expansion` on the selected bundle. Archive the rate snapshot, reservations,
   responses and predictions with hashes. Validate both 90-row archives and
   record probe outcomes before committing the frozen capture.
-- [ ] Step 4 **[2]** **[conductor-run]** — Enable `grade-matched --cohort
+- [x] Step 4 **[2]** **[conductor-run]** — Enable `grade-matched --cohort
   expansion`. Run it with four workers, the pinned upstream checkout and frozen
   captures, then replay both bundles with `replay --workers 4
   --score-timeout 60`. Freeze `upstream.jsonl` and `rescore.json.gz`

@@ -46,3 +46,53 @@ reported by the API for the 182 requests corresponds to $1.960504.
 `capture.json` binds the manifest, prompt, rate snapshot, journals, probe
 files, response archives and predictions by SHA-256. Each arm contains
 `responses.jsonl.gz` and `predictions.jsonl` in official record ID order.
+
+## Grading evidence
+
+Each arm's `upstream.jsonl` records an upstream grade for every official
+ID with the extracted program and full-file target hashes.
+`rescore.json.gz` holds the Gym table, including program and score
+statuses, diagnostics, and the target STEP data-section hash. The local
+x86-64 replay uses four workers and a 60 s per-score deadline. Both paths
+read the captured program and the same frozen target bytes. Gym scored
+50 Terra and 38 Astra programs, with zero timeouts in either arm.
+[Grading command](../../../../tools/benchcad/README.md#matched-api-grades)
+
+The frozen grades come from one complete `grade-matched --cohort
+expansion --workers 4` run. Its worker threads initially shared CPU 0.
+During Terra grading the threads were assigned separate CPU affinities
+while keeping the upstream isolation and 60 s job deadline. Terra
+recorded one scoring timeout on `lobed_knob_004155_s20260505`. A first,
+interrupted run scored the Terra program at 0.8942, and the continuation
+of that run timed out on Astra's program for the same ID. This was the
+sole ID whose grades moved. The complete CLI run scored Astra at 0.7694.
+A separate pinned check of Astra's export and score on CPU 31 returned
+0.7694 in 11.6 s total.
+
+Terra's `lobed_knob_007612_s20260505` has upstream voxel IoU 0.0000,
+Gym `voxel_iou_64` 0.770722 and zero original-coordinate IoU. The
+Gym candidate and isolated upstream export were inspected with the
+frozen target. Both candidate bodies are about one unit wide, and the
+target spans over 30 units. Diagnostic scoring under the upstream limits
+traced the returned zero to a caught `MemoryError` on a 145 MiB
+`float64` allocation in Trimesh voxelization. Astra's
+`lobed_knob_003522_s20260505` scored 0.0000 upstream and 0.593290 on
+Gym `voxel_iou_64`. Its diagnostic caught the same exception on a
+144 MiB allocation. The existing strict regression exercises the same
+failure in a reduced lobed cap.
+[Voxelization regression](../../regression/benchcad-voxelization-lobed-cap/README.md)
+
+Terra's three `OpProfileError` rows contain crossings in the predicted
+profiles. In `phone_stand_005044_s20260505` segments 1 and 4 cross at
+`(19/1500, 7/200)`. Upstream scored it 0.1789. In
+`venturi_tube_000151_s20260505` and `venturi_tube_000559_s20260505`,
+segments 2 and 7 cross at `(9/100, -26/125)` and
+`(41/500, -259/1700)` respectively. Upstream returned zero on both.
+
+Astra's `lobed_knob_000203_s20260507` joins two opposite lobes to a
+common boss before adding the remaining lobes and bore. The two circles
+have radius 0.25 and centers 0.50 apart. Above the boss, their tangent
+line pinches the boundary of one connected lump. The first lobe alone
+and a pair of adjacent lobes each build. The boss and two opposite
+lobes reproduce the same `OpDegenerateError`.
+[Tangent self-contact fixture](../../regression/cq-cotter-pin-self-contact/README.md)

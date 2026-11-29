@@ -120,19 +120,28 @@ def _stage_api_arms(
             _load(arm)
 
 
-def _grade_matched(bundle: Path, out: Path, frozen: Path, *, grade: _Grader, workers: int) -> None:
-    """Produce six replay bundles, with newly computed grades for the captured API arms."""
+def _grade_matched(
+    bundle: Path,
+    out: Path,
+    frozen: Path,
+    *,
+    grade: _Grader,
+    workers: int,
+    models: tuple[str, ...] = _MODELS,
+    controls: tuple[str, ...] = ("qwen", "bonsai"),
+) -> None:
+    """Grade the cohort's frozen API captures and retain its controls' historical grades."""
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as temporary:
         staging = Path(temporary) / "graded"
         staging.mkdir()
         manifest_bytes = (bundle / "manifest.json").read_bytes()
-        for model in ("qwen", "bonsai"):
+        for model in controls:
             arm = staging / model
             shutil.copytree(bundle / model, arm)
             if (arm / "manifest.json").read_bytes() != manifest_bytes:
                 raise ValueError(f"local control manifest differs for {model}")
             _load(arm)
-        _stage_api_arms(staging, bundle, frozen, grade=grade, workers=workers)
+        _stage_api_arms(staging, bundle, frozen, grade=grade, workers=workers, models=models)
         out.mkdir(exist_ok=False)
         staging.replace(out)
