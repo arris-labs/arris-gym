@@ -488,5 +488,5 @@ The dated Standard token prices used for reservations and cost estimates
 in the Vision2Code expansion (ADR-0035).
 
 **Reservation**:
-The estimated upper cost of one admitted API attempt, entered in the
-journal before dispatch and counted even if delivery is uncertain (ADR-0035).
+The estimated upper cost of one API request, entered in the journal before
+dispatch. Every journaled reservation counts toward the cap (ADR-0035).

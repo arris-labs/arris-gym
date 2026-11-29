@@ -9,6 +9,7 @@ from collections.abc import Callable
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from decimal import Decimal
 from pathlib import Path
+from threading import Event
 from typing import Literal
 
 from benchcad._budget import (
@@ -123,16 +124,20 @@ def _record_attempt(
     system: str,
     user: str,
     render: bytes,
-    check_estimate: bool,
+    estimate_failed: Event | None,
 ) -> str | None:
+    if estimate_failed is not None and estimate_failed.is_set():
+        return None
     attempt = respond(model, system, user, render)
-    _write(path, attempt.model_dump_json().encode("utf-8") + b"\n")
-    if check_estimate:
+    overage = None
+    if estimate_failed is not None:
         try:
             _check_input_estimate(attempt)
         except ValueError as exc:
-            return str(exc)
-    return None
+            estimate_failed.set()
+            overage = str(exc)
+    _write(path, attempt.model_dump_json().encode("utf-8") + b"\n")
+    return overage
 
 
 def _capture_requests(
@@ -150,6 +155,7 @@ def _capture_requests(
 ) -> tuple[Decimal, str | None]:
     reserved = prior
     stopped = None
+    estimate_failed = None if rates is None else Event()
     # Interleave arms in official record ID order. Persist each reservation before dispatch.
     requests = (
         (record_id, render, model) for record_id, render in renders.items() for model in models
@@ -167,13 +173,16 @@ def _capture_requests(
                 active.remove(future)
                 if stopped := future.result():
                     break
-            if stopped is not None:
+            if estimate_failed is not None and estimate_failed.is_set():
                 break
             cost = _reserve_cost(model) if rates is None else rates.models[model]._reserve_cost()
             if reserved + cost > budget:
                 break
             reserved += cost
             _append_reservation(journal, record_id, model, cost)
+            # The estimate can fail while a reservation is syncing. It still counts.
+            if estimate_failed is not None and estimate_failed.is_set():
+                break
             active.append(
                 pool.submit(
                     _record_attempt,
@@ -183,7 +192,7 @@ def _capture_requests(
                     system,
                     user,
                     render,
-                    rates is not None,
+                    estimate_failed,
                 )
             )
         for future in active:

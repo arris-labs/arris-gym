@@ -9,20 +9,23 @@ import json
 import shutil
 import sys
 import tarfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
+from concurrent.futures import Future, ThreadPoolExecutor
 from contextlib import contextmanager
 from decimal import Decimal
 from functools import partial
 from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
-from threading import Thread
+from threading import Event, Thread
+from typing import TextIO
 
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from benchcad import probe_responses
+from benchcad import _capture, probe_responses
+from benchcad._budget import _append_reservation
 from benchcad._bundle import UpstreamGrade, _Grade, _Manifest, _Prediction, _read_rows
 from benchcad._capture import _capture_matched, _CaptureRow
 from benchcad._matched import _MATCHED, _Cohort, _prepare_matched
@@ -665,16 +668,55 @@ def test_capture_rejects_expansion_preflight_failures_before_dispatch(
     assert not out.exists()
 
 
+@pytest.mark.parametrize("stop_during", ["sequential", "reservation", "worker_start"])
 def test_capture_records_budget_skips_when_observed_input_exceeds_the_estimate(
-    expansion_bundle: Path, expansion_probes: tuple[Path, Path], tmp_path: Path
+    expansion_bundle: Path,
+    expansion_probes: tuple[Path, Path],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    stop_during: str,
 ) -> None:
     rates, probes = expansion_probes
     out = tmp_path / "capture"
     called: list[str] = []
+    release_terra = Event()
+    terra_finished = Event()
+
+    def append_reservation(journal: TextIO, record_id: str, model: str, cost: Decimal) -> None:
+        if stop_during == "reservation" and model == "gpt-6.2-astra":
+            release_terra.set()
+            assert terra_finished.wait(timeout=5)
+        _append_reservation(journal, record_id, model, cost)
+
+    class CaptureExecutor(ThreadPoolExecutor):
+        terra_submitted = False
+
+        def submit[T, **P](
+            self, fn: Callable[P, T], /, *args: P.args, **kwargs: P.kwargs
+        ) -> Future[T]:
+            first = not self.terra_submitted
+            self.terra_submitted = True
+
+            def invoke() -> T:
+                if stop_during == "worker_start" and not first:
+                    release_terra.set()
+                    assert terra_finished.wait(timeout=5)
+                return fn(*args, **kwargs)
+
+            future = super().submit(invoke)
+            if first:
+                future.add_done_callback(lambda _: terra_finished.set())
+            return future
+
+    if stop_during != "sequential":
+        monkeypatch.setattr(_capture, "_append_reservation", append_reservation)
+        monkeypatch.setattr(_capture, "ThreadPoolExecutor", CaptureExecutor)
 
     def respond(model: str, system: str, user: str, render: bytes) -> _Attempt:
         called.append(model)
         assert model == "gpt-6.1-terra"
+        if stop_during != "sequential":
+            assert release_terra.wait(timeout=5)
         payload = json.dumps(
             {
                 "status": "incomplete",
@@ -697,7 +739,7 @@ def test_capture_records_budget_skips_when_observed_input_exceeds_the_estimate(
             expansion_bundle,
             out,
             budget=Decimal("22"),
-            workers=1,
+            workers=1 if stop_during == "sequential" else 2,
             cohort="expansion",
             rate_snapshot=rates,
             probes=probes,
@@ -709,8 +751,26 @@ def test_capture_records_budget_skips_when_observed_input_exceeds_the_estimate(
     assert (probes / "capture-started").exists()
     summary = json.loads((out / "capture.json").read_bytes())
     assert "4097 input tokens" in summary["budget_stop"]
-    assert Decimal(summary["total_reserved_usd"]) == Decimal("0.256000")
+    reservations = [
+        json.loads(line) for line in (out / "reservations.jsonl").read_text().splitlines()
+    ]
+    assert [(row["model"], Decimal(row["reserved_usd"])) for row in reservations] == (
+        [("gpt-6.1-terra", Decimal("0.025600"))]
+        if stop_during == "sequential"
+        else [("gpt-6.1-terra", Decimal("0.025600")), ("gpt-6.2-astra", Decimal("0.204800"))]
+    )
+    assert Decimal(summary["total_reserved_usd"]) == Decimal(
+        "0.256000" if stop_during == "sequential" else "0.460800"
+    )
     for model, attempted in (("gpt-6.1-terra", 1), ("gpt-6.2-astra", 0)):
-        rows = gzip.decompress((out / model / "responses.jsonl.gz").read_bytes()).splitlines()
+        archive = gzip.decompress((out / model / "responses.jsonl.gz").read_bytes())
+        rows = [_CaptureRow.model_validate_json(row) for row in archive.splitlines()]
         assert len(rows) == 90
-        assert all(json.loads(row)["skipped"] == "budget" for row in rows[attempted:])
+        assert summary["arms"][model]["attempted"] == attempted
+        assert all(row.attempt is None and row.skipped == "budget" for row in rows[attempted:])
+        if attempted:
+            attempt = rows[0].attempt
+            assert attempt is not None
+            assert attempt.response is not None
+            assert attempt.response.usage is not None
+            assert attempt.response.usage.input_tokens == 4097

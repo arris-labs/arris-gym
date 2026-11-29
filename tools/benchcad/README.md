@@ -131,7 +131,7 @@ estimated maximum per call before dispatch and keeps each reservation
 through HTTP and transport failures. At the first call that would
 exceed the limit, it finishes outstanding calls and records the remaining
 IDs as budget skips. Each sent call has one attempt. The live
-`reservations.jsonl` journal marks calls admitted for dispatch, and
+`reservations.jsonl` journal records each reservation, and
 `MODEL/attempts/ID.json` holds each received outcome as it arrives. A
 reservation without an attempt file in an interrupted run has uncertain
 delivery.
@@ -168,8 +168,10 @@ uv run --locked python tools/benchcad/vision2code.py capture-matched \
 
 For expansion capture, `capture.json` also records the hashes of
 `rates.json` and the files archived under `probes/`. If observed input
-usage exceeds the estimate, both arms keep their attempted rows and budget
-skips, and `capture.json` records why admissions stopped.
+usage exceeds the estimate, in-flight calls finish and reserved calls
+still awaiting dispatch become budget skips. Both arms retain every row.
+Every journaled reservation counts toward the cap, and `capture.json`
+records why admissions stopped.
 
 ## Offline replay
 
