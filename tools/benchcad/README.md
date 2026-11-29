@@ -109,6 +109,30 @@ ends dispatch and preserves the attempted rows with `complete: false`.
 Keep that directory with the run evidence. Confirmation requires the
 compact arm and verified passing probe evidence supplied with `--decision`.
 
+Grade a complete arm and replay the resulting bundle.
+
+```sh
+uv run --locked --offline python tools/benchcad/vision2code.py grade-qwen \
+  --upstream .scratch/benchcad-v2c-upstream --bundle .scratch/benchcad-qwen-probe \
+  --capture .scratch/benchcad-qwen-capture/default --out .scratch/benchcad-qwen-grade/default \
+  --workers 4
+uv run --locked --offline python tools/benchcad/vision2code.py replay \
+  --bundle .scratch/benchcad-qwen-grade/default --out .scratch/benchcad-qwen-replay/default \
+  --workers 4 --score-timeout 60
+```
+
+Grading validates the full capture and every target before opening the
+upstream worker. It binds `upstream.jsonl` and `parse.jsonl` to the capture
+in `grade.json`. The compile check receives the exact UTF-8 program in an
+isolated worker. Grade workers use distinct CPUs when the caller's CPU mask
+allows it.
+
+For offline replay, replace `--upstream` with `--frozen ARM_DIR`. The
+frozen directory supplies `grade.json`, `upstream.jsonl` and `parse.jsonl`.
+Both forms of grading support `--record-id ID` to validate full inputs and
+materialize a one-task bundle suitable for `timing.py`. Alternatively, pass
+`--record-id ID` to `replay` to score one task from a full bundle.
+
 ### Responses API probes
 
 After approval for paid API calls, supply `OPENAI_API_KEY` in the

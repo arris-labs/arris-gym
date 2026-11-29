@@ -44,6 +44,13 @@ def _regrade(regrade, exec_cq, raw: str, code: str | None) -> float:
 
 
 def _run(operation: str) -> bytes:
+    if operation == "compile":
+        text = (_INPUT / "program.py").read_bytes().decode("utf-8")
+        try:
+            compile(text, "program.py", "exec", dont_inherit=True)
+        except SyntaxError:
+            return b"syntax"
+        return b"ok"
     sys.path.insert(0, "/upstream/tools")
     import _taskmods
 

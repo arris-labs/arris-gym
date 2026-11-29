@@ -41,6 +41,7 @@ from benchcad._isolation import _job
 from benchcad._matched import _COHORTS, _EXPANSION, _MATCHED, _prepare_matched
 from benchcad._qwen import _model_process, _telemetry_model_process
 from benchcad._qwen_capture import _capture_qwen, _Worker
+from benchcad._qwen_grading import _Compile, _grade_qwen, _GradeWorker
 from benchcad._qwen_inputs import _QWEN_ARMS, _QWEN_COHORTS, _prepare_qwen
 from benchcad._replay import _replay
 from benchcad._responses import _MODELS, _connect, _respond, _validate_api_key
@@ -151,6 +152,19 @@ class Upstream:
                 outcome="crash", iou=0, message=str(exc), stage="scoring"
             ), candidate
 
+    def _compile(self, program: bytes) -> _Compile:
+        try:
+            result = self._call("compile", **{"program.py": program})
+        except _JobError as exc:
+            return "timeout" if exc.outcome == "timeout" else "crash"
+        match result:
+            case b"ok":
+                return "ok"
+            case b"syntax":
+                return "syntax"
+            case _:
+                return "crash"
+
     def _regrade(
         self, target: bytes, raw: str, program: bytes | None, candidate: bytes | None
     ) -> float:
@@ -195,6 +209,12 @@ def open_upstream(checkout: Path, *, timeout: float = _SMOKE_TIMEOUT) -> Iterato
 def _open_qwen_worker(checkout: Path, model_python: Path) -> Iterator[_Worker]:
     with open_upstream(checkout) as upstream, _telemetry_model_process(model_python) as generate:
         yield generate, upstream.extract
+
+
+@contextmanager
+def _open_qwen_grader(checkout: Path) -> Iterator[_GradeWorker]:
+    with open_upstream(checkout) as upstream:
+        yield upstream.grade, upstream._compile
 
 
 def _slice_programs(
@@ -322,6 +342,19 @@ def _main() -> None:
     qwen_capture.add_argument(
         "--decision", type=Path, help="passing probe decision for confirmation"
     )
+    qwen_grade = commands.add_parser(
+        "grade-qwen", help="grade a complete Qwen capture or rebuild it from frozen grades"
+    )
+    grades = qwen_grade.add_mutually_exclusive_group(required=True)
+    grades.add_argument("--upstream", type=Path)
+    grades.add_argument(
+        "--frozen", type=Path, help="directory with frozen upstream and parse grades"
+    )
+    qwen_grade.add_argument("--bundle", type=Path, required=True)
+    qwen_grade.add_argument("--capture", type=Path, required=True)
+    qwen_grade.add_argument("--out", type=Path, required=True)
+    qwen_grade.add_argument("--workers", type=int, default=1)
+    qwen_grade.add_argument("--record-id", help="grade just this ID after validating all inputs")
     compare = commands.add_parser(
         "compare-matched", help="aggregate the frozen matched cohort offline"
     )
@@ -416,6 +449,19 @@ def _main() -> None:
                 arm=args.arm,
                 worker=_open_qwen_worker(args.upstream, args.model_python),
                 decision=args.decision,
+            )
+        except (ValueError, OSError, RuntimeError, subprocess.CalledProcessError) as exc:
+            parser.error(str(exc))
+    elif args.command == "grade-qwen":
+        try:
+            _grade_qwen(
+                args.bundle,
+                args.capture,
+                args.out,
+                worker=None if args.upstream is None else _open_qwen_grader(args.upstream),
+                frozen=args.frozen,
+                record_id=args.record_id,
+                workers=args.workers,
             )
         except (ValueError, OSError, RuntimeError, subprocess.CalledProcessError) as exc:
             parser.error(str(exc))

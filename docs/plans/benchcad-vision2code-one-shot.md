@@ -50,7 +50,11 @@ such as `Workplane.translate` are separate work.
   `tools/benchcad/vision2code.py`. Use `--cohort probe|confirmation` for input
   preparation and the selected manifest for the remaining commands. Reuse pilot
   asset validation, `_qwen`, `_generation`, `Upstream.grade`, `_Grade`, and the
-  existing `replay` and comparison joins. Both isolated graders get the same
+  existing `replay` and comparison joins. `grade-qwen --frozen DIR` restores
+  hash-bound upstream and compile outcomes offline. `--record-id` validates the
+  complete inputs before materializing a one-task replay bundle for timing.
+  Live grading pins concurrent workers to distinct allowed CPUs when available.
+  Both isolated graders get the same
   extracted UTF-8 bytes and frozen STEP. Reuse the existing `arris_gym` API and
   reward version 1. Keep the legacy `generate` and frozen replays usable.
 - Freeze per-ID parse outcomes from isolated compile-only checks. Report parse,
@@ -86,7 +90,7 @@ CadQuery semantic. **[conductor-run]** marks a background run over 110 s.
   Cover EOS at and below the cap, cap without EOS, missing telemetry, worker
   exit and extraction failure. Property-test exact UTF-8 capture and hand-off.
   Keep incomplete captures as evidence and preserve one attempt per ID per arm.
-- [ ] Step 3 **[2]** — Add `grade-qwen --upstream CHECKOUT --bundle DIR
+- [x] Step 3 **[2]** — Add `grade-qwen --upstream CHECKOUT --bundle DIR
   --capture DIR --out DIR --workers N`. Validate the complete capture before
   dispatch and write replay-ready bundles with one hash-bound upstream grade
   per ID. Property-test the isolated compile check with arbitrary UTF-8. Exercise
