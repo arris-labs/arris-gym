@@ -2,7 +2,7 @@
 
 Adding `Workplane.translate(tuple)` raised paired scores from 126 to 196
 of 720 arm records and useful pairs from 112 to 180. Both upstream-scored
-pilot programs reached Gym scoring. The largest gain was 37 pairs for
+pilot rows reached Gym scoring. The largest gain was 37 pairs for
 Astra in the expansion. [Translation semantics and controls](../adr/0037-cq-translate-moves-the-current-solid-in-world-coordinates.md)
 
 ## Frozen inputs and measurement

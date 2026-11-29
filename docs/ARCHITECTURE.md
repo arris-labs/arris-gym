@@ -386,7 +386,7 @@ For verified full revolves of a cylinder or rivet profile on a plane
 with exact world axis directions, `edges` ranks the seams in the original
 drawing plane, shifted with any translation of the solid. The placement
 applies to the revolved solid and selections on it (ADR-0020, amendment
-of 2026-11-24).
+of 2026-11-24, and ADR-0037).
 The sketch forms are `push`, `reset`, `circle`, `rect`, `face`, `segment`,
 `arc`, `close`, `assemble` and `finalize` (ADR-0023).
 CadQuery STEP export ends `unsupported_api`.
@@ -1327,6 +1327,13 @@ probe rows reproduce on x86-64 and aarch64. Both arms yield zero scores
 from both graders, and the confirmation is skipped.
 [Commands and run evidence](../tools/benchcad/README.md#qwen-prompt-comparison-inputs)
 · [Qwen prompt report](reports/benchcad-vision2code-qwen-prompt.md)
+
+The translation replay uses the frozen programs, STEP targets and upstream
+grades from all four cohorts. With `Workplane.translate(tuple)` and reward
+version 1, the 720 arm records yield 196 paired scores and 180 useful pairs,
+up from 126 and 112. All 11 arms' Gym and comparison digests agree on
+x86-64 and aarch64 at four workers and a 60 s score deadline.
+[Translation report](reports/benchcad-vision2code-translate.md)
 
 ## Inspection
 

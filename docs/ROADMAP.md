@@ -176,6 +176,14 @@ score zero programs in both arms. The compact arm gains zero upstream
 voxel IoU, so the 270-task confirmation is skipped (ADR-0036).
 [Qwen prompt report](reports/benchcad-vision2code-qwen-prompt.md)
 
+With `Workplane.translate` (ADR-0037), replays of all 720 frozen
+Vision2Code arm records match on x86-64 and aarch64. Paired scores rise
+from 126 to 196 and useful pairs from 112 to 180. C2 reach and fidelity
+reproduce against the committed oracle reports. Next, evaluate the
+`centered` tuple form of `Workplane.box`, the first blocker on 32
+upstream-scored arm records.
+[Translation report](reports/benchcad-vision2code-translate.md)
+
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
 Text2CAD-Bench if its data is released and the licence permits use. Decide
 how to handle compound STEP targets before expanding BenchCAD beyond

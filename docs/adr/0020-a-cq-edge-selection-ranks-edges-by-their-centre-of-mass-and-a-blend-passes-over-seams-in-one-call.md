@@ -287,3 +287,10 @@ The bounded rule leaves the revolved cylinder's `edges("<X")`
 `edges(">X")` selects both rims in CadQuery
 (`regression/cq-rotated-full-revolve-seam`). A bare edge selection still
 resolves to no solid (`runtime-edges-revolved-side`).
+
+## Amendment (2026-11-30): translated full-revolve placements
+
+A translated solid has its own full-revolve placement, shifted by the
+world-coordinate displacement. The source solid keeps its placement.
+[ADR-0037](0037-cq-translate-moves-the-current-solid-in-world-coordinates.md)
+defines the stack contract and records the translation controls.
