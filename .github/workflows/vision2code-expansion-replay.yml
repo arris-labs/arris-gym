@@ -1,0 +1,107 @@
+name: Vision2Code expansion replay
+
+on:
+  push:
+    branches: [plan/benchcad-vision2code-expansion]
+    paths:
+      - .github/workflows/vision2code-expansion-replay.yml
+      - pyproject.toml
+      - uv.lock
+      - src/**
+      - tools/benchcad/**/*.py
+      - tests/test_benchcad_*.py
+      - tests/fixtures/benchcad-vision2code/baseline/bundle.tar.gz
+      - tests/fixtures/benchcad-vision2code/matched/**
+      - tests/fixtures/benchcad-vision2code/expansion/**
+      - '!tests/fixtures/benchcad-vision2code/**/*.md'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            arch: x86_64
+          - os: ubuntu-24.04-arm
+            arch: aarch64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Replay both frozen arms and verify the expansion report
+        shell: bash
+        env:
+          EXPECTED_ARCH: ${{ matrix.arch }}
+        run: |
+          out="$RUNNER_TEMP/vision2code-expansion-replay"
+          bundles="$RUNNER_TEMP/vision2code-expansion-bundles"
+          workers=4
+          score_timeout=60
+          mkdir "$out"
+          arch=$(uname -m)
+          {
+            git rev-parse HEAD
+            printf 'arch=%s\ncpus=%s\nworkers=%s\nscore_timeout_seconds=%s\n' \
+              "$arch" "$(nproc)" "$workers" "$score_timeout"
+            lscpu
+          } | tee "$out/machine.txt"
+          test "$arch" = "$EXPECTED_ARCH"
+
+          vision2code=(uv run --locked --offline python tools/benchcad/vision2code.py)
+          "${vision2code[@]}" prepare-matched --cohort expansion --include-api-arms --out "$bundles"
+          while read -r arm comparison_digest gym_digest; do
+            /usr/bin/time --append --output="$out/machine.txt" --format="$arm wall_seconds=%e" \
+              "${vision2code[@]}" replay --bundle "$bundles/$arm" --out "$out/$arm" \
+                --workers "$workers" --score-timeout "$score_timeout"
+            jq -c --arg arm "$arm" '{
+              arm: $arm, digest, gym_digest,
+              timeouts: (.aggregates | {gym_timeouts, upstream_timeouts}),
+              timeout_counts: (.aggregates | {gym: (.gym_timeouts | length),
+                                              upstream: (.upstream_timeouts | length)})
+            }' "$out/$arm/comparison.json" | tee -a "$out/digests.jsonl"
+            jq -e --arg digest "$gym_digest" '
+              .programs == 90 and (.rows | length) == 90 and .digest == $digest
+            ' "$out/$arm/rescore.json"
+            jq -e --arg digest "$comparison_digest" --arg gym_digest "$gym_digest" '
+              .aggregates.records == 90 and (.rows | length) == 90
+              and .digest == $digest and .gym_digest == $gym_digest
+            ' "$out/$arm/comparison.json"
+          done <<'DIGESTS'
+          gpt-6.1-terra 136886f45ad5a250595989a5d5014d3e931a3d8244783c254db533ca380f94e2 f9e386ba216e70ac20810f1f2cb56320bdfa59f28480aca72d62c6b611093035
+          gpt-6.2-astra cb9668023e4d26ff878da2dd4466a818882c9c2746496972ea353ae59360ac75 d269fae0953c8abf72416210530032c6935f1638d4cabd9e1c91ee90e9e3e039
+          DIGESTS
+
+          "${vision2code[@]}" compare-matched --cohort expansion --replays "$out" --out "$out/report"
+          "${vision2code[@]}" compare-matched --cohort expansion --out "$out/frozen"
+          cmp "$out/report/comparison.json" "$out/frozen/comparison.json"
+          cmp "$out/report/comparison.md" "$out/frozen/comparison.md"
+          cmp "$out/report/comparison.md" docs/reports/benchcad-vision2code-expansion.md
+
+          manifest=tests/fixtures/benchcad-vision2code/expansion/manifest.json
+          jq -e --slurpfile manifest "$manifest" '
+            .records == 180
+            and [.arms[].arm] == ["gpt-6.1-terra", "gpt-6.2-astra"]
+            and all(.arms[];
+              .aggregates.records == 90 and (.rows | length) == 90
+              and [.rows[].task] == $manifest[0].tasks
+              and ([.rows[].task.family] | group_by(.) | map({(.[0]): length}) | add)
+                  == {lobed_knob: 30, phone_stand: 30, venturi_tube: 30}
+            )
+          ' "$out/report/comparison.json"
+          jq -c '{records, digest}' "$out/report/comparison.json" | tee "$out/report-digest.json"
+      - name: Run offline BenchCAD tests
+        run: uv run --locked --offline pytest tests/test_benchcad_*.py
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: vision2code-expansion-replay-${{ matrix.arch }}
+          path: ${{ runner.temp }}/vision2code-expansion-replay/
+          if-no-files-found: error

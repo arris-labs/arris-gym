@@ -100,7 +100,7 @@ here. Each grade is its execution tier under `.agents/tiers.md`.
   fixtures with positive, negative and zero values, and test an arm with
   zero pairs or partial telemetry. Verify the original report still
   regenerates byte for byte.
-- [ ] Step 6 **[2]** **[CI]** — Add and run the two-arm replay matrix from the
+- [x] Step 6 **[2]** **[CI]** — Add and run the two-arm replay matrix from the
   frozen expansion bundles and upstream grades. If a known row approaches the
   deadline, time it first on both runners with four workers. Archive run
   links, runner settings, timeout counts and both arms' Gym and comparison
@@ -131,9 +131,3 @@ Compare against the frozen-only invocation by omitting `--replays`. Run
   attribution, evidence paths and offline replay.
 - Generate `docs/reports/benchcad-vision2code-expansion.md`. Link it from
   Architecture §The re-scored table, the C3 roadmap and AGENTS.md Current state.
-
-## Open questions
-
-- ⚠ OPEN: The agent verifies access, the returned model IDs and the
-  reservation at live rates in step 3. If more than $22 or a different model
-  is needed, the human decides whether to change the approved run.

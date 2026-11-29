@@ -97,5 +97,35 @@ and a pair of adjacent lobes each build. The boss and two opposite
 lobes reproduce the same `OpDegenerateError`.
 [Tangent self-contact fixture](../../regression/cq-cotter-pin-self-contact/README.md)
 
+## Replay verification
+
+GitHub Actions replayed the frozen bundles at commit
+`00bff742ace138631c5ae63b1fe7c469d19c8b60`. Each runner used four vCPUs,
+four workers and a 60 s per-score deadline. The times below cover the
+full replay of each 90-task arm.
+[Replay run and artifacts](https://github.com/arris-labs/arris-gym/actions/runs/46265716871)
+
+| Runner | Architecture | CPU | Terra wall time (s) | Astra wall time (s) |
+|---|---|---|---:|---:|
+| `ubuntu-latest` | x86-64 | AMD EPYC 7763 | 82.28 | 57.30 |
+| `ubuntu-24.04-arm` | aarch64 | Neoverse-N2 | 47.64 | 32.55 |
+
+Both runners verified the same 90 manifest tasks per arm, 30 per family,
+with zero Gym timeouts. The upstream grades retain Terra's one frozen
+scoring timeout on `lobed_knob_004155_s20260505` and zero Astra timeouts.
+The per-arm digests match on both runners.
+
+| Model | Gym digest | Comparison digest |
+|---|---|---|
+| `gpt-6.1-terra` | `f9e386ba216e70ac20810f1f2cb56320bdfa59f28480aca72d62c6b611093035` | `136886f45ad5a250595989a5d5014d3e931a3d8244783c254db533ca380f94e2` |
+| `gpt-6.2-astra` | `d269fae0953c8abf72416210530032c6935f1638d4cabd9e1c91ee90e9e3e039` | `cb9668023e4d26ff878da2dd4466a818882c9c2746496972ea353ae59360ac75` |
+
+The 180-row comparison digest is
+`c7f02ac2d1e717f9e4b780df9d7818af2599b196fa3c6b1062e48bad9879ae04`.
+Regenerating the report locally from each runner's artifacts produced JSON
+and Markdown byte-identical to each other, to the reports in the artifacts
+and to the local frozen-only report. The Markdown matches the committed
+report.
+
 [Expansion report](../../../../docs/reports/benchcad-vision2code-expansion.md) ·
 [Offline replay](../../../../tools/benchcad/README.md#expanded-model-comparison)
