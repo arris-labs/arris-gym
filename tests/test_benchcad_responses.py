@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import http.client
 import json
+import sys
 import tarfile
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -18,6 +19,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
+from benchcad import probe_responses
 from benchcad._responses import (
     _MODELS,
     _Attempt,
@@ -253,3 +255,134 @@ def test_attempt_archive_round_trips_arbitrary_response_bytes(payload: bytes) ->
 def test_reservation_includes_four_probes_and_thirty_requests_per_model() -> None:
     assert sum(_reserve_cost(model) for model in _MODELS) == Decimal("0.284160")
     assert sum(31 * _reserve_cost(model) for model in _MODELS) == Decimal("8.808960")
+
+
+def _expansion_rates() -> dict[str, dict[str, str]]:
+    return {
+        "gpt-6.1-terra": {
+            "input": "1",
+            "cached_input": "0.05",
+            "cache_write": "1.25",
+            "output": "5",
+        },
+        "gpt-6.2-astra": {
+            "input": "8",
+            "cached_input": "0.40",
+            "cache_write": "10",
+            "output": "40",
+        },
+    }
+
+
+@pytest.mark.parametrize(
+    ("astra_output", "budget", "needed"),
+    [("40", "20.966399", "20.966400"), ("50", "22", "24.693760")],
+)
+def test_expansion_probes_reject_insufficient_full_reservation(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    astra_output: str,
+    budget: str,
+    needed: str,
+) -> None:
+    rates = _expansion_rates()
+    rates["gpt-6.2-astra"]["output"] = astra_output
+    snapshot = tmp_path / "rates.json"
+    snapshot.write_text(json.dumps({"as_of": "2026-11-29", "models": rates}))
+    out = tmp_path / "probes"
+    monkeypatch.setenv("OPENAI_API_KEY", _FAKE_KEY)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "probe_responses",
+            str(out),
+            "--cohort",
+            "expansion",
+            "--budget-usd",
+            budget,
+            "--rate-snapshot",
+            str(snapshot),
+        ],
+    )
+
+    def reject(*args: object, **kwargs: object) -> _Attempt:
+        pytest.fail("a budget rejection dispatched a probe")
+
+    monkeypatch.setattr(probe_responses, "_respond", reject)
+    with pytest.raises(SystemExit, match="2"):
+        probe_responses._main()
+    assert needed in capsys.readouterr().err
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("interrupt", [False, True])
+def test_expansion_probes_journal_reservations_before_dispatch(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    interrupt: bool,
+) -> None:
+    snapshot = tmp_path / "rates.json"
+    snapshot.write_text(json.dumps({"as_of": "2026-11-29", "models": _expansion_rates()}))
+    out = tmp_path / "probes"
+    journal = out / "reservations.jsonl"
+    monkeypatch.setenv("OPENAI_API_KEY", _FAKE_KEY)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "probe_responses",
+            str(out),
+            "--cohort",
+            "expansion",
+            "--budget-usd",
+            "20.9664",
+            "--rate-snapshot",
+            str(snapshot),
+        ],
+    )
+    sent: list[str] = []
+    models = ["gpt-6.1-terra", "gpt-6.2-astra"]
+
+    def respond(model: str, system: str, user: str, png: bytes, *, api_key: str) -> _Attempt:
+        assert (system, user) == (
+            "Describe the image. Answer with the color only.",
+            "What color fills this image?",
+        )
+        assert png == (out / "probe.png").read_bytes()
+        assert api_key == _FAKE_KEY
+        assert (out / "rates.json").read_bytes() == snapshot.read_bytes()
+        sent.append(model)
+        entries = [json.loads(line) for line in journal.read_text().splitlines()]
+        assert [
+            (entry["record_id"], entry["model"], Decimal(entry["reserved_usd"]))
+            for entry in entries
+        ] == [
+            ("probe", arm, cost)
+            for arm, cost in zip(sent, (Decimal("0.0256"), Decimal("0.2048")), strict=False)
+        ]
+        if interrupt and model == models[1]:
+            raise KeyboardInterrupt
+        return _Attempt(
+            request=_RequestMetadata(
+                model=model, request_sha256="0" * 64, render_sha256=sha256(png).hexdigest()
+            ),
+            failure="transport_error",
+            delivery_uncertain=True,
+        )
+
+    monkeypatch.setattr(probe_responses, "_respond", respond)
+    if interrupt:
+        with pytest.raises(KeyboardInterrupt):
+            probe_responses._main()
+    else:
+        probe_responses._main()
+    assert sent == models
+    assert len(journal.read_text().splitlines()) == 2
+    terra = _Attempt.model_validate_json((out / f"{models[0]}.json").read_bytes())
+    assert terra.delivery_uncertain
+    assert (out / f"{models[1]}.json").exists() is not interrupt
+    with pytest.raises(SystemExit, match="2"):
+        probe_responses._main()
+    assert sent == models

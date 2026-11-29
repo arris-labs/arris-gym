@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import gzip
 import json
-import os
 from collections.abc import Callable
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from decimal import Decimal
 from pathlib import Path
 from typing import Literal
 
+from benchcad._budget import _append_reservation, _write
 from benchcad._bundle import _Manifest, _Prediction, _Record, _sha, _Sha256, _Task, _text_sha
 from benchcad._matched import _MATCHED
 from benchcad._responses import _MODELS, _Attempt, _reserve_cost
@@ -48,21 +48,6 @@ def _validated_inputs(bundle: Path, manifest_bytes: bytes) -> tuple[dict[str, by
             first_target = target
         renders[record_id] = render
     return renders, first_target
-
-
-def _write(path: Path, data: bytes) -> None:
-    """Publish a complete file, with contents and directory entry synced."""
-    staging = path.with_suffix(path.suffix + ".tmp")
-    with staging.open("xb") as stream:
-        stream.write(data)
-        stream.flush()
-        os.fsync(stream.fileno())
-    staging.replace(path)
-    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
-    try:
-        os.fsync(fd)
-    finally:
-        os.close(fd)
 
 
 def _attempt_path(out: Path, model: str, record_id: str) -> Path:
@@ -113,12 +98,7 @@ def _capture_requests(
                     for future in finished:
                         future.result()
                 reserved += cost
-                journal.write(
-                    json.dumps({"record_id": record_id, "model": model, "reserved_usd": str(cost)})
-                    + "\n"
-                )
-                journal.flush()
-                os.fsync(journal.fileno())
+                _append_reservation(journal, record_id, model, cost)
                 active.add(
                     pool.submit(
                         _record_attempt,

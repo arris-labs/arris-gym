@@ -476,3 +476,17 @@ metric return of zero.
 **Useful pair**:
 A paired score whose upstream voxel IoU and Gym `voxel_iou_64` are both
 positive. Both metrics measure overlap after normalizing each body.
+
+## BenchCAD Vision2Code
+
+**Cohort**:
+The official record IDs shared by all configurations in one matched
+Vision2Code comparison (ADR-0034, ADR-0035).
+
+**Rate snapshot**:
+The dated Standard token prices used for reservations and cost estimates
+in the Vision2Code expansion (ADR-0035).
+
+**Reservation**:
+The estimated upper cost of one admitted API attempt, entered in the
+journal before dispatch and counted even if delivery is uncertain (ADR-0035).

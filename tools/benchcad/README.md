@@ -89,6 +89,26 @@ The wire checks run offline with `uv run --locked pytest
 tests/test_benchcad_responses.py`.
 [ADR-0033](../../docs/adr/0033-capture-matched-vision2code-predictions-with-stateless-api-calls.md)
 
+For the 90-task expansion, the probes and official calls share the
+approved $22 USD cap. After verifying the live prices, save a JSON rate
+snapshot with an ISO date in `as_of` and `models` keyed by
+`gpt-6.1-terra` and `gpt-6.2-astra`. Each model has `input`,
+`cached_input`, `cache_write` and `output` in USD per million Standard
+short-context tokens. Use the 30-minute cache-write rate.
+
+```sh
+uv run --locked python tools/benchcad/probe_responses.py \
+  .scratch/benchcad-expansion-probes --cohort expansion \
+  --rate-snapshot .scratch/benchcad-expansion-rates.json --budget-usd 22
+```
+
+The expansion command checks the reservation for both probes and all 180
+official attempts before sending a probe. The probe directory retains the
+exact rates and the reservation journal, with each entry persisted before
+dispatch. An interrupted attempt still consumes its reservation. Preserve the
+directory as evidence if a probe is interrupted.
+[ADR-0035](../../docs/adr/0035-expand-the-matched-benchcad-vision2code-comparison.md)
+
 ### Matched Responses API capture
 
 Prepare the matched bundle before starting the paid run. Supply the
