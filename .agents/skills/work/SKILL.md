@@ -106,7 +106,10 @@ question, a second miss). Reporting after one step and waiting for another
 1. Read the plan; for each unchecked step note its tier: its grade, or the
    tier it names (`**[1, tier 3]**`). Confirm the **[CI]** authorization as
    in *Do*. The conductor handles approved external actions and watches the
-   resulting runs. Pause at an action that still needs the human.
+   resulting runs. For pending live runs, recover the approved budget, prior
+   reservations, required proxy and credential source from the handoff. Keep
+   credential values out of prompts and hand-backs. Pause at an action that
+   still needs the human.
 2. Group the steps in order into **batches**: up to 3 consecutive steps
    whose tier is 1 or 2 share one subagent (one context), on the highest
    tier among them. A tier-3 step is always a batch of its own and ends the

@@ -23,7 +23,9 @@ restated.
 - **Open questions**: each with who decides.
 - **Skills**: which to run first (`/work <slug> step N`, `inspect`, …).
 
-Leave out secrets and machine-local paths a tracked doc would not name.
+For pending live runs, carry forward the approved budget, prior reservations,
+required proxy and local credential source or retrieval command. Leave out
+credential values and unrelated machine-local paths.
 Then reply with the path and the line to paste into the fresh session:
 
 ```
