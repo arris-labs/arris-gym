@@ -218,9 +218,14 @@ Each API arm's `upstream.jsonl` binds the outcome, IoU and any
 diagnostic to the captured program and target SHA-256. The frozen
 matched fixtures keep those rows beside the API predictions. To
 reassemble and replay all six arms using the frozen grades, run the
-following commands in the main environment.
+following commands in the main environment. Check free space before
+preparing the bundle. This run creates the bundle and a sibling replay
+directory under `.scratch/`. If using a separate CI worktree, include its
+checkout, environment and downloaded replay artifacts in the space estimate.
 
 ```sh
+mkdir -p .scratch
+df -h . .scratch
 bundle=.scratch/benchcad-matched-frozen
 uv run --locked python tools/benchcad/vision2code.py prepare-matched \
   --include-api-arms --out "$bundle"

@@ -12,7 +12,9 @@ Deletion is the "done" signal; anything worth keeping moves first.
 ## Do
 
 1. **Verify.** Every step of `docs/plans/<slug>.md` ticked (never tick one
-   here). Start the plan's *Acceptance* runs and `tools/gate.sh` in the
+   here). Before a large replay, identify its worktree and output locations
+   and check free space with `df -h` on the checkout and output filesystems.
+   Start the plan's *Acceptance* runs and `tools/gate.sh` in the
    background (`run_in_background`), plus the oracle's own run when the plan
    touched `tools/oracle/` or the fidelity table. Steps 2–4 run while they do.
    The retirement commit waits for them green; anything red: stop and report.
