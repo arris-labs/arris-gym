@@ -26,7 +26,6 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
   C2 deferred both forms. The 19 programs in `tests/fixtures/fidelity/`
   use at least one, and `tests/test_cq_calibration.py` checks their
   `unsupported_api` outcomes.
-- Evaluate `Workplane.box(..., centered=(x, y, z))`. In the [translation replay](reports/benchcad-vision2code-translate.md), the tuple form is the first blocker on 32 upstream-scored arm records across 22 official IDs.
 - `tests/fixtures/cq/arris-refusal-three-point-arc-near-chord` keeps as expected a case the oracle builds and arris refuses (an arc 1e-8 off a chord of 2); gym.md wants such a case as an xfail `regression/` fixture with the desired `ok`: move it when the kernel's threshold is next read
 - `cq/_workplane.py` `_uv` takes a `str.format` template for its refusal message; pass the call's name and build the message inside it
 - arris 0.11.1 returns a top face with intersecting loops when two round posts sit on a box with footprints tangent to opposite edges. The same case predates sketches and is held by `regression/cq-rarray-posts-tangent-to-box`.
