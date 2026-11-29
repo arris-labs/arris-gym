@@ -254,6 +254,18 @@ voxel measurement runs in its own isolated job with a 60 s deadline.
 The generated bundles retain the controls' historical upstream grades
 alongside the fresh API grades. Use a new output directory.
 
+Before a full fresh grading run, time a known slow row in a diagnostic
+batch at the planned worker count. Use `with open_upstream(checkout) as
+upstream:` from `tools/benchcad/vision2code.py` and pass the frozen target
+and program bytes to `upstream.grade(target, program)` to exercise the
+same isolated export and score. The expansion row
+`lobed_knob_004155_s20260505` is a starting point. While the jobs overlap,
+use `taskset -pc PID` on each isolated grader to check its effective CPU
+placement. Jobs that share a CPU can cross the scoring deadline. Account
+for that contention when choosing the worker count, and record the worker
+count and CPU placement with the frozen grades.
+[Expansion grading evidence](../../tests/fixtures/benchcad-vision2code/expansion/README.md#grading-evidence)
+
 ```sh
 uv run --locked python tools/benchcad/vision2code.py grade-matched \
   --upstream .scratch/benchcad-upstream --bundle .scratch/benchcad-matched \
