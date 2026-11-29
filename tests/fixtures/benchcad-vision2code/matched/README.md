@@ -68,15 +68,24 @@ diagnostics, original-coordinate IoU, field metrics and reward. The archived
 Gym program hashes identify the text run by Gym, including the empty
 program used for missing or blank predictions.
 
-For Luna's `lobed_knob_001098_s20260505`, both candidates are single
-solids with six lobes and a bore. The measured candidate and target widths
-are 0.96 and 80 respectively. On an isolated diagnostic replay at the
-grading run's 2.5 GiB address limit, the pinned upstream scorer returned
-1.0000 on the frozen target against itself. For the captured program and
-the same target it caught a `MemoryError` while voxelizing the
-candidate and returned 0.0000. The frozen grade preserves that return
-value. The upstream grade label `scored` also covers such returns. The
-reduced case compares the same two-lobe solid against itself.
+Luna's candidate and the frozen target for `lobed_knob_001098_s20260505`
+are each a single solid with six lobes and a bore. Their measured widths
+are 0.96 and 80 respectively. The local diagnostic run is recorded in
+`.scratch/inspect/benchcad-matched/gpt-6-luna/lobed_knob_001098_s20260505/`.
+Its `diagnostic_worker.py` traces exceptions from the pinned upstream
+scorer in the locked oracle environment under the grading limits of
+2.5 GiB address space per process and 60 s per job.
+[Isolation and pins](../../../../docs/adr/0032-freeze-benchcad-vision2code-targets-from-the-pinned-regrader.md#isolation-and-pins)
+
+- `diagnostic-pair.txt` records 0.0000 for the captured program against the
+  frozen target after a `MemoryError` while voxelizing the candidate. The
+  frozen grade preserves that return as `scored`.
+- `diagnostic-self.txt` records 1.0000 for the frozen target against itself
+  with no exception.
+- `diagnostic-reduced.txt` records 0.0000 for the reduced two-lobe solid
+  against itself after a `MemoryError` during voxelization.
+
+The oracle-only regression reproduces the reduced case from committed inputs.
 [Voxelization regression](../../regression/benchcad-voxelization-lobed-cap/README.md)
 
 Terra's `lobed_knob_006797_s20260505` has upstream voxel IoU 0.9833

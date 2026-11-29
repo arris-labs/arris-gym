@@ -10,12 +10,13 @@ Its normalized voxel IoU against itself should be 1.
 
 The pinned upstream scorer returns 0.0000 on x86-64 with the locked
 oracle environment and the 2.5 GiB address-space limit in ADR-0032.
-The diagnostic replay traced a `MemoryError` in the first voxelization
-when Trimesh requested a 513 MiB array with shape `(7471104, 3, 3)`
-and dtype `float64`. The central cylinder alone and the first union
-alone each scored 1.0000 when compared with themselves under the same
-limit.
-[Isolation and pins](../../../../docs/adr/0032-freeze-benchcad-vision2code-targets-from-the-pinned-regrader.md)
+The local run's `diagnostic-reduced.txt` traces a `MemoryError` in the
+first voxelization when Trimesh requests a 513 MiB array with shape
+`(7471104, 3, 3)` and dtype `float64`. The central cylinder alone and
+the first union alone each scored 1.0000 when compared with themselves
+under the same limit.
+[Diagnostic run](../../benchcad-vision2code/matched/README.md#grading-evidence) ·
+[Isolation and pins](../../../../docs/adr/0032-freeze-benchcad-vision2code-targets-from-the-pinned-regrader.md#isolation-and-pins)
 
 Run the regression offline with the pinned upstream checkout and oracle
 environment.

@@ -198,12 +198,15 @@ uv run --locked python tools/benchcad/vision2code.py replay \
 
 ### Matched API grades
 
-Grade the four API arms from their recorded programs and the prepared
-targets. The grader checks the frozen capture manifest, prediction file
-and per-record text hashes before dispatch. Each upstream export and
-voxel measurement runs in its own isolated job with a 60 s deadline
-per job. The generated bundles retain the controls' historical upstream
-grades alongside the fresh API grades. Use a new output directory.
+`grade-matched` grades the four API arms using the captures committed under
+`tests/fixtures/benchcad-vision2code/matched/` and the targets from
+`--bundle`. Each `capture-matched --out` directory is a separate capture
+that must be deliberately frozen into those fixtures before the grader
+will use it. The grader checks the frozen capture manifest, prediction
+file and per-record text hashes before dispatch. Each upstream export and
+voxel measurement runs in its own isolated job with a 60 s deadline.
+The generated bundles retain the controls' historical upstream grades
+alongside the fresh API grades. Use a new output directory.
 
 ```sh
 uv run --locked python tools/benchcad/vision2code.py grade-matched \
