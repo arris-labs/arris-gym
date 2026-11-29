@@ -50,3 +50,4 @@ training cycle starts from.
 | [0031](0031-calibrate-the-benchcad-slice-score-deadline.md) | Calibrate the BenchCAD slice score deadline | accepted |
 | [0032](0032-freeze-benchcad-vision2code-targets-from-the-pinned-regrader.md) | Freeze BenchCAD Vision2Code targets from the pinned regrader's export helper | accepted |
 | [0033](0033-capture-matched-vision2code-predictions-with-stateless-api-calls.md) | Capture matched Vision2Code predictions with stateless API calls | accepted |
+| [0034](0034-aggregate-matched-vision2code-grades-over-frozen-inputs.md) | Aggregate matched Vision2Code grades over frozen inputs | accepted |
