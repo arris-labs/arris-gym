@@ -133,6 +133,30 @@ Both forms of grading support `--record-id ID` to validate full inputs and
 materialize a one-task bundle suitable for `timing.py`. Alternatively, pass
 `--record-id ID` to `replay` to score one task from a full bundle.
 
+Freeze an arm by putting its four capture files, `grade.json`,
+`parse.jsonl`, `upstream.jsonl` and `rescore.json.gz` in one directory named
+`default` or `compact`. Create `rescore.json.gz` with
+`gzip -n -c REPLAY_ARM/rescore.json`. The probe has both arm directories
+under the same root. The confirmation has only `compact`.
+
+```sh
+uv run --locked --offline python tools/benchcad/vision2code.py compare-qwen \
+  --frozen FROZEN_PROBE --replays REPLAY_ROOT --out NEW_COMPARISON_DIR
+```
+
+The comparison reconstructs the targets from the pilot and reads the
+frozen arm evidence offline. Omit `--replays` to regenerate from only the
+frozen inputs. With `--replays`, each arm directory under that root also
+supplies a fresh `rescore.json` and `comparison.json` for verification.
+Both forms write the same `comparison.json`, `comparison.md` and
+`decision.json`.
+
+Put the generated comparison files alongside the probe arm directories
+before supplying `--decision FROZEN_PROBE/decision.json` to capture the
+compact confirmation arm. Capture recomputes the probe report and verifies
+its decision from the frozen arms before opening the model worker. Use
+`compare-qwen` on the confirmation root to report its separate 270 tasks.
+
 ### Responses API probes
 
 After approval for paid API calls, supply `OPENAI_API_KEY` in the

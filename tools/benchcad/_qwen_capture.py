@@ -96,8 +96,10 @@ def _capture_qwen(
     if cohort == "confirmation":
         if arm != "compact":
             raise ValueError("Qwen confirmation requires the compact prompt")
-        raise ValueError("Qwen confirmation requires verified passing probe evidence")
-    if decision is not None:
+        from benchcad._qwen_comparison import _verify_probe
+
+        _verify_probe(decision)
+    elif decision is not None:
         raise ValueError("Qwen probe capture does not take a confirmation decision")
 
     tasks = _by_id(manifest.tasks, "manifest")

@@ -41,6 +41,7 @@ from benchcad._isolation import _job
 from benchcad._matched import _COHORTS, _EXPANSION, _MATCHED, _prepare_matched
 from benchcad._qwen import _model_process, _telemetry_model_process
 from benchcad._qwen_capture import _capture_qwen, _Worker
+from benchcad._qwen_comparison import _compare_qwen
 from benchcad._qwen_grading import _Compile, _grade_qwen, _GradeWorker
 from benchcad._qwen_inputs import _QWEN_ARMS, _QWEN_COHORTS, _prepare_qwen
 from benchcad._replay import _replay
@@ -355,6 +356,12 @@ def _main() -> None:
     qwen_grade.add_argument("--out", type=Path, required=True)
     qwen_grade.add_argument("--workers", type=int, default=1)
     qwen_grade.add_argument("--record-id", help="grade just this ID after validating all inputs")
+    qwen_compare = commands.add_parser(
+        "compare-qwen", help="verify and compare frozen Qwen prompt arms offline"
+    )
+    qwen_compare.add_argument("--frozen", type=Path, required=True)
+    qwen_compare.add_argument("--out", type=Path, required=True)
+    qwen_compare.add_argument("--replays", type=Path, help="verify fresh replays for these arms")
     compare = commands.add_parser(
         "compare-matched", help="aggregate the frozen matched cohort offline"
     )
@@ -464,6 +471,11 @@ def _main() -> None:
                 workers=args.workers,
             )
         except (ValueError, OSError, RuntimeError, subprocess.CalledProcessError) as exc:
+            parser.error(str(exc))
+    elif args.command == "compare-qwen":
+        try:
+            _compare_qwen(args.frozen, args.out, replays=args.replays)
+        except (ValueError, OSError, tarfile.TarError) as exc:
             parser.error(str(exc))
     elif args.command == "compare-matched":
         try:

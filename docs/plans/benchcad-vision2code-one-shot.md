@@ -54,9 +54,12 @@ such as `Workplane.translate` are separate work.
   hash-bound upstream and compile outcomes offline. `--record-id` validates the
   complete inputs before materializing a one-task replay bundle for timing.
   Live grading pins concurrent workers to distinct allowed CPUs when available.
-  Both isolated graders get the same
-  extracted UTF-8 bytes and frozen STEP. Reuse the existing `arris_gym` API and
-  reward version 1. Keep the legacy `generate` and frozen replays usable.
+  Both isolated graders get the same extracted UTF-8 bytes and frozen STEP.
+  Reuse the existing `arris_gym` API and reward version 1. Keep the legacy
+  `generate` and frozen replays usable. `compare-qwen` reads each arm's
+  capture files, hash-bound grades and `rescore.json.gz` under its cohort
+  root. Confirmation checks the frozen probe arms and canonical
+  `comparison.json` beside the supplied `decision.json` before dispatch.
 - Freeze per-ID parse outcomes from isolated compile-only checks. Report parse,
   token and stop counts, telemetry availability, upstream outcomes, Gym statuses
   and stages, and repeated program and candidate digests by family and overall.
@@ -96,7 +99,7 @@ CadQuery semantic. **[conductor-run]** marks a background run over 110 s.
   per ID. Property-test the isolated compile check with arbitrary UTF-8. Exercise
   `grade-qwen --record-id` and `replay --record-id` on full fixture inputs and
   check that each writes only the selected ID.
-- [ ] Step 4 **[2]** — Add offline `compare-qwen --frozen DIR [--replays DIR]
+- [x] Step 4 **[2]** — Add offline `compare-qwen --frozen DIR [--replays DIR]
   --out DIR`, producing `comparison.json`, `comparison.md` and `decision.json`.
   Test byte-stable output, cross-arm hash rejection, failure denominators,
   duplicate bodies across families, zero paired scores and a zero Gym voxel IoU
