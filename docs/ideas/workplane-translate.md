@@ -1,6 +1,6 @@
 # Idea: `Workplane.translate`
 
-- Status: Open
+- Status: Accepted (A)
 - Raised: 2026-11-30
 - Prompt (verbatim from the human): "Workplane.translate"
 
@@ -74,7 +74,7 @@ evidence for this lift comes from captured predictions in C3.
   [ADR-0021](../adr/0021-an-arris-bump-moves-the-recorded-arris-version-not-the-rewards.md)
   · [ADR-0032](../adr/0032-freeze-benchcad-vision2code-targets-from-the-pinned-regrader.md)
 
-**The words.** Extend **Stack** in the glossary if A is accepted.
+**The words.** The accepted contract extends **Stack** in the glossary.
 [Glossary](../../GLOSSARY.md#corpora-and-fidelity)
 
 > `translate` moves the solid on the current stack by a world-space
@@ -136,3 +136,8 @@ A new ADR would record the C3 prediction evidence and the stack contract.
 *Later.* No dependent questions in this round.
 
 ## Decision
+
+- 2026-11-30, Q1. The human answered “yes”, accepting A for C3. The lift
+  covers a positional tuple of three numbers on a stack holding a solid or
+  compound. The displacement is in world coordinates. The result keeps
+  the drawing plane and the caller as parent.

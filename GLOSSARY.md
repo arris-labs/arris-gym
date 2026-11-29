@@ -255,6 +255,9 @@ the stacked edges' own, which `fillet` and `chamfer` blend (ADR-0020).
 `shell` uses only the current stack's face groups as openings. Its
 result holds the hollowed solid on the same plane, with the caller as
 parent (ADR-0029).
+The accepted `translate` lift moves the solid on the current stack by a
+world-space displacement. The result has the same drawing plane and the
+caller as its parent. A compound moves as one body.
 
 **Sketch**:
 A mutable `cq` value on a workplane's plane, with an ordered fold of
