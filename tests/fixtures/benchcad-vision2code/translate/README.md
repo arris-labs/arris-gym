@@ -17,4 +17,5 @@ its new statuses, first blocker and pair outcome. Every such record had
 the before status `program/unsupported_api` naming `Workplane.translate`.
 
 [Replay and verification commands](../../../../tools/benchcad/README.md#translation-replay) ·
-[Before/after report](../../../../docs/reports/benchcad-vision2code-translate.md)
+[Before/after report](../../../../docs/reports/benchcad-vision2code-translate.md) ·
+[Cross-architecture evidence](ci.md)

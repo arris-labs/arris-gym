@@ -79,3 +79,28 @@ remains the frozen scoring timeout for expansion Terra's
 complete post-lift arm finished in under 35 s. Expansion Astra was the
 longest at 34.17 s, so the local replay flagged no rows for a
 near-deadline check against the 60 s deadline.
+
+## Cross-architecture verification
+
+CI ran the same replay on x86-64 and aarch64 at `c80f48cc`, which adds
+only workflow changes over the tested lift at `63d7dad`. Both runners
+retained the frozen inputs for all 720 records. Their Gym and comparison
+JSON files match byte-for-byte across architectures, and each of the 11
+Gym and comparison digest pairs matches the local compact record. Each
+runner reproduced 196 paired scores, 180 useful pairs and zero Gym
+timeouts. The separate CI test and rescore jobs also passed on both
+architectures. [CI runs, machine records and artifacts](../../tests/fixtures/benchcad-vision2code/translate/ci.md)
+
+The C2 replay reused committed oracle reports under ADR-0030 with four
+workers and deadlines of 240 s for BenchCAD and 30 s for CAD-Recode. The
+full fidelity tables and their digests match across architectures. For
+the historical comparison, we compared the validated tables with the
+top-level digest and each row's `versions.arris_gym` omitted. The
+uncompressed oracle rows, reach report and both arris reports match their
+committed contents.
+[ADR-0030](../adr/0030-c2-fidelity-replays-committed-oracle-reports.md)
+
+| C2 corpus | Reach | Unclassified | Timeouts | In-subset `cq_bug` | Full replay digest on both architectures |
+|---|---:|---:|---:|---:|---|
+| BenchCAD | 15,656/17,900 | 0 | 0 | 0 | `86d23d15faec578dcd5e31859b8b718b3517dc8996746df49289a2852a6ec57e` |
+| CAD-Recode | 968/968 | 0 | 0 | 0 | `1e7423651529e79525b00ddd0565c6b9f2dbb72b48b1d3e124485366e5ed9204` |

@@ -86,7 +86,7 @@ Grades select the corresponding tier in `.agents/tiers.md`.
   commands and a verification test for retained task IDs, fixed input hashes,
   pair counts and failure statuses. Use the local result to identify any
   cases near the deadline for the cross-architecture timing check.
-- [ ] Step 4 **[2] [CI]** — Verify the changed replay and C2 fidelity on
+- [x] Step 4 **[2] [CI]** — Verify the changed replay and C2 fidelity on
   both architectures. Diagnose any near-deadline Vision2Code rows with
   `replay --record-id`, then time those rows at the intended concurrency
   before the full runs.
