@@ -299,10 +299,11 @@ def _main() -> None:
         help="include the cohort's frozen API replay bundles",
     )
     compare = commands.add_parser(
-        "compare-matched", help="aggregate the six frozen matched arms offline"
+        "compare-matched", help="aggregate the frozen matched cohort offline"
     )
+    compare.add_argument("--cohort", choices=_COHORTS, default="matched")
     compare.add_argument("--out", type=Path, required=True)
-    compare.add_argument("--replays", type=Path, help="check and use the six fresh replay outputs")
+    compare.add_argument("--replays", type=Path, help="check and use the cohort's fresh replays")
     grade = commands.add_parser(
         "grade-matched", help="grade the captured API programs with the pinned upstream helper"
     )
@@ -380,7 +381,7 @@ def _main() -> None:
             parser.error(str(exc))
     elif args.command == "compare-matched":
         try:
-            _compare_matched(args.out, replays=args.replays)
+            _compare_matched(args.out, replays=args.replays, cohort=args.cohort)
         except (ValueError, OSError, tarfile.TarError) as exc:
             parser.error(str(exc))
     elif args.command == "grade-matched":

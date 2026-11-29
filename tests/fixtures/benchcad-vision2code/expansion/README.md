@@ -96,3 +96,6 @@ line pinches the boundary of one connected lump. The first lobe alone
 and a pair of adjacent lobes each build. The boss and two opposite
 lobes reproduce the same `OpDegenerateError`.
 [Tangent self-contact fixture](../../regression/cq-cotter-pin-self-contact/README.md)
+
+[Expansion report](../../../../docs/reports/benchcad-vision2code-expansion.md) ·
+[Offline replay](../../../../tools/benchcad/README.md#expanded-model-comparison)

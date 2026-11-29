@@ -95,7 +95,7 @@ here. Each grade is its execution tier under `.agents/tiers.md`.
   --score-timeout 60`. Freeze `upstream.jsonl` and `rescore.json.gz`
   for each arm. Check the joins, inspect surprising scores and reduce
   measured defects to regression fixtures.
-- [ ] Step 5 **[2]** — Generate the expansion report with `compare-matched
+- [x] Step 5 **[2]** — Generate the expansion report with `compare-matched
   --cohort expansion`. Check signed and absolute gaps against hand-computed
   fixtures with positive, negative and zero values, and test an arm with
   zero pairs or partial telemetry. Verify the original report still

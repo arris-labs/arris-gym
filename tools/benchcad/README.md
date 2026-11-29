@@ -314,3 +314,34 @@ command verifies each Gym digest against the committed table and checks
 each comparison against the joined inputs. The two modes produce identical
 comparison files. The committed report is the generated Markdown.
 [Comparison report](../../docs/reports/benchcad-vision2code-model-comparison.md)
+
+### Expanded model comparison
+
+Use the frozen expansion bundles to compare Terra and Astra on all 90 tasks
+per model. The report shows paired and useful counts for each family, the
+same counts from the first matched comparison, and mean signed and absolute
+voxel IoU gaps across pairs. Cost estimates use the rate snapshot in the
+expansion capture. The command produces JSON and Markdown from frozen evidence.
+
+```sh
+uv run --locked --offline python tools/benchcad/vision2code.py compare-matched \
+  --cohort expansion --out .scratch/benchcad-expansion-report
+```
+
+To verify fresh Gym results against the frozen tables and regenerate the
+same comparison files, prepare and replay both arms offline.
+
+```sh
+bundle=.scratch/benchcad-expansion-frozen
+uv run --locked --offline python tools/benchcad/vision2code.py prepare-matched \
+  --cohort expansion --include-api-arms --out "$bundle"
+for arm in gpt-6.1-terra gpt-6.2-astra; do
+  uv run --locked --offline python tools/benchcad/vision2code.py replay \
+    --bundle "$bundle/$arm" --out "${bundle}-replay/$arm" --workers 4 --score-timeout 60
+done
+uv run --locked --offline python tools/benchcad/vision2code.py compare-matched \
+  --cohort expansion --replays "${bundle}-replay" \
+  --out .scratch/benchcad-expansion-replayed-report
+```
+
+[Expansion report](../../docs/reports/benchcad-vision2code-expansion.md)

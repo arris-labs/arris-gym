@@ -13,10 +13,18 @@ from pathlib import Path
 import pytest
 
 from arris_gym.rescore import RescoreTable
-from benchcad._bundle import UpstreamGrade, _load, _sha
+from benchcad._budget import _EXPANSION_MODELS, _Rates
+from benchcad._bundle import UpstreamGrade, _json, _load, _sha
 from benchcad._capture import _CaptureRow
-from benchcad._comparison import _api_generation, _Generation, _join, _pairs, _usage
-from benchcad._matched import _MATCHED, _prepare_matched
+from benchcad._comparison import (
+    _api_generation,
+    _compare_matched,
+    _Generation,
+    _join,
+    _pairs,
+    _usage,
+)
+from benchcad._matched import _EXPANSION, _MATCHED, _prepare_matched
 from benchcad._replay import _report
 
 _ROOT = Path(__file__).resolve().parents[1]
@@ -94,6 +102,108 @@ def test_matched_command_rejects_a_valid_gym_table_from_a_different_arm(tmp_path
     assert not out.exists()
 
 
+def test_expansion_command_regenerates_from_frozen_only_and_gym_replays(tmp_path: Path) -> None:
+    bundle, replays = tmp_path / "bundle", tmp_path / "replays"
+    _prepare_matched(bundle, cohort="expansion", include_api_arms=True)
+    for model in _EXPANSION_MODELS:
+        raw = gzip.decompress((_EXPANSION / model / "rescore.json.gz").read_bytes())
+        table = RescoreTable.from_json(raw.decode("utf-8"))
+        pins, inputs = _load(bundle / model)
+        replay = replays / model
+        replay.mkdir(parents=True)
+        (replay / "rescore.json").write_bytes(raw)
+        (replay / "comparison.json").write_text(_json(_report(pins, inputs, table)) + "\n")
+    command = [
+        sys.executable,
+        "tools/benchcad/vision2code.py",
+        "compare-matched",
+        "--cohort",
+        "expansion",
+    ]
+    frozen, from_replays = tmp_path / "frozen", tmp_path / "from-replays"
+    subprocess.run([*command, "--out", str(frozen)], cwd=_ROOT, check=True, capture_output=True)
+    subprocess.run(
+        [*command, "--out", str(from_replays), "--replays", str(replays)],
+        cwd=_ROOT,
+        check=True,
+        capture_output=True,
+    )
+    for file in ("comparison.md", "comparison.json"):
+        assert (frozen / file).read_bytes() == (from_replays / file).read_bytes()
+    assert (frozen / "comparison.md").read_bytes() == (
+        _ROOT / "docs/reports/benchcad-vision2code-expansion.md"
+    ).read_bytes()
+    report = json.loads((frozen / "comparison.json").read_bytes())
+    assert report["records"] == 180
+    assert report["digest"] == "c7f02ac2d1e717f9e4b780df9d7818af2599b196fa3c6b1062e48bad9879ae04"
+    assert report["rate_snapshot"]["sha256"] == _sha((_EXPANSION / "rates.json").read_bytes())
+    tasks = json.loads((_EXPANSION / "manifest.json").read_bytes())["tasks"]
+    assert [arm["arm"] for arm in report["arms"]] == list(_EXPANSION_MODELS)
+    for arm, expected in zip(report["arms"], ((14, 13), (12, 11)), strict=True):
+        rows = arm["rows"]
+        assert [row["task"] for row in rows] == tasks
+        assert Counter(row["task"]["family"] for row in rows) == {
+            "lobed_knob": 30,
+            "phone_stand": 30,
+            "venturi_tube": 30,
+        }
+        assert arm["aggregates"]["records"] == 90
+        assert arm["usage"]["cost_records"] == 90
+        paired = arm["paired_scored"]
+        assert paired["records"] == sum(row["paired"] for row in rows)
+        assert paired["useful"] == sum(row["useful_pair"] for row in rows)
+        earlier = report["original_comparison"][arm["arm"]]["paired_scored"]
+        assert (earlier["records"], earlier["useful"]) == expected
+
+
+def test_expansion_rejects_a_rate_snapshot_changed_after_capture(tmp_path: Path) -> None:
+    (tmp_path / "capture.json").write_bytes((_EXPANSION / "capture.json").read_bytes())
+    (tmp_path / "rates.json").write_bytes((_EXPANSION / "rates.json").read_bytes() + b" ")
+    out = tmp_path / "report"
+    with pytest.raises(ValueError, match="frozen rate snapshot hash differs"):
+        _compare_matched(out, cohort="expansion", frozen=tmp_path)
+    assert not out.exists()
+
+
+def test_paired_gaps_include_positive_negative_and_zero_values(tmp_path: Path) -> None:
+    bundle = tmp_path / "bundle"
+    _prepare_matched(bundle, include_api_arms=True)
+    model = "gpt-6.1-terra"
+    _, captured = _load(bundle / model)
+    table = RescoreTable.from_json(
+        gzip.decompress((_MATCHED / model / "rescore.json.gz").read_bytes()).decode()
+    )
+    scored = [row for row in table.rows if row.score.field is not None][:3]
+    assert len(scored) == 3
+    gym_rows = []
+    inputs = {}
+    for row, (upstream_iou, gym_iou) in zip(
+        scored, [(0.0, 0.5), (0.75, 0.5), (0.25, 0.25)], strict=True
+    ):
+        field = row.score.field
+        assert field is not None
+        gym_rows.append(
+            row.model_copy(
+                update={
+                    "score": row.score.model_copy(
+                        update={"field": field.model_copy(update={"voxel_iou_64": gym_iou})}
+                    )
+                }
+            )
+        )
+        inputs[row.name] = captured[row.name].model_copy(
+            update={"upstream": UpstreamGrade(outcome="scored", iou=upstream_iou)}
+        )
+    pairs = _pairs(
+        _join(model, inputs, RescoreTable.of(gym_rows), dict.fromkeys(inputs, _Generation()))
+    )
+    assert pairs.records == 3
+    assert pairs.useful == 2
+    # The gaps are +1/2, -1/4 and zero.
+    assert pairs.mean_signed_gap == 1 / 12
+    assert pairs.mean_absolute_gap == 1 / 4
+
+
 def test_matched_counts_missing_and_partial_output_and_requires_complete_usage(
     tmp_path: Path,
 ) -> None:
@@ -153,6 +263,14 @@ def test_matched_counts_missing_and_partial_output_and_requires_complete_usage(
     assert generation.reasoning_tokens == 12
     assert generation.estimated_cost_usd == Decimal("0.0001091")
 
+    snapshot_rates = _Rates(
+        input=Decimal("2"),
+        cached_input=Decimal("1"),
+        cache_write=Decimal("3"),
+        output=Decimal("10"),
+    )
+    assert _api_generation(partial, model, snapshot_rates).estimated_cost_usd == Decimal("0.000222")
+
     attempt = partial.attempt
     assert attempt is not None
     response = attempt.response
@@ -163,7 +281,7 @@ def test_matched_counts_missing_and_partial_output_and_requires_complete_usage(
     incomplete = response.model_copy(update={"usage": unknown_cache})
     incomplete_attempt = attempt.model_copy(update={"response": incomplete})
     incomplete_telemetry = _api_generation(
-        partial.model_copy(update={"attempt": incomplete_attempt}), model
+        partial.model_copy(update={"attempt": incomplete_attempt}), model, snapshot_rates
     )
     assert incomplete_telemetry.input_tokens == 10
     assert incomplete_telemetry.estimated_cost_usd is None
@@ -235,5 +353,7 @@ def test_matched_counts_missing_and_partial_output_and_requires_complete_usage(
     pairs = _pairs(rows)
     assert pairs.records == 0
     assert pairs.gym_voxel_iou is None
+    assert pairs.mean_signed_gap is None
+    assert pairs.mean_absolute_gap is None
     assert _usage(rows, pairs).cost_usd == generation.estimated_cost_usd
     assert _usage(rows, pairs).cost_per_pair_usd is None

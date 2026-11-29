@@ -1,4 +1,4 @@
-"""Aggregate the six matched Vision2Code arms from frozen grades and Gym tables."""
+"""Aggregate matched Vision2Code arms from frozen grades and Gym tables."""
 
 from __future__ import annotations
 
@@ -9,19 +9,29 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
+from typing import cast
 
 from pydantic import JsonValue, TypeAdapter
 
 from arris_gym.rescore import RescoreRow, RescoreTable
 from arris_gym.sandbox import Dialect
+from benchcad._budget import _EXPANSION_MODELS, _EXPANSION_TASKS_PER_ARM, _Rates, _RateSnapshot
 from benchcad._bundle import _Frozen, _Input, _json, _load, _sha
 from benchcad._capture import _CaptureRow
 from benchcad._grading import _CaptureSummary
-from benchcad._matched import _FAMILIES, _MATCHED, _PER_FAMILY, _prepare_matched
+from benchcad._matched import (
+    _EXPANSION,
+    _FAMILIES,
+    _MATCHED,
+    _PER_FAMILY,
+    _Cohort,
+    _prepare_matched,
+)
 from benchcad._replay import _mean, _report, _term
 from benchcad._responses import _MODELS, _RESERVE_RATES, _SERVICE_TIER, _Telemetry, _Tokens, _Usage
 
 _ARMS = ("qwen", "bonsai", *_MODELS)
+_EXPANSION_PER_FAMILY = _EXPANSION_TASKS_PER_ARM // len(_FAMILIES)
 # USD per million short-context Standard tokens on the capture date (ADR-0033).
 # The cached rates differ by model. Write and output rates also set the reserve.
 _INPUT_RATES = {
@@ -54,7 +64,7 @@ class _Generation(_Frozen):
     estimated_cost_usd: Decimal | None = None
 
 
-def _api_generation(row: _CaptureRow, model: str) -> _Generation:
+def _api_generation(row: _CaptureRow, model: str, rates: _Rates | None = None) -> _Generation:
     attempt = row.attempt
     if attempt is None:
         return _Generation(outcome=row.skipped)
@@ -87,8 +97,12 @@ def _api_generation(row: _CaptureRow, model: str) -> _Generation:
         ):
             raise ValueError(f"inconsistent token telemetry at {model}/{row.record_id}")
         if (response.model, response.service_tier) == (model, _SERVICE_TIER):
-            normal_rate, cached_rate = _INPUT_RATES[model]
-            write_rate, output_rate = _RESERVE_RATES[model]
+            if rates is None:
+                normal_rate, cached_rate = _INPUT_RATES[model]
+                write_rate, output_rate = _RESERVE_RATES[model]
+            else:
+                normal_rate, cached_rate = rates.input, rates.cached_input
+                write_rate, output_rate = rates.cache_write, rates.output
             cost = (
                 (inputs - cached - written) * normal_rate
                 + cached * cached_rate
@@ -111,7 +125,11 @@ def _api_generation(row: _CaptureRow, model: str) -> _Generation:
 
 
 def _generations(
-    arm: str, inputs: dict[str, _Input], frozen: Path, capture: _CaptureSummary
+    arm: str,
+    inputs: dict[str, _Input],
+    frozen: Path,
+    capture: _CaptureSummary,
+    rates: _Rates | None,
 ) -> dict[str, _Generation]:
     if arm == "qwen":
         return dict.fromkeys(inputs, _Generation())
@@ -164,7 +182,7 @@ def _generations(
             raise ValueError(
                 f"frozen response differs from prediction or task at {arm}/{row.record_id}"
             )
-        result[row.record_id] = _api_generation(row, arm)
+        result[row.record_id] = _api_generation(row, arm, rates)
     return result
 
 
@@ -201,18 +219,22 @@ class _PairScores:
     gym_voxel_iou: float | None
     gym_original_iou: float | None
     gym_reward: float | None
+    mean_signed_gap: float | None
+    mean_absolute_gap: float | None
 
 
 def _pairs(rows: list[_Joined]) -> _PairScores:
     paired = [row for row in rows if row.paired]
     gym_ious = []
     field_ious = []
+    gaps = []
     for row in paired:
         score = row.gym.score
         assert score.iou is not None
         assert score.field is not None
         gym_ious.append(score.iou)
         field_ious.append(score.field.voxel_iou_64)
+        gaps.append(score.field.voxel_iou_64 - row.data.upstream.iou)
     return _PairScores(
         records=len(paired),
         useful=sum(row.useful for row in paired),
@@ -220,6 +242,8 @@ def _pairs(rows: list[_Joined]) -> _PairScores:
         gym_voxel_iou=_mean(field_ious),
         gym_original_iou=_mean(gym_ious),
         gym_reward=_mean([row.gym.score.reward for row in paired]),
+        mean_signed_gap=_mean(gaps),
+        mean_absolute_gap=_mean([abs(gap) for gap in gaps]),
     )
 
 
@@ -322,11 +346,18 @@ class _Arm:
 
 
 def _read_arm(
-    arm: str, bundle: Path, frozen: Path, capture: _CaptureSummary, replays: Path | None
+    arm: str,
+    bundle: Path,
+    frozen: Path,
+    capture: _CaptureSummary,
+    replays: Path | None,
+    *,
+    per_family: int = _PER_FAMILY,
+    rates: _Rates | None = None,
 ) -> _Arm:
     pins, inputs = _load(bundle / arm)
     if Counter(data.task.family for data in inputs.values()) != dict.fromkeys(
-        _FAMILIES, _PER_FAMILY
+        _FAMILIES, per_family
     ):
         raise ValueError(f"matched family counts differ from the selection for {arm}")
     table = RescoreTable.from_json(
@@ -339,7 +370,7 @@ def _read_arm(
         if replayed.digest != table.digest:
             raise ValueError(f"Gym replay digest differs from the frozen table for {arm}")
         table = replayed
-    rows = _join(arm, inputs, table, _generations(arm, inputs, frozen, capture))
+    rows = _join(arm, inputs, table, _generations(arm, inputs, frozen, capture, rates))
     report = _report(pins, inputs, table)
     if replays is not None and _json(report) + "\n" != (
         replays / arm / "comparison.json"
@@ -578,33 +609,231 @@ def _markdown(arms: list[_Arm]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _arm_json(arm: _Arm) -> dict[str, JsonValue]:
+def _pair_json(scores: _PairScores, *, gaps: bool) -> JsonValue:
+    return cast(
+        JsonValue,
+        TypeAdapter(_PairScores).dump_python(
+            scores,
+            mode="json",
+            exclude=None if gaps else {"mean_signed_gap", "mean_absolute_gap"},
+        ),
+    )
+
+
+def _arm_json(arm: _Arm, *, gaps: bool) -> dict[str, JsonValue]:
     return {
         "arm": arm.name,
         "digest": arm.report["digest"],
         "gym_digest": arm.report["gym_digest"],
         "aggregates": arm.aggregates,
-        "paired_scored": TypeAdapter(_PairScores).dump_python(arm.pairs, mode="json"),
-        "families": TypeAdapter(dict[str, _PairScores]).dump_python(arm.families, mode="json"),
+        "paired_scored": _pair_json(arm.pairs, gaps=gaps),
+        "families": {
+            family: _pair_json(scores, gaps=gaps) for family, scores in arm.families.items()
+        },
         "usage": TypeAdapter(_UsageSummary).dump_python(arm.usage, mode="json"),
         "rows": _comparison_json(arm.records, arm.report),
     }
 
 
-def _compare_matched(out: Path, *, replays: Path | None = None, frozen: Path = _MATCHED) -> None:
-    """Write the 180-row matched comparison, optionally checking its reconstructed replays."""
+def _expansion_markdown(
+    arms: list[_Arm], original: dict[str, _Arm], snapshot: _RateSnapshot
+) -> str:
+    lines = [
+        "# BenchCAD Vision2Code expansion",
+        "",
+        "Terra and Astra each received the same 90 held-out tasks, 30 per pilot family.",
+        "The selection takes ranks 11 through 40 in each family's SHA-256 order over record IDs.",
+        "Both models received the pinned default prompt and canonical four-view PNG.",
+        "Both graders received the same extracted program and frozen STEP for each task.",
+        "[Selection and capture](../adr/0035-expand-the-matched-benchcad-vision2code-comparison.md)"
+        " · [Frozen evidence](../../tests/fixtures/benchcad-vision2code/expansion/README.md)",
+        "",
+        "## All 90 tasks per model",
+        "",
+        "Upstream mean voxel IoU includes zero for each failure. Gym mean reward includes",
+        "the reward assigned to every outcome. A scored zero can also come from an",
+        "exception caught by BenchCAD.",
+        "[Grading evidence](../../tests/fixtures/benchcad-vision2code/expansion/README.md"
+        "#grading-evidence)",
+        "",
+        "| Model | Predictions | Upstream outcomes | Upstream scored zeros | "
+        "Upstream mean voxel IoU | Gym program statuses | Gym score statuses | Gym mean reward |",
+        "|---|---|---|---:|---:|---|---|---:|",
+    ]
+    for arm in arms:
+        ag = arm.aggregates
+        lines.append(
+            f"| `{arm.name}` | {_count_text(ag['prediction_outcomes'])} | "
+            f"{_count_text(ag['upstream_outcomes'])} | {ag['upstream_scored_zero_iou']} | "
+            f"{ag['upstream_mean_voxel_iou_all']:.6f} | "
+            f"{_count_text(ag['gym_program_statuses'])} | "
+            f"{_count_text(ag['gym_score_statuses'])} | "
+            f"{ag['gym_mean_reward_all']:.6f} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Paired geometry",
+            "",
+            "Pairs require an upstream `scored` outcome and Gym geometry IoU and field metrics.",
+            "Useful pairs have positive normalized voxel IoU from both graders. The paired",
+            "means include scored zeros. The signed gap is Gym `voxel_iou_64` minus upstream",
+            "voxel IoU. The absolute gap takes the magnitude of each difference before averaging.",
+            "Both graders normalize each shape independently for voxel IoU. Gym's geometry",
+            "IoU and reward use the original coordinates.",
+            "",
+            "| Model | Pairs | Useful pairs | Upstream voxel IoU | Gym voxel IoU | "
+            "Gym original-coordinate IoU | Gym reward | Mean signed gap | Mean absolute gap |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for arm in arms:
+        p = arm.pairs
+        lines.append(
+            f"| `{arm.name}` | {p.records}/90 | {p.useful}/90 | {_term(p.upstream_iou)} | "
+            f"{_term(p.gym_voxel_iou)} | {_term(p.gym_original_iou)} | {_term(p.gym_reward)} | "
+            f"{_term(p.mean_signed_gap)} | {_term(p.mean_absolute_gap)} |"
+        )
+    lines.extend(
+        [
+            "",
+            "The first comparison used 30 tasks per model, ten per family.",
+            "[First matched comparison](benchcad-vision2code-model-comparison.md)",
+            "",
+            "| Model | Family | Expansion pairs / useful | Original pairs / useful | "
+            "Expansion mean signed / absolute gap | Original mean signed / absolute gap |",
+            "|---|---|---:|---:|---:|---:|",
+        ]
+    )
+    for arm in arms:
+        earlier = original[arm.name]
+        for name, p in (("All", arm.pairs), *arm.families.items()):
+            all_families = name == "All"
+            base = earlier.pairs if all_families else earlier.families[name]
+            tasks = len(arm.records) if all_families else _EXPANSION_PER_FAMILY
+            earlier_tasks = len(earlier.records) if all_families else _PER_FAMILY
+            family = name if all_families else f"`{name}`"
+            lines.append(
+                f"| `{arm.name}` | {family} | {p.records} / {p.useful} of {tasks} | "
+                f"{base.records} / {base.useful} of {earlier_tasks} | "
+                f"{_term(p.mean_signed_gap)} / {_term(p.mean_absolute_gap)} | "
+                f"{_term(base.mean_signed_gap)} / {_term(base.mean_absolute_gap)} |"
+            )
+    lines.extend(
+        [
+            "",
+            "## Usage and cost",
+            "",
+            "Parentheses show the number of tasks reporting each measure. Output tokens",
+            f"include reasoning tokens. Cost uses the frozen {snapshot.as_of.isoformat()}",
+            "Standard rates and excludes probes. The per-pair estimates divide the whole",
+            "arm's cost by its pair count and require cost telemetry for all 90 tasks.",
+            "[Frozen rates](../../tests/fixtures/benchcad-vision2code/expansion/rates.json)",
+            "",
+            "| Model | Input tokens | Output tokens | Reasoning tokens | "
+            "Estimated cost (records) | Cost / pair | Cost / useful pair |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for arm in arms:
+        u = arm.usage
+        tasks = len(arm.records)
+        lines.append(
+            f"| `{arm.name}` | {_token_text(u.inputs, tasks)} | "
+            f"{_token_text(u.outputs, tasks)} | {_token_text(u.reasoning, tasks)} | "
+            f"{_amount(u.cost_usd)} ({u.cost_records}/{tasks}) | "
+            f"{_amount(u.cost_per_pair_usd)} | {_amount(u.cost_per_useful_pair_usd)} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Offline reproduction",
+            "",
+            "The comparison writes all 180 joined rows. A Gym replay uses four workers",
+            "and a per-score deadline of 60 s, with the frozen upstream grades.",
+            "[Replay commands](../../tools/benchcad/README.md#expanded-model-comparison)",
+            "",
+            "| Model | Comparison digest | Gym digest |",
+            "|---|---|---|",
+        ]
+    )
+    for arm in arms:
+        lines.append(f"| `{arm.name}` | `{arm.report['digest']}` | `{arm.report['gym_digest']}` |")
+    return "\n".join(lines) + "\n"
+
+
+def _compare_matched(
+    out: Path,
+    *,
+    replays: Path | None = None,
+    frozen: Path | None = None,
+    cohort: _Cohort = "matched",
+) -> None:
+    """Write the cohort comparison, optionally checking its reconstructed replays."""
+    expansion = cohort == "expansion"
+    if frozen is None:
+        frozen = _EXPANSION if expansion else _MATCHED
     capture = _CaptureSummary.model_validate_json((frozen / "capture.json").read_bytes())
+    snapshot = None
+    if expansion:
+        rates = (frozen / "rates.json").read_bytes()
+        if _sha(rates) != capture.rates_sha256:
+            raise ValueError("frozen rate snapshot hash differs from the expansion capture")
+        snapshot = _RateSnapshot.model_validate_json(rates)
+    original: dict[str, _Arm] = {}
     with tempfile.TemporaryDirectory() as temporary:
-        bundle = Path(temporary) / "matched"
-        _prepare_matched(bundle, frozen=frozen, include_api_arms=True)
-        arms = [_read_arm(arm, bundle, frozen, capture, replays) for arm in _ARMS]
+        bundle = Path(temporary) / cohort
+        _prepare_matched(bundle, frozen=frozen, cohort=cohort, include_api_arms=True)
+        if snapshot is None:
+            arms = [_read_arm(arm, bundle, frozen, capture, replays) for arm in _ARMS]
+        else:
+            arms = [
+                _read_arm(
+                    arm,
+                    bundle,
+                    frozen,
+                    capture,
+                    replays,
+                    per_family=_EXPANSION_PER_FAMILY,
+                    rates=snapshot.models[arm],
+                )
+                for arm in _EXPANSION_MODELS
+            ]
+            earlier = Path(temporary) / "matched"
+            _prepare_matched(earlier, include_api_arms=True)
+            earlier_capture = _CaptureSummary.model_validate_json(
+                (_MATCHED / "capture.json").read_bytes()
+            )
+            original = {
+                arm: _read_arm(arm, earlier, _MATCHED, earlier_capture, None)
+                for arm in _EXPANSION_MODELS
+            }
     report: dict[str, JsonValue] = {
         "version": 1,
         "records": sum(len(arm.records) for arm in arms),
         "pins": arms[0].report["pins"],
-        "arms": [_arm_json(arm) for arm in arms],
+        "arms": [_arm_json(arm, gaps=expansion) for arm in arms],
     }
+    if snapshot is None:
+        markdown = _markdown(arms)
+    else:
+        report["cohort"] = "expansion"
+        report["rate_snapshot"] = {
+            "as_of": snapshot.as_of.isoformat(),
+            "sha256": capture.rates_sha256,
+        }
+        report["original_comparison"] = {
+            name: {
+                "records": len(arm.records),
+                "paired_scored": _pair_json(arm.pairs, gaps=True),
+                "families": {
+                    family: _pair_json(scores, gaps=True) for family, scores in arm.families.items()
+                },
+            }
+            for name, arm in original.items()
+        }
+        markdown = _expansion_markdown(arms, original, snapshot)
     report["digest"] = _sha(_json(report).encode("utf-8"))
     out.mkdir(parents=True, exist_ok=False)
     (out / "comparison.json").write_text(_json(report) + "\n", encoding="utf-8")
-    (out / "comparison.md").write_text(_markdown(arms), encoding="utf-8")
+    (out / "comparison.md").write_text(markdown, encoding="utf-8")
