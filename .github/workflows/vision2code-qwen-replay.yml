@@ -1,0 +1,124 @@
+name: Vision2Code Qwen prompt replay
+
+on:
+  push:
+    branches: [plan/benchcad-vision2code-one-shot]
+    paths:
+      - .github/workflows/vision2code-qwen-replay.yml
+      - pyproject.toml
+      - uv.lock
+      - src/**
+      - tools/benchcad/**/*.py
+      - tests/test_benchcad_*.py
+      - tests/fixtures/benchcad-vision2code/baseline/bundle.tar.gz
+      - tests/fixtures/benchcad-vision2code/matched/manifest.json
+      - tests/fixtures/benchcad-vision2code/qwen-prompt/**
+      - '!tests/fixtures/benchcad-vision2code/**/*.md'
+      - docs/reports/benchcad-vision2code-qwen-prompt.md
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            arch: x86_64
+          - os: ubuntu-24.04-arm
+            arch: aarch64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Time and replay both frozen Qwen prompt arms
+        shell: bash
+        env:
+          EXPECTED_ARCH: ${{ matrix.arch }}
+          CHECK_RUN_ID: ${{ job.check_run_id }}
+        run: |
+          out="$RUNNER_TEMP/vision2code-qwen-replay"
+          bundles="$RUNNER_TEMP/vision2code-qwen-bundles"
+          fixture=tests/fixtures/benchcad-vision2code/qwen-prompt
+          frozen="$fixture/probe"
+          workers=4
+          score_timeout=60
+          mkdir -p "$out" "$bundles"
+          arch=$(uname -m)
+          {
+            printf 'commit=%s\nref=%s\nrun_id=%s\nrun_attempt=%s\njob=%s\ncheck_run_id=%s\n' \
+              "$(git rev-parse HEAD)" "$GITHUB_REF" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" \
+              "$GITHUB_JOB" "$CHECK_RUN_ID"
+            printf 'arch=%s\ncpus=%s\nworkers=%s\nscore_timeout_seconds=%s\n' \
+              "$arch" "$(nproc)" "$workers" "$score_timeout"
+            lscpu
+          } | tee "$out/machine.txt"
+          test "$arch" = "$EXPECTED_ARCH"
+
+          python=(uv run --locked --offline python)
+          vision2code=("${python[@]}" tools/benchcad/vision2code.py)
+          "${vision2code[@]}" prepare-qwen --cohort probe --out "$bundles/input"
+          manifest="$bundles/input/manifest.json"
+          for arm in default compact; do
+            "${vision2code[@]}" grade-qwen --bundle "$bundles/input" \
+              --capture "$frozen/$arm" --frozen "$frozen/$arm" --out "$bundles/$arm"
+            /usr/bin/time --append --output="$out/machine.txt" --format="$arm timing_wall_seconds=%e" \
+              "${python[@]}" tools/benchcad/timing.py "$bundles/$arm" > "$out/$arm-timing.json"
+          done
+
+          for arm in default compact; do
+            /usr/bin/time --append --output="$out/machine.txt" --format="$arm replay_wall_seconds=%e" \
+              "${vision2code[@]}" replay --bundle "$bundles/$arm" --out "$out/$arm" \
+                --workers "$workers" --score-timeout "$score_timeout"
+            jq -c --arg arm "$arm" '{
+              arm: $arm, digest, gym_digest,
+              outcomes: (.aggregates | {
+                gym_program_statuses, gym_score_statuses, gym_stages, gym_timeouts,
+                upstream_outcomes, upstream_timeouts
+              })
+            }' "$out/$arm/comparison.json" | tee -a "$out/digests.jsonl"
+          done
+
+          "${vision2code[@]}" compare-qwen --frozen "$frozen" --replays "$out" --out "$out/report"
+          cmp "$out/report/comparison.json" "$frozen/comparison.json"
+          cmp "$out/report/decision.json" "$frozen/decision.json"
+          cmp "$out/report/comparison.md" docs/reports/benchcad-vision2code-qwen-prompt.md
+          test ! -e "$fixture/confirmation"
+          jq -e '.cohort == "probe" and .records_per_arm == 30 and .passed == false' \
+            "$out/report/decision.json"
+          jq -e --slurpfile manifest "$manifest" '
+            .cohort == "probe" and .records == 60 and (.arms | keys) == ["compact", "default"]
+            and all(.arms[];
+              .overall.records == 30 and [.rows[].task] == $manifest[0].tasks
+              and (.families | map_values(.records))
+                  == {lobed_knob: 10, phone_stand: 10, venturi_tube: 10}
+            )
+          ' "$out/report/comparison.json"
+          jq -c '{records, digest}' "$out/report/comparison.json" | tee "$out/report-digest.json"
+
+          for arm in default compact; do
+            jq -e --arg arch "$arch" --argjson workers "$workers" \
+              --argjson score_timeout "$score_timeout" --slurpfile manifest "$manifest" '
+                .architecture == $arch and .workers == $workers
+                and .score_timeout_seconds == $score_timeout
+                and [.rows[].record_id] == [$manifest[0].tasks[].record_id]
+                and all(.rows[];
+                  .target_status == "ok" and .program_status != "timeout"
+                  and .score_status == null and (.four_concurrent_scores | length) == 0
+                )
+              ' "$out/$arm-timing.json"
+          done
+      - name: Run offline BenchCAD tests
+        run: uv run --locked --offline pytest tests/test_benchcad_*.py
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: vision2code-qwen-replay-${{ matrix.arch }}
+          path: ${{ runner.temp }}/vision2code-qwen-replay/
+          if-no-files-found: error
