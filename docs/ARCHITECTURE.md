@@ -1281,6 +1281,19 @@ The Gym table and the frozen upstream rows retain worker diagnostics.
 [Replay instructions](../tools/benchcad/README.md#offline-replay)
 · [Pilot report](reports/benchcad-vision2code-baseline.md)
 
+The matched comparison uses the ten smallest SHA-256 digests of official
+record IDs in each pilot family. Six configurations share that selection,
+the pinned default prompt and canonical PNGs. The four API arms use the
+stateless capture protocol in ADR-0033. Upstream and Gym score the same
+extracted program and frozen STEP using the isolation in ADR-0032.
+`vision2code.py compare-matched` joins all 180 rows offline from frozen
+grades, Gym tables and capture telemetry. ADR-0034 defines the all-task
+and paired denominators, useful pairs and the telemetry needed to estimate
+cost. Fresh Gym replays check every arm's Gym and comparison digests
+against the frozen inputs and grades.
+[Matched replay instructions](../tools/benchcad/README.md#matched-model-comparison)
+· [Comparison report](reports/benchcad-vision2code-model-comparison.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a

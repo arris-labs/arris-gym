@@ -156,7 +156,12 @@ reproduces its committed table on x86-64 and aarch64 with four workers
 and a 60 s score deadline (ADR-0031). The frozen 300-record Vision2Code
 pilot also reproduces across both architectures. BenchCAD scored two
 programs and Gym scored zero, leaving no paired geometry scores.
-[Vision2Code pilot report](reports/benchcad-vision2code-baseline.md)
+The matched Vision2Code comparison reproduces 180 rows on both architectures
+(six configurations, 30 shared tasks). The four API arms yield 39 paired
+scores, with positive normalized voxel IoU from both graders on 31. Terra
+has 13 of those pairs across all three families.
+[Vision2Code pilot report](reports/benchcad-vision2code-baseline.md) ·
+[Matched comparison report](reports/benchcad-vision2code-model-comparison.md)
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
 Text2CAD-Bench if its data is released and the licence permits use. Decide

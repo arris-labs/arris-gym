@@ -77,6 +77,7 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
 - The finer `faces` estimate pass tessellates at a chord of 1e-7 of the diagonal: measure its cost on large curved faces, since a slow machine turns it into a `timeout`, the one status wall-clock time may change.
 - Replay the frozen BenchCAD Vision2Code inputs after arris C13 ships and compare all rows with the [pilot](reports/benchcad-vision2code-baseline.md).
 - Evaluate `Workplane.translate` for the `cq` subset. Both upstream scores in the [Vision2Code pilot](reports/benchcad-vision2code-baseline.md#two-upstream-scores-both-without-a-gym-geometry-score) stop at that call in Gym.
+- Decide whether to expand the [matched Vision2Code comparison](reports/benchcad-vision2code-model-comparison.md) beyond 30 tasks.
 
 ## Findings
 
@@ -91,6 +92,15 @@ A defect a run measured, one block each:
 - Measured: the numbers
 - State: raw | measured | regression/<slug> | fixed
 ```
+
+### benchcad-voxelization-lobed-cap
+
+- What: the pinned upstream scorer catches a voxelization `MemoryError` and returns zero for a lobed solid.
+- Where: BenchCAD `iou_step_vs_step`, under the locked oracle environment and the ADR-0032 address-space limit.
+- Seen: Luna prediction `lobed_knob_001098_s20260505` in the [matched grading run](../tests/fixtures/benchcad-vision2code/matched/README.md#grading-evidence) at `62c4277`.
+- Reproduce: run the [oracle regression](../tests/fixtures/regression/benchcad-voxelization-lobed-cap/README.md) with the pinned upstream checkout.
+- Measured: the captured candidate returns 0.0000 against the frozen target. The reduced two-lobe solid also returns 0.0000 against itself, where its expected IoU is 1.
+- State: strict oracle regression `benchcad-voxelization-lobed-cap`.
 
 ### oracle-shell-measures
 
