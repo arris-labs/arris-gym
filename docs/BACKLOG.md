@@ -76,7 +76,6 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
 - `cq` seam placement and closed-form tool hardening (plans/lift-edges-and-blends review): `_placed_key` tests `info.axis[axis] != 0.0` exactly where the rest of the function uses `angular_tolerance` (a cylinder on a `transformed` plane loses its seam placement and ends `unsupported_api`); `_closed_form_job` catches every `ValueError`, so a bug inside a closed form reads as "another arrangement" (a dedicated exception); `_with_seams` mutates a workplane after it is derived (safe today, fragile).
 - The finer `faces` estimate pass tessellates at a chord of 1e-7 of the diagonal: measure its cost on large curved faces, since a slow machine turns it into a `timeout`, the one status wall-clock time may change.
 - Replay the frozen BenchCAD Vision2Code inputs after arris C13 ships and compare all rows with the [pilot](reports/benchcad-vision2code-baseline.md).
-- Evaluate `Workplane.translate` for the `cq` subset. Both upstream scores in the [Vision2Code pilot](reports/benchcad-vision2code-baseline.md#two-upstream-scores-both-without-a-gym-geometry-score) stop at that call in Gym.
 - Assign separate CPUs to concurrent BenchCAD grading workers when available. Their current isolation chooses the lowest CPU in each thread’s affinity. Sharing a CPU delayed the expansion runs, and one lobed knob crossed the scoring deadline in the frozen run. [Grading evidence](../tests/fixtures/benchcad-vision2code/expansion/README.md#grading-evidence)
 
 ## Findings
