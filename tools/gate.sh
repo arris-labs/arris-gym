@@ -10,6 +10,7 @@ stage() {
   echo "gate: $name"
   "$@" || red+=("$name")
 }
+stage adr-index python3 tools/check-adr-index.py
 stage lock uv lock --check --quiet
 stage layers uv run --locked tools/check_layers.py
 stage fixtures tools/check-fixtures.sh

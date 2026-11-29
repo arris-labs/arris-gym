@@ -67,9 +67,10 @@ question, a second miss). Reporting after one step and waiting for another
    `src/`), and new message text is grepped against `GLOSSARY.md`'s _Avoid_
    words.
 5. Commit `type(scope): summary (plans/<slug> step N)` with the box ticked
-   in the same commit; the body says why, cites docs/ADRs, names any
-   public type or signature changed. A commit that repairs an earlier
-   step's work names that step, never the step in hand.
+   in the same commit. For steps that require an ADR, verify the decision
+   and its index entry before ticking the step. The commit body says why,
+   cites docs/ADRs and names any public type or signature changed. A commit
+   that repairs an earlier step names that step, never the step in hand.
 6. A step that shows the plan is wrong edits the plan in that commit and
    says so; a rescope inside the plan is the agent's to decide, written as
    *Settled* with its reason, and the work goes on. A *Settled* note never

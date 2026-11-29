@@ -5,6 +5,9 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 staged=$(git diff --cached --name-only --diff-filter=ACMRD)
 [ -n "$staged" ] || exit 0
+if grep -q '^docs/adr/' <<<"$staged"; then
+  python3 tools/check-adr-index.py --staged
+fi
 # Prose only (Markdown, the agents' steering files, docs/): nothing the gate
 # tests changed.
 if ! grep -qvE '^(docs/.*|\.agents/.*|\.claude/.*|[A-Z]+[A-Z-]*\.md|CITATION\.cff)$' <<<"$staged"; then
