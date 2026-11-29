@@ -62,7 +62,7 @@ with the existing reward calculation and arris 0.12.0 pin.
 **[1]** routine, **[2]** careful, **[3]** establishes unproven semantics.
 Grades select the corresponding tier in `.agents/tiers.md`.
 
-- [ ] Step 1 **[3]** — Probe the pinned oracle using `tools/oracle_run.py` and
+- [x] Step 1 **[3]** — Probe the pinned oracle using `tools/oracle_run.py` and
   the arris dialect using the sandbox. Record the world-axis box, pilot
   cylinder, two-box compound and translated selector controls. Use a
   branch-sensitive construction and a selected-face chain with ancestor
@@ -131,5 +131,7 @@ Grades select the corresponding tier in `.agents/tiers.md`.
 
 ## Open questions
 
-The agent records the observed zero and non-finite displacement behavior in
-step 1 and reports remaining first blockers in step 3.
+*Settled* (step 1). Zero displacement preserves the body's measures. NaN
+and both infinities give the kernel's typed `OpDegenerateError` refusal.
+[ADR-0037](../adr/0037-cq-translate-moves-the-current-solid-in-world-coordinates.md)
+records both pins' outcomes. Step 3 reports the remaining first blockers.

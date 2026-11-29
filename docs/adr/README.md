@@ -53,3 +53,4 @@ training cycle starts from.
 | [0034](0034-aggregate-matched-vision2code-grades-over-frozen-inputs.md) | Aggregate matched Vision2Code grades over frozen inputs | accepted |
 | [0035](0035-expand-the-matched-benchcad-vision2code-comparison.md) | Expand the matched BenchCAD Vision2Code comparison | accepted |
 | [0036](0036-compare-two-prompts-on-the-pinned-qwen-model.md) | Compare two prompts on the pinned Qwen model | accepted |
+| [0037](0037-cq-translate-moves-the-current-solid-in-world-coordinates.md) | `cq` translate moves the current solid in world coordinates | accepted |

@@ -1,0 +1,223 @@
+# ADR-0037: `cq` translate moves the current solid in world coordinates
+
+- Status: accepted
+- Date: 2026-11-30
+
+## Context
+
+`Workplane.translate` was the first Gym blocker on 84 upstream-scored
+Vision2Code rows across the frozen pilot, matched comparison and expansion.
+The two pilot scores use the same translated cylinder against different
+targets. The frozen C2 reference programs contain zero `.translate` calls
+across 17,900 BenchCAD and 968 CAD-Recode rows. Captured predictions supply
+the demand for this form. [Pilot report](../reports/benchcad-vision2code-baseline.md)
+· [C2 reference programs](../../tests/fixtures/c2)
+
+In CadQuery 2.3.0, `Workplane.translate` maps the shapes on the current
+stack using a world-space vector and passes other entries through.
+`Workplane.newObject` copies the drawing plane, links the caller as parent
+and shares the pending-wire context. `Workplane.findSolid` can then find
+stock in a parent. [Pinned CadQuery source](https://github.com/CadQuery/cadquery/blob/2.3.0/cadquery/cq.py)
+
+## Decision
+
+Admit `Workplane.translate(tuple)` for a positional three-number tuple
+on a stack holding a solid. Move that solid by the given displacement
+in world coordinates using `Solid.moved`. The child holds the moved solid,
+keeps the drawing plane and has the caller as parent. The source branch
+retains its original solid. A compound moves as one body under ADR-0016.
+Preserve the chain's pending placement, drawing-plane reference and
+derived-body metadata. Move the cylindrical seam records and applicable
+full-revolve meridian with the body under ADR-0020. Selectors and booleans
+on the child use the moved solid. [Pinned arris API](../ARRIS_API.md#solid)
+
+An out-of-form argument or a stack without a solid ends
+`unsupported_api` naming the call or context. This applies even if an
+ancestor holds stock. Valid numeric tuples go to the kernel, including
+zero and non-finite displacements. The body worker checks a returned body.
+The kernel's typed refusal passes through verbatim.
+
+## Checked controls
+
+The x86-64 run on 2026-11-30 at `e19de38` used `tools/oracle_run.py`
+with CadQuery 2.3.0, cadquery-ocp 7.9.3.0 and Python 3.12.3, and
+`arris_gym.run(..., dialect="arris")` with arris 0.12.0 and NumPy 2.3.4.
+The two sides met ADR-0005 against the closed forms below. Face and
+solid counts matched exactly. The body worker accepted all eight finite
+arris controls with genus zero. The oracle also checked the selected-face
+control, which probes the CadQuery stack and parent chain.
+
+| Control | Volume | Area | Centroid | Tight bounds, min to max | Faces / solids |
+|---|---:|---:|---|---|---:|
+| Source `YZ` box | 48 | 88 | (1, 2, 3) | (0, 0, 0) to (2, 4, 6) | 6 / 1 |
+| Box translated by (7, −5, 3) | 48 | 88 | (8, −3, 6) | (7, −5, 3) to (9, −1, 9) | 6 / 1 |
+| Union of source and moved branches | 96 | 176 | (4.5, −0.5, 4.5) | (0, −5, 0) to (9, 4, 9) | 12 / 2 |
+| Two 2-unit cubes at (0, 0, 0) and (4, 0, 0), united and moved by (4, −1, 6) | 16 | 48 | (6, −1, 6) | (3, −2, 5) to (9, 0, 7) | 12 / 2 |
+| Pilot cylinder, radius and height 1/2, moved by (1/2, 1/2, 1/2) | π/8 | π | (1/2, 1/2, 3/4) | (0, 0, 1/2) to (1, 1, 1) | 3 / 1 |
+| Moved cylinder after chamfering the top rim by 1/8 | 181π/1536 | π(49 + 7√2)/64 | (1/2, 1/2, 4271/5792) | (0, 0, 1/2) to (1, 1, 1) | 4 / 1 |
+
+A `4 × 6 × 2` box centred on the `YZ` drawing plane has world dimensions
+`2 × 4 × 6`. The first union sums two of these volumes, so it detects an
+accidental move of the source. On the pinned oracle the translated
+`YZ` box retained the plane and the pending-wire context and linked
+the caller as parent. Translating the source box's selected `>Z` face
+put that face's centre at `(8, -3, 9)`, while `findSolid()` still returned
+the original box at `(1, 2, 3)`.
+
+On the moved cylinder, `edges(">X")` kept the seam alone on the oracle,
+with midpoint `(1, 0.5, 0.75)`. The arris seam had endpoints
+`(1, 0.5, 0.5)` and `(1, 0.5, 1)`. The oracle's `edges(">Z")` kept
+the top rim with centre `(0.5, 0.5, 1)`. Its chamfer leaves a cylinder
+of height 3/8 and a frustum of height 1/8 from radius 1/2 to radius 3/8.
+Integrating the disc areas and their first moments gives the volume and
+centroid in the table. The two discs, the cylinder wall and the frustum
+wall give the area.
+
+The pilot cylinder's oracle STEP data SHA-256 was
+`142eb608578631e120fcf1c9af22b3cdb49de6a74faa7cf1659cf079bef5f9c6`.
+Its oracle measures were volume `0.39269908169872403`, area
+`3.1415926535897922` and centroid
+`(0.49999999999999983, 0.5, 0.7500000000000001)`. The arris text dump
+gave `ok`, volume `0.39269908169872425`, area `3.1415926535897936`
+and centroid `(0.5, 0.5, 0.75)` with one cylindrical face, two planar
+faces and no checker violations. The four-view PNG sheets from the arris
+body and the imported oracle STEP showed the same cylinder. The measure
+checks establish the placement separately because each sheet fits its part
+to the frame.
+
+Zero displacement preserved the box's measures on both sides. Its
+oracle STEP SHA-256 matched the source's
+`2300590bbb59d51b153b525ad095eaae261043edf3c0e230ef366029151bf4e5`,
+while the arris body SHA-256 changed. For NaN and either infinity in
+the x coordinate, arris gave `arris_refusal`, kind `OpDegenerateError`,
+message `degenerate result: translation is not finite` and no entities.
+For those same three controls the oracle checker reported `invalid`
+in the raw frame with NaN bounds. The oracle report reader classified
+each malformed frame as `crash` with message
+`the oracle worker delivered a result that is not a valid frame`. The
+worker exited normally in all three cases.
+
+## Consequences
+
+- The C2 reference reach is unchanged. Programs returning a translated
+  solid can use the new form, including the pilot cylinder. Replaying the
+  frozen Vision2Code arms measures which programs reach paired scoring.
+- Points, selected faces and edges, pending wires, and other argument
+  forms remain deferred. Reach describes declared API forms under ADR-0012.
+- A newly built candidate is measured and scored with the existing
+  reward version under ADR-0021.
+
+## Alternatives considered
+
+- Adopt CadQuery's broader stack and vector handling. Selected shapes
+  would need a moved selection with access to separate ancestor stock.
+  The C3 evidence supports the finished-solid tuple form.
+- Defer translation until a reference program needs it. This leaves
+  the measured Vision2Code first blocker in place.
+
+## Reproduction
+
+From the repository root, create the exact programs for the probes and
+run them through the two workers. The oracle environment is set up with
+`uv sync --locked --project tools/oracle`.
+
+```sh
+uv run --locked python - <<'PY'
+from pathlib import Path
+
+root = Path(".scratch/inspect/workplane-translate")
+cq_path, arris_path = root / "oracle", root / "arris"
+cq_path.mkdir(parents=True, exist_ok=True)
+arris_path.mkdir(parents=True, exist_ok=True)
+cq_box = 'source = cq.Workplane("YZ", origin=(1, 2, 3)).box(4, 6, 2)\n'
+cq_move_box = cq_box + '''moved = source.translate((7, -5, 3))
+assert moved.plane == source.plane
+assert moved.parent is source
+assert moved.ctx is source.ctx
+'''
+cq_cyl = 'cylinder = cq.Workplane("XY").circle(0.5).extrude(0.5)\n'
+cq_move_cyl = cq_cyl + 'moved = cylinder.translate((0.5, 0.5, 0.5))\n'
+cq = {
+    "box-source": cq_move_box + "result = source\n",
+    "box-moved": cq_move_box + "result = moved\n",
+    "box-branches": cq_move_box + "result = source.union(moved)\n",
+    "cylinder": cq_move_cyl + "result = moved\n",
+    "cylinder-rim": cq_move_cyl + '''rim = moved.edges(">Z")
+assert rim.size() == 1
+position_tolerance = 1e-9
+assert all(
+    abs(actual - expected) < position_tolerance
+    for actual, expected in zip(rim.val().Center().toTuple(), (0.5, 0.5, 1.0), strict=True)
+)
+result = rim.chamfer(0.125)
+''',
+    "cylinder-seam": cq_move_cyl + '''seam = moved.edges(">X")
+assert seam.size() == 1
+assert seam.val().geomType() == "LINE"
+assert seam.val().Center().toTuple() == (1.0, 0.5, 0.75)
+result = moved
+''',
+    "compound": '''left = cq.Workplane("XY").box(2, 2, 2)
+right = cq.Workplane("XY", origin=(4, 0, 0)).box(2, 2, 2)
+result = left.union(right).translate((4, -1, 6))
+''',
+    "selected-face": cq_box + '''selected = source.faces(">Z")
+moved = selected.translate((7, -5, 3))
+assert moved.parent is selected
+assert moved.val().Center().toTuple() == (8.0, -3.0, 9.0)
+result = moved.findSolid()
+assert result.Center().toTuple() == (1.0, 2.0, 3.0)
+''',
+    "zero": cq_box + "result = source.translate((0, 0, 0))\n",
+}
+arris_box = "source = b.Solid.box((0, 0, 0), (2, 4, 6))\n"
+arris_move_box = arris_box + "moved = source.moved((7, -5, 3))\n"
+arris_cyl = "cylinder = b.Workplane.XY().circle(0.5).extrude(0.5)\n"
+arris_move_cyl = arris_cyl + "moved = cylinder.moved((0.5, 0.5, 0.5))\n"
+arris = {
+    "box-source": arris_move_box + "result = source\n",
+    "box-moved": arris_move_box + "result = moved\n",
+    "box-branches": arris_move_box + "result = source.fuse(moved)\n",
+    "cylinder": arris_move_cyl + "result = moved\n",
+    "cylinder-seam": arris_move_cyl + '''assert len(moved.edges().kind("circle").members) == 2
+edge = moved.edges().kind("line").one()
+curve = moved.model.curve(edge)
+assert (curve.start, curve.end) == ((1, 0.5, 0.5), (1, 0.5, 1))
+result = moved
+''',
+    "cylinder-rim": arris_move_cyl + '''rim = moved.edges().extreme((0, 0, 1))
+result = moved.chamfer((rim.one(),), 0.125)
+''',
+    "compound": '''left = b.Solid.box((-1, -1, -1), (1, 1, 1))
+right = b.Solid.box((3, -1, -1), (5, 1, 1))
+result = left.fuse(right).moved((4, -1, 6))
+''',
+    "zero": arris_box + "result = source.moved((0, 0, 0))\n",
+}
+for slug, value in [("nan", "nan"), ("positive-infinity", "inf"), ("negative-infinity", "-inf")]:
+    cq[slug] = cq_box + f'result = source.translate((float("{value}"), 0, 0))\n'
+    arris[slug] = arris_box + f'result = source.moved((float("{value}"), 0, 0))\n'
+for path, header, sources in [
+    (cq_path, "import cadquery as cq", cq),
+    (arris_path, "import arris.build as b", arris),
+]:
+    for slug, source in sources.items():
+        (path / f"{slug}.py").write_text(f"{header}\n\n{source}")
+PY
+uv run --locked tools/oracle_run.py --workers 2 \
+  --out .scratch/inspect/workplane-translate/oracle.jsonl \
+  .scratch/inspect/workplane-translate/oracle/*.py
+
+uv run --locked python - <<'PY'
+from pathlib import Path
+
+from arris_gym import dump_png, dump_text, run
+
+root = Path(".scratch/inspect/workplane-translate")
+for path in sorted((root / "arris").glob("*.py")):
+    outcome = run(path.read_text(), dialect="arris")
+    (root / f"{path.stem}.arris.txt").write_text(dump_text(outcome))
+    if path.stem == "cylinder":
+        dump_png(outcome, root / "cylinder.arris.png")
+PY
+```
