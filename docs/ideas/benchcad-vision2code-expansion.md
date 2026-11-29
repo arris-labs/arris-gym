@@ -1,6 +1,6 @@
 # Idea: Matched BenchCAD Vision2Code expansion
 
-- Status: Open
+- Status: Accepted (A)
 - Raised: 2026-11-29
 - Prompt (verbatim from the human): “expand the matched BenchCAD Vision2Code comparison”
 
@@ -137,3 +137,5 @@ ADR-0034.
 
 - Q1 — “yes” (A). Compare Terra and Astra on the next 30 official record IDs
   per family in the original SHA-256 order, for 90 held-out tasks per model.
+- Q2 — “I approve”. The API spend cap is $22 USD total for both models,
+  covering 180 official generations and the probes.
