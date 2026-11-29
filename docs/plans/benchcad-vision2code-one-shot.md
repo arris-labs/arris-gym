@@ -113,12 +113,16 @@ CadQuery semantic. **[conductor-run]** marks a background run over 110 s.
   deadline for each arm, then `compare-qwen`.
   Freeze predictions, telemetry, upstream grades, Gym tables, digests and gate
   evidence under `tests/fixtures/benchcad-vision2code/qwen-prompt/probe/`.
-- [ ] Step 6 **[2]** **[conductor-run]** — Read the frozen `decision.json`.
+- [x] Step 6 **[2]** **[conductor-run]** — Read the frozen `decision.json`.
   If it passes, run the step 5 capture, grade and replay commands on the
   prepared 270-task confirmation manifest with the compact prompt, passing
   `--decision` to capture. Freeze it under `qwen-prompt/confirmation/`.
   Run `compare-qwen` and record which gate conditions were met and whether the
   confirmation ran. The report closes this step on either outcome.
+  The 270-task confirmation was skipped. Compact gained 0 upstream IoU
+  ten-thousandths (minimum 15,000), with zero qualifying candidate body
+  digests (minimum six) and zero of three required families covered.
+  [Generated probe report](../reports/benchcad-vision2code-qwen-prompt.md)
 - [ ] Step 7 **[2]** **[CI]** — Rebuild the frozen bundles and run offline Gym
   replays at four workers and a 60 s score deadline on both architectures.
   First time any near-deadline captured rows there at four workers with
