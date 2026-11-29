@@ -1,0 +1,67 @@
+name: Vision2Code matched replay
+
+on:
+  push:
+    branches: [plan/benchcad-vision2code-model-comparison]
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Replay all six frozen arms and check their digests
+        shell: bash
+        run: |
+          out="$RUNNER_TEMP/vision2code-matched-replay"
+          bundles="$RUNNER_TEMP/vision2code-matched-bundles"
+          mkdir "$out"
+          {
+            git rev-parse HEAD
+            uname -m
+            lscpu
+            printf 'workers=4\nscore_timeout_seconds=60\n'
+          } | tee "$out/machine.txt"
+          uv run --locked --offline python tools/benchcad/vision2code.py prepare-matched \
+            --include-api-arms --out "$bundles"
+
+          while read -r arm comparison_digest gym_digest; do
+            /usr/bin/time --append --output="$out/machine.txt" --format="$arm wall_seconds=%e" \
+              uv run --locked --offline python tools/benchcad/vision2code.py replay \
+                --bundle "$bundles/$arm" --out "$out/$arm" --workers 4 --score-timeout 60
+            jq -e --arg digest "$gym_digest" '
+              .programs == 30 and (.rows | length) == 30 and .digest == $digest
+            ' "$out/$arm/rescore.json"
+            jq -e --arg digest "$comparison_digest" --arg gym_digest "$gym_digest" '
+              .aggregates.records == 30 and (.rows | length) == 30
+              and .digest == $digest and .gym_digest == $gym_digest
+            ' "$out/$arm/comparison.json"
+            jq -c --arg arm "$arm" '{
+              arm: $arm, digest, gym_digest,
+              timeouts: (.aggregates | {gym_timeouts, upstream_timeouts})
+            }' "$out/$arm/comparison.json" | tee -a "$out/digests.jsonl"
+          done <<'DIGESTS'
+          qwen 87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152
+          bonsai c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa 6660ce0f007d9c2183846e4b99b03d1c4b35664c3155d016ccfe7464c53c64cf
+          gpt-6-luna b8ad88dec2003aa8fa1783f14bfafb2e04e599e0dacac51fb63173571b015c9d 9f69620d80b01fb72bcc802d5bdce67e5d8ba22d169f4a6a3de9355ef41570cb
+          gpt-6.1-terra 32928b6003827aaa5de71d655ed23763679ec661f8f436dd9a015caf06ac644e cb78c323e0d208e7be10c595c8a38eb9da53fe8e6314737f9bd91c339405ee3d
+          gpt-6.2-sol 16a805204c9f903a857c078da43dd8518b9f7d1b240b8213d8cff6b762dfbf46 f22bda566e74a9d974c0eedc2e1a97970b581f5fbd4bc75e3dd901ee08e2c075
+          gpt-6.2-astra 0dae0d44244649a4ae4c52c4de51a078f416a58bbcd08000459b3f77bfba9a22 abc6e6e95bbee219fceb2a991d4873bd3ec90d4e042542ba1f8bbf14a5e04402
+          DIGESTS
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: vision2code-matched-replay-${{ matrix.os }}
+          path: ${{ runner.temp }}/vision2code-matched-replay/
+          if-no-files-found: error
