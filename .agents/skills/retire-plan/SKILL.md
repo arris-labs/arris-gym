@@ -14,10 +14,14 @@ Deletion is the "done" signal; anything worth keeping moves first.
 1. **Verify.** Every step of `docs/plans/<slug>.md` ticked (never tick one
    here). Before a large replay, identify its worktree and output locations
    and check free space with `df -h` on the checkout and output filesystems.
-   Start the plan's *Acceptance* runs and `tools/gate.sh` in the
-   background (`run_in_background`), plus the oracle's own run when the plan
-   touched `tools/oracle/` or the fidelity table. Steps 2–4 run while they do.
-   The retirement commit waits for them green; anything red: stop and report.
+   Start the plan's *Acceptance* runs in the background, plus the oracle's
+   own run when the plan touched `tools/oracle/` or the fidelity table.
+   Reuse the final step's green gate when its tested tree and environment
+   match. Otherwise start `tools/gate.sh` in the background. Steps 2–4 run
+   while those checks finish. If review changes code, use the repair
+   commit's gate under the same rule and repeat any acceptance checks
+   whose inputs changed. Wait for green results before the retirement
+   commit. If a check fails, stop and report it.
    A plan whose diff reaches no code (`src/`, `tests/`, `pyproject.toml`,
    `uv.lock`, `tools/`, `.githooks/`) runs no gate and says so.
 2. **Review the commits against the plan**, in one subagent on tier 3 (started once; both axes are its)
