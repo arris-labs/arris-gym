@@ -1,0 +1,30 @@
+{
+  "arms": {
+    "gpt-6.1-terra": {
+      "attempted": 90,
+      "predictions_sha256": "8361ae133ee04149c1275cd37030d667a84de227cb9cc3620aa3c0fd72e50c79",
+      "records": 90,
+      "responses_sha256": "234b4982bc8be79f97cc2021ffcb26f48f04bda2e07f125371047a34bb6bd911"
+    },
+    "gpt-6.2-astra": {
+      "attempted": 90,
+      "predictions_sha256": "238c551be50ae605ab9e96c5ad56b8d8a8ab70db9eb85cbbff957cfe30881019",
+      "records": 90,
+      "responses_sha256": "63c8559c0badb4c6b941739105a13f66cf2de4838250618b0cabdcf8780f879a"
+    }
+  },
+  "budget_stop": null,
+  "budget_usd": "22",
+  "manifest_sha256": "0d388fc9e8260fe62d44522c9545ab7e07817d36054b58200c17b950a455a204",
+  "prior_reserved_usd": "0.2304",
+  "probes_sha256": {
+    "gpt-6.1-terra.json": "52634fd93eac3135f5c57b4db2b968f2dea948ac84f8f1627f444edea79a5d93",
+    "gpt-6.2-astra.json": "d8558e3e6c1fc02438ced37f1d3f32e547921db566597f4115293706b8bf498c",
+    "probe.png": "ca96adb50da6a5f6cbfe03c9c5eb8ad8f1a6c88f526b8a4b9d9d7d3b9ef90157",
+    "reservations.jsonl": "1ee46d0df2319d2af014c81c4b87efca69fc770f21a9327a2726cffee964efc0"
+  },
+  "prompt_sha256": "eb94505e1d3e73fa17a54abc4f84e7d3765e9b31dd194633d9cc2823c90391f0",
+  "rates_sha256": "71ce49e4cebd918323d35e1b326a8fed782f04b3dcff0417294ff54f6666ec07",
+  "reservations_sha256": "5a058cdc8ce76817568e70786ab717c1547f8fcc385964717fbe831a573e87fb",
+  "total_reserved_usd": "20.9664"
+}

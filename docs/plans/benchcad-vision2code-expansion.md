@@ -84,7 +84,7 @@ here. Each grade is its execution tier under `.agents/tiers.md`.
   and thread the cohort through capture. Test ranks, ordering, disjointness,
   hash rejection and the two arm IDs using the pilot archive and a recording
   transport. Check that the original selection and payloads reproduce.
-- [ ] Step 3 **[2]** **[conductor-run]** — Verify live rates, then use
+- [x] Step 3 **[2]** **[conductor-run]** — Verify live rates, then use
   `probe_responses.py` for one probe per arm and `capture-matched --cohort
   expansion` on the selected bundle. Archive the rate snapshot, reservations,
   responses and predictions with hashes. Validate both 90-row archives and

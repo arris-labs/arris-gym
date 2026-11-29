@@ -27,3 +27,22 @@ Both API models consume the same manifest and canonical PNGs through
 [capture-matched](../../../../tools/benchcad/README.md#matched-responses-api-capture).
 
 The manifest SHA-256 is `0d388fc9e8260fe62d44522c9545ab7e07817d36054b58200c17b950a455a204`.
+
+## Frozen capture
+
+The dated Standard rate snapshot is in `rates.json`. The `probes/` directory
+holds the synthetic PNG, both response records and the probe reservation
+journal. Both probes answered “Red” and returned the requested model ID,
+Standard processing and 31 input tokens. The probe reservations were
+$0.0256 for Terra and $0.2048 for Astra.
+
+The official capture used eight workers. Both arms completed all 90
+attempts, and the pinned extractor returned a program for every response.
+The largest input was 584 tokens in each arm. `reservations.jsonl` records
+all 180 official reservations. The total reservation including probes was
+$20.9664 against the approved $22 cap. At the snapshot rates, the usage
+reported by the API for the 182 requests corresponds to $1.960504.
+
+`capture.json` binds the manifest, prompt, rate snapshot, journals, probe
+files, response archives and predictions by SHA-256. Each arm contains
+`responses.jsonl.gz` and `predictions.jsonl` in official record ID order.
