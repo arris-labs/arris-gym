@@ -136,6 +136,12 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   from a slab, and BenchCAD's hex key organizer. A circle's cylinder stays
   two faces there (four in all) where `cq` builds one; face counts are
   carried, never judged.
+- `Workplane.translate` and `Workplane.newObject` (`cadquery/cq.py`): the
+  displacement acts in world coordinates on shapes on the current stack.
+  The child keeps the drawing plane and pending-wire context and links
+  the caller as parent. The subset admits a positional three-number tuple
+  on a stack holding a solid, including a compound. ADR-0037 records the
+  CadQuery 2.3.0 controls.
 - `Workplane.union`, `Workplane.cut` and `_combineWithBase` (`cadquery/cq.py`):
   the solid acted on is the nearest one up the chain (this stack, then the
   parent's); the other is the solid of the Workplane given; the result sits on

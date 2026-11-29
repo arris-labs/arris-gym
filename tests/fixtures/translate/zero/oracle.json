@@ -1,0 +1,34 @@
+{
+  "measures": {
+    "area": 88.0,
+    "bounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        2.0,
+        4.0,
+        6.0
+      ]
+    ],
+    "centroid": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "faces": 6,
+    "solids": 1,
+    "volume": 47.99999999999999
+  },
+  "message": "",
+  "program_sha256": "152356814dcce9c340bc988dde46c6c34e1010dd6caf71e4907f3489ece246bf",
+  "status": "ok",
+  "step_sha256": "2300590bbb59d51b153b525ad095eaae261043edf3c0e230ef366029151bf4e5",
+  "versions": {
+    "cadquery": "2.3.0",
+    "ocp": "7.9.3.0",
+    "python": "3.12.3"
+  }
+}

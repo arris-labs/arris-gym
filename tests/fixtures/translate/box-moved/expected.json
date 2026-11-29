@@ -1,0 +1,35 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "violations": [],
+  "measures": {
+    "volume": 48,
+    "area": 88,
+    "centroid": [
+      8,
+      -3,
+      6
+    ],
+    "bounds": [
+      [
+        7,
+        -5,
+        3
+      ],
+      [
+        9,
+        -1,
+        9
+      ]
+    ],
+    "faces": 6,
+    "shells": 1,
+    "genus": 0,
+    "face_kinds": [
+      [
+        "plane",
+        6
+      ]
+    ]
+  }
+}

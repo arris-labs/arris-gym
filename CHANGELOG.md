@@ -5,6 +5,12 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- In the CadQuery dialect, use `translate((dx, dy, dz))` to move a solid
+  or compound in world coordinates. The drawing plane and source branch
+  retain their positions. Other argument forms and stacks without a
+  solid return `unsupported_api`. Newly supported programs receive
+  geometry-based scores under reward version 1.
+
 ## 0.3.0 — 2026-11-28
 
 ### Breaking

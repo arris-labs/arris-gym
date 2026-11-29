@@ -70,7 +70,7 @@ Grades select the corresponding tier in `.agents/tiers.md`.
   displacements. Use `inspect` on the reduced cylinder and record the
   checked controls in the new ADR and index with closed-form measures and
   pinned oracle evidence.
-- [ ] Step 2 **[2]** — Land the declaration, translation and derived-body
+- [x] Step 2 **[2]** — Land the declaration, translation and derived-body
   handling with the docstring example, fixtures and a Hypothesis property for
   world-coordinate displacement of generated boxes. Cover named planes,
   branch reuse and a boolean with the moved result. Exercise translated seams,

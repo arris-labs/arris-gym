@@ -2625,6 +2625,48 @@ class Workplane:
             object.__setattr__(result, "_revolve_seams", placement)
         return result
 
+    @census_form("Workplane.translate", [("tuple",)])
+    def translate(self, vec: tuple[float, float, float], /) -> Workplane:
+        """The current solid moved by a three-number tuple in world coordinates.
+
+        The result keeps the drawing plane and pending placement and has this
+        workplane as its parent. A compound moves as one solid. The source
+        retains its original solid. An argument outside the declared form or
+        a stack without a solid raises `UnsupportedApi`, even if a parent
+        holds stock. The kernel validates the displacement.
+
+        >>> import arris_gym.cq as cq
+        >>> box = cq.Workplane("YZ", origin=(1, 2, 3)).box(4, 6, 2)
+        >>> moved = box.translate((7, -5, 3))
+        >>> tuple(round(value, 9) for value in moved._solids()[0].measure().centroid)
+        (8.0, -3.0, 6.0)
+        """
+        displacement = numbers_of(vec, (3,))
+        if displacement is None:
+            raise UnsupportedApi(f"Workplane.translate(tuple with {shape_of(vec)})")
+        solids = self._solids()
+        if not solids:
+            raise UnsupportedApi("Workplane.translate on a stack without a solid")
+        (solid,) = solids
+        moved = solid.moved(displacement)
+        child = self._derive(moved)
+
+        dx, dy, dz = displacement
+
+        def move_point(point: _XYZ) -> _XYZ:
+            return (point[0] + dx, point[1] + dy, point[2] + dz)
+
+        if self._seams is not None:
+            seams = tuple(replace(seam, point=move_point(seam.point)) for seam in self._seams)
+            object.__setattr__(child, "_seams", seams)
+        revolve = self._revolve_seams
+        if revolve is not None and revolve.solid is solid:
+            placement = replace(revolve, solid=moved, origin=move_point(revolve.origin))
+            object.__setattr__(child, "_revolve_seams", placement)
+        if self._rounded_draft is solid:
+            object.__setattr__(child, "_rounded_draft", moved)
+        return child
+
     @census_form("Workplane.union", [None])
     def union(self, toUnion: Workplane) -> Workplane:
         """The chain's solid fused with the solid of `toUnion`, on this plane.

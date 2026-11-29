@@ -347,8 +347,8 @@ axis selectors `>X <X >Y <Y >Z <Z` (a second `faces(sel)` ranks only the faces
 the first kept), `edges` and `edges(sel)`, `fillet`, `chamfer`, `shell`, `pushPoints`,
 `rarray`, `polarArray`, `hole` (a diameter, with `depth=`), `cboreHole`,
 `cskHole`, `cutBlind`, `cutThruAll`, `center`, `box`, `cylinder`, `sphere`,
-`circle`, `rect`, `slot2D`, `polygon`, `extrude`, `loft`, `union`, `cut`, `moveTo`,
-`lineTo`, `threePointArc`, `polyline`, `close`, `mirrorY`, `revolve` and
+`circle`, `rect`, `slot2D`, `polygon`, `extrude`, `loft`, `translate`, `union`,
+`cut`, `moveTo`, `lineTo`, `threePointArc`, `polyline`, `close`, `mirrorY`, `revolve` and
 `Workplane.sketch()`. The edge selectors include the six axis selectors,
 `|X |Y |Z` and `'>Z or <Z'`. Edge selections rank by centre of mass.
 `fillet` and `chamfer` blend selected edges, or every edge of the stacked
@@ -372,10 +372,21 @@ are verbatim (ADR-0029). The pinned wheel can refuse stock with
 coplanar subdivisions or a cavity that closes below the rim.
 [Backlog findings](BACKLOG.md#inward-shell-offset-limits)
 
+`translate((dx, dy, dz))` moves the current stack's solid in world
+coordinates, including a compound as one body. The result keeps the
+drawing plane and pending placement and links the caller as its parent.
+The source branch keeps its solid. Selectors and booleans use the moved
+solid, and cylindrical seam records and an applicable full-revolve
+meridian move with it. Rounded draft edge selection retains its unified
+boundaries. Other argument forms and stacks without a solid end
+`unsupported_api`, even if the chain holds stock. The kernel validates
+numeric displacements and the body worker checks the result (ADR-0037).
+
 For verified full revolves of a cylinder or rivet profile on a plane
 with exact world axis directions, `edges` ranks the seams in the original
-drawing plane. The placement applies to the revolved solid and selections
-on it (ADR-0020, amendment of 2026-11-24).
+drawing plane, shifted with any translation of the solid. The placement
+applies to the revolved solid and selections on it (ADR-0020, amendment
+of 2026-11-24).
 The sketch forms are `push`, `reset`, `circle`, `rect`, `face`, `segment`,
 `arc`, `close`, `assemble` and `finalize` (ADR-0023).
 CadQuery STEP export ends `unsupported_api`.
