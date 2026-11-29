@@ -123,7 +123,7 @@ CadQuery semantic. **[conductor-run]** marks a background run over 110 s.
   ten-thousandths (minimum 15,000), with zero qualifying candidate body
   digests (minimum six) and zero of three required families covered.
   [Generated probe report](../reports/benchcad-vision2code-qwen-prompt.md)
-- [ ] Step 7 **[2]** **[CI]** — Rebuild the frozen bundles and run offline Gym
+- [x] Step 7 **[2]** **[CI]** — Rebuild the frozen bundles and run offline Gym
   replays at four workers and a 60 s score deadline on both architectures.
   First time any near-deadline captured rows there at four workers with
   `tools/benchcad/timing.py` on a verified diagnostic bundle. Match the Gym and
@@ -155,6 +155,7 @@ CadQuery semantic. **[conductor-run]** marks a background run over 110 s.
 - Settled in step 5: Grade with four workers on four separate cores, using
   logical CPUs 28–31. The four-way upstream diagnostic scored 0.7694 per
   worker within 13.3 s. See the [run evidence](../../tests/fixtures/benchcad-vision2code/qwen-prompt/README.md#local-run-evidence).
-- ⚠ OPEN: If a Gym row approaches the score deadline, the agent settles replay
-  settings from timing on both architectures in step 7 and re-freezes local
-  replay digests under those settings before checking the full matrix.
+- Settled in step 7: Both architectures timed all 60 rows before replay. None
+  reached scoring, so four workers and the 60 s score deadline stayed in use.
+  Both replays reproduced the frozen digests, comparison, decision and report.
+  [CI evidence](../../tests/fixtures/benchcad-vision2code/qwen-prompt/README.md#ci-replay-evidence)

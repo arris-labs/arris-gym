@@ -81,3 +81,24 @@ The default arm had 28 `syntax` and two `unsupported_api` results. The
 compact arm had four `syntax`, 25 `unsupported_api` and one `runtime`
 result. Upstream recorded `export_error` on all 60 rows. Both graders
 recorded zero timeouts.
+
+### CI replay evidence
+
+Run `46282022584` used commit `c3b6102`, four workers on four CPUs and a
+60 s score deadline on each architecture. Each job rebuilt both verified
+probe bundles and timed all 60 rows before replay. The longest program and
+target steps took under 0.33 s on x86-64 and under 0.24 s on aarch64. All
+targets loaded and every row ended at the program stage. The jobs reproduced
+the local status counts and recorded zero upstream or Gym timeout rows.
+
+| Architecture | Job ID | Timing wall time (default, compact) | Replay wall time (default, compact) |
+|---|---:|---|---|
+| x86-64 | `141406119547` | 2.67 s, 2.83 s | 2.70 s, 2.85 s |
+| aarch64 | `141406119767` | 1.18 s, 1.20 s | 1.23 s, 1.27 s |
+
+Both jobs matched the frozen Gym tables, comparison JSON, decision and
+report byte for byte. The probe gained zero mean upstream IoU and had zero
+qualifying candidate digests across zero families. The decision skipped
+the 270-task confirmation.
+[CI run and artifacts](https://github.com/arris-labs/arris-gym/actions/runs/46282022584) ·
+[Generated report](../../../../docs/reports/benchcad-vision2code-qwen-prompt.md)
