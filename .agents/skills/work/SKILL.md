@@ -26,6 +26,8 @@ question, a second miss). Reporting after one step and waiting for another
    which actions the human will take and which the agent may take. Continue
    authorized local preparation while approval is pending. If a needed
    action falls outside the approved scope, ask about that action.
+   When the normal checkout is clean and idle, use it to prepare the
+   authorized CI ref. Return to `main` after preparing the ref.
    Before the first paid call, verify that the step adding or changing
    the paid dispatch stop has committed with a green gate, including
    offline tests for an overage during reservation and while a reserved
