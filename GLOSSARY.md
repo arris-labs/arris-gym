@@ -482,6 +482,9 @@ positive. Both metrics measure overlap after normalizing each body.
 **Cohort**:
 The official record IDs shared by all configurations in one matched
 Vision2Code comparison (ADR-0034, ADR-0035).
+The Qwen prompt comparison's **probe** uses the 30 matched IDs. Its
+**confirmation** uses the 270 remaining pilot IDs with the compact prompt
+if the probe passes the gate (ADR-0036).
 
 **Rate snapshot**:
 The dated Standard token prices used for reservations and cost estimates

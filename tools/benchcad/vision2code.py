@@ -40,6 +40,7 @@ from benchcad._grading import _grade_matched
 from benchcad._isolation import _job
 from benchcad._matched import _COHORTS, _EXPANSION, _MATCHED, _prepare_matched
 from benchcad._qwen import _model_process
+from benchcad._qwen_inputs import _QWEN_COHORTS, _prepare_qwen
 from benchcad._replay import _replay
 from benchcad._responses import _MODELS, _connect, _respond, _validate_api_key
 
@@ -298,6 +299,11 @@ def _main() -> None:
         action="store_true",
         help="include the cohort's frozen API replay bundles",
     )
+    qwen = commands.add_parser(
+        "prepare-qwen", help="validate and materialize Qwen prompt comparison inputs offline"
+    )
+    qwen.add_argument("--cohort", choices=_QWEN_COHORTS, required=True)
+    qwen.add_argument("--out", type=Path, required=True)
     compare = commands.add_parser(
         "compare-matched", help="aggregate the frozen matched cohort offline"
     )
@@ -377,6 +383,11 @@ def _main() -> None:
     elif args.command == "prepare-matched":
         try:
             _prepare_matched(args.out, cohort=args.cohort, include_api_arms=args.include_api_arms)
+        except (ValueError, OSError, tarfile.TarError) as exc:
+            parser.error(str(exc))
+    elif args.command == "prepare-qwen":
+        try:
+            _prepare_qwen(args.out, cohort=args.cohort)
         except (ValueError, OSError, tarfile.TarError) as exc:
             parser.error(str(exc))
     elif args.command == "compare-matched":

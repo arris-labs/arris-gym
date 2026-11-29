@@ -67,6 +67,25 @@ fails during generation, the command writes a `generation_failed` row for
 the current ID before exiting with the worker error. Replay counts any
 remaining unattempted IDs as missing.
 
+### Qwen prompt comparison inputs
+
+Prepare the probe's 30 matched tasks or the 270-task confirmation cohort
+offline from the committed pilot archive. The command verifies the
+canonical manifest and each selected STEP and PNG before writing the output
+directory with `manifest.json`, `targets/` and `renders/`.
+
+```sh
+uv run --locked python tools/benchcad/vision2code.py prepare-qwen \
+  --cohort probe --out .scratch/benchcad-qwen-probe
+uv run --locked python tools/benchcad/vision2code.py prepare-qwen \
+  --cohort confirmation --out .scratch/benchcad-qwen-confirmation
+```
+
+The exact default and compact prompts use the same model and runtime pins
+listed above. The compact prompt retains the four camera views and
+normalization hints and asks for plain Python.
+[Frozen prompts and input hashes](../../tests/fixtures/benchcad-vision2code/qwen-prompt/README.md)
+
 ### Responses API probes
 
 After approval for paid API calls, supply `OPENAI_API_KEY` in the

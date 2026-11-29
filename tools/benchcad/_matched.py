@@ -158,6 +158,24 @@ def _manifest_bytes(manifest: _Manifest) -> bytes:
     return (json.dumps(manifest.model_dump(mode="json"), indent=2, sort_keys=True) + "\n").encode()
 
 
+def _stage_pilot_assets(archive: tarfile.TarFile, staging: Path, manifest: _Manifest) -> None:
+    (staging / "targets").mkdir(parents=True)
+    (staging / "renders").mkdir()
+    assets = {
+        name: expected
+        for task in manifest.tasks
+        for name, expected in (
+            (f"targets/{task.record_id}.step", task.target_sha256),
+            (f"renders/{task.record_id}.png", task.render_sha256),
+        )
+    }
+    for name, expected in sorted(assets.items()):
+        data = _member(archive, name)
+        if _sha(data) != expected:
+            raise ValueError(f"pilot file hash differs at {name}")
+        (staging / name).write_bytes(data)
+
+
 def _stage_matched(staging: Path, pilot: Path, frozen: Path, cohort: _Cohort) -> None:
     manifest_path = frozen / "manifest.json"
     manifest_bytes = manifest_path.read_bytes()
@@ -175,22 +193,8 @@ def _stage_matched(staging: Path, pilot: Path, frozen: Path, cohort: _Cohort) ->
             if manifest_bytes != _manifest_bytes(selected):
                 raise ValueError("the expansion manifest differs from its canonical bytes")
 
-        (staging / "targets").mkdir(parents=True)
-        (staging / "renders").mkdir()
+        _stage_pilot_assets(archive, staging, manifest)
         shutil.copyfile(manifest_path, staging / "manifest.json")
-        assets = {
-            name: expected
-            for task in manifest.tasks
-            for name, expected in (
-                (f"targets/{task.record_id}.step", task.target_sha256),
-                (f"renders/{task.record_id}.png", task.render_sha256),
-            )
-        }
-        for name, expected in sorted(assets.items()):
-            data = _member(archive, name)
-            if _sha(data) != expected:
-                raise ValueError(f"pilot file hash differs at {name}")
-            (staging / name).write_bytes(data)
 
         if cohort == "expansion":
             return

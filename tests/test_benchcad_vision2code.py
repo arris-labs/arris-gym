@@ -28,6 +28,7 @@ from arris_gym.sandbox import Dialect
 from benchcad import _qwen
 from benchcad._bundle import _Prediction
 from benchcad._generation import _capture_predictions
+from benchcad._qwen_inputs import _qwen_prompt
 from benchcad.vision2code import Upstream, _slice_programs, open_upstream
 
 _FIXTURE = Path(__file__).parent / "fixtures" / "benchcad-vision2code" / "smoke"
@@ -380,6 +381,7 @@ def test_pinned_prompt_uses_the_frozen_canonical_render(
     # The isolated builder uses the upstream full hint regardless of the host.
     monkeypatch.setenv("BENCH_VIEW_HINT", "anchor")
     system, user = upstream._prompt(target, render)
+    assert (system, user) == _qwen_prompt("default")
     assert _hash(system) == "357ab68907383eb86456255e4934a81e2fa32e5139407c97eeb43abbfdd849f0"
     assert _hash(user) == "bc68c2b8ad55007567c033ad125cb6eb19be06db8e7ed1cf6bfb4d5b0bec9150"
 

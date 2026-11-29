@@ -52,3 +52,4 @@ training cycle starts from.
 | [0033](0033-capture-matched-vision2code-predictions-with-stateless-api-calls.md) | Capture matched Vision2Code predictions with stateless API calls | accepted |
 | [0034](0034-aggregate-matched-vision2code-grades-over-frozen-inputs.md) | Aggregate matched Vision2Code grades over frozen inputs | accepted |
 | [0035](0035-expand-the-matched-benchcad-vision2code-comparison.md) | Expand the matched BenchCAD Vision2Code comparison | accepted |
+| [0036](0036-compare-two-prompts-on-the-pinned-qwen-model.md) | Compare two prompts on the pinned Qwen model | accepted |
