@@ -77,7 +77,6 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
 - The finer `faces` estimate pass tessellates at a chord of 1e-7 of the diagonal: measure its cost on large curved faces, since a slow machine turns it into a `timeout`, the one status wall-clock time may change.
 - Replay the frozen BenchCAD Vision2Code inputs after arris C13 ships and compare all rows with the [pilot](reports/benchcad-vision2code-baseline.md).
 - Evaluate `Workplane.translate` for the `cq` subset. Both upstream scores in the [Vision2Code pilot](reports/benchcad-vision2code-baseline.md#two-upstream-scores-both-without-a-gym-geometry-score) stop at that call in Gym.
-- Decide whether to expand the [matched Vision2Code comparison](reports/benchcad-vision2code-model-comparison.md) beyond 30 tasks.
 
 ## Findings
 
