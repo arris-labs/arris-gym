@@ -49,4 +49,4 @@ training cycle starts from.
 | [0030](0030-c2-fidelity-replays-committed-oracle-reports.md) | C2 fidelity replays committed oracle reports | accepted |
 | [0031](0031-calibrate-the-benchcad-slice-score-deadline.md) | Calibrate the BenchCAD slice score deadline | accepted |
 | [0032](0032-freeze-benchcad-vision2code-targets-from-the-pinned-regrader.md) | Freeze BenchCAD Vision2Code targets from the pinned regrader's export helper | accepted |
-| [0033](0033-capture-matched-vision2code-predictions-with-stateless-api-calls.md) | Capture matched Vision2Code predictions with stateless API calls | proposed |
+| [0033](0033-capture-matched-vision2code-predictions-with-stateless-api-calls.md) | Capture matched Vision2Code predictions with stateless API calls | accepted |
