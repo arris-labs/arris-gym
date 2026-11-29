@@ -10,9 +10,8 @@ argument-hint: <plan slug> [step number or range]
 `/work <slug> step N` (or `N-M`) works those steps in this session, by
 *Do*. `/work` with no step, slug or not (no slug: the one active plan, or
 ask which if two), **conducts** the whole rest of the plan by *Conduct*,
-then retires it: each step a fresh subagent that follows *Do* for that one
-step. The conductor's turn does not end between steps: a checked hand-back
-is followed at once by the next step's subagent. It stops early only for
+then retires it. Follow *Conduct* for batch boundaries and subagent tiers.
+The conductor's turn continues after each checked hand-back. It stops early only for
 what *Conduct* names (an external action awaiting the human, a human-only
 question, a second miss). Reporting after one step and waiting for another
 `/work` is a bug.
@@ -89,8 +88,9 @@ question, a second miss). Reporting after one step and waiting for another
 ## Keep to
 
 - One step per commit, its box ticked only when its test ran.
-- No foreground wait: no `until`, `while` or `sleep` loop on a gate, a
-  test run or CI. The completion notification is the wait.
+- Start one background wait per gate, test run or CI run and use its
+  completion notification. If the harness has no notification, use a
+  blocking wait on the existing job. Avoid short polling loops.
 - A failing hook is fixed, or the step stops and says why; `--no-verify`
   is never the way past it.
 - A case that will not pass with the design as written is an open question
