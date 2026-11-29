@@ -77,7 +77,7 @@ Grades select the corresponding tier in `.agents/tiers.md`.
   the compound, and typed failures for malformed tuples and stacks without a
   solid. Verify census matching and sandbox result selection. Update
   architecture, provenance and the `Unreleased` changelog in this commit.
-- [ ] Step 3 **[2] [conductor-run]** — Use the offline `vision2code.py replay`
+- [x] Step 3 **[2] [conductor-run]** — Use the offline `vision2code.py replay`
   commands in Acceptance for the pilot, matched, expansion and Qwen probe,
   with four workers and a 60 s score deadline. Build a before/after report
   from the frozen controls and new `comparison.json` and `rescore.json` files.

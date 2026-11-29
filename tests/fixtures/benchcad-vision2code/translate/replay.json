@@ -1,0 +1,955 @@
+{
+  "expansion/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "4e4fb71af8ee685c627f057171f39694e38d1ca8b00491adff974a435002bda2",
+      "gym_digest": "f9d0d1e8bd8c28325b6b3badf51761c8c16ae024e8b9de006f27b99efa2fdd52",
+      "gym_timeouts": [],
+      "paired": 54,
+      "useful": 49
+    },
+    "before": {
+      "comparison_digest": "136886f45ad5a250595989a5d5014d3e931a3d8244783c254db533ca380f94e2",
+      "gym_digest": "f9e386ba216e70ac20810f1f2cb56320bdfa59f28480aca72d62c6b611093035",
+      "gym_timeouts": [],
+      "paired": 49,
+      "useful": 44
+    },
+    "changed": {
+      "phone_stand_003876_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_005706_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_005969_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_008814_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_009257_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      }
+    },
+    "inputs_sha256": "46a8b8a2c1c43214f694545ee41a305f59885c90854f560fc4e51d4b38483003",
+    "records": 90,
+    "upstream_timeouts": [
+      {
+        "record_id": "lobed_knob_004155_s20260505",
+        "stage": "scoring"
+      }
+    ]
+  },
+  "expansion/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "a4867832712d125385b9c929fae42d734efb1f8ec6fd12e6db56bf3cec782fef",
+      "gym_digest": "3ab521ee5b67bca3e2b91b61a3ac9e798fb95860392216cd59110b69b2d692c3",
+      "gym_timeouts": [],
+      "paired": 75,
+      "useful": 74
+    },
+    "before": {
+      "comparison_digest": "cb9668023e4d26ff878da2dd4466a818882c9c2746496972ea353ae59360ac75",
+      "gym_digest": "d269fae0953c8abf72416210530032c6935f1638d4cabd9e1c91ee90e9e3e039",
+      "gym_timeouts": [],
+      "paired": 38,
+      "useful": 37
+    },
+    "changed": {
+      "lobed_knob_001614_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "lobed_knob_003835_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "lobed_knob_005141_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_000399_s20260507": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_000577_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_001405_s20260505": {
+        "blocker": "Workplane.val",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "phone_stand_001552_s20260505": {
+        "blocker": "Workplane.val",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "phone_stand_002633_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_002779_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_003390_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_003746_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_003876_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_005706_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_008814_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_009257_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_000129_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_000190_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_000234_s20260507": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_001113_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_001119_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_001778_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_001929_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_002230_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_003350_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_003422_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_003513_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_003735_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_004023_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_004332_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_004512_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_004755_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_005161_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_005393_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_005397_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_005639_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_005841_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_005998_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_006423_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_006599_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      }
+    },
+    "inputs_sha256": "3b0cbc5a26f8e022bf80220a267d3b70371bda42f58e7e174db91cf8c8aff413",
+    "records": 90,
+    "upstream_timeouts": []
+  },
+  "matched/bonsai": {
+    "after": {
+      "comparison_digest": "c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa",
+      "gym_digest": "6660ce0f007d9c2183846e4b99b03d1c4b35664c3155d016ccfe7464c53c64cf",
+      "gym_timeouts": [],
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa",
+      "gym_digest": "6660ce0f007d9c2183846e4b99b03d1c4b35664c3155d016ccfe7464c53c64cf",
+      "gym_timeouts": [],
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {
+      "lobed_knob_007888_s20260505": {
+        "blocker": "Workplane.translate(list)",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "lobed_knob_008148_s20260505": {
+        "blocker": "Workplane.translate(num, num)",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "phone_stand_000985_s20260505": {
+        "blocker": "Workplane.translate(list)",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "phone_stand_003541_s20260505": {
+        "blocker": "Workplane.translate(list)",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "phone_stand_004217_s20260505": {
+        "blocker": "Workplane.translate(list)",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "phone_stand_004478_s20260505": {
+        "blocker": "Workplane.translate(list)",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "phone_stand_004697_s20260505": {
+        "blocker": "Workplane.translate(list)",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "phone_stand_005924_s20260505": {
+        "blocker": "Workplane.translate(list)",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "phone_stand_007788_s20260505": {
+        "blocker": "Workplane.translate(list)",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "phone_stand_007980_s20260505": {
+        "blocker": "Workplane.translate(call)",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "phone_stand_009177_s20260505": {
+        "blocker": "Workplane.translate(list)",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "phone_stand_010322_s20260505": {
+        "blocker": "Workplane.translate(list)",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "venturi_tube_002456_s20260505": {
+        "blocker": "Workplane.translate(list)",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "venturi_tube_006562_s20260505": {
+        "blocker": "Workplane.translate(list)",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "venturi_tube_006810_s20260505": {
+        "blocker": "Workplane.translate(num, num, num)",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      }
+    },
+    "inputs_sha256": "f2952f6d0703e3091ddd0ed81fdb44d3f12797f18f64482638aeb80d34d6d067",
+    "records": 30,
+    "upstream_timeouts": []
+  },
+  "matched/gpt-6-luna": {
+    "after": {
+      "comparison_digest": "8e2a38487964c8572465cd4ad09736ddbeb8eeaf1b23e22ba2ad6df880ba46aa",
+      "gym_digest": "1ed3a24e5eb4457718d96c10db773bb2b3f8ec25cd32ff5d43e7e99d58d2c7aa",
+      "gym_timeouts": [],
+      "paired": 13,
+      "useful": 5
+    },
+    "before": {
+      "comparison_digest": "b8ad88dec2003aa8fa1783f14bfafb2e04e599e0dacac51fb63173571b015c9d",
+      "gym_digest": "9f69620d80b01fb72bcc802d5bdce67e5d8ba22d169f4a6a3de9355ef41570cb",
+      "gym_timeouts": [],
+      "paired": 9,
+      "useful": 3
+    },
+    "changed": {
+      "lobed_knob_007888_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": false
+      },
+      "lobed_knob_008148_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": false
+      },
+      "phone_stand_000985_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_005924_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      }
+    },
+    "inputs_sha256": "58051ba6493ebd9abf78b3bb5b5d880d5e0f0d772c5bd009667ba9afdb901d61",
+    "records": 30,
+    "upstream_timeouts": []
+  },
+  "matched/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "3c9316dee7901b788573be8ee8c2853bd4ac3ed839834963391734136aa9f2c9",
+      "gym_digest": "1ba75465730eb0849a3faed3c61ddabc1a89648ef1e7b59af9391e1ca5c7163a",
+      "gym_timeouts": [],
+      "paired": 16,
+      "useful": 15
+    },
+    "before": {
+      "comparison_digest": "32928b6003827aaa5de71d655ed23763679ec661f8f436dd9a015caf06ac644e",
+      "gym_digest": "cb78c323e0d208e7be10c595c8a38eb9da53fe8e6314737f9bd91c339405ee3d",
+      "gym_timeouts": [],
+      "paired": 14,
+      "useful": 13
+    },
+    "changed": {
+      "venturi_tube_000123_s20260507": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_002867_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      }
+    },
+    "inputs_sha256": "b0a796007352fff536ba059d96d02d2c5c4a1dcd44775b94238c9ed46dd911b6",
+    "records": 30,
+    "upstream_timeouts": []
+  },
+  "matched/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "c59b4be5719cbc34bb8d17801b58c36e0d473cdfd892192d0a9a8f81b2bc7a92",
+      "gym_digest": "8301efc9c065034bcc22ffc47464aa914ce5e59ffe62bd059879b3ecf1130956",
+      "gym_timeouts": [],
+      "paired": 24,
+      "useful": 23
+    },
+    "before": {
+      "comparison_digest": "0dae0d44244649a4ae4c52c4de51a078f416a58bbcd08000459b3f77bfba9a22",
+      "gym_digest": "abc6e6e95bbee219fceb2a991d4873bd3ec90d4e042542ba1f8bbf14a5e04402",
+      "gym_timeouts": [],
+      "paired": 12,
+      "useful": 11
+    },
+    "changed": {
+      "lobed_knob_001098_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "lobed_knob_008970_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_007980_s20260505": {
+        "blocker": "Workplane.val",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "phone_stand_009177_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_010322_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_000483_s20260507": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_001886_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_002456_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_002867_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_006562_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_006810_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_006884_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_009069_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      }
+    },
+    "inputs_sha256": "8fc3d54910b114b06655f578ad538b30c2abe369f8ce488782dcb63271eb39ee",
+    "records": 30,
+    "upstream_timeouts": []
+  },
+  "matched/gpt-6.2-sol": {
+    "after": {
+      "comparison_digest": "b8f49c4cbad86b6c7eadc288f6dd0f4f2ed28a862593d37527c82f9dc02a19a7",
+      "gym_digest": "05e1a3ac01dc92ca3f2805d514753c5142161207739a7c761a310e0ec78e7d1b",
+      "gym_timeouts": [],
+      "paired": 12,
+      "useful": 12
+    },
+    "before": {
+      "comparison_digest": "16a805204c9f903a857c078da43dd8518b9f7d1b240b8213d8cff6b762dfbf46",
+      "gym_digest": "f22bda566e74a9d974c0eedc2e1a97970b581f5fbd4bc75e3dd901ee08e2c075",
+      "gym_timeouts": [],
+      "paired": 4,
+      "useful": 4
+    },
+    "changed": {
+      "phone_stand_000985_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "phone_stand_004217_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_000123_s20260507": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_000483_s20260507": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_000887_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_001886_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_002456_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_002867_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "venturi_tube_009069_s20260505": {
+        "blocker": "cq.Solid",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      }
+    },
+    "inputs_sha256": "01cfc6d62a66df5bfc3f328b8a134bad231c297cd23a1f9347b22015c7165cc6",
+    "records": 30,
+    "upstream_timeouts": []
+  },
+  "matched/qwen": {
+    "after": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "upstream_timeouts": []
+  },
+  "pilot": {
+    "after": {
+      "comparison_digest": "f8acb946f4a54d49e3c7fe8c57163c5b4103faa33a6d072b17b764c964a98b76",
+      "gym_digest": "9933925f508a992191ff8aad1a76c2f1e00feaa5d7856a7e4bf218cbfd2cb0a1",
+      "gym_timeouts": [],
+      "paired": 2,
+      "useful": 2
+    },
+    "before": {
+      "comparison_digest": "63c6626e60116b3ac0eee622a4db118e49a44793475a496db3b1eebc5119dbba",
+      "gym_digest": "97da9681dc822f042a87530fc11ff905ea73e8c34ebb65b7ddbf8d6212eed72a",
+      "gym_timeouts": [],
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {
+      "lobed_knob_001614_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      },
+      "lobed_knob_007531_s20260505": {
+        "blocker": "Workplane.solid",
+        "paired": false,
+        "program_status": "unsupported_api",
+        "score_status": "unsupported_api",
+        "stage": "program",
+        "useful": false
+      },
+      "lobed_knob_008661_s20260505": {
+        "blocker": null,
+        "paired": true,
+        "program_status": "ok",
+        "score_status": "ok",
+        "stage": "none",
+        "useful": true
+      }
+    },
+    "inputs_sha256": "722aaafe558da7cd2f65763d835e4067634cf7ac593c4ad821a34e9fa88f9d5e",
+    "records": 300,
+    "upstream_timeouts": []
+  },
+  "qwen-compact": {
+    "after": {
+      "comparison_digest": "7153d79ab9053aa7f6ae7283a2bec74a1a3e583311589d517f99d1c2577bae3f",
+      "gym_digest": "c6a98f4f229a4c248ce0992bb8cbefe2206435fcdae51d2b9fbdfe0a6bcef221",
+      "gym_timeouts": [],
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "7153d79ab9053aa7f6ae7283a2bec74a1a3e583311589d517f99d1c2577bae3f",
+      "gym_digest": "c6a98f4f229a4c248ce0992bb8cbefe2206435fcdae51d2b9fbdfe0a6bcef221",
+      "gym_timeouts": [],
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "49d4a36305c85f0bb280fdf9b703434dd9bdbb44974fef088430ee0b9713794e",
+    "records": 30,
+    "upstream_timeouts": []
+  },
+  "qwen-default": {
+    "after": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "upstream_timeouts": []
+  }
+}

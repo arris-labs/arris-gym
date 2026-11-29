@@ -6,6 +6,10 @@ same cylinder program, which reached `Workplane.translate` outside Gym's `cq`
 subset. The other 298 predictions failed upstream export. The fixed inputs
 reproduced the same Gym and comparison digests on x86-64 and AArch64.
 
+Both upstream-scored programs reached paired scoring when the same frozen
+inputs were replayed with tuple translation enabled.
+[Translation replay](benchcad-vision2code-translate.md)
+
 ## Inputs and scoring
 
 BenchCAD's Vision2Code task asks models to generate executable CadQuery from

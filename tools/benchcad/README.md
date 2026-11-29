@@ -458,3 +458,50 @@ uv run --locked --offline python tools/benchcad/vision2code.py compare-matched \
 ```
 
 [Expansion report](../../docs/reports/benchcad-vision2code-expansion.md)
+
+### Translation replay
+
+Replay all 720 frozen arm records with the added `Workplane.translate(tuple)`
+form. The commands below use the commit with the lift for the post-lift
+replay. Run the same block from pre-lift commit `e19de38` with a separate
+output location to reproduce the controls. Use a fresh `root` for each
+checkout and the locked Gym environment.
+
+```bash
+root=$(mktemp -d)
+fixture=tests/fixtures/benchcad-vision2code
+vision2code=(uv run --locked --offline python tools/benchcad/vision2code.py)
+mkdir "$root/pilot"
+tar -xzf "$fixture/baseline/bundle.tar.gz" -C "$root/pilot"
+
+"${vision2code[@]}" prepare-matched --include-api-arms --out "$root/matched"
+"${vision2code[@]}" prepare-matched --cohort expansion --include-api-arms --out "$root/expansion"
+"${vision2code[@]}" prepare-qwen --cohort probe --out "$root/qwen-input"
+for arm in default compact; do
+  frozen="$fixture/qwen-prompt/probe/$arm"
+  "${vision2code[@]}" grade-qwen --bundle "$root/qwen-input" --capture "$frozen" \
+    --frozen "$frozen" --out "$root/qwen-$arm"
+done
+
+for arm in pilot qwen-default qwen-compact \
+  matched/{qwen,bonsai,gpt-6-luna,gpt-6.1-terra,gpt-6.2-sol,gpt-6.2-astra} \
+  expansion/{gpt-6.1-terra,gpt-6.2-astra}; do
+  "${vision2code[@]}" replay --bundle "$root/$arm" --out "$root/replay/$arm" \
+    --workers 4 --score-timeout 60
+done
+```
+
+From the checkout containing the translation fixture, verify the new
+`comparison.json` and `rescore.json` files against its input hashes,
+digests, pair counts and changed statuses. Set `BENCHCAD_TRANSLATE_BEFORE`
+to the pre-lift replay root to verify that run as well.
+
+```sh
+BENCHCAD_TRANSLATE_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_translate_replay.py
+```
+
+Use each arm's replay output for the translation comparison.
+`compare-matched --replays` and `compare-qwen --replays` check their
+historical digests.
+[Translation report](../../docs/reports/benchcad-vision2code-translate.md)
