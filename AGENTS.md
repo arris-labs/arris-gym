@@ -34,10 +34,10 @@ and aarch64 (ADR-0001 to ADR-0011). **0.1.0 published** (2026-11-10).
 unclassified rows and timeouts, and matching fidelity digests on x86-64
 and aarch64 against committed oracle reports (ADR-0030).
 **0.2.0 published** (2026-11-28). **0.3.0 release prepared** (2026-11-28).
-**C3 open.** The matched BenchCAD Vision2Code comparison reproduces 180 rows
-on both CI architectures, with 39 paired scores and 31 useful pairs
-([comparison report](docs/reports/benchcad-vision2code-model-comparison.md)).
-**Next:** decide whether to expand the matched comparison beyond 30 tasks.
+**C3 open.** The BenchCAD Vision2Code expansion reproduces 180 rows on both
+CI architectures, with 87 paired scores and 81 useful pairs.
+[Expansion report](docs/reports/benchcad-vision2code-expansion.md)
+**Next:** plan the accepted Qwen prompt comparison.
 
 ## Rules that are not derivable from the code
 

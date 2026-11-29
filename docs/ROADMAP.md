@@ -163,6 +163,12 @@ has 13 of those pairs across all three families.
 [Vision2Code pilot report](reports/benchcad-vision2code-baseline.md) ·
 [Matched comparison report](reports/benchcad-vision2code-model-comparison.md)
 
+The expansion reproduces 180 further rows on both architectures from 90
+held-out tasks shared by Terra and Astra. Terra has 49 paired scores and
+44 useful pairs, and Astra has 38 and 37. The paired mean absolute voxel
+IoU gap is 0.071668 for Terra and 0.031391 for Astra.
+[Expansion report](reports/benchcad-vision2code-expansion.md)
+
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
 Text2CAD-Bench if its data is released and the licence permits use. Decide
 how to handle compound STEP targets before expanding BenchCAD beyond

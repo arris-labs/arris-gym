@@ -1294,6 +1294,16 @@ against the frozen inputs and grades.
 [Matched replay instructions](../tools/benchcad/README.md#matched-model-comparison)
 · [Comparison report](reports/benchcad-vision2code-model-comparison.md)
 
+The expansion selects ranks 11 through 40 in the same SHA-256 order for
+each family, giving Terra and Astra 90 shared held-out tasks. ADR-0035
+records the selection and reservation rules. The `--cohort expansion`
+option prepares, captures, grades and compares these inputs. The report
+includes signed and absolute differences between the normalized voxel IoUs
+on paired scores. Replays use the frozen upstream grades and verify the
+Gym and comparison digests on x86-64 and aarch64.
+[Expansion replay instructions](../tools/benchcad/README.md#expanded-model-comparison)
+· [Expansion report](reports/benchcad-vision2code-expansion.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a
