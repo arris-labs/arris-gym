@@ -85,3 +85,8 @@ JSON file on x86-64 and aarch64. Both runners recorded 242 paired scores,
 committed reports on both architectures, and both test and C1 rescore
 jobs passed.
 [CI evidence](../../tests/fixtures/benchcad-vision2code/cq-solid/ci.md)
+
+The class-only factory guard in `16d3102` refuses instance calls. The
+local replay at that revision reproduces all 11 Gym and comparison JSON
+files byte-for-byte. The pinned C2 program bytes match the oracle-row
+hashes and contain no `makeCylinder` calls.

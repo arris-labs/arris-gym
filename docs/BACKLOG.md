@@ -22,6 +22,7 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
 - `fidelity/_oracle.py` imports the private `sandbox._run.ended` and `sandbox._zygote.Outcome`, so the public `parse_outcome` takes a private type: give `sandbox` a public outcome type or move the parse
 - A crash on both sides is `agree` under ADR-0006, so it never reaches the arris report; decide whether `arris_rows` lists every arris `crash` regardless of outcome (gym.md: an arris crash goes to arris as a fixture candidate)
 - `tools/check_layers.py` sees `import`, `from` and literal `importlib.import_module`; a computed name evades it, as it would evade any static check
+- Evaluate `Solid.makeCone`, `Solid.fuse` and `Solid.makeLoft` if their later blockers warrant widening the standalone solid subset. The cylinder replay records three, three and one upstream-scored records respectively.
 - Decide whether to admit bare `cq.Workplane()`. C2 deferred this form.
   It is the first `unsupported_api` on 15 calibration programs in
   `tests/fixtures/fidelity/`, as checked by `tests/test_cq_calibration.py`.
@@ -245,6 +246,14 @@ A defect a run measured, one block each:
 - Reproduce: `uv run --locked pytest --runxfail tests/test_regression.py -k cq-revolved-cone-notches-bounds`.
 - Measured: 40 `bellows` programs exceed the constructed extents. The reduced case gives X ≈ ±10.000000115 against the closed form ±9.8.
 - State: strict `xfail`, `regression/cq-revolved-cone-notches-bounds`. Reported in `../arris/docs/ideas/revolved-cone-notch-bounds.md`.
+
+### Tangent cylinder bore
+
+- A radius-1 through bore tangent to a box wall gives `OpDegenerateError`
+  on arris 0.12.0. CadQuery returns one valid solid with the closed-form
+  volume and area. The strict `arris-tangent-cylinder-bore` regression
+  and ADR-0039 record the controls. Filed in
+  `../arris/docs/ideas/tangent-cylinder-bore.md`.
 
 ### Oblique cylinder bounds
 

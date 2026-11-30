@@ -1361,6 +1361,13 @@ reproduce their Gym and comparison digests on x86-64 and aarch64 with four
 workers and a 60 s score deadline. Gym records zero timeouts.
 [Box-centering report](reports/benchcad-vision2code-box-centered.md)
 
+The cylinder replay runs the 720 frozen records with `cq.Solid.makeCylinder`
+and standalone cylinder cut tools (ADR-0039). With reward version 1,
+paired scores rise from 221 to 242 and useful pairs from 205 to 225.
+Both CI architectures reproduce all 11 arms' Gym and comparison digests
+at four workers and a 60 s score deadline, with zero Gym timeouts.
+[Cylinder replay report](reports/benchcad-vision2code-cq-solid.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a

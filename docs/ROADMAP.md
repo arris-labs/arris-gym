@@ -189,9 +189,16 @@ reproduce on x86-64 and aarch64 with 221 paired scores, 205 useful pairs
 and zero Gym timeouts. Of the 32 former tuple blockers, 25 reach useful
 paired scores, five reach another unsupported call and two reach the same
 planar fuse refusal. C2 reach and fidelity reproduce against the committed
-oracle reports. Next, evaluate `cq.Solid`, the first blocker on 28 of 310
-upstream-scored arm records.
+oracle reports.
 [Box-centering report](reports/benchcad-vision2code-box-centered.md)
+
+With `cq.Solid.makeCylinder` (ADR-0039), the 720 Vision2Code arm records
+reproduce on x86-64 and aarch64 with 242 paired scores, 225 useful pairs
+and zero Gym timeouts. All 21 former cylinder-tool blockers reach paired
+scoring, and the other seven records reach another unsupported call.
+C2 reach and fidelity reproduce against the committed oracle reports.
+`Workplane.clean` and `Workplane.val` each block 11 upstream-scored records.
+[Cylinder replay report](reports/benchcad-vision2code-cq-solid.md)
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
 Text2CAD-Bench if its data is released and the licence permits use. Decide
