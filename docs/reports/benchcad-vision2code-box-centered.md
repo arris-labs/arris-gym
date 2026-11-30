@@ -88,3 +88,34 @@ score in each was `lobed_knob_001614_s20260505` at 7.21 s for Terra and
 7.88 s for Astra, among 68 and 77 completed score calls respectively.
 These measurements flagged zero rows for near-deadline checks before
 the cross-architecture runs.
+
+## Cross-architecture replay
+
+The Vision2Code matrix on `plan/workplane-box-centered` at `c4a97e1`
+reproduced all 11 arms on x86-64 and aarch64. Every arm's `comparison.json`
+and `rescore.json` matched the local replay byte-for-byte, including the
+per-arm comparison and Gym digests. Both runners recorded 221 paired
+scores, 205 useful pairs and zero Gym timeouts. The longest full arm
+was expansion Astra at 63.44 s on x86-64 and 52.78 s on aarch64.
+The 60 s deadline applies to each score.
+[Vision2Code run](https://github.com/arris-labs/arris-gym/actions/runs/46410112290) ·
+[Per-arm digests](../../tests/fixtures/benchcad-vision2code/box-centered/replay.json)
+
+The C2 matrix at the same commit produced a matching full fidelity
+digest on both architectures for each corpus. For the comparison with
+the historical C2 fixtures, both validated tables matched after omitting
+the table digest and each row's `versions.arris_gym`. The decompressed
+oracle rows, the reach report and both arris report files matched the
+committed fixtures byte-for-byte. Both corpora had zero unclassified
+rows, timeouts and in-subset `cq_bug` rows.
+[C2 fidelity run](https://github.com/arris-labs/arris-gym/actions/runs/46410112055) ·
+[C2 replay contract](../adr/0030-c2-fidelity-replays-committed-oracle-reports.md)
+
+| Corpus | Reach | Agreements | Full fidelity digest on both architectures |
+|---|---:|---:|---|
+| BenchCAD | 15,656/17,900 | 12,791 | `86d23d15faec578dcd5e31859b8b718b3517dc8996746df49289a2852a6ec57e` |
+| CAD-Recode | 968/968 | 893 | `1e7423651529e79525b00ddd0565c6b9f2dbb72b48b1d3e124485366e5ed9204` |
+
+The test and rescore jobs succeeded on both runner types.
+[Test and rescore run](https://github.com/arris-labs/arris-gym/actions/runs/46410112203) ·
+[Machine records and artifact links](../../tests/fixtures/benchcad-vision2code/box-centered/ci.md)

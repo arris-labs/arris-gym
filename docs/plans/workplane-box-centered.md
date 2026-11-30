@@ -88,7 +88,7 @@ tiers in `.agents/tiers.md`.
   `tests/test_benchcad_box_centered_replay.py` to verify frozen input identity,
   counts and statuses offline and against replay artifacts when supplied.
   Identify any scores close to the deadline for step 4.
-- [ ] Step 4 **[2] [CI] [conductor-run]** Adapt both replay matrices from
+- [x] Step 4 **[2] [CI] [conductor-run]** Adapt both replay matrices from
   `c80f48cc` on the plan ref for this lift, including C2 artifact upload for
   the comparison across package versions.
   For any near-deadline Vision2Code row, select it with `replay --record-id`
@@ -96,6 +96,7 @@ tiers in `.agents/tiers.md`.
   matrices. Verify both architectures against step 3 and the C2 fixtures.
   Save machine records, comparison and Gym JSON, and fidelity artifacts.
   Record matching digests and CI links in the report and fixture directory.
+  [CI evidence](../../tests/fixtures/benchcad-vision2code/box-centered/ci.md)
 
 ## Acceptance
 
