@@ -78,7 +78,7 @@ tiers in `.agents/tiers.md`.
   named planes, origins, offsets and reference points. Check scalar/tuple
   equivalence, malformed forms, static reach and existing stack refusals.
   Update the dialect docs, glossary, provenance and Unreleased changelog.
-- [ ] Step 3 **[2] [conductor-run]** Run the bundle preparation and replay in
+- [x] Step 3 **[2] [conductor-run]** Run the bundle preparation and replay in
   Acceptance. Use the saved translation CI outputs, or reproduce them at
   `0a5fb75` and verify the translation digests. Join each arm by official ID
   and program hash. Record scores, pair changes, Gym timeouts and remaining
@@ -137,7 +137,9 @@ tiers in `.agents/tiers.md`.
   both Vision2Code replay reports, and the replay instructions in
   `tools/benchcad/README.md`.
 
-## Open questions
+## Settled
 
-- ⚠ OPEN: Which of the 32 rows score, and which reach another blocker?
-  The agent records the measured gains and statuses in step 3.
+- Of the 32 first blockers, 25 became useful pairs, five reached an
+  unsupported call and two reached the same planar fuse refusal. Gym had
+  zero timeouts and the local measurements flagged no near-deadline rows.
+  [Replay results](../reports/benchcad-vision2code-box-centered.md)

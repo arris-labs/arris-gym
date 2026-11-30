@@ -1,0 +1,1062 @@
+{
+  "expansion/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "a78eed29a279e4755073c59532071f532e2b07918d0e22c3bf1abd0290d6e1fc",
+      "gym_digest": "d88fcfbab4d41cc455b14ccc32eb1c9968da5c0f786572526ed01e62f0d57560",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.04218271611263817,
+      "paired": 67,
+      "useful": 62
+    },
+    "before": {
+      "comparison_digest": "4e4fb71af8ee685c627f057171f39694e38d1ca8b00491adff974a435002bda2",
+      "gym_digest": "f9d0d1e8bd8c28325b6b3badf51761c8c16ae024e8b9de006f27b99efa2fdd52",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.21791559911124642,
+      "paired": 54,
+      "useful": 49
+    },
+    "changed": {
+      "phone_stand_000332_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "13aea5a173c01c65e197301f91e089818ad5423e50de6f00155ccf303fd0a972",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 2.8706206847125038,
+            "voxel_iou_64": 0.2357754987355999
+          },
+          "iou": 0.0,
+          "iou_route": "sampled",
+          "measures": 0.19828647923239587,
+          "message": "",
+          "reward": 0.2174140341538671,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.03255821820365652,
+          "topology": 0.9583333333333333
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.2358,
+        "useful": true
+      },
+      "phone_stand_000374_s20260507": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "6f705fe12a8227e82d84f5447f611cba60c49697e665e2e93e91fd0e6fffbce3",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 2.2037451880888135,
+            "voxel_iou_64": 0.5425442814157645
+          },
+          "iou": 8.339547124805131e-07,
+          "iou_route": "exact",
+          "measures": 0.18325214986454735,
+          "message": "",
+          "reward": 0.20441377264547816,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.026077303143506453,
+          "topology": 0.8461538461538461
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.5425,
+        "useful": true
+      },
+      "phone_stand_000381_s20260507": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "f40be93f688b5cd5587b9a20496dc9bdae61f6c2314c17e120922b992afbc0e0",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 255.08504656660276,
+            "voxel_iou_64": 0.016171385487351482
+          },
+          "iou": 0.03923897997239223,
+          "iou_route": "exact",
+          "measures": 0.5751889414320899,
+          "message": "",
+          "reward": 0.27419592215010014,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.024861969419823434,
+          "topology": 0.8
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.0162,
+        "useful": true
+      },
+      "phone_stand_000399_s20260507": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "c03311833d3d03fc5b3e428cac3845f5b4b95eac25fa9e3da07e4c7ec1ff9716",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 96.59059759638643,
+            "voxel_iou_64": 0.06739763364925974
+          },
+          "iou": 0.0750220206859546,
+          "iou_route": "exact",
+          "measures": 0.7620057896523547,
+          "message": "",
+          "reward": 0.3253074979266197,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.05556850540784764,
+          "topology": 0.8269230769230769
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.0674,
+        "useful": true
+      },
+      "phone_stand_001405_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "7ae3c447e6f961de0b36b60b2d15da5050dc07b7dfac27d2c567354cae364b04",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 9.982241537132786,
+            "voxel_iou_64": 0.17767813969844828
+          },
+          "iou": 2.973987973172132e-06,
+          "iou_route": "exact",
+          "measures": 0.19405456446670863,
+          "message": "",
+          "reward": 0.1960686096615994,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.033425886281076546,
+          "topology": 0.7261904761904762
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.1777,
+        "useful": true
+      },
+      "phone_stand_001552_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "1b0fbc9d1269ccace14da91cd9e049d8401ee60c079d60f18c96e47e69a35b94",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 255.7940439053777,
+            "voxel_iou_64": 0.011811023622047244
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.18349432922375772,
+          "message": "",
+          "reward": 0.20398939360394663,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.027973945838156263,
+          "topology": 0.8382352941176471
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.0118,
+        "useful": true
+      },
+      "phone_stand_001721_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "96cd8c6ef6c8321363545966054d7cb4a308b524cb455e4d6713be87ae5ec424",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 4.392989050483416,
+            "voxel_iou_64": 0.25588219881569985
+          },
+          "iou": 9.270446504007892e-07,
+          "iou_route": "exact",
+          "measures": 0.1856210987134091,
+          "message": "",
+          "reward": 0.1770760738630478,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.029753518019454302,
+          "topology": 0.5333333333333333
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.2559,
+        "useful": true
+      },
+      "phone_stand_001730_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "7f46d6323a4c717ee1aa79074591349be4b1c72085dbb15a10a4f410f5a963fc",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 356.0622688623504,
+            "voxel_iou_64": 0.014952369468226215
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.17562850128687468,
+          "message": "",
+          "reward": 0.21149184666881113,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.02523702959320772,
+          "topology": 0.9375
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.015,
+        "useful": true
+      },
+      "phone_stand_002633_s20260505": {
+        "paired": false,
+        "program_refusal": null,
+        "program_sha256": "737a77f57553073e700d3d5b76b9bac9350c5f7a1bcf65b8da92c490a04426aa",
+        "program_status": "unsupported_api",
+        "score": {
+          "field": null,
+          "iou": null,
+          "iou_route": null,
+          "measures": null,
+          "message": "cq.Plane",
+          "reward": -1.0,
+          "reward_version": 1,
+          "status": "unsupported_api",
+          "surface": null,
+          "topology": null
+        },
+        "stage": "program",
+        "upstream_voxel_iou": 0.1697,
+        "useful": false
+      },
+      "phone_stand_002779_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "4e5e612d7a17668410b290df06adf4df5ced4f6d7bd9b72805e9de42e77378b9",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 3.7015588531596997,
+            "voxel_iou_64": 0.22480685253611019
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.18408226393588176,
+          "message": "",
+          "reward": 0.18538486667618,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.029206310769828662,
+          "topology": 0.6287878787878788
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.2248,
+        "useful": true
+      },
+      "phone_stand_003032_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "c53dff5f0b5a72099fca95e562876424ec967576a1291fb183ca89b96af1673b",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 154.0147456587879,
+            "voxel_iou_64": 0.0014677335353439705
+          },
+          "iou": 0.031291401011427536,
+          "iou_route": "exact",
+          "measures": 0.4320435686672664,
+          "message": "",
+          "reward": 0.23211483947600584,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.016657363088124877,
+          "topology": 0.6071428571428572
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.0015,
+        "useful": true
+      },
+      "phone_stand_003746_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "9e5a2fab3825b3a548c4db391bdd9bc528efddfada5e32a2ea84e06a95aeceaf",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 7.67127432362789,
+            "voxel_iou_64": 0.08953484710106131
+          },
+          "iou": 4.4251354159177257e-07,
+          "iou_route": "exact",
+          "measures": 0.19377889569785597,
+          "message": "",
+          "reward": 0.20325245710990966,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.030822464819466863,
+          "topology": 0.8103448275862069
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.0895,
+        "useful": true
+      },
+      "phone_stand_004002_s20260505": {
+        "paired": false,
+        "program_refusal": null,
+        "program_sha256": "38bbd4803c3bee2aec165ce62fd2da56310eacea65417fcf374b8bcd3ade739f",
+        "program_status": "unsupported_api",
+        "score": {
+          "field": null,
+          "iou": null,
+          "iou_route": null,
+          "measures": null,
+          "message": "cq.Plane",
+          "reward": -1.0,
+          "reward_version": 1,
+          "status": "unsupported_api",
+          "surface": null,
+          "topology": null
+        },
+        "stage": "program",
+        "upstream_voxel_iou": 0.2553,
+        "useful": false
+      },
+      "phone_stand_005218_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "925b0d5a00c9564c5c9ba16d0c1d212c45e05a93dea5ae4b4a0295432498eb1e",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 89.93391527021463,
+            "voxel_iou_64": 0.10376806374645478
+          },
+          "iou": 5.163959924013897e-07,
+          "iou_route": "exact",
+          "measures": 0.193577304739568,
+          "message": "",
+          "reward": 0.17680494404897562,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.03275354855776325,
+          "topology": 0.5138888888888888
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.1038,
+        "useful": true
+      },
+      "phone_stand_010522_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "1eeaf9235cb611374e290572790c05df19852c3cff5ff86a4eafb4ada19a45fc",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 1.228940802999415,
+            "voxel_iou_64": 0.4106429142400365
+          },
+          "iou": 0.0,
+          "iou_route": "sampled",
+          "measures": 0.18739711407100512,
+          "message": "",
+          "reward": 0.208445211890199,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.032567418448987216,
+          "topology": 0.875
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.4106,
+        "useful": true
+      }
+    },
+    "inputs_sha256": "46a8b8a2c1c43214f694545ee41a305f59885c90854f560fc4e51d4b38483003",
+    "records": 90,
+    "unpaired_upstream_blockers": {
+      "Workplane.clean": 2,
+      "cq.Plane": 2,
+      "cq.Solid": 15,
+      "the profile is not valid: loop 0 crosses itself: segments 1 and 4": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 2 and 7": 2
+    },
+    "upstream_scored": 89
+  },
+  "expansion/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "f2fbb43bd078fe400c0dbb0a634ad8b15b3c874c637a34237cb41b9f5a2f4a31",
+      "gym_digest": "afe23440107dfc50e8aa65210e70e097c098c6290d73a9723938c26121dcead8",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.058719826636292105,
+      "paired": 77,
+      "useful": 76
+    },
+    "before": {
+      "comparison_digest": "a4867832712d125385b9c929fae42d734efb1f8ec6fd12e6db56bf3cec782fef",
+      "gym_digest": "3ab521ee5b67bca3e2b91b61a3ac9e798fb95860392216cd59110b69b2d692c3",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.024199156024123866,
+      "paired": 75,
+      "useful": 74
+    },
+    "changed": {
+      "phone_stand_000381_s20260507": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "e1bbdec141d8434f1f7e0f75999776f1fe0a6f47f2e5642cdb7661a499c922f7",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 0.9283890104332555,
+            "voxel_iou_64": 0.6962491294398567
+          },
+          "iou": 2.3838224538647383e-07,
+          "iou_route": "exact",
+          "measures": 0.18461588414295593,
+          "message": "",
+          "reward": 0.186333652963231,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.02896577687051459,
+          "topology": 0.6388888888888888
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.6962,
+        "useful": true
+      },
+      "phone_stand_001730_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "aeaf22a5efc1f118c53a9937e57def97b5a4f93eeffb38d87688cbe489db5a17",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 1.0687728851411222,
+            "voxel_iou_64": 0.6007505117125312
+          },
+          "iou": 0.13123786005330262,
+          "iou_route": "exact",
+          "measures": 0.5934334941244841,
+          "message": "",
+          "reward": 0.42052670213191046,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.6043717817909346,
+          "topology": 0.9772727272727273
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.6008,
+        "useful": true
+      },
+      "phone_stand_005218_s20260505": {
+        "paired": false,
+        "program_refusal": {
+          "entities": [
+            "+f4",
+            "+e2",
+            "+f14"
+          ],
+          "kind": "OpDegenerateError",
+          "message": "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f14)"
+        },
+        "program_sha256": "88bd3e2f2e941ec96313c51f31d4320d9cbb23a7570621708f8aa6a967d2e8be",
+        "program_status": "arris_refusal",
+        "score": {
+          "field": null,
+          "iou": null,
+          "iou_route": null,
+          "measures": null,
+          "message": "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f14)",
+          "reward": -0.5,
+          "reward_version": 1,
+          "status": "arris_refusal",
+          "surface": null,
+          "topology": null
+        },
+        "stage": "program",
+        "upstream_voxel_iou": 0.5368,
+        "useful": false
+      }
+    },
+    "inputs_sha256": "3b0cbc5a26f8e022bf80220a267d3b70371bda42f58e7e174db91cf8c8aff413",
+    "records": 90,
+    "unpaired_upstream_blockers": {
+      "Workplane.rotate": 4,
+      "Workplane.val": 5,
+      "cq.Plane": 2,
+      "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f14)": 1,
+      "degenerate result: two faces of one lump of the result meet at a tangent contact (+f9, +f12)": 1
+    },
+    "upstream_scored": 90
+  },
+  "matched/bonsai": {
+    "after": {
+      "comparison_digest": "c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa",
+      "gym_digest": "6660ce0f007d9c2183846e4b99b03d1c4b35664c3155d016ccfe7464c53c64cf",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa",
+      "gym_digest": "6660ce0f007d9c2183846e4b99b03d1c4b35664c3155d016ccfe7464c53c64cf",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "f2952f6d0703e3091ddd0ed81fdb44d3f12797f18f64482638aeb80d34d6d067",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Workplane.translate(call)": 1,
+      "Workplane.translate(list)": 9
+    },
+    "upstream_scored": 10
+  },
+  "matched/gpt-6-luna": {
+    "after": {
+      "comparison_digest": "221e7131c18e8345d65518e727f06309167c286415d2a5f060cbf736b5f819f9",
+      "gym_digest": "d9f6c215f9d75f57f90e6d5586cade6d45c37b685c6eeb58b4d66e71c0e2db59",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.3125224480301936,
+      "paired": 16,
+      "useful": 8
+    },
+    "before": {
+      "comparison_digest": "8e2a38487964c8572465cd4ad09736ddbeb8eeaf1b23e22ba2ad6df880ba46aa",
+      "gym_digest": "1ed3a24e5eb4457718d96c10db773bb2b3f8ec25cd32ff5d43e7e99d58d2c7aa",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.43254181660249574,
+      "paired": 13,
+      "useful": 5
+    },
+    "changed": {
+      "phone_stand_004478_s20260505": {
+        "paired": false,
+        "program_refusal": null,
+        "program_sha256": "7a602c22cbd07b1ae8635c9e0d5810dc3abfc5cc48f345f5ae670b89219273f0",
+        "program_status": "unsupported_api",
+        "score": {
+          "field": null,
+          "iou": null,
+          "iou_route": null,
+          "measures": null,
+          "message": "Workplane.rotate",
+          "reward": -1.0,
+          "reward_version": 1,
+          "status": "unsupported_api",
+          "surface": null,
+          "topology": null
+        },
+        "stage": "program",
+        "upstream_voxel_iou": 0.0146,
+        "useful": false
+      },
+      "phone_stand_004697_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "b82d9954495a84a1ec16cbb851de119c11819ef5d829d7a5b6bec3f80b24fe74",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 24.27319292063168,
+            "voxel_iou_64": 0.04379711930534776
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.18213874894347448,
+          "message": "",
+          "reward": 0.208111849857353,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.02729191905603396,
+          "topology": 0.8870967741935484
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.0438,
+        "useful": true
+      },
+      "phone_stand_007980_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "2b25e7896a6a44279888adce651ea5a8a40834c0fd92ce7fa836c2a5aa71d482",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 39.96138742233392,
+            "voxel_iou_64": 0.07472061342687006
+          },
+          "iou": 5.753458943279523e-07,
+          "iou_route": "exact",
+          "measures": 0.19431662724432444,
+          "message": "",
+          "reward": 0.1766987487623312,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.03171468793517526,
+          "topology": 0.513157894736842
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.0747,
+        "useful": true
+      },
+      "phone_stand_010322_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "fd11f30dfe1ef8103b795029e956a0bbc6819a9c28942644245aa0decb4a454e",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 27.197183299896516,
+            "voxel_iou_64": 0.03915876777251185
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.1882063824722376,
+          "message": "",
+          "reward": 0.21577045854938293,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.029352569745413674,
+          "topology": 0.96
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.0392,
+        "useful": true
+      }
+    },
+    "inputs_sha256": "58051ba6493ebd9abf78b3bb5b5d880d5e0f0d772c5bd009667ba9afdb901d61",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Vector.normalized": 1,
+      "Workplane.add": 1,
+      "Workplane.rotate": 2,
+      "cq.Solid": 5,
+      "cq.Wire": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 0 and 6": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 1 and 6": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 2 and 7": 1
+    },
+    "upstream_scored": 29
+  },
+  "matched/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "b8d87045fa79bac312d43c28eea2038371f3ab9a4d8cc8099315d5c3dd9db0c6",
+      "gym_digest": "942c755ab07f4a660d57714529dfd132ec8a7232bcbe92e1d88aa1c92c207a6b",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.09686647999436403,
+      "paired": 22,
+      "useful": 21
+    },
+    "before": {
+      "comparison_digest": "3c9316dee7901b788573be8ee8c2853bd4ac3ed839834963391734136aa9f2c9",
+      "gym_digest": "1ba75465730eb0849a3faed3c61ddabc1a89648ef1e7b59af9391e1ca5c7163a",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.3380872778401435,
+      "paired": 16,
+      "useful": 15
+    },
+    "changed": {
+      "phone_stand_000985_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "6773e096b7747ac1786733384c175ac73fb0ed255d98e0abd2fb655e4297ab3b",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 99.49054670444532,
+            "voxel_iou_64": 0.08324334475796986
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.17841295962833534,
+          "message": "",
+          "reward": 0.20507711101704568,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.027019344201632416,
+          "topology": 0.859375
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.0832,
+        "useful": true
+      },
+      "phone_stand_004697_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "eb61d232b2807496c2e8384017d7ee3ea0f3ef55aba76846e04c196dd76057b6",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 120.34504685675212,
+            "voxel_iou_64": 0.023203592814371257
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.1821640599982951,
+          "message": "",
+          "reward": 0.18168889851150638,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.02770079670069373,
+          "topology": 0.5928571428571429
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.0231,
+        "useful": true
+      },
+      "phone_stand_005924_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "2984416b18af96db9332c3b5c89b326b86a0948aa89554ee8d75f07e9baaf97b",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 272.28301506187347,
+            "voxel_iou_64": 0.037417781068955006
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.1753075483892631,
+          "message": "",
+          "reward": 0.18472099733488423,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.026329468906175574,
+          "topology": 0.6388888888888888
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.0374,
+        "useful": true
+      },
+      "phone_stand_007980_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "22acde37f4e10a4ceb72793072a6a41b870b40f928e44a81ff712c137970fa35",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 109.13600808854883,
+            "voxel_iou_64": 0.07393943671913603
+          },
+          "iou": 5.478470570079322e-07,
+          "iou_route": "exact",
+          "measures": 0.19417658429387105,
+          "message": "",
+          "reward": 0.2183183260871126,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.03145961861397305,
+          "topology": 0.9761904761904762
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.0739,
+        "useful": true
+      },
+      "phone_stand_009177_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "b006f3b2043ecfd27e6b3f7b7a5b72ff5682b8169220a7cd6c5e64824f10c22b",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 137.16892741884143,
+            "voxel_iou_64": 0.020308815699399102
+          },
+          "iou": 0.030443965038854166,
+          "iou_route": "exact",
+          "measures": 0.33877400551492143,
+          "message": "",
+          "reward": 0.241992504727241,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.05278492718101967,
+          "topology": 0.8076923076923077
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.0203,
+        "useful": true
+      },
+      "phone_stand_010322_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "fa9b93782d6fa8aab76163a1f6d6fe037dbadb000ac871adbe016eb629cf5a83",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 227.3854386020705,
+            "voxel_iou_64": 0.012149588099330292
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.18798831901715135,
+          "message": "",
+          "reward": 0.20482609769559298,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.029677764131031827,
+          "topology": 0.8382352941176471
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.0121,
+        "useful": true
+      }
+    },
+    "inputs_sha256": "b0a796007352fff536ba059d96d02d2c5c4a1dcd44775b94238c9ed46dd911b6",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Workplane.clean": 1,
+      "cq.Solid": 7
+    },
+    "upstream_scored": 30
+  },
+  "matched/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "c4b7e6eb887dc5966bf9dcdfbb68f40bf359de8c35e24b7619b3a1acad51da15",
+      "gym_digest": "0d41855c450649b870c32a4b018cdd7f9a115c315fb4da3f75ab475c4d161f7e",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.007532792330420841,
+      "paired": 25,
+      "useful": 24
+    },
+    "before": {
+      "comparison_digest": "c59b4be5719cbc34bb8d17801b58c36e0d473cdfd892192d0a9a8f81b2bc7a92",
+      "gym_digest": "8301efc9c065034bcc22ffc47464aa914ce5e59ffe62bd059879b3ecf1130956",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.034729641702824714,
+      "paired": 24,
+      "useful": 23
+    },
+    "changed": {
+      "phone_stand_004697_s20260505": {
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "98be17bf1a51ab3ec50ac458d019aea43b558798bc1741243b180bb6605b691e",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 0.6378211637345992,
+            "voxel_iou_64": 0.7531112507856694
+          },
+          "iou": 0.027365614667735218,
+          "iou_route": "exact",
+          "measures": 0.5256981754254465,
+          "message": "",
+          "reward": 0.26787302099736676,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.01694537568100046,
+          "topology": 0.8870967741935484
+        },
+        "stage": "none",
+        "upstream_voxel_iou": 0.7531,
+        "useful": true
+      },
+      "phone_stand_005924_s20260505": {
+        "paired": false,
+        "program_refusal": null,
+        "program_sha256": "ee291f441a442d5d28eedb772e05eb84e79aa38de785e064d496107168e4d402",
+        "program_status": "unsupported_api",
+        "score": {
+          "field": null,
+          "iou": null,
+          "iou_route": null,
+          "measures": null,
+          "message": "Workplane.val",
+          "reward": -1.0,
+          "reward_version": 1,
+          "status": "unsupported_api",
+          "surface": null,
+          "topology": null
+        },
+        "stage": "program",
+        "upstream_voxel_iou": 0.747,
+        "useful": false
+      }
+    },
+    "inputs_sha256": "8fc3d54910b114b06655f578ad538b30c2abe369f8ce488782dcb63271eb39ee",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Workplane.rotate": 2,
+      "Workplane.val": 2,
+      "cq.Wire": 1
+    },
+    "upstream_scored": 30
+  },
+  "matched/gpt-6.2-sol": {
+    "after": {
+      "comparison_digest": "01ea731be9127cefe97ea3edda923ee26ed24c359eb8b0d690a001de741e372a",
+      "gym_digest": "167c5e26b3170459b54358680af2401d77e315044276db54e99f8a031efa0f85",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.5005340556789016,
+      "paired": 12,
+      "useful": 12
+    },
+    "before": {
+      "comparison_digest": "b8f49c4cbad86b6c7eadc288f6dd0f4f2ed28a862593d37527c82f9dc02a19a7",
+      "gym_digest": "05e1a3ac01dc92ca3f2805d514753c5142161207739a7c761a310e0ec78e7d1b",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.5172007223455682,
+      "paired": 12,
+      "useful": 12
+    },
+    "changed": {
+      "phone_stand_005924_s20260505": {
+        "paired": false,
+        "program_refusal": {
+          "entities": [
+            "+f4",
+            "+e2",
+            "+f8"
+          ],
+          "kind": "OpDegenerateError",
+          "message": "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f8)"
+        },
+        "program_sha256": "ed816723fa9d9459751f9de2e0fb0ba22b1b9ad84055dfa5de5eaf57f5d18782",
+        "program_status": "arris_refusal",
+        "score": {
+          "field": null,
+          "iou": null,
+          "iou_route": null,
+          "measures": null,
+          "message": "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f8)",
+          "reward": -0.5,
+          "reward_version": 1,
+          "status": "arris_refusal",
+          "surface": null,
+          "topology": null
+        },
+        "stage": "program",
+        "upstream_voxel_iou": 0.2832,
+        "useful": false
+      },
+      "phone_stand_007980_s20260505": {
+        "paired": false,
+        "program_refusal": null,
+        "program_sha256": "318a9392e81252499a97aa76759f6874f626d391afb43c2d1503dd02e1ef82c5",
+        "program_status": "unsupported_api",
+        "score": {
+          "field": null,
+          "iou": null,
+          "iou_route": null,
+          "measures": null,
+          "message": "Workplane.val",
+          "reward": -1.0,
+          "reward_version": 1,
+          "status": "unsupported_api",
+          "surface": null,
+          "topology": null
+        },
+        "stage": "program",
+        "upstream_voxel_iou": 0.2299,
+        "useful": false
+      }
+    },
+    "inputs_sha256": "01cfc6d62a66df5bfc3f328b8a134bad231c297cd23a1f9347b22015c7165cc6",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Workplane.clean": 8,
+      "Workplane.rotate": 2,
+      "Workplane.val": 4,
+      "cq.Plane": 2,
+      "cq.Solid": 1,
+      "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f8)": 1
+    },
+    "upstream_scored": 30
+  },
+  "matched/qwen": {
+    "after": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 0
+  },
+  "pilot": {
+    "after": {
+      "comparison_digest": "f8acb946f4a54d49e3c7fe8c57163c5b4103faa33a6d072b17b764c964a98b76",
+      "gym_digest": "9933925f508a992191ff8aad1a76c2f1e00feaa5d7856a7e4bf218cbfd2cb0a1",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "before": {
+      "comparison_digest": "f8acb946f4a54d49e3c7fe8c57163c5b4103faa33a6d072b17b764c964a98b76",
+      "gym_digest": "9933925f508a992191ff8aad1a76c2f1e00feaa5d7856a7e4bf218cbfd2cb0a1",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "changed": {},
+    "inputs_sha256": "722aaafe558da7cd2f65763d835e4067634cf7ac593c4ad821a34e9fa88f9d5e",
+    "records": 300,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 2
+  },
+  "qwen-compact": {
+    "after": {
+      "comparison_digest": "7153d79ab9053aa7f6ae7283a2bec74a1a3e583311589d517f99d1c2577bae3f",
+      "gym_digest": "c6a98f4f229a4c248ce0992bb8cbefe2206435fcdae51d2b9fbdfe0a6bcef221",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "7153d79ab9053aa7f6ae7283a2bec74a1a3e583311589d517f99d1c2577bae3f",
+      "gym_digest": "c6a98f4f229a4c248ce0992bb8cbefe2206435fcdae51d2b9fbdfe0a6bcef221",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "49d4a36305c85f0bb280fdf9b703434dd9bdbb44974fef088430ee0b9713794e",
+    "records": 30,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 0
+  },
+  "qwen-default": {
+    "after": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 0
+  }
+}

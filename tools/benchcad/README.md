@@ -505,3 +505,21 @@ Use each arm's replay output for the translation comparison.
 `compare-matched --replays` and `compare-qwen --replays` check their
 historical digests.
 [Translation report](../../docs/reports/benchcad-vision2code-translate.md)
+
+### Box-centering replay
+
+Run the same 11-arm [replay sequence](#translation-replay) on the checkout
+with the box-centering lift. Use the translation CI output as the control,
+or reproduce it with the same sequence at `0a5fb75`. The verification
+test checks the compact record and re-scores the changed programs offline.
+Supply both artifact roots to verify input identity, all arm digests and
+the full row-by-row diff.
+[Translation CI artifacts](../../tests/fixtures/benchcad-vision2code/translate/ci.md)
+
+```sh
+BENCHCAD_BOX_CENTERED_BEFORE="$control" \
+  BENCHCAD_BOX_CENTERED_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_box_centered_replay.py
+```
+
+[Box-centering report](../../docs/reports/benchcad-vision2code-box-centered.md)

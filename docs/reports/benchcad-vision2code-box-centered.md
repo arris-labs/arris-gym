@@ -1,0 +1,90 @@
+# BenchCAD Vision2Code box-centering replay
+
+Adding the `centered` keyword to `Workplane.box` raised paired scores from
+196 to 221 and useful pairs from 180 to 205 across 720 frozen arm records.
+All 25 new pairs are useful. Of the 32 records whose first blocker was a
+box centering tuple, five reached an unsupported call and two reached the
+same arris planar fuse refusal. [Box centering semantics](../adr/0038-cq-box-centering-uses-the-local-workplane-axes.md)
+
+## Frozen inputs and results
+
+The replay used 300 pilot records, six matched arms of 30, two expansion
+arms of 90, and two Qwen prompt probe arms of 30. Each official record ID
+retained its prediction hash, STEP target hash and upstream grade. The
+control used the translation CI outputs from `c80f48cc`. Those outputs
+match byte-for-byte across x86-64 and aarch64 and reproduce the translation
+fixture. The local box-centering replay used `6843ec1` on x86-64, with
+arris 0.12.0, reward version 1, four workers and a 60 s score deadline.
+[Translation control](benchcad-vision2code-translate.md) ·
+[Replay and verification](../../tools/benchcad/README.md#box-centering-replay)
+
+A paired score includes an upstream score and both Gym geometry IoU and
+field metrics for the same record. A useful pair has positive upstream
+voxel IoU and positive Gym `voxel_iou_64`. Pair counts and reward means
+use all records in each arm. The mean across all 720 records rose from
+−0.659410 to −0.615622.
+
+| Cohort | Arm | Records | Paired before → after | Useful before → after | Mean reward before → after |
+|---|---|---:|---:|---:|---:|
+| Pilot | Qwen | 300 | 2 → 2 | 2 → 2 | −0.992214 → −0.992214 |
+| Matched | Qwen | 30 | 0 → 0 | 0 → 0 | −1.000000 → −1.000000 |
+| Matched | Bonsai | 30 | 0 → 0 | 0 → 0 | −1.000000 → −1.000000 |
+| Matched | `gpt-6-luna` | 30 | 13 → 16 | 5 → 8 | −0.432542 → −0.312522 |
+| Matched | `gpt-6.1-terra` | 30 | 16 → 22 | 15 → 21 | −0.338087 → −0.096866 |
+| Matched | `gpt-6.2-sol` | 30 | 12 → 12 | 12 → 12 | −0.517201 → −0.500534 |
+| Matched | `gpt-6.2-astra` | 30 | 24 → 25 | 23 → 24 | −0.034730 → 0.007533 |
+| Expansion | `gpt-6.1-terra` | 90 | 54 → 67 | 49 → 62 | −0.217916 → −0.042183 |
+| Expansion | `gpt-6.2-astra` | 90 | 75 → 77 | 74 → 76 | 0.024199 → 0.058720 |
+| Qwen prompt probe | Default | 30 | 0 → 0 | 0 → 0 | −1.000000 → −1.000000 |
+| Qwen prompt probe | Compact | 30 | 0 → 0 | 0 → 0 | −1.000000 → −1.000000 |
+| **All arms** | | **720** | **196 → 221** | **180 → 205** | **−0.659410 → −0.615622** |
+
+## Changed records
+
+The replay changed exactly 32 Gym rows across 22 official `phone_stand`
+IDs. Every one previously returned `unsupported_api` at the program
+stage on `Workplane.box(num, num, num; centered=tuple)`, with reward
+−1.0. Each had an upstream score. The compact record gives the prediction
+hash, upstream voxel IoU, exact Gym score and statuses for every changed row,
+along with all 11 arms' input hashes and before-and-after Gym and comparison
+digests. The other 688 Gym rows compare equal.
+[Compact replay record](../../tests/fixtures/benchcad-vision2code/box-centered/replay.json)
+
+| Cohort and arm | Official record ID | Gym program and score status | First blocker |
+|---|---|---|---|
+| Matched Luna | `phone_stand_004478_s20260505` | `unsupported_api` | `Workplane.rotate` |
+| Matched Sol | `phone_stand_005924_s20260505` | `arris_refusal` | `OpDegenerateError` |
+| Matched Sol | `phone_stand_007980_s20260505` | `unsupported_api` | `Workplane.val` |
+| Matched Astra | `phone_stand_005924_s20260505` | `unsupported_api` | `Workplane.val` |
+| Expansion Terra | `phone_stand_002633_s20260505` | `unsupported_api` | `cq.Plane` |
+| Expansion Terra | `phone_stand_004002_s20260505` | `unsupported_api` | `cq.Plane` |
+| Expansion Astra | `phone_stand_005218_s20260505` | `arris_refusal` | `OpDegenerateError` |
+
+Both refusals first occur at the union of a box and a full-width upright
+extruded from a `YZ` profile. Each operand builds on its own. The exact
+first failing prefixes build in the pinned oracle. A common constructed
+reduction preserves the triangular overlap with one endpoint of the
+upright's diagonal on the stock's top face and the other on its bottom
+rear edge. The oracle builds one solid of volume 6, and arris reports a
+tangent contact during the planar fuse.
+[Regression fixture](../../tests/fixtures/regression/cq-box-upright-planar-fuse/README.md)
+
+Across all arms, 310 of 720 records scored upstream and 89 of those 310
+remain unpaired. The most frequent first blockers are `cq.Solid` on 28
+records across 26 official IDs, `Workplane.clean` on 11, `Workplane.val`
+on 11, `Workplane.rotate` on 10, `Workplane.translate(list)` on 9, and
+`cq.Plane` on six. The compact record includes the remaining blocker
+counts by arm. [Compact replay record](../../tests/fixtures/benchcad-vision2code/box-centered/replay.json)
+
+## Deadlines
+
+Neither replay recorded a Gym timeout. The frozen upstream scoring
+timeout on expansion Terra's `lobed_knob_004155_s20260505` remains in the
+denominator. The longest local full arm runs were expansion Terra at
+31.49 s and expansion Astra at 32.22 s. Every other arm took at most
+15.40 s. Timed repeats of both expansion arms reproduced the regular
+replay's Gym and comparison JSON byte-for-byte. The slowest individual
+score in each was `lobed_knob_001614_s20260505` at 7.21 s for Terra and
+7.88 s for Astra, among 68 and 77 completed score calls respectively.
+These measurements flagged zero rows for near-deadline checks before
+the cross-architecture runs.

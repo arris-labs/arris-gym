@@ -5,6 +5,8 @@ of 720 arm records and useful pairs from 112 to 180. Both upstream-scored
 pilot rows reached Gym scoring. The largest gain was 37 pairs for
 Astra in the expansion. [Translation semantics and controls](../adr/0037-cq-translate-moves-the-current-solid-in-world-coordinates.md)
 
+This replay supplies the control for the [box-centering replay](benchcad-vision2code-box-centered.md).
+
 ## Frozen inputs and measurement
 
 The replay used the 300-record Qwen pilot, all six 30-record matched

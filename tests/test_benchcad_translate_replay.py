@@ -6,7 +6,6 @@ import gzip
 import hashlib
 import json
 import os
-import tarfile
 from pathlib import Path
 from typing import Any
 
@@ -16,9 +15,10 @@ from arris_gym import Sandbox
 from arris_gym.rescore import RescoreEntry, RescoreTable, rescore
 from arris_gym.sandbox import Dialect
 from benchcad._bundle import _json
+from benchcad_replay_cases import FIXTURES, frozen_inputs, frozen_path, inputs_hash
+from benchcad_replay_cases import pilot as pilot
 
-_FIXTURES = Path(__file__).parent / "fixtures" / "benchcad-vision2code"
-_RECORD = json.loads((_FIXTURES / "translate/replay.json").read_bytes())
+_RECORD = json.loads((FIXTURES / "translate/replay.json").read_bytes())
 _BEFORE = {
     "blocker": "Workplane.translate",
     "program_status": "unsupported_api",
@@ -27,41 +27,6 @@ _BEFORE = {
     "paired": False,
     "useful": False,
 }
-
-
-def _by_id(lines: bytes) -> dict[str, dict[str, Any]]:
-    rows = [json.loads(line) for line in lines.splitlines()]
-    by_id = {row["record_id"]: row for row in rows}
-    assert len(by_id) == len(rows)
-    return by_id
-
-
-@pytest.fixture(scope="module")
-def pilot() -> dict[str, bytes]:
-    files = {}
-    with tarfile.open(_FIXTURES / "baseline/bundle.tar.gz", "r:gz") as bundle:
-        for member in bundle:
-            if member.name.startswith("targets/") or member.name in (
-                "manifest.json",
-                "predictions.jsonl",
-                "upstream.jsonl",
-            ):
-                stream = bundle.extractfile(member)
-                assert stream is not None
-                files[member.name] = stream.read()
-    return files
-
-
-def _frozen(arm: str) -> tuple[Path, Path]:
-    if arm.startswith("qwen-"):
-        path = _FIXTURES / "qwen-prompt/probe" / arm.removeprefix("qwen-")
-        return path, path / "manifest.json"
-    cohort, _ = arm.split("/")
-    return _FIXTURES / arm, _FIXTURES / cohort / "manifest.json"
-
-
-def _inputs_hash(rows: dict[str, list[Any]]) -> str:
-    return hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()
 
 
 def _outcome(gym: dict[str, Any], grade: dict[str, Any]) -> dict[str, Any]:
@@ -131,35 +96,10 @@ def test_translate_replay_accounts_for_all_arms() -> None:
 @pytest.mark.parametrize("arm", _RECORD)
 def test_translate_replay_retains_frozen_records(arm: str, pilot: dict[str, bytes]) -> None:
     evidence = _RECORD[arm]
-    frozen, manifest = _frozen(arm) if arm != "pilot" else (None, None)
-    if frozen is None or arm == "matched/qwen":
-        predictions = _by_id(pilot["predictions.jsonl"])
-        grades = _by_id(pilot["upstream.jsonl"])
-    else:
-        predictions = _by_id((frozen / "predictions.jsonl").read_bytes())
-        grades = _by_id((frozen / "upstream.jsonl").read_bytes())
-    tasks = json.loads(pilot["manifest.json"] if manifest is None else manifest.read_bytes())
-    inputs = {}
-    for task in tasks["tasks"]:
-        record_id = task["record_id"]
-        prediction = predictions[record_id]
-        grade = grades[record_id]
-        target = pilot[f"targets/{record_id}.step"]
-        assert hashlib.sha256(target).hexdigest() == task["target_sha256"] == grade["target_sha256"]
-        program = prediction["program"]
-        program_hash = None if program is None else hashlib.sha256(program.encode()).hexdigest()
-        assert program_hash == prediction["program_sha256"] == grade["program_sha256"]
-        prediction_fields = {
-            key: value
-            for key, value in prediction.items()
-            if key not in ("prompt", "raw_response", "program")
-        }
-        grade_fields = {key: value for key, value in grade["grade"].items() if key != "message"}
-        inputs[record_id] = [task, prediction_fields, grade_fields]
-    assert len(tasks["tasks"]) == len(inputs) == evidence["records"]
-    if arm != "matched/qwen":
-        assert inputs.keys() == grades.keys() == predictions.keys()
-    assert _inputs_hash(inputs) == evidence["inputs_sha256"]
+    frozen = frozen_path(arm)
+    inputs, predictions = frozen_inputs(arm, pilot)
+    assert len(inputs) == evidence["records"]
+    assert inputs_hash(inputs) == evidence["inputs_sha256"]
 
     changed = evidence["changed"]
     assert changed.keys() <= inputs.keys()
@@ -206,9 +146,7 @@ def test_translate_replay_retains_frozen_records(arm: str, pilot: dict[str, byte
 
 
 def test_translate_replay_pilot_outcomes(pilot: dict[str, bytes]) -> None:
-    predictions = _by_id(pilot["predictions.jsonl"])
-    grades = _by_id(pilot["upstream.jsonl"])
-    tasks = {task["record_id"]: task for task in json.loads(pilot["manifest.json"])["tasks"]}
+    inputs, predictions = frozen_inputs("pilot", pilot)
     changed = _RECORD["pilot"]["changed"]
     paired = sorted(record_id for record_id, row in changed.items() if row["paired"])
     assert paired == [
@@ -220,8 +158,8 @@ def test_translate_replay_pilot_outcomes(pilot: dict[str, bytes]) -> None:
         [
             RescoreEntry(
                 name=record_id,
-                source=tasks[record_id]["source"],
-                licence=tasks[record_id]["licence"],
+                source=inputs[record_id][0]["source"],
+                licence=inputs[record_id][0]["licence"],
                 dialect=Dialect.CQ,
                 program=predictions[record_id]["program"],
                 step=pilot[f"targets/{record_id}.step"].decode(),
@@ -232,4 +170,4 @@ def test_translate_replay_pilot_outcomes(pilot: dict[str, bytes]) -> None:
         score_timeout=60,
     )
     for row in table.rows:
-        assert _outcome(row.model_dump(mode="json"), grades[row.name]["grade"]) == changed[row.name]
+        assert _outcome(row.model_dump(mode="json"), inputs[row.name][2]) == changed[row.name]

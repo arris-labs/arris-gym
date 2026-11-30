@@ -224,6 +224,11 @@ A defect a run measured, one block each:
 - Measured: 65 of 160 `bearing_retainer_cap` rows, all in the subset: 22 `checker_fail` slotted plates whose middle arc's rounded ends fall outside the cylinder, 25 `OpInternalError` whose ends fall inside it, 15 `checker_fail` and 3 `OpInternalError` bars with tangent end bosses (2 more of those `OpUnsupportedError`, 21 `ok`); the oracle's volume, area and centroid equal each fixture's closed form
 - State: the three original tangent-union fixtures pass on arris 0.12.0. The 24 cap builds that fail the checker have verified plate-union verdicts citing `regression/cq-retainer-plate-arc-loop-intersection` (strict `xfail`). The kernel repository records the [retainer plate replay](../../arris/docs/ROADMAP.md#retainer-plate-arc-union-replay).
 
+### box-upright-planar-fuse
+- arris 0.12.0 refuses a planar `fuse` when a box and upright prism overlap on a triangle whose diagonal joins the stock's top face and bottom rear edge. Two newly reached Vision2Code predictions hit `OpDegenerateError` here in the local replay at `6843ec1`.
+- The pinned oracle builds both exact prefixes and the constructed reduction as a solid. The shared reduction is a strict `xfail` in [`regression/cq-box-upright-planar-fuse`](../tests/fixtures/regression/cq-box-upright-planar-fuse/README.md).
+- Kernel consumer note [fuse box and upright with coincident section endpoints](../../arris/docs/ideas/fuse-box-and-upright-with-coincident-section-endpoints.md).
+
 ### cross-hole-bounds
 - What: arris's body box reaches past the part where a NURBS edge is its extent: a cylinder of radius 2 drilled across by a hole of radius 0.5 is boxed to y = +-2.0012, the hole's two side-wall edges boxed by their control hulls; volume, area and centroid are the closed form's. Open CASCADE gives the tight box but a volume 3e-5 off the closed form on the same part
 - Where: arris 0.10.0 and 0.11.1 `Model.bounds(body)` (an outer bound over a NURBS curve, arris `DATA-MODEL.md` `Curve::bounds`), read by the sandbox's `Measures.bounds`; ADR-0005 holds a box to the part's extent plus 2e-7
