@@ -76,3 +76,12 @@ placed the slowest at 19.03 s for matched Terra's
 also completed separately with `replay --record-id` against its full
 frozen bundle at four workers and a 60 s score deadline. It is the
 timing probe for the CI matrices.
+
+## Cross-architecture replay
+
+The Vision2Code matrix at `766c0b7` reproduced every Gym and comparison
+JSON file on x86-64 and aarch64. Both runners recorded 242 paired scores,
+225 useful pairs and zero Gym timeouts. C2 fidelity reproduced the
+committed reports on both architectures, and both test and C1 rescore
+jobs passed.
+[CI evidence](../../tests/fixtures/benchcad-vision2code/cq-solid/ci.md)

@@ -95,7 +95,7 @@ tiers in `.agents/tiers.md`.
   `docs/reports/benchcad-vision2code-cq-solid.md`. Add offline tests for
   those records, frozen input identity and the replay artifacts when supplied.
   Identify any individual scores close to the deadline for step 4.
-- [ ] Step 4 **[2] [CI] [conductor-run]** Adapt the replay matrices from
+- [x] Step 4 **[2] [CI] [conductor-run]** Adapt the replay matrices from
   `71cce02` on the plan ref. Run `replay --record-id
   lobed_knob_006797_s20260505` on the full matched Terra bundle at four
   workers on both architectures before the full matrices. Verify
