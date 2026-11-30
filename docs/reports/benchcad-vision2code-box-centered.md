@@ -135,3 +135,11 @@ rows, timeouts and in-subset `cq_bug` rows.
 The test and rescore jobs succeeded on both runner types.
 [Test and rescore run](https://github.com/arris-labs/arris-gym/actions/runs/46410112203) ·
 [Machine records and artifact links](../../tests/fixtures/benchcad-vision2code/box-centered/ci.md)
+
+The repeat matrices at `71cce02` include the review fix that checks the
+actual type of a malformed `centered` argument. They reproduce the full
+Vision2Code JSON and both C2 fidelity digests on x86-64 and aarch64.
+The test and rescore jobs pass on both architectures.
+[Reviewed Vision2Code run](https://github.com/arris-labs/arris-gym/actions/runs/46421777405) ·
+[Reviewed C2 fidelity run](https://github.com/arris-labs/arris-gym/actions/runs/46421777448) ·
+[Reviewed test and rescore run](https://github.com/arris-labs/arris-gym/actions/runs/46421777496)

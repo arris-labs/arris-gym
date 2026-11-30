@@ -34,10 +34,10 @@ and aarch64 (ADR-0001 to ADR-0011). **0.1.0 published** (2026-11-10).
 unclassified rows and timeouts, and matching fidelity digests on x86-64
 and aarch64 against committed oracle reports (ADR-0030).
 **0.2.0 published** (2026-11-28). **0.3.0 release prepared** (2026-11-28).
-**C3 open.** The Vision2Code translation replay reproduces 720 rows on
-both CI architectures, with 196 paired scores and 180 useful pairs.
-[Translation report](docs/reports/benchcad-vision2code-translate.md)
-**Next:** evaluate `Workplane.box` with a `centered` tuple for the `cq` subset.
+**C3 open.** The Vision2Code box-centering replay reproduces 720 arm records
+on both CI architectures, with 221 paired scores and 205 useful pairs.
+[Box-centering report](docs/reports/benchcad-vision2code-box-centered.md)
+**Next:** evaluate `cq.Solid`, the first blocker on 28 upstream-scored arm records.
 
 ## Rules that are not derivable from the code
 

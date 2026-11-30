@@ -522,4 +522,5 @@ BENCHCAD_BOX_CENTERED_BEFORE="$control" \
   uv run --locked --offline pytest tests/test_benchcad_box_centered_replay.py
 ```
 
-[Box-centering report](../../docs/reports/benchcad-vision2code-box-centered.md)
+[Box-centering report](../../docs/reports/benchcad-vision2code-box-centered.md) ·
+[Box-centering CI artifacts](../../tests/fixtures/benchcad-vision2code/box-centered/ci.md)

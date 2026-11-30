@@ -181,10 +181,17 @@ voxel IoU, so the 270-task confirmation is skipped (ADR-0036).
 With `Workplane.translate` (ADR-0037), replays of all 720 frozen
 Vision2Code arm records match on x86-64 and aarch64. Paired scores rise
 from 126 to 196 and useful pairs from 112 to 180. C2 reach and fidelity
-reproduce against the committed oracle reports. Next, evaluate the
-`centered` tuple form of `Workplane.box`, the first blocker on 32
-upstream-scored arm records.
+reproduce against the committed oracle reports.
 [Translation report](reports/benchcad-vision2code-translate.md)
+
+With `Workplane.box(centered=…)` (ADR-0038), the same 720 frozen arm records
+reproduce on x86-64 and aarch64 with 221 paired scores, 205 useful pairs
+and zero Gym timeouts. Of the 32 former tuple blockers, 25 reach useful
+paired scores, five reach another unsupported call and two reach the same
+planar fuse refusal. C2 reach and fidelity reproduce against the committed
+oracle reports. Next, evaluate `cq.Solid`, the first blocker on 28 of 310
+upstream-scored arm records.
+[Box-centering report](reports/benchcad-vision2code-box-centered.md)
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
 Text2CAD-Bench if its data is released and the licence permits use. Decide

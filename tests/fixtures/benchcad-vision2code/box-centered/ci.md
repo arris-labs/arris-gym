@@ -43,3 +43,23 @@ zero unclassified rows, timeouts and in-subset `cq_bug` rows.
 |---|---:|---:|---|
 | BenchCAD | 15,656/17,900 | 12,791 | `86d23d15faec578dcd5e31859b8b718b3517dc8996746df49289a2852a6ec57e` |
 | CAD-Recode | 968/968 | 893 | `1e7423651529e79525b00ddd0565c6b9f2dbb72b48b1d3e124485366e5ed9204` |
+
+## Reviewed revision
+
+The replay matrices at `71cce025e296495fab7fe4571ff981736b28a051`
+include the malformed-type fix from the retirement review. All 22
+Vision2Code JSON files match the first run on both architectures. The
+C2 tables reproduce the full digests and pass the same historical
+table, oracle row and report checks. Every replay job uses four workers
+and the deadlines above. The longest Vision2Code arm is expansion Astra
+at 54.11 s on x86-64 and 51.48 s on aarch64. The downloaded artifacts
+include the machine records and are scheduled to expire on 2027-02-28.
+[Vision2Code run](https://github.com/arris-labs/arris-gym/actions/runs/46421777405) ·
+[C2 fidelity run](https://github.com/arris-labs/arris-gym/actions/runs/46421777448) ·
+[Test and rescore run](https://github.com/arris-labs/arris-gym/actions/runs/46421777496)
+
+| Replay | x86-64 artifact | aarch64 artifact |
+|---|---|---|
+| Vision2Code | [box-centered-replay-ubuntu-latest](https://github.com/arris-labs/arris-gym/actions/runs/46421777405/artifacts/15380191981) | [box-centered-replay-ubuntu-24.04-arm](https://github.com/arris-labs/arris-gym/actions/runs/46421777405/artifacts/15380142540) |
+| C2 BenchCAD | [fidelity-benchcad-ubuntu-latest](https://github.com/arris-labs/arris-gym/actions/runs/46421777448/artifacts/15385407426) | [fidelity-benchcad-ubuntu-24.04-arm](https://github.com/arris-labs/arris-gym/actions/runs/46421777448/artifacts/15382694195) |
+| C2 CAD-Recode | [fidelity-cadrecode-ubuntu-latest](https://github.com/arris-labs/arris-gym/actions/runs/46421777448/artifacts/15379248548) | [fidelity-cadrecode-ubuntu-24.04-arm](https://github.com/arris-labs/arris-gym/actions/runs/46421777448/artifacts/15379963311) |

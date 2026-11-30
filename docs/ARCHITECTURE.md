@@ -1343,6 +1343,13 @@ up from 126 and 112. All 11 arms' Gym and comparison digests agree on
 x86-64 and aarch64 at four workers and a 60 s score deadline.
 [Translation report](reports/benchcad-vision2code-translate.md)
 
+The box-centering replay runs the same 720 frozen arm records with support
+for per-axis `Workplane.box` flags (ADR-0038). With reward version 1, paired
+scores rise from 196 to 221 and useful pairs from 180 to 205. All 11 arms
+reproduce their Gym and comparison digests on x86-64 and aarch64 with four
+workers and a 60 s score deadline. Gym records zero timeouts.
+[Box-centering report](reports/benchcad-vision2code-box-centered.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a
