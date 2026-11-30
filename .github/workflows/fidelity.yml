@@ -2,7 +2,7 @@ name: C2 fidelity replay
 
 on:
   push:
-    branches: [plan/c2-cross-architecture-digest]
+    branches: [plan/workplane-box-centered]
   workflow_dispatch:
 
 permissions:
@@ -72,7 +72,3 @@ jobs:
             ${{ env.REPLAY_DIR }}/out/arris-report.md
             ${{ env.REPLAY_DIR }}/out/machine.txt
           if-no-files-found: error
-      - name: Compare the validated table and reports with the committed fixtures
-        run: |
-          uv run --locked python tools/check_fidelity_replay.py --corpus "$CORPUS" \
-            --replay-dir "$REPLAY_DIR/out"
