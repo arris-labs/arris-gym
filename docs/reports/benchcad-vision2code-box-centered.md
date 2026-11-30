@@ -61,12 +61,28 @@ digests. The other 688 Gym rows compare equal.
 | Expansion Astra | `phone_stand_005218_s20260505` | `arris_refusal` | `OpDegenerateError` |
 
 Both refusals first occur at the union of a box and a full-width upright
-extruded from a `YZ` profile. Each operand builds on its own. The exact
-first failing prefixes build in the pinned oracle. A common constructed
-reduction preserves the triangular overlap with one endpoint of the
-upright's diagonal on the stock's top face and the other on its bottom
-rear edge. The oracle builds one solid of volume 6, and arris reports a
-tangent contact during the planar fuse.
+extruded from a `YZ` profile. Each operand builds on its own. The local
+`tools/oracle_run.py` run recorded in
+`.scratch/inspect/workplane-box-centered/replay-tangent/oracle.jsonl`
+returned `ok` and one solid for each first failing prefix with CadQuery
+2.3.0 and OCP 7.9.3.0. The oracle reports and the arris refusal dumps agree
+on the prefix hashes.
+
+| Frozen prediction | Prefix file | Prefix SHA-256 | Oracle faces | Oracle volume |
+|---|---|---|---:|---:|
+| Expansion Astra `phone_stand_005218_s20260505` | `astra-4.py` | `7d1a9cbcb95a376623d3923608e6fe339490f3f270892c69ad4f99600e8d3c22` | 10 | 0.10382019999999995 |
+| Matched Sol `phone_stand_005924_s20260505` | `sol-2.py` | `550f0608cd5cbf76983cde8e4fdcc739195494c4a04be46a4301470abc8bf6de` | 8 | 0.032761897196950114 |
+
+To reconstruct the files from the frozen predictions, keep each `program`
+through its first upright union, inclusive, and end it with a newline.
+Astra ends at `result = base.union(lip).union(plate)`. Sol ends at
+`part = base.union(upright)`, with `part` renamed to `result` on that line
+so the oracle worker exports the union.
+
+The constructed regression fixture preserves the triangular overlap with
+one endpoint of the upright's diagonal on the stock's top face and the
+other on its bottom rear edge. Its own oracle report records one solid of
+volume 6, and arris reports a tangent contact during the planar fuse.
 [Regression fixture](../../tests/fixtures/regression/cq-box-upright-planar-fuse/README.md)
 
 Across all arms, 310 of 720 records scored upstream and 89 of those 310
