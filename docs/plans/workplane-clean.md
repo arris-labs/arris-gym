@@ -65,7 +65,7 @@ predictions, STEP targets and upstream grades, arris 0.12.0 and reward v1.
 **[3]** unproven, with semantics or an algorithm to establish. Grades select
 tiers in `.agents/tiers.md`.
 
-- [ ] Step 1 **[3]** Establish the selector controls with
+- [x] Step 1 **[3]** Establish the selector controls with
   `uv run --locked python tools/oracle_run.py` and the locked oracle.
   Check an already-cleaned cut and a split face with a boundary selection.
   Start from `tests/fixtures/cq/unsupported-edges-unified-face-boundary`
@@ -141,9 +141,11 @@ tiers in `.agents/tiers.md`.
 
 ## Open questions
 
-- ⚠ OPEN: Which split topology and selector expose the cleaned boundary
-  numerically on both kernels? The agent records the control and fragment
-  refusal in step 1.
+- **Settled in step 1.** A cylinder cap cut at `Y = 1` keeps a split
+  cylindrical face in arris. `edges("|X").chamfer(0.25)` checks the
+  two straight boundary edges against the oracle, and `edges(">X")`
+  exercises the fragment refusal.
+  [ADR-0040](../adr/0040-cq-workplane-clean-unifies-selection-on-the-current-solid.md)
 - ⚠ OPEN: How many of the six terminal programs reach paired and useful
   scoring, and which row is slowest? The agent measures these in step 3
   and selects any timing probe for step 4.
