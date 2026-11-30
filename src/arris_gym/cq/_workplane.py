@@ -1650,7 +1650,12 @@ class Workplane:
         """
         if isinstance(centered, bool):
             centered = (centered, centered, centered)
-        if len(centered) != 3 or any(not isinstance(flag, bool) for flag in centered):
+        # The census form can match an unrelated class with the same name.
+        if (
+            not isinstance(centered, tuple)
+            or len(centered) != 3
+            or any(not isinstance(flag, bool) for flag in centered)
+        ):
             raise UnsupportedApi("Workplane.box(centered must be a bool or tuple of three bools)")
         point = self._stack[0] if len(self._stack) == 1 else None
         if isinstance(point, _Path) and not point.segments:
