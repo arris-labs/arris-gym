@@ -89,18 +89,18 @@ tiers in `.agents/tiers.md`.
   properties. Check both arities, branches and invalid forms under `run`.
   Document the public API, update provenance and Unreleased, and move the
   affected examples and expectations listed above.
-- [ ] Step 3 **[2] [conductor-run]** Run the 11-arm replay below. Commit the
+- [x] Step 3 **[2] [conductor-run]** Run the 11-arm replay below. Commit the
   per-arm digests and changed rows under
   `tests/fixtures/benchcad-vision2code/cq-solid/` and report measured gains in
   `docs/reports/benchcad-vision2code-cq-solid.md`. Add offline tests for
   those records, frozen input identity and the replay artifacts when supplied.
   Identify any individual scores close to the deadline for step 4.
 - [ ] Step 4 **[2] [CI] [conductor-run]** Adapt the replay matrices from
-  `71cce02` on the plan ref. For a known near-deadline score, run
-  `replay --record-id` on the full frozen bundle at four workers on both
-  architectures before the full matrices. Verify Vision2Code, C2 and
-  test/rescore artifacts. Record the tested ref, machine settings, digests
-  and CI links.
+  `71cce02` on the plan ref. Run `replay --record-id
+  lobed_knob_006797_s20260505` on the full matched Terra bundle at four
+  workers on both architectures before the full matrices. Verify
+  Vision2Code, C2 and test/rescore artifacts. Record the tested ref, machine
+  settings, digests and CI links.
 
 ## Acceptance
 
@@ -155,5 +155,9 @@ tiers in `.agents/tiers.md`.
   construction and oracle at the existing tolerance. The strict arris
   regression `arris-oblique-cylinder-bounds` tracks changing the shared
   bounds query outside this plan.
-- ⚠ OPEN: How many of the 21 cylinder-tool records reach paired and useful
-  scores, and what blocks the rest? The agent records the replay in step 3.
+- *Settled in step 3.* All 21 cylinder-tool records reach paired scores
+  and 20 reach useful pairs. Seven other records reach `Solid.makeCone`
+  (three), `Solid.fuse` (three) and `Solid.makeLoft` (one). No score
+  approached the 60 s deadline. Use the slowest measured record at 19.03 s
+  for the CI timing probe.
+  [Replay report](../reports/benchcad-vision2code-cq-solid.md)

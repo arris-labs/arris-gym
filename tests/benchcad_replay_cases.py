@@ -5,10 +5,14 @@ from __future__ import annotations
 import hashlib
 import json
 import tarfile
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
 import pytest
+
+from arris_gym.rescore import RescoreTable
+from benchcad._bundle import _json
 
 FIXTURES = Path(__file__).parent / "fixtures" / "benchcad-vision2code"
 
@@ -88,3 +92,71 @@ def frozen_inputs(
 def frozen_path(arm: str) -> Path | None:
     """Find the per-arm frozen records, apart from the pilot archive."""
     return None if arm == "pilot" else _frozen(arm)[0]
+
+
+def paired(gym: dict[str, Any], grade: dict[str, Any]) -> bool:
+    """Require the upstream and Gym geometry scores for one record."""
+    score = gym["score"]
+    return grade["outcome"] == "scored" and score["iou"] is not None and score["field"] is not None
+
+
+def useful(gym: dict[str, Any], grade: dict[str, Any]) -> bool:
+    """Require positive voxel IoU from both graders on a paired record."""
+    return paired(gym, grade) and grade["iou"] > 0 and gym["score"]["field"]["voxel_iou_64"] > 0
+
+
+def artifact_rows(
+    directory: Path, expected: dict[str, Any], inputs: dict[str, list[Any]]
+) -> dict[str, dict[str, Any]]:
+    """Verify one arm of supplied replay files and return its Gym rows by ID."""
+    comparison = json.loads((directory / "comparison.json").read_bytes())
+    digest = comparison.pop("digest")
+    assert hashlib.sha256(_json(comparison).encode()).hexdigest() == digest
+    table = RescoreTable.from_json((directory / "rescore.json").read_text())
+    assert table.digest == comparison["gym_digest"]
+    rows = {row.name: row.model_dump(mode="json") for row in table.rows}
+    assert rows.keys() == inputs.keys()
+    assert len(comparison["rows"]) == table.programs == len(inputs)
+    comparison_inputs = {}
+    for row in comparison["rows"]:
+        record_id = row["task"]["record_id"]
+        task, prediction, grade = row["task"], row["prediction"], row["upstream"]
+        comparison_inputs[record_id] = [task, prediction, grade]
+        gym = rows[record_id]
+        # Missing predictions are executed as empty programs by the replay tool.
+        program_hash = prediction["program_sha256"] if prediction else None
+        assert gym["program_sha256"] == (program_hash or hashlib.sha256(b"").hexdigest())
+        assert gym["step_sha256"] == task["step_sha256"]
+        score = {key: value for key, value in gym["score"].items() if key != "message"}
+        refusal = gym["program_refusal"]
+        if refusal is not None:
+            refusal = {key: value for key, value in refusal.items() if key != "message"}
+        assert row["gym"] == {**gym, "score": score, "program_refusal": refusal}
+    assert comparison_inputs == inputs
+    paired_count = sum(paired(gym, inputs[name][2]) for name, gym in rows.items())
+    useful_count = sum(useful(gym, inputs[name][2]) for name, gym in rows.items())
+    timeout_rows = [timeout.model_dump(mode="json") for timeout in table.timed_out]
+    aggregates = comparison["aggregates"]
+    assert aggregates["paired_scored"]["records"] == paired_count
+    assert aggregates["gym_timeouts"] == timeout_rows
+    assert aggregates["gym_mean_reward_all"] == table.mean_reward
+    assert expected == {
+        "comparison_digest": digest,
+        "gym_digest": table.digest,
+        "gym_timeouts": timeout_rows,
+        "mean_reward_all": table.mean_reward,
+        "paired": paired_count,
+        "useful": useful_count,
+    }
+    return rows
+
+
+def unpaired_blockers(
+    rows: dict[str, dict[str, Any]], inputs: dict[str, list[Any]]
+) -> Counter[str]:
+    """Count score messages for upstream-scored records without a pair."""
+    return Counter(
+        gym["score"]["message"]
+        for record_id, gym in rows.items()
+        if inputs[record_id][2]["outcome"] == "scored" and not paired(gym, inputs[record_id][2])
+    )

@@ -1,0 +1,1004 @@
+{
+  "expansion/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "9dc47f8e42223fcaccb79e19ee85e07def4e4c8bed55ae9cd165a3647be577a9",
+      "gym_digest": "0035f66fd4a8cf363b32c6aa65c58eb11d020c34d6737efb3be9b11984a380d2",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.1267840869778432,
+      "paired": 80,
+      "useful": 74
+    },
+    "before": {
+      "comparison_digest": "a78eed29a279e4755073c59532071f532e2b07918d0e22c3bf1abd0290d6e1fc",
+      "gym_digest": "d88fcfbab4d41cc455b14ccc32eb1c9968da5c0f786572526ed01e62f0d57560",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.04218271611263817,
+      "paired": 67,
+      "useful": 62
+    },
+    "changed": {
+      "venturi_tube_000129_s20260505": {
+        "candidate_sha256": "f672425c89e19cfdee196d3aa61871ac1791bf28dba4286335f5ceaa03f1e32e",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "da084b11da99af7d19e08544829450515dfac5106cb248d103ef8de97efd0dcf",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 126.0493032213005,
+            "voxel_iou_64": 0.03205534431770173
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.1344992682194411,
+          "message": "",
+          "reward": 0.17008752883350708,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.0037152310763786203,
+          "topology": 0.5714285714285714
+        },
+        "stage": "none",
+        "target_sha256": "f6886658d94e40d78abce0d3e3593e28434db92f1e9fe97770d9d0b96e7cdb4c",
+        "upstream_voxel_iou": 0.0322,
+        "useful": true
+      },
+      "venturi_tube_000234_s20260507": {
+        "candidate_sha256": "5f82a555b2f029321aebe5640d472579d234ddec3b0599d9771f9a6fc06f7fc5",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "4be1b14abeb4926ccb56289774f57fa0607c21ea93caedfb50cfccedb267a9f3",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 0.7180023292992694,
+            "voxel_iou_64": 0.36961509049197044
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.13388319643828003,
+          "message": "",
+          "reward": 0.1686519221855437,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.002854688696801355,
+          "topology": 0.5576923076923077
+        },
+        "stage": "none",
+        "target_sha256": "6e0cd613fed088faec5c53edc84df2949fd01295f3bc70084bef6217345f0006",
+        "upstream_voxel_iou": 0.437,
+        "useful": true
+      },
+      "venturi_tube_001113_s20260505": {
+        "candidate_sha256": "911286355f783b353c758fb56af39835b0ad3ca9f18e6d2e3268f59fb7b32afb",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "fc5e7238888f112aa059c9dd890f3e9e98f58f57345352dc84e2c367e7450f6d",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 143.66601157043536,
+            "voxel_iou_64": 0.02082358446420215
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.13104960534743962,
+          "message": "",
+          "reward": 0.16828143698013057,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.002943944932729749,
+          "topology": 0.5576923076923077
+        },
+        "stage": "none",
+        "target_sha256": "01337d95aca8b03c9f105ebc636e7bace2d2fca4c9a48ab98899dfa60759c728",
+        "upstream_voxel_iou": 0.0205,
+        "useful": true
+      },
+      "venturi_tube_001119_s20260505": {
+        "candidate_sha256": "b5e02ba207ff66be492cf474cb7f53ae68550f66995dbf5b97a89c9e055dc68b",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "696a01c278c0bcefe2d61e048c3b37c2b6fac40bf4160fed882e2ba4495594d3",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 114.8225685593215,
+            "voxel_iou_64": 0.004096298957959037
+          },
+          "iou": 0.0020615508359536857,
+          "iou_route": "exact",
+          "measures": 0.15553399301667412,
+          "message": "",
+          "reward": 0.17580310340929714,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.008835384449119585,
+          "topology": 0.5833333333333333
+        },
+        "stage": "none",
+        "target_sha256": "78fc7d010f6bdaeb10faf886336ec5ba7a0776ed6f39deb54f61c72e7bddfc8e",
+        "upstream_voxel_iou": 0.004,
+        "useful": true
+      },
+      "venturi_tube_001778_s20260505": {
+        "candidate_sha256": null,
+        "paired": false,
+        "program_refusal": null,
+        "program_sha256": "8921cf07ac7f5cf5a254ece7094e0fe54751c85f2b15c119457b69f180d19317",
+        "program_status": "unsupported_api",
+        "score": {
+          "field": null,
+          "iou": null,
+          "iou_route": null,
+          "measures": null,
+          "message": "Solid.makeCone",
+          "reward": -1.0,
+          "reward_version": 1,
+          "status": "unsupported_api",
+          "surface": null,
+          "topology": null
+        },
+        "stage": "program",
+        "target_sha256": "457771256af411d5c0cf5f08359be418e1311a9203027445f14226b3733db23d",
+        "upstream_voxel_iou": 0.031,
+        "useful": false
+      },
+      "venturi_tube_001929_s20260505": {
+        "candidate_sha256": "a87d1537500dc45272f0340785662206215f9800dc78120a3d32f20a8c2cb89a",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "a34e1d6877fd464ed5ccb18545d6697727905b48c1f70214ccd72a587aaba455",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 124.24169901861187,
+            "voxel_iou_64": 0.0
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.1354627727342051,
+          "message": "",
+          "reward": 0.17116780813531193,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.0028172875273647204,
+          "topology": 0.5833333333333333
+        },
+        "stage": "none",
+        "target_sha256": "8cc9542b4b8306ac85bf39dc5f86bcb39d36d81322a9f59dc2b93181dec79dd6",
+        "upstream_voxel_iou": 0.0,
+        "useful": false
+      },
+      "venturi_tube_002230_s20260505": {
+        "candidate_sha256": "8f80c3fe9e6621b7ff0d53cf8a45973e96f94a376e990face970cfcdfffd7fd9",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "a0816ce8c80c3f8dfe94977536dfbbec70d64b29d0f6ac27b18c9640f193cfc4",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 152.09971356678693,
+            "voxel_iou_64": 0.020103388856978748
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.13035968253183414,
+          "message": "",
+          "reward": 0.16821756641711544,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.0031607524667417383,
+          "topology": 0.5576923076923077
+        },
+        "stage": "none",
+        "target_sha256": "9fe9ba99165ee73780e1c35510c22ec33ca248a4cffaadac612a0ac521cd6c94",
+        "upstream_voxel_iou": 0.0198,
+        "useful": true
+      },
+      "venturi_tube_003350_s20260505": {
+        "candidate_sha256": "f30a011465505e1a9e942dddc55e257e91fd5e0d6fe36a470082a2ea568880c4",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "1b918bad4b97328faa1d9ecb90604430ea67104d4c3395ce809c78716c769181",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 123.85250182646688,
+            "voxel_iou_64": 0.04884873214806179
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.13257671296706305,
+          "message": "",
+          "reward": 0.16977748980561017,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.0033412009369275606,
+          "topology": 0.5714285714285714
+        },
+        "stage": "none",
+        "target_sha256": "0bdbe3304590d8a66cbb31040cbd2ad391a50693b68cff1ddacf40c878b3c84c",
+        "upstream_voxel_iou": 0.0482,
+        "useful": true
+      },
+      "venturi_tube_004332_s20260505": {
+        "candidate_sha256": "02f3d44bbbf21c3654d764d3cfef102b2414e9b3c09f340ccd6be8aaa36dbfe0",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "d2f479dfa2e34f0a8c42a8096130c94708d2de0556eaae4e08d56969cdd062fd",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 134.12853033566594,
+            "voxel_iou_64": 0.029020485048269366
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.13333362949295413,
+          "message": "",
+          "reward": 0.16862497293223677,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.0032046315435576597,
+          "topology": 0.5576923076923077
+        },
+        "stage": "none",
+        "target_sha256": "502870ea48127d74ca2d1995170b5024cd7a4bfca8d46478c94fcdcbe8d67a14",
+        "upstream_voxel_iou": 0.0301,
+        "useful": true
+      },
+      "venturi_tube_004538_s20260505": {
+        "candidate_sha256": "33a7da96b5eaf1be778a1b211751eeda139ebd13f9779608126e24497ae8e858",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "b8f4d3ab911d962494114f18656951aecc27b6b08cd623bc0d078409ca25d36f",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 0.7006785817411076,
+            "voxel_iou_64": 0.41100826240914456
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.13338593706851096,
+          "message": "",
+          "reward": 0.16978836091180555,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.0026125035480379774,
+          "topology": 0.5714285714285714
+        },
+        "stage": "none",
+        "target_sha256": "e7236f28ae6a92438a6e22afa1354d74b86cf8812f0177bfe97c4fbfaae5f07e",
+        "upstream_voxel_iou": 0.5131,
+        "useful": true
+      },
+      "venturi_tube_005161_s20260505": {
+        "candidate_sha256": "7ef1db51e5571bd4fb92fd608340952f76ff710918274f8271ab8e18a9676b30",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "dccf7f03058f84a4b309c6b3c8009c0c40e448118cc8708aeb6d7e4c1c977865",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 137.10369333067945,
+            "voxel_iou_64": 0.03632860877941379
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.13156448358405326,
+          "message": "",
+          "reward": 0.1695656547324777,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.002784281630067144,
+          "topology": 0.5714285714285714
+        },
+        "stage": "none",
+        "target_sha256": "a20b778b6731e71476954b9d58105dc8652aba1ac43e797f2be83f4b7e099b0a",
+        "upstream_voxel_iou": 0.0376,
+        "useful": true
+      },
+      "venturi_tube_005841_s20260505": {
+        "candidate_sha256": "137234b1ac17e17bfccb31645ca50f2d149c2a2406bb9c64e553bcb09a48f3b6",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "d6a31a59ff926b6bf2cceaa55a8f419993c988f1236209745584c71475f64197",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 146.2364257346187,
+            "voxel_iou_64": 0.013471082750936898
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.13281636001957567,
+          "message": "",
+          "reward": 0.16858761851330856,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.003445201617467671,
+          "topology": 0.5576923076923077
+        },
+        "stage": "none",
+        "target_sha256": "2c94cae7ebba6d23519e46b9eedf3e5536cf91e4d6377465ed997826964735a1",
+        "upstream_voxel_iou": 0.0128,
+        "useful": true
+      },
+      "venturi_tube_005998_s20260505": {
+        "candidate_sha256": null,
+        "paired": false,
+        "program_refusal": null,
+        "program_sha256": "b1fc7b542c842406b725b0ebb16bb4ace8c21d8d48b339e6ccfb22ee27f8718f",
+        "program_status": "unsupported_api",
+        "score": {
+          "field": null,
+          "iou": null,
+          "iou_route": null,
+          "measures": null,
+          "message": "Solid.makeCone",
+          "reward": -1.0,
+          "reward_version": 1,
+          "status": "unsupported_api",
+          "surface": null,
+          "topology": null
+        },
+        "stage": "program",
+        "target_sha256": "cc997c6418a524ca5261d416e0a509b400f9e76ae140eca55540b70ddcffa2a2",
+        "upstream_voxel_iou": 0.0658,
+        "useful": false
+      },
+      "venturi_tube_006599_s20260505": {
+        "candidate_sha256": "0819949a6682377eadefb24de76d9ca3e08e700f9be2f6c284ac3ab3fb1b3953",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "5c8d7f507dfd83d17e39fc9873506df9b601651d8f94dafc446341086b85b2ee",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 132.87287031533185,
+            "voxel_iou_64": 0.04206291148500366
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.13223924485768124,
+          "message": "",
+          "reward": 0.16846783790501194,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.003135053014201974,
+          "topology": 0.5576923076923077
+        },
+        "stage": "none",
+        "target_sha256": "5d80fcd027a098bbb48ed096de888f96bf776ebcd9b1f1b8671c778e2f14b217",
+        "upstream_voxel_iou": 0.0434,
+        "useful": true
+      },
+      "venturi_tube_006660_s20260505": {
+        "candidate_sha256": "d11076aab17b49fa9971575c7660d14c5823e6e32ed3bf9af5e1c7deb7f65d64",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "dc0b17da1260f8f8ad1e06dfde250d062edad338be29278eea95f05c7a88157b",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 149.62300647336696,
+            "voxel_iou_64": 0.018377895475719483
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.13296861056187811,
+          "message": "",
+          "reward": 0.16999097738196908,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.004530692796623043,
+          "topology": 0.5714285714285714
+        },
+        "stage": "none",
+        "target_sha256": "5ab13bd800463a9bf9873f20a22bde1181fc1177c3fdd89f104aa281a97f5108",
+        "upstream_voxel_iou": 0.0174,
+        "useful": true
+      }
+    },
+    "inputs_sha256": "46a8b8a2c1c43214f694545ee41a305f59885c90854f560fc4e51d4b38483003",
+    "records": 90,
+    "unpaired_upstream_blockers": {
+      "Solid.makeCone": 2,
+      "Workplane.clean": 2,
+      "cq.Plane": 2,
+      "the profile is not valid: loop 0 crosses itself: segments 1 and 4": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 2 and 7": 2
+    },
+    "upstream_scored": 89
+  },
+  "expansion/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "f2fbb43bd078fe400c0dbb0a634ad8b15b3c874c637a34237cb41b9f5a2f4a31",
+      "gym_digest": "afe23440107dfc50e8aa65210e70e097c098c6290d73a9723938c26121dcead8",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.058719826636292105,
+      "paired": 77,
+      "useful": 76
+    },
+    "before": {
+      "comparison_digest": "f2fbb43bd078fe400c0dbb0a634ad8b15b3c874c637a34237cb41b9f5a2f4a31",
+      "gym_digest": "afe23440107dfc50e8aa65210e70e097c098c6290d73a9723938c26121dcead8",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.058719826636292105,
+      "paired": 77,
+      "useful": 76
+    },
+    "changed": {},
+    "inputs_sha256": "3b0cbc5a26f8e022bf80220a267d3b70371bda42f58e7e174db91cf8c8aff413",
+    "records": 90,
+    "unpaired_upstream_blockers": {
+      "Workplane.rotate": 4,
+      "Workplane.val": 5,
+      "cq.Plane": 2,
+      "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f14)": 1,
+      "degenerate result: two faces of one lump of the result meet at a tangent contact (+f9, +f12)": 1
+    },
+    "upstream_scored": 90
+  },
+  "matched/bonsai": {
+    "after": {
+      "comparison_digest": "c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa",
+      "gym_digest": "6660ce0f007d9c2183846e4b99b03d1c4b35664c3155d016ccfe7464c53c64cf",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa",
+      "gym_digest": "6660ce0f007d9c2183846e4b99b03d1c4b35664c3155d016ccfe7464c53c64cf",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "f2952f6d0703e3091ddd0ed81fdb44d3f12797f18f64482638aeb80d34d6d067",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Workplane.translate(call)": 1,
+      "Workplane.translate(list)": 9
+    },
+    "upstream_scored": 10
+  },
+  "matched/gpt-6-luna": {
+    "after": {
+      "comparison_digest": "abbb205cbbd6de41b8e665826647d18bcc82cbda0abb22d4e0303626692afd60",
+      "gym_digest": "a1c7ca4e0e826aaf1ca25fd12c44580e63dbfee6deefbe6646e25de140959566",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.27355210574700617,
+      "paired": 17,
+      "useful": 9
+    },
+    "before": {
+      "comparison_digest": "221e7131c18e8345d65518e727f06309167c286415d2a5f060cbf736b5f819f9",
+      "gym_digest": "d9f6c215f9d75f57f90e6d5586cade6d45c37b685c6eeb58b4d66e71c0e2db59",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.3125224480301936,
+      "paired": 16,
+      "useful": 8
+    },
+    "changed": {
+      "lobed_knob_002911_s20260505": {
+        "candidate_sha256": null,
+        "paired": false,
+        "program_refusal": null,
+        "program_sha256": "dcd8f0523e939e4bf7e3eb54199ee9d7eaf5c41f613e3750a96fe94bc77489e4",
+        "program_status": "unsupported_api",
+        "score": {
+          "field": null,
+          "iou": null,
+          "iou_route": null,
+          "measures": null,
+          "message": "Solid.fuse",
+          "reward": -1.0,
+          "reward_version": 1,
+          "status": "unsupported_api",
+          "surface": null,
+          "topology": null
+        },
+        "stage": "program",
+        "target_sha256": "cf7f0cd9cd8a6005a92f3a19711ad079d08612da30a6a189437c576eac7a72ac",
+        "upstream_voxel_iou": 0.0,
+        "useful": false
+      },
+      "lobed_knob_008476_s20260505": {
+        "candidate_sha256": null,
+        "paired": false,
+        "program_refusal": null,
+        "program_sha256": "18b9a4a7c331d59f02089fc8851cf2b7d4cf9a0aa399e5dd70d0607270e09bdc",
+        "program_status": "unsupported_api",
+        "score": {
+          "field": null,
+          "iou": null,
+          "iou_route": null,
+          "measures": null,
+          "message": "Solid.fuse",
+          "reward": -1.0,
+          "reward_version": 1,
+          "status": "unsupported_api",
+          "surface": null,
+          "topology": null
+        },
+        "stage": "program",
+        "target_sha256": "1e02d68a1e43310abe3292e20e3d7ff3641c3310d58fa3ced44e1feb0bc91593",
+        "upstream_voxel_iou": 0.0,
+        "useful": false
+      },
+      "lobed_knob_008970_s20260505": {
+        "candidate_sha256": null,
+        "paired": false,
+        "program_refusal": null,
+        "program_sha256": "0ddb2b2da6df4f71f7a21f3d28e38b7064dbd024d29b9a1a3f50a0d96692ce30",
+        "program_status": "unsupported_api",
+        "score": {
+          "field": null,
+          "iou": null,
+          "iou_route": null,
+          "measures": null,
+          "message": "Solid.fuse",
+          "reward": -1.0,
+          "reward_version": 1,
+          "status": "unsupported_api",
+          "surface": null,
+          "topology": null
+        },
+        "stage": "program",
+        "target_sha256": "c7f865527312bf2856015e525f232a70b9eb57fe293750edf5c22f081b25add3",
+        "upstream_voxel_iou": 0.0,
+        "useful": false
+      },
+      "venturi_tube_002867_s20260505": {
+        "candidate_sha256": null,
+        "paired": false,
+        "program_refusal": null,
+        "program_sha256": "aec818f15f5bb2bd4a2bbc62678b85d497bb1c80d1bc44c9c525ac1724f98add",
+        "program_status": "unsupported_api",
+        "score": {
+          "field": null,
+          "iou": null,
+          "iou_route": null,
+          "measures": null,
+          "message": "Solid.makeLoft",
+          "reward": -1.0,
+          "reward_version": 1,
+          "status": "unsupported_api",
+          "surface": null,
+          "topology": null
+        },
+        "stage": "program",
+        "target_sha256": "d1dbc8f43b843ddfc5398a8b76dd3e9fe6cafff15424edf75693f3a5e33c8a1b",
+        "upstream_voxel_iou": 0.0382,
+        "useful": false
+      },
+      "venturi_tube_006562_s20260505": {
+        "candidate_sha256": "3531ef10423ef3089ec665d6a37bf7c3ced212cfd05e092f2343ccb390349b07",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "93af0f013b33b67c1c5bb3d0c763bc0fd87570cb9c1ba1eb336cb0001eedbf60",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 99.91889566636328,
+            "voxel_iou_64": 0.007598784194528876
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.13775299919398704,
+          "message": "",
+          "reward": 0.16911026849562252,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.002380043793530099,
+          "topology": 0.5576923076923077
+        },
+        "stage": "none",
+        "target_sha256": "b0847aed56d88b277cb58fe28e94cd0407edbc642c88748361fb51ba933bd705",
+        "upstream_voxel_iou": 0.0068,
+        "useful": true
+      }
+    },
+    "inputs_sha256": "58051ba6493ebd9abf78b3bb5b5d880d5e0f0d772c5bd009667ba9afdb901d61",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Solid.fuse": 3,
+      "Solid.makeLoft": 1,
+      "Vector.normalized": 1,
+      "Workplane.add": 1,
+      "Workplane.rotate": 2,
+      "cq.Wire": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 0 and 6": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 1 and 6": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 2 and 7": 1
+    },
+    "upstream_scored": 29
+  },
+  "matched/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "6069dec7ad0a15947c1dd3e55cd103127a1ad6a59109fea180a770b19f19181d",
+      "gym_digest": "1dd1582980396b474988a0d89ffb880d5b0862ed1defde3b9b76d4034042909f",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.17695408784310157,
+      "paired": 29,
+      "useful": 28
+    },
+    "before": {
+      "comparison_digest": "b8d87045fa79bac312d43c28eea2038371f3ab9a4d8cc8099315d5c3dd9db0c6",
+      "gym_digest": "942c755ab07f4a660d57714529dfd132ec8a7232bcbe92e1d88aa1c92c207a6b",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.09686647999436403,
+      "paired": 22,
+      "useful": 21
+    },
+    "changed": {
+      "venturi_tube_000483_s20260507": {
+        "candidate_sha256": "d76556cbde0e2ea5423ed1a4d564fc217c86e5e55790553029ddff7d700cfea5",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "11f323d7f678e45219849d48b9dba5fa0db804c777f77861ea05096f44ae9025",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 113.82339693037311,
+            "voxel_iou_64": 0.05423566114710823
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.13504819400928306,
+          "message": "",
+          "reward": 0.1689828273092982,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.004140840190646468,
+          "topology": 0.5576923076923077
+        },
+        "stage": "none",
+        "target_sha256": "8b1908dfc3c14e7ecbf06f381c335cc52a488a977b64b8506dab1bf154d80226",
+        "upstream_voxel_iou": 0.0548,
+        "useful": true
+      },
+      "venturi_tube_000887_s20260505": {
+        "candidate_sha256": "26cedac7e45e962c74e231abec66c5e190bca78754c37433a0e2df674b9480ba",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "3c411cf47ba3067205cf3366e17340e0f85b4b2e8ff0539437c8de481d0ccfa1",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 138.45842283071286,
+            "voxel_iou_64": 0.031688385672577084
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.13219633232677208,
+          "message": "",
+          "reward": 0.168448132123695,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.0030319967946153305,
+          "topology": 0.5576923076923077
+        },
+        "stage": "none",
+        "target_sha256": "84ac02ce63923d464ff969da0785d01e221b43e0634c5934fd3c4dd4a422cf30",
+        "upstream_voxel_iou": 0.0333,
+        "useful": true
+      },
+      "venturi_tube_002456_s20260505": {
+        "candidate_sha256": "283db00fd147b2571eb1f6f7082ced5ed8a924a52ab1ad94b90e9867b1e36184",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "a6b3c005d8d32966f801d980c498166e995c469717d9092d9a836d7b6baa2d1d",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 149.81712176331524,
+            "voxel_iou_64": 0.0285330146399761
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.12975092011924974,
+          "message": "",
+          "reward": 0.1693540538738198,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.0030304313270344972,
+          "topology": 0.5714285714285714
+        },
+        "stage": "none",
+        "target_sha256": "802d42ac9e6fc73565257c392e7395b67550757a539068c44c986ad59afba3aa",
+        "upstream_voxel_iou": 0.0281,
+        "useful": true
+      },
+      "venturi_tube_006562_s20260505": {
+        "candidate_sha256": "75517c8a2cd2e5e8aed6ad25bd151fec6a476b9d948507d2b848ee9cd7c5a11b",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "9363c01253fa82c58dac3b8d743c996b1292eee10fe762ae4413f37cfaa2447b",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 90.68490422931868,
+            "voxel_iou_64": 0.03853655964995519
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.15710494826488883,
+          "message": "",
+          "reward": 0.19932721276866688,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.007223611926294347,
+          "topology": 0.8571428571428572
+        },
+        "stage": "none",
+        "target_sha256": "b0847aed56d88b277cb58fe28e94cd0407edbc642c88748361fb51ba933bd705",
+        "upstream_voxel_iou": 0.0392,
+        "useful": true
+      },
+      "venturi_tube_006810_s20260505": {
+        "candidate_sha256": "b3f223cf6d2cc93f928017893df5480c75a227ef3ef4706510c005b0c5c4a6eb",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "d2225d0e282eaac4492fadaad915f19c1fc22fee9e547ea7c59727a5dbeb8051",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 0.6212234969156357,
+            "voxel_iou_64": 0.4816348101823307
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.1351095442074362,
+          "message": "",
+          "reward": 0.17037617044797415,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.0052430411214729935,
+          "topology": 0.5714285714285714
+        },
+        "stage": "none",
+        "target_sha256": "2e56336379e89fb2741117b21ea54cc7cdd0be9a8ba672f4b8bd4eed4ed2effe",
+        "upstream_voxel_iou": 0.4862,
+        "useful": true
+      },
+      "venturi_tube_006884_s20260505": {
+        "candidate_sha256": "a68bddea83e3cb721bd8a5b957b3bf42d92ce76e5e3426a3557fec919b8a78b4",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "7a9f1e7fc04810d2f791dc5087703d648dd79760721f4262a90623975844b128",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 0.7274587736378249,
+            "voxel_iou_64": 0.25660096690219414
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.13142132878273674,
+          "message": "",
+          "reward": 0.1683416896438561,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.0030185375250293064,
+          "topology": 0.5576923076923077
+        },
+        "stage": "none",
+        "target_sha256": "c1bd77e03835fceaab380e8e4dd1a1e7dcb12131d348c2556011b89653acd4ce",
+        "upstream_voxel_iou": 0.351,
+        "useful": true
+      },
+      "venturi_tube_009069_s20260505": {
+        "candidate_sha256": "d37faeebe59ff0d68125ee0e7de2a74609572fd5dd024e0afd894a08cc0f0f7b",
+        "paired": true,
+        "program_refusal": null,
+        "program_sha256": "cbf80d6e8f4fb0b0e8fb8a40d23df7286aba9e8df711b72ddf0d3d8c55eb9b6a",
+        "program_status": "ok",
+        "score": {
+          "field": {
+            "chamfer_x1000": 0.6844248385364196,
+            "voxel_iou_64": 0.37255371834811085
+          },
+          "iou": 0.0,
+          "iou_route": "exact",
+          "measures": 0.13311479385595168,
+          "message": "",
+          "reward": 0.16978694895665794,
+          "reward_version": 1,
+          "status": "ok",
+          "surface": 0.0028731878335779793,
+          "topology": 0.5714285714285714
+        },
+        "stage": "none",
+        "target_sha256": "02b9ba0525f63b1d780b03e1cae16897cc00edb00b7259e059a04d2eaca47aa6",
+        "upstream_voxel_iou": 0.4632,
+        "useful": true
+      }
+    },
+    "inputs_sha256": "b0a796007352fff536ba059d96d02d2c5c4a1dcd44775b94238c9ed46dd911b6",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Workplane.clean": 1
+    },
+    "upstream_scored": 30
+  },
+  "matched/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "c4b7e6eb887dc5966bf9dcdfbb68f40bf359de8c35e24b7619b3a1acad51da15",
+      "gym_digest": "0d41855c450649b870c32a4b018cdd7f9a115c315fb4da3f75ab475c4d161f7e",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.007532792330420841,
+      "paired": 25,
+      "useful": 24
+    },
+    "before": {
+      "comparison_digest": "c4b7e6eb887dc5966bf9dcdfbb68f40bf359de8c35e24b7619b3a1acad51da15",
+      "gym_digest": "0d41855c450649b870c32a4b018cdd7f9a115c315fb4da3f75ab475c4d161f7e",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.007532792330420841,
+      "paired": 25,
+      "useful": 24
+    },
+    "changed": {},
+    "inputs_sha256": "8fc3d54910b114b06655f578ad538b30c2abe369f8ce488782dcb63271eb39ee",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Workplane.rotate": 2,
+      "Workplane.val": 2,
+      "cq.Wire": 1
+    },
+    "upstream_scored": 30
+  },
+  "matched/gpt-6.2-sol": {
+    "after": {
+      "comparison_digest": "01ea731be9127cefe97ea3edda923ee26ed24c359eb8b0d690a001de741e372a",
+      "gym_digest": "167c5e26b3170459b54358680af2401d77e315044276db54e99f8a031efa0f85",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.5005340556789016,
+      "paired": 12,
+      "useful": 12
+    },
+    "before": {
+      "comparison_digest": "01ea731be9127cefe97ea3edda923ee26ed24c359eb8b0d690a001de741e372a",
+      "gym_digest": "167c5e26b3170459b54358680af2401d77e315044276db54e99f8a031efa0f85",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.5005340556789016,
+      "paired": 12,
+      "useful": 12
+    },
+    "changed": {
+      "venturi_tube_009069_s20260505": {
+        "candidate_sha256": null,
+        "paired": false,
+        "program_refusal": null,
+        "program_sha256": "be807955ce33e812f58e068169fb8c1ba3f067fc5c1fef84a591e3ba3fd59103",
+        "program_status": "unsupported_api",
+        "score": {
+          "field": null,
+          "iou": null,
+          "iou_route": null,
+          "measures": null,
+          "message": "Solid.makeCone",
+          "reward": -1.0,
+          "reward_version": 1,
+          "status": "unsupported_api",
+          "surface": null,
+          "topology": null
+        },
+        "stage": "program",
+        "target_sha256": "02b9ba0525f63b1d780b03e1cae16897cc00edb00b7259e059a04d2eaca47aa6",
+        "upstream_voxel_iou": 0.4924,
+        "useful": false
+      }
+    },
+    "inputs_sha256": "01cfc6d62a66df5bfc3f328b8a134bad231c297cd23a1f9347b22015c7165cc6",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Solid.makeCone": 1,
+      "Workplane.clean": 8,
+      "Workplane.rotate": 2,
+      "Workplane.val": 4,
+      "cq.Plane": 2,
+      "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f8)": 1
+    },
+    "upstream_scored": 30
+  },
+  "matched/qwen": {
+    "after": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 0
+  },
+  "pilot": {
+    "after": {
+      "comparison_digest": "f8acb946f4a54d49e3c7fe8c57163c5b4103faa33a6d072b17b764c964a98b76",
+      "gym_digest": "9933925f508a992191ff8aad1a76c2f1e00feaa5d7856a7e4bf218cbfd2cb0a1",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "before": {
+      "comparison_digest": "f8acb946f4a54d49e3c7fe8c57163c5b4103faa33a6d072b17b764c964a98b76",
+      "gym_digest": "9933925f508a992191ff8aad1a76c2f1e00feaa5d7856a7e4bf218cbfd2cb0a1",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "changed": {},
+    "inputs_sha256": "722aaafe558da7cd2f65763d835e4067634cf7ac593c4ad821a34e9fa88f9d5e",
+    "records": 300,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 2
+  },
+  "qwen-compact": {
+    "after": {
+      "comparison_digest": "7153d79ab9053aa7f6ae7283a2bec74a1a3e583311589d517f99d1c2577bae3f",
+      "gym_digest": "c6a98f4f229a4c248ce0992bb8cbefe2206435fcdae51d2b9fbdfe0a6bcef221",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "7153d79ab9053aa7f6ae7283a2bec74a1a3e583311589d517f99d1c2577bae3f",
+      "gym_digest": "c6a98f4f229a4c248ce0992bb8cbefe2206435fcdae51d2b9fbdfe0a6bcef221",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "49d4a36305c85f0bb280fdf9b703434dd9bdbb44974fef088430ee0b9713794e",
+    "records": 30,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 0
+  },
+  "qwen-default": {
+    "after": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 0
+  }
+}

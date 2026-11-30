@@ -524,3 +524,21 @@ BENCHCAD_BOX_CENTERED_BEFORE="$control" \
 
 [Box-centering report](../../docs/reports/benchcad-vision2code-box-centered.md) ·
 [Box-centering CI artifacts](../../tests/fixtures/benchcad-vision2code/box-centered/ci.md)
+
+### Standalone cylinder replay
+
+Run the 11-arm [replay sequence](#translation-replay) with support for
+`cq.Solid.makeCylinder`. Use the box-centering CI artifacts from
+`71cce02` as the control, or reproduce that control with the same
+sequence on that commit. The tests verify the frozen inputs and re-score
+all changed programs offline. Supply both artifact roots to also verify
+every arm's Gym and comparison digests and the full row-by-row diff.
+[Control CI artifacts](../../tests/fixtures/benchcad-vision2code/box-centered/ci.md#reviewed-revision)
+
+```sh
+BENCHCAD_CQ_SOLID_BEFORE="$control" \
+  BENCHCAD_CQ_SOLID_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_cq_solid_replay.py
+```
+
+[Standalone cylinder report](../../docs/reports/benchcad-vision2code-cq-solid.md)
