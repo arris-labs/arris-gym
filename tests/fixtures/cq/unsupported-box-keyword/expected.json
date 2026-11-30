@@ -1,5 +1,5 @@
 {
   "dialect": "cq",
   "status": "unsupported_api",
-  "message": "Workplane.box(num, num, num; centered=bool)"
+  "message": "Workplane.box(num, num, num; combine=bool)"
 }

@@ -420,12 +420,20 @@ concentric with it, and the two make a ring for `extrude` or `revolve`, the
 larger outside (CadQuery's `eachpoint` over the first wire's centre, both wires
 pending); radii of one size or a zero radius, and any other stack, end
 `unsupported_api`.
-`box` is centred the same way, on the origin or on a lone `moveTo` point; a
-drawn path, a sketch or a solid on the stack ends `unsupported_api` (on a
-solid CadQuery centres the box on its centre of mass, not modelled).
-`cylinder(height, radius)` is placed as `box` is, its axis the plane's
-normal, `height / 2` either side of the plane (CadQuery's `centered=True`),
-and fused with a solid further up the chain. A drawn path, a sketch, a
+`box(length, width, height, *, centered=True)` uses the drawing plane's
+origin, including after `center`, or a lone `moveTo` point. A scalar
+`centered` flag applies to all three axes. A tuple gives one boolean per
+local x, y and normal in that order. Each true flag centres its dimension
+on the point. Each false flag starts that dimension at the point and
+extends it along the positive local axis. The result fuses with stock further
+up the chain. A malformed flag or a stack holding a drawn path, sketch,
+solid, stack of points, or selected faces or edges ends `unsupported_api`.
+[ADR-0038](adr/0038-cq-box-centering-uses-the-local-workplane-axes.md)
+
+`cylinder(height, radius)` is centred on the origin or a lone `moveTo`
+point. It extends `height / 2` in either direction along the plane's normal
+(CadQuery's `centered=True`) and fuses with a solid further up the chain.
+A drawn path, a sketch, a
 pending circle, a solid or a compound on the stack ends `unsupported_api`
 (CadQuery centres it on the object's `Center()`, not modelled). A height
 not positive or a negative radius ends `runtime`, as CadQuery raises

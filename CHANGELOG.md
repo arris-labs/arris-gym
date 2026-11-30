@@ -11,6 +11,14 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
   solid return `unsupported_api`. Newly supported programs receive
   geometry-based scores under reward version 1.
 
+### Breaking
+
+- `Workplane.box(length, width, height, *, centered=True)` now accepts a
+  boolean for all three local axes or a tuple of three booleans for local
+  x, y and the normal. Omit the keyword to keep the box centred on all
+  axes. Invalid flags return `unsupported_api`. Newly supported programs
+  receive geometry-based scores under reward version 1.
+
 ## 0.3.0 — 2026-11-28
 
 ### Breaking

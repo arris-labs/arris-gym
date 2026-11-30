@@ -54,7 +54,8 @@ def c1_subset() -> cq.Subset:
     plans/lift-edges-and-blends' forms: `Workplane.edges`, `Workplane.fillet`,
     `Workplane.chamfer`, `Workplane.sketch` and `Sketch.*` (ADR-0023),
     `Workplane.loft` (ADR-0026), `Workplane.mirrorY` (ADR-0028) and
-    `Workplane.shell` (ADR-0029), and `Workplane.translate` (ADR-0037).
+    `Workplane.shell` (ADR-0029), `Workplane.translate` (ADR-0037) and
+    `Workplane.box`'s `centered=` (ADR-0038).
 
     A frozen record, never widened to admit a lifted form: `reach.json` is the
     C1 curve and `test_committed_benchcad_curve_repeats_offline` holds it.
@@ -64,6 +65,7 @@ def c1_subset() -> cq.Subset:
         live,
         forms=(
             cq.CensusForm("cq.Workplane", (("str",),)),
+            cq.CensusForm("Workplane.box", (("num",),) * 3),
             cq.CensusForm("Workplane.extrude", (("num",),)),
             *(
                 form
@@ -72,6 +74,7 @@ def c1_subset() -> cq.Subset:
                 and form.name
                 not in (
                     "cq.Workplane",
+                    "Workplane.box",
                     "Workplane.extrude",
                     "Workplane.sketch",
                     "Workplane.faces",

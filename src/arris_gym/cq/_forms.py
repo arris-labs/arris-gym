@@ -2,7 +2,7 @@
 
 ADR-0007. A call the subset implements still refuses an argument form the
 census does not write, as `UnsupportedApi` naming the form the census's way
-(`Workplane.box(num, num, num; centered=bool)`), never as `TypeError`.
+(`Workplane.box(num, num, num; combine=bool)`), never as `TypeError`.
 Private.
 """
 

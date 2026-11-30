@@ -155,6 +155,29 @@ def test_admits_checks_literal_kinds_count_and_canonical_keywords(
     assert SUBSET.admits(form) is admitted
 
 
+@pytest.mark.parametrize(
+    ("argument", "live", "historical"),
+    [
+        ("", True, True),
+        (", centered=False", True, False),
+        (", centered=(True, False, True)", True, False),
+        (", centered=(False,)", True, False),  # Only the outer kind is checked statically.
+        (", centered=[True, False, True]", False, False),
+        (", centered=0", False, False),
+        (", False", False, False),
+        (", (True, False, True)", False, False),
+        (", combine=False", False, False),
+        (", clean=False", False, False),
+    ],
+)
+def test_box_centering_reach_keeps_the_historical_form_frozen(
+    argument: str, live: bool, historical: bool
+) -> None:
+    p = program(f'import cadquery as cq\nresult = cq.Workplane("XY").box(2, 3, 4{argument})')
+    assert reach([p], SUBSET).in_subset == int(live)
+    assert reach([p], fixture_cases.c1_subset()).in_subset == int(historical)
+
+
 def test_selectors_are_required_even_after_a_call_form_is_admitted() -> None:
     p = program("import cadquery as cq\nresult = cq.Workplane('XY').faces('>Z')")
     with_faces = SUBSET

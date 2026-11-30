@@ -54,11 +54,14 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   `tests/fixtures/lofts/plane-change-contexts.json` exercise this placement.
 - `Workplane.box` (`cadquery/cq.py`, with `eachpoint` and
   `_combineWithBase`): `length`, `width` and `height` along the plane's x, y
-  and normal, centred on its origin by default, and on each point of the
-  stack otherwise, in the plane's own axes (the subset admits one `moveTo`
-  point), and fused with a solid already in the chain. Confirmed on the
-  oracle by `tests/fixtures/cq/ok-box-at-point-*`, after `workplane(offset=…)`
-  and with a solid in the chain.
+  and normal. The reference point is the plane's origin or a point of the
+  stack (the subset admits a lone `moveTo` point). For each local axis,
+  `centered` chooses whether the box straddles the point or extends from it
+  along the positive axis. The new box fuses with a solid already in the
+  chain. Pinned oracle reports cover the shifted named plane, oblique plane
+  after `center`, and ancestor stock in `tests/fixtures/cq/ok-box-centered-*`
+  (ADR-0038). `ok-box-at-point-*` covers the omitted form, including after
+  `workplane(offset=…)` and with a solid in the chain.
 - `Workplane.cylinder` (`cadquery/cq.py`, with `eachpoint` and
   `_combineWithBase`, its default `centered=True`): a cylinder of `height`
   along the plane's normal and `radius`, centred on the origin or on each

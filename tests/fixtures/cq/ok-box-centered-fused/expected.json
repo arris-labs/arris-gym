@@ -1,0 +1,35 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "measures": {
+    "volume": 168,
+    "area": 188,
+    "centroid": [
+      0,
+      0,
+      1.5
+    ],
+    "bounds": [
+      [
+        -2,
+        -3,
+        -2
+      ],
+      [
+        2,
+        3,
+        5
+      ]
+    ],
+    "faces": 14,
+    "face_kinds": [
+      [
+        "plane",
+        14
+      ]
+    ],
+    "shells": 1,
+    "genus": 0
+  },
+  "note": "The 4 x 6 footprint spans the joined height interval [-2, 5]. arris retains two splits on each side of the prism. See ADR-0038."
+}

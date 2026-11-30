@@ -1613,18 +1613,27 @@ class Workplane:
             seams = None if seams is None or placed is None else seams + placed
         return self._derive(base.cut(*tools))._with_seams(seams)
 
-    @census_form("Workplane.box", [("num",)] * 3)
-    def box(self, length: float, width: float, height: float) -> Workplane:
-        """A `length` by `width` by `height` box centred on the origin or a `moveTo` point.
+    @census_form("Workplane.box", [("num",)] * 3, {"centered": ("bool", "tuple")})
+    def box(
+        self,
+        length: float,
+        width: float,
+        height: float,
+        *,
+        centered: bool | tuple[bool, bool, bool] = True,
+    ) -> Workplane:
+        """Place a `length` by `width` by `height` box in the workplane's axes.
 
         `length` runs along the workplane's x, `width` along its y and
         `height` along its normal; the box is the one solid on the new stack.
-        On an empty stack it is centred on the workplane's origin; on a stack
-        holding only a `moveTo` point, on that point, in the plane's own axes
-        (CadQuery's `eachpoint` over one point, `centered=True`). A box on a
-        workplane whose chain holds a solid further up is fused with it, as
-        CadQuery's `combine=True` does. Refuses, as `UnsupportedApi`, a stack
-        holding a drawn path or a sketch, and one holding a solid: there
+        The reference point is the origin of an empty stack's workplane or
+        the point left by a lone `moveTo`. A true flag centres the box along
+        that axis. A false flag starts it at the point and extends it along
+        the positive axis. A scalar flag applies to all three axes, and
+        the default centres all three. A box fuses with a solid further up
+        the chain, as CadQuery's `combine=True` does. Raises `UnsupportedApi`
+        for malformed `centered` values or a stack holding a drawn path,
+        sketch, points, selected faces or edges, or a solid. On a solid,
         CadQuery centres the box on the solid's centre of mass (read on the
         oracle: `unsupported-box-on-solid`), which the subset does not model.
 
@@ -1634,7 +1643,15 @@ class Workplane:
         >>> wp = cq.Workplane("XY").moveTo(3, 1).box(2, 4, 6)
         >>> [round(c, 9) + 0.0 for c in wp._solids()[0].measure().centroid]
         [3.0, 1.0, 0.0]
+        >>> wp = cq.Workplane("XZ", origin=(10, 20, 30)).moveTo(1, 2)
+        >>> mixed = wp.box(4, 6, 8, centered=(True, False, False))
+        >>> [round(c, 9) for c in mixed._solids()[0].measure().centroid]
+        [11.0, 16.0, 35.0]
         """
+        if isinstance(centered, bool):
+            centered = (centered, centered, centered)
+        if len(centered) != 3 or any(not isinstance(flag, bool) for flag in centered):
+            raise UnsupportedApi("Workplane.box(centered must be a bool or tuple of three bools)")
         point = self._stack[0] if len(self._stack) == 1 else None
         if isinstance(point, _Path) and not point.segments:
             center = point.start
@@ -1650,7 +1667,11 @@ class Workplane:
                 f"Workplane.box({length}, {width}, {height}): a negative dimension "
                 "(CadQuery's Standard_DomainError)"
             )
-        sketch = self._plane.offset(-height / 2).rect(length, width, center=center)
+        center_x, center_y, center_z = centered
+        x, y = center
+        center = (x if center_x else x + length / 2, y if center_y else y + width / 2)
+        plane = self._plane.offset(-height / 2) if center_z else self._plane
+        sketch = plane.rect(length, width, center=center)
         return self._combined(sketch.extrude(height))
 
     @census_form("Workplane.cylinder", [("num",)] * 2)

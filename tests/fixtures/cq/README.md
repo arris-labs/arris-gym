@@ -116,6 +116,15 @@ on the oracle, CadQuery centres the box on the solid's centre of mass
 `moveTo(5, 0).circle(1).extrude(2)` lies inside the cylinder (V = 2π) and a
 1 × 1 × 10 one spans z from -4 to 6; the subset refuses the context. No
 BenchCAD or CAD-Recode row the C2 tables hold as `ok` or a refusal reaches it.
+
+`ok-box-centered-*` contains the three [ADR-0038](../../../docs/adr/0038-cq-box-centering-uses-the-local-workplane-axes.md)
+controls with pinned oracle reports. `-shifted-xz` applies mixed flags at a
+`moveTo` point on a shifted `XZ` plane. `-oblique` applies mixed flags after
+`transformed` and `center`. `-fused` joins overlapping stock into a single
+prism with 14 faces in arris and six in the oracle. `test_cq_box.py` checks
+the measures and compares the three spellings of fully centred placement
+with the pre-lift body digests.
+
 `unsupported-polyline-one-point-box`, `-circle` and `-line` follow
 `polyline([(3, 1)])` with a box, a circle and two `lineTo`s: read on the
 oracle, CadQuery centres the box and the circle on the plane's origin and

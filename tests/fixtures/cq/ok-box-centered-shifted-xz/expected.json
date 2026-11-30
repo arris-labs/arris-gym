@@ -1,0 +1,35 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "measures": {
+    "volume": 192,
+    "area": 208,
+    "centroid": [
+      11,
+      16,
+      35
+    ],
+    "bounds": [
+      [
+        9,
+        12,
+        32
+      ],
+      [
+        13,
+        20,
+        38
+      ]
+    ],
+    "faces": 6,
+    "face_kinds": [
+      [
+        "plane",
+        6
+      ]
+    ],
+    "shells": 1,
+    "genus": 0
+  },
+  "note": "The local intervals [-1, 3], [2, 8], [0, 8] map by (u, v, w) -> (10 + u, 20 - w, 30 + v). See ADR-0038."
+}

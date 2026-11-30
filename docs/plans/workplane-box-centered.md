@@ -72,7 +72,7 @@ tiers in `.agents/tiers.md`.
   ancestor stock. Use `inspect` on the mixed-flag reduction. Save the
   closed forms, pinned oracle evidence, and before-lift omitted-form body
   digests for the named-plane and fused controls in ADR-0038. Index the ADR.
-- [ ] Step 2 **[2]** Land the keyword, local placement, docstring and fixture
+- [x] Step 2 **[2]** Land the keyword, local placement, docstring and fixture
   moves. Extend `tests/test_cq_box.py` with the oracle controls and a
   sandboxed Hypothesis property over positive unequal dimensions, flags,
   named planes, origins, offsets and reference points. Check scalar/tuple

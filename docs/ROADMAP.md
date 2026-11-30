@@ -134,8 +134,10 @@ admitted `cq` forms including selectors, holes, blends, sketches and
 shell, and both classified fidelity tables and arris reports. The consumer
 report is filed as `../arris/docs/ideas/arris-gym-c2-fidelity-report.md`.
 
-**Out.** Bare `cq.Workplane()` and `box(..., centered=False)` are deferred
-in the [backlog](BACKLOG.md). CadQuery assemblies, sketch constraints,
+**Out.** C2 deferred bare `cq.Workplane()`, kept in the [backlog](BACKLOG.md),
+and `box(..., centered=False)`. The box keyword is admitted in C3 under
+[ADR-0038](adr/0038-cq-box-centering-uses-the-local-workplane-axes.md).
+CadQuery assemblies, sketch constraints,
 plugins, `.wrapped`, raw OCP calls, model baselines and training.
 
 **Accept.** On arris 0.12.0, BenchCAD reaches 15,656/17,900 with 12,791

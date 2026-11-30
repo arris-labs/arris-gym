@@ -1,0 +1,35 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "measures": {
+    "volume": 192,
+    "area": 208,
+    "centroid": [
+      3.026585998069,
+      5.580280297142,
+      2.726975850287
+    ],
+    "bounds": [
+      [
+        -2.346065214951,
+        1.932033892043,
+        -2.317157118254
+      ],
+      [
+        8.399237211089,
+        9.228526702242,
+        7.771108818829
+      ]
+    ],
+    "faces": 6,
+    "face_kinds": [
+      [
+        "plane",
+        6
+      ]
+    ],
+    "shells": 1,
+    "genus": 0
+  },
+  "note": "ADR-0038 transforms the midpoint and all eight corners of [2, 6] x [-4, 2] x [-4, 4] by (1, 2, 3) + Rx(30) Ry(45) Rz(60) p."
+}

@@ -733,8 +733,8 @@ OUTSIDE_FORMS: list[tuple[str, Callable[[], object]]] = [
     ("cq.Vector(num, num, num; w=num)", lambda: cq.Vector(1, 2, 3, w=4)),  # type: ignore[call-arg]
     ("Workplane.box(num, num)", lambda: BOXED.box(1, 2)),  # type: ignore[call-arg]
     (
-        "Workplane.box(num, num, num; centered=bool)",
-        lambda: BOXED.box(1, 2, 3, centered=False),  # type: ignore[call-arg]
+        "Workplane.box(num, num, num; combine=bool)",
+        lambda: BOXED.box(1, 2, 3, combine=False),  # type: ignore[call-arg]
     ),
     ("Workplane.box(num, str, num)", lambda: BOXED.box(1, "2", 3)),  # type: ignore[arg-type]
     ("Workplane.box(bool, num, num)", lambda: BOXED.box(True, 2, 3)),
@@ -900,7 +900,7 @@ BAD_CALLS: list[Callable[[cq.Workplane], object]] = [
     lambda wp: wp.text("a", 5, 1),
     lambda wp: wp.faces("|Z"),
     lambda wp: wp.hole(1, 2),
-    lambda wp: wp.box(1, 2, 3, centered=False),  # type: ignore[call-arg]
+    lambda wp: wp.box(1, 2, 3, combine=False),  # type: ignore[call-arg]
     lambda wp: wp.box(1, 2),  # type: ignore[call-arg]
     lambda wp: wp.circle(1, 2),  # type: ignore[call-arg]
     lambda wp: wp.extrude(1, both=True, taper=5),
