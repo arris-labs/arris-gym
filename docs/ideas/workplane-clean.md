@@ -136,7 +136,8 @@ use case.
 
 #### Round 1
 
-❓ **Q1 — Solid-stack cleanup**  
+❓ **Q1 — Solid-stack cleanup**
+
 Should C3 admit zero-argument `Workplane.clean()` on the current solid
 or compound using unified selectors and retaining the arris body (A),
 wait for physical body unification (B), or defer the lift (C)?
