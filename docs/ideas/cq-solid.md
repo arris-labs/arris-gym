@@ -1,6 +1,6 @@
 # Idea: `cq.Solid`
 
-- Status: Open
+- Status: Accepted (A)
 - Raised: 2026-11-30
 - Prompt (verbatim from the human): "cq-solid"
 
@@ -78,8 +78,8 @@ counts. The C2 BenchCAD census has 182 `cq.Solid.makeTorus` calls in
   reward version stays at 1 because the scoring calculation stays the
   same. [ADRs 0021, 0030, 0032 and 0034](../adr/)
 
-**The words.** Extend **Stack** in the [glossary](../../GLOSSARY.md#corpora-and-fidelity)
-if A is accepted.
+**The words.** The accepted contract extends **Stack** in the
+[glossary](../../GLOSSARY.md#corpora-and-fidelity).
 
 > A `cq` result may also be a standalone `cq.Solid`. A
 > `Workplane.cut` can use a standalone solid as a tool, and its result
@@ -135,3 +135,8 @@ the amendment to result resolution. *Later.* No dependent questions in
 this round.
 
 ## Decision
+
+- 2026-11-30, Q1. The human answered “yes”, accepting A for C3.
+  The lift admits the observed full-cylinder forms with a base point and
+  optional direction, accepts the resulting solid as a `Workplane.cut`
+  tool or standalone result, and preserves result selection precedence.

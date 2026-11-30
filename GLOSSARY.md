@@ -263,6 +263,9 @@ reference point. Each true `centered` flag centres the box on that point
 along its local axis, and each false flag starts it at the point along the
 positive axis. The result puts the solid on the stack, fused with stock
 further up the chain (ADR-0038).
+Under the accepted C3 cylinder contract, a `cq` result may also be a
+standalone `cq.Solid`. A `Workplane.cut` can use a standalone solid as a
+tool and puts the cut solid on the stack.
 
 **Sketch**:
 A mutable `cq` value on a workplane's plane, with an ordered fold of
