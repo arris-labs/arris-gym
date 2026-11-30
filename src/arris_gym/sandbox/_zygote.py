@@ -102,6 +102,7 @@ class JobKind(enum.IntEnum):
     EXEC = 4  # exec the interpreter the payload's spec names on its text (`sandbox/_exec.py`)
     SCORE = 5  # score a body against a target (`reward/_job.py`, registered by the entry)
     STEP = 6  # read the payload as a STEP text, deliver its one solid (`sandbox/_step.py`)
+    CYLINDER_BODY = 7  # check and measure a selected cq.Solid (`sandbox/_body.py`)
 
 
 # The job message: kind, deadline (a `time.monotonic()` instant: the clock is
@@ -115,6 +116,7 @@ _JOB_MAX_FDS = _JOB_FDS + 1
 _HANDLERS: dict[int, Callable[[int, int], None]] = {
     JobKind.PROGRAM: _program.execute,
     JobKind.BODY: _body.execute,
+    JobKind.CYLINDER_BODY: partial(_body.execute, tight_bounds=True),
     JobKind.MESH: _mesh.execute,
     JobKind.STEP: _step.execute,
 }

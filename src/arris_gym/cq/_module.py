@@ -3,6 +3,7 @@
 from types import ModuleType
 from typing import NoReturn
 
+from arris_gym.cq._solid import Solid
 from arris_gym.cq._unsupported import UnsupportedApi, is_python_name
 from arris_gym.cq._vector import Vector
 from arris_gym.cq._workplane import Workplane
@@ -25,6 +26,7 @@ def program_module() -> ModuleType:
     # Package lookup must still reach the worker's _NoCadquerySubmodule finder
     # so `import cadquery.occ_impl` keeps its typed refusal.
     module.__path__ = []
+    module.Solid = Solid  # type: ignore[attr-defined]
     module.UnsupportedApi = UnsupportedApi  # type: ignore[attr-defined]
     module.Vector = Vector  # type: ignore[attr-defined]
     module.Workplane = Workplane  # type: ignore[attr-defined]

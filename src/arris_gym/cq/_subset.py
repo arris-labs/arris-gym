@@ -140,16 +140,19 @@ def subset() -> Subset:
 
     >>> from arris_gym.cq import subset
     >>> len(subset().forms), subset().selectors
-    (52, ('<X', '<Y', '<Z', '>X', '>Y', '>Z', '>Z or <Z', '|X', '|Y', '|Z'))
+    (54, ('<X', '<Y', '<Z', '>X', '>Y', '>Z', '>Z or <Z', '|X', '|Y', '|Z'))
     """
     from arris_gym.cq._selector import SELECTORS
     from arris_gym.cq._sketch import Sketch
+    from arris_gym.cq._solid import Solid
     from arris_gym.cq._vector import Vector
     from arris_gym.cq._workplane import Workplane
 
     forms = []
-    for cls in (Vector, Workplane, Sketch):
+    for cls in (Vector, Workplane, Sketch, Solid):
         for method in vars(cls).values():
+            if isinstance(method, classmethod):
+                method = method.__func__
             declared = getattr(method, "__census_form__", None)
             if isinstance(declared, CensusForm):
                 forms.append(declared)

@@ -25,7 +25,7 @@ import arris
 import arris.build
 from pydantic import BaseModel
 
-from arris_gym.cq import UnsupportedApi
+from arris_gym.cq import Solid, UnsupportedApi
 from arris_gym.cq._module import program_module
 from arris_gym.cq._result import NotASolid, solid_of
 from arris_gym.sandbox._frame import ProgramFrame
@@ -137,14 +137,20 @@ def exception_line(error: BaseException) -> str:
     return "".join(traceback.format_exception_only(error)).rstrip("\n")
 
 
-def _deliver(solid: arris.build.Solid) -> ProgramFrame:
+def _deliver(solid: arris.build.Solid, *, standalone_cylinder: bool = False) -> ProgramFrame:
     """The frame for a program that ended with `solid`: its body's bytes.
 
     Nothing is checked or measured here: the program can reach everything in
     this process, `solid.model` included, so the bytes go to a body worker.
     """
     data = solid.model.write_body(solid.body)
-    return ProgramFrame(status=Status.OK, message="", refusal=None, body=data)
+    return ProgramFrame(
+        status=Status.OK,
+        message="",
+        refusal=None,
+        body=data,
+        standalone_cylinder=standalone_cylinder,
+    )
 
 
 def _failure(
@@ -193,18 +199,22 @@ def _show_object(shown: list[object]) -> Callable[..., None]:
     return show_object
 
 
-def _cq_result(namespace: dict[str, object], shown: list[object]) -> arris.build.Solid:
-    """The last `show_object` argument's solid, else `result`'s, else `r`'s.
+def _cq_result(namespace: dict[str, object], shown: list[object]) -> ProgramFrame:
+    """Deliver the last `show_object` argument's solid, else `result`'s, else `r`'s.
 
     Selection is by binding presence, never validity (ADR-0015). Raises
     `NotASolid` (`runtime`) as `solid_of` does; a compound is one solid
     (ADR-0016).
     """
+
+    def deliver(value: object, where: str) -> ProgramFrame:
+        return _deliver(solid_of(value, where), standalone_cylinder=isinstance(value, Solid))
+
     if shown:
-        return solid_of(shown[-1], f"the last `{SHOW_NAME}` argument")
+        return deliver(shown[-1], f"the last `{SHOW_NAME}` argument")
     for name in (RESULT_NAME, "r"):
         if name in namespace:
-            return solid_of(namespace[name], f"`{name}`")
+            return deliver(namespace[name], f"`{name}`")
     raise NotASolid(
         f"the program ended without calling `{SHOW_NAME}` or binding `{RESULT_NAME}` or `r`"
     )
@@ -249,7 +259,7 @@ def classify(text: str, dialect: Dialect) -> ProgramFrame:
             case Dialect.ARRIS:
                 found = _arris_result(namespace)
             case Dialect.CQ:
-                found = _cq_result(namespace, shown)
+                return _cq_result(namespace, shown)
             case unreachable:
                 assert_never(unreachable)
         if isinstance(found, ProgramFrame):

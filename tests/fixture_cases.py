@@ -55,7 +55,7 @@ def c1_subset() -> cq.Subset:
     `Workplane.chamfer`, `Workplane.sketch` and `Sketch.*` (ADR-0023),
     `Workplane.loft` (ADR-0026), `Workplane.mirrorY` (ADR-0028) and
     `Workplane.shell` (ADR-0029), `Workplane.translate` (ADR-0037) and
-    `Workplane.box`'s `centered=` (ADR-0038).
+    `Workplane.box`'s `centered=` (ADR-0038) and `cq.Solid.makeCylinder` (ADR-0039).
 
     A frozen record, never widened to admit a lifted form: `reach.json` is the
     C1 curve and `test_committed_benchcad_curve_repeats_offline` holds it.
@@ -74,6 +74,7 @@ def c1_subset() -> cq.Subset:
                 and form.name
                 not in (
                     "cq.Workplane",
+                    "cq.Solid.makeCylinder",
                     "Workplane.box",
                     "Workplane.extrude",
                     "Workplane.sketch",

@@ -232,3 +232,24 @@ assert legacy.body is not None
 assert legacy.body.sha256 == "d1fbea2083b072041cc1bf9ba70a0b839bed637907b7c8ed2b8b2209784c6066"
 PY
 ```
+
+## Amendment (2026-11-30)
+
+For a selected standalone `cq.Solid`, `Measures.bounds` uses
+`Model.tight_bounds` on the checked body in the isolated body worker.
+A boolean in a successful `cq` program frame selects that query.
+The body worker reads the body bytes and runs the full check before
+computing all measures. Workplane results,
+the arris dialect and STEP targets use `Model.bounds`. The reward worker
+continues to measure the deserialized candidate and target under version 1.
+
+The oblique `cq` fixture agrees with the oracle and projected disc bounds
+under ADR-0005. The arris regression retains its strict `xfail` for the
+shared query. [Sandbox architecture](../ARCHITECTURE.md#the-sandbox)
+· [Cylinder tests](../../tests/test_cq_solid.py)
+
+### Degenerate inputs
+
+The factory delegates dimension validation to arris. A radius or height
+of zero is an `arris_refusal` in Gym and an `invalid` shape in the oracle.
+The fidelity comparison records these two outcomes as `by_design`.

@@ -248,14 +248,17 @@ A defect a run measured, one block each:
 
 ### Oblique cylinder bounds
 
-- The sandbox's `Measures.bounds` uses `Model.bounds(body)`. For the oblique
+- The sandbox's shared bounds query uses `Model.bounds(body)`. For the oblique
   cylinder in [ADR-0039](adr/0039-cq-solid-cylinders-are-placed-in-world-coordinates.md),
   its conservative box extends 0.118695 past each Y extreme and 0.187686
   past each Z extreme. The pinned wheel's `Model.tight_bounds(body)` and
   the oracle bounds agree with the closed form.
 - The desired bounds are a strict `xfail` in
-  `regression/arris-oblique-cylinder-bounds`. Evaluate the tight query on
-  both dialects and imported targets before changing the shared measure.
+  `regression/arris-oblique-cylinder-bounds`. For a tilted through bore,
+  the box reaches about 0.485071 past each end of the stock in
+  `regression/arris-oblique-cylinder-cut-bounds`. Evaluate the tight
+  query on both dialects and imported targets before changing the shared
+  measure. ADR-0039 uses the tight query for selected standalone `cq` cylinders.
 
 ### fidelity-digest-hashes-arris-gym-version
 - What: `FidelityTable`'s digest is the SHA-256 of its whole canonical JSON, `versions.arris_gym` included, so a release of arris-gym alone moves every committed fidelity digest (C1, both C2 corpora), against ADR-0011's amendment ("arris-gym's own version is outside every digest")

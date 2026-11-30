@@ -660,3 +660,12 @@ The side bore has volume 320 − 10π and area 304 + 18π. The arris cut
 matches the closed form at the agreement tolerance. The corresponding
 oracle measurement discrepancy is recorded in
 `regression/oracle-cut-thru-all-side`.
+
+## Standalone cylinders
+
+The [ADR-0039 cylinder controls](../cq-solid/) pair exact program text
+with oracle reports. `tests/test_cq_solid.py` checks analytic bounds
+for default, reversed and oblique directions, and the bore's measures,
+seam-sensitive selection and tangent refusal. It also checks the
+pre-lift Workplane cut body digest. The two invalid-result fixtures
+expect the message to name both accepted result types.

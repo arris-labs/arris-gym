@@ -142,7 +142,12 @@ def test_translate_replay_retains_frozen_records(arm: str, pilot: dict[str, byte
             for record_id, expected in blocked.items():
                 result = sandbox.run(predictions[record_id]["program"], dialect="cq")
                 assert result.status.value == expected["program_status"]
-                assert result.message == expected["blocker"]
+                if record_id == "venturi_tube_009069_s20260505":
+                    # The frozen row predates ADR-0039. The live subset reaches the cone.
+                    assert expected["blocker"] == "cq.Solid"
+                    assert result.message == "Solid.makeCone"
+                else:
+                    assert result.message == expected["blocker"]
 
 
 def test_translate_replay_pilot_outcomes(pilot: dict[str, bytes]) -> None:

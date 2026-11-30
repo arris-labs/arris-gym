@@ -46,9 +46,11 @@ def _violations(report: arris.Report) -> tuple[str, ...]:
     return tuple(str(v) for v in report.violations)
 
 
-def _measures(model: arris.Model, body: arris.Body, report: arris.Report) -> Measures:
+def _measures(
+    model: arris.Model, body: arris.Body, report: arris.Report, *, tight_bounds: bool
+) -> Measures:
     mass = model.mass_properties(body)
-    bounds = model.bounds(body)
+    bounds = model.tight_bounds(body) if tight_bounds else model.bounds(body)
     if bounds is None:
         raise ValueError("the kernel reports no bounds for the body")
     euler = report.euler
@@ -71,7 +73,7 @@ def _measures(model: arris.Model, body: arris.Body, report: arris.Report) -> Mea
     )
 
 
-def _verdict(data: bytes) -> BodyFrame:
+def _verdict(data: bytes, *, tight_bounds: bool) -> BodyFrame:
     model = arris.Model()
     try:
         body = model.read_body(data).body
@@ -91,11 +93,14 @@ def _verdict(data: bytes) -> BodyFrame:
             violations=_violations(report),
         )
     return BodyFrame(
-        status=Status.OK, message="", measures=_measures(model, body, report), violations=()
+        status=Status.OK,
+        message="",
+        measures=_measures(model, body, report, tight_bounds=tight_bounds),
+        violations=(),
     )
 
 
-def verdict(data: bytes) -> BodyFrame:
+def verdict(data: bytes, *, tight_bounds: bool = False) -> BodyFrame:
     """What the body bytes `data` are: ok with measures, checker_fail, or runtime.
 
     `BodyRejectedError` from `read_body` is `checker_fail` with its report's
@@ -104,7 +109,7 @@ def verdict(data: bytes) -> BodyFrame:
     raises.
     """
     try:
-        return _verdict(data)
+        return _verdict(data, tight_bounds=tight_bounds)
     except BaseException as error:  # noqa: BLE001 - MemoryError and the kernel's other refusals
         return BodyFrame(
             status=Status.RUNTIME,
@@ -115,7 +120,7 @@ def verdict(data: bytes) -> BodyFrame:
         )
 
 
-def execute(payload_fd: int, result_fd: int) -> None:
+def execute(payload_fd: int, result_fd: int, *, tight_bounds: bool = False) -> None:
     """Read the body bytes on `payload_fd`; write one frame to `result_fd`."""
     worker = os.getpid()  # a forked child writes no frame (`write_frame`)
-    write_frame(result_fd, verdict(read_all(payload_fd)), worker)
+    write_frame(result_fd, verdict(read_all(payload_fd), tight_bounds=tight_bounds), worker)

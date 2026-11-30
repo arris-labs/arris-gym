@@ -476,6 +476,7 @@ def test_boundary_integrates_analytic_blend_surfaces(
 ) -> None:
     from arris_gym.fidelity._agreement import figures_agree
 
+    # These cone and torus programs run in the oracle's CadQuery environment.
     text = f'import cadquery as cq\nr = cq.Workplane("XY").newObject([cq.Solid.{expression}])\n'
     expected = ClosedForm(
         volume=volume, area=area, centroid=centroid, bounds=bounds, note="Analytic solid."

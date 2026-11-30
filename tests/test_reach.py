@@ -147,6 +147,13 @@ def test_literal_loft_reach_counts_the_edges_after_close_snaps_the_endpoint() ->
         ("Workplane.extrude(num", False),
         ("Workplane.extrude", False),
         ("cq.subset()", False),
+        ("cq.Solid.makeCylinder(num, num, call)", True),
+        ("cq.Solid.makeCylinder(num, num, name, call)", True),
+        ("cq.Solid.makeCylinder(num, num)", False),
+        ("cq.Solid.makeCylinder(num, num, tuple)", False),
+        ("cq.Solid.makeCylinder(num, num, call, tuple)", False),
+        ("cq.Solid.makeCylinder(num, num; pnt=call)", False),
+        ("cq.Solid.makeCylinder(num, num, call, call, num)", False),
     ],
 )
 def test_admits_checks_literal_kinds_count_and_canonical_keywords(
@@ -176,6 +183,31 @@ def test_box_centering_reach_keeps_the_historical_form_frozen(
     p = program(f'import cadquery as cq\nresult = cq.Workplane("XY").box(2, 3, 4{argument})')
     assert reach([p], SUBSET).in_subset == int(live)
     assert reach([p], fixture_cases.c1_subset()).in_subset == int(historical)
+
+
+@pytest.mark.parametrize(
+    ("text", "form"),
+    [
+        (
+            "import cadquery as cad\nresult = cad.Solid.makeCylinder(1, 6, cad.Vector(1, 1, 3))",
+            "cq.Solid.makeCylinder(num, num, call)",
+        ),
+        (
+            "from cadquery import Solid as Shape, Vector as Vec\n"
+            "base = Vec(1, 1, 3)\naxis = Vec(0, 0, -1)\nr = Shape.makeCylinder(1, 6, base, axis)",
+            "cq.Solid.makeCylinder(num, num, name, name)",
+        ),
+    ],
+)
+def test_solid_factory_reach_covers_inline_calls_names_and_aliases(text: str, form: str) -> None:
+    source = program(text)
+    saved = census_program(source)
+    assert isinstance(saved, ProgramCensus)
+    assert (form, 1) in saved.forms
+    assert reach([saved], SUBSET).stems == ("p",)
+    assert reach([saved], fixture_cases.c1_subset()).stems == ()
+    result = run(source.text, dialect="cq")
+    assert result.status is Status.OK, result.message
 
 
 def test_selectors_are_required_even_after_a_call_form_is_admitted() -> None:
@@ -369,11 +401,11 @@ def test_public_examples_run() -> None:
     assert doctest.testmod(_reach).failed == 0
 
 
-def test_programs_keep_the_existing_cadquery_namespace() -> None:
+def test_programs_see_the_public_cadquery_names() -> None:
     text = """
 import cadquery as cq
 assert sorted(name for name in vars(cq) if not name.startswith('_')) == [
-    'UnsupportedApi', 'Vector', 'Workplane'
+    'Solid', 'UnsupportedApi', 'Vector', 'Workplane'
 ]
 assert cq.__name__ == 'arris_gym.cq'
 try:

@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Self
 
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, StrictBool, model_validator
 
 from arris_gym.sandbox.outcome import ArrisRefusal, Measures, Status
 
@@ -42,7 +42,9 @@ class ProgramFrame(BaseModel):
     means only "a body to read back"; `refusal` is set exactly when
     `status` is `ARRIS_REFUSAL`. `body` travels as base64. `out_of_memory`
     says the program ended on a `MemoryError`, by type: the result depends on
-    the memory limit and the machine, so it is not cached.
+    the memory limit and the machine, so it is not cached. `standalone_cylinder`
+    requests the body worker's tight bounds query for a successful `cq` job.
+    The frame carries no measures.
     """
 
     model_config = _CONFIG
@@ -51,6 +53,7 @@ class ProgramFrame(BaseModel):
     message: str
     refusal: ArrisRefusal | None
     body: bytes | None
+    standalone_cylinder: StrictBool = False
     out_of_memory: bool = False
 
     @model_validator(mode="after")
@@ -61,6 +64,8 @@ class ProgramFrame(BaseModel):
             raise ValueError("body is set exactly when status is OK")
         if (self.refusal is not None) != (self.status is Status.ARRIS_REFUSAL):
             raise ValueError("refusal is set exactly when status is ARRIS_REFUSAL")
+        if self.standalone_cylinder and self.status is not Status.OK:
+            raise ValueError("standalone_cylinder requires a body to measure")
         return self
 
 

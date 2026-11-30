@@ -17,13 +17,14 @@ cq.Sketch
 # not declare CadQuery forms of their own.
 from typing import NoReturn as _NoReturn
 
+from arris_gym.cq._solid import Solid
 from arris_gym.cq._subset import CensusForm, Subset, subset
 from arris_gym.cq._unsupported import UnsupportedApi
 from arris_gym.cq._unsupported import is_python_name as _is_python_name
 from arris_gym.cq._vector import Vector
 from arris_gym.cq._workplane import Workplane
 
-__all__ = ["CensusForm", "Subset", "UnsupportedApi", "Vector", "Workplane", "subset"]
+__all__ = ["CensusForm", "Solid", "Subset", "UnsupportedApi", "Vector", "Workplane", "subset"]
 
 
 def __getattr__(name: str) -> _NoReturn:

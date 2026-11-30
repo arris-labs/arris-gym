@@ -1,0 +1,13 @@
+{
+  "dialect": "arris",
+  "status": "ok",
+  "xfail": "Measures.bounds uses Model.bounds, whose conservative box extends past the trimmed bore",
+  "measures": {
+    "volume": 243.04688165658476,
+    "area": 275.42967751512286,
+    "centroid": [0, 0.01332368291542644, 0],
+    "bounds": [[-4, -4, -2], [4, 4, 2]],
+    "shells": 1,
+    "genus": 1
+  }
+}

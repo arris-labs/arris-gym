@@ -111,10 +111,10 @@ its last `show_object` call, else module-level `result`, else module-level `r`
 (ADR-0015). A present value wins even if invalid: `result = None` does not
 fall through to `r`. BenchCAD programs assign `result` and end in
 `show_object(result)`. In the `arris` dialect, the
-module-level `result`, a `Solid`. The census counted BenchCAD's end forms:
-all 17,900 programs end in `show_object(result)`. A `cq` result resolves to
-the solid on its `Workplane`'s stack (ADR-0007): no result, a value
-that is not a `Workplane` or a stack with no solid is `runtime`. A CadQuery
+module-level `result`, an `arris.build.Solid`. The census counted BenchCAD's
+end forms: all 17,900 programs end in `show_object(result)`. A `cq` result
+resolves from a standalone `cq.Solid` or from the solid on a `Workplane`'s
+stack (ADR-0007, ADR-0039). A missing or invalid result is `runtime`. A CadQuery
 **compound** is that one solid, its body holding an outer shell per
 material piece and a shell for each sealed cavity (ADR-0016).
 CAD-Recode's original validation split ends in `r = …` on all 968 programs.
@@ -316,8 +316,11 @@ dropped, and the read-only mounts are locked against a nested namespace. A
 program can reach its own result pipe, so nothing it delivers is trusted:
 a **body worker**, forked under a warden with the same limits, reads the body
 back with `read_body` and runs the checker, and the caller only reads what
-the body worker reports. What stays visible outside the readable directories
-is metadata (that a path exists, its size and times), never content. Syscall
+the body worker reports. A successful `cq` frame can select the tight
+bounds query for a standalone cylinder. The isolated body worker computes
+them from the checked body (ADR-0039). What stays visible outside the
+readable directories is metadata (that a path exists, its size and times),
+never content. Syscall
 filtering beyond ADR-0002's list waits until a hostile program shows the need.
 
 **The cache** maps `hash(program, dialect, memory, nproc limit, arris, numpy,
@@ -393,9 +396,16 @@ CadQuery STEP export ends `unsupported_api`.
 Every implemented call checks its form (`cq/_forms.py`): a keyword, count or
 kind of argument outside the declaration ends `unsupported_api` naming
 the form. A program's result is the last `show_object` argument, else
-module-level `result`, else module-level `r` (ADR-0015), and resolves to
-the one solid on a `Workplane`'s stack: none or a non-`Workplane` is
-`runtime`. A `union` of disjoint solids, or a `cut` that splits its base,
+module-level `result`, else module-level `r` (ADR-0015). A standalone
+`cq.Solid` or the solid on a `Workplane`'s stack resolves to one kernel
+solid. An invalid selected value ends `runtime`.
+`cq.Solid.makeCylinder(radius, height, pnt[, dir])` places a full cylinder
+at the world-space vector `pnt`. Its height extends along the unit
+direction of `dir`, which defaults to +Z. `Workplane.cut` accepts this
+cylinder as a tool and carries its seam placement when the direction is
+axial. The body worker reports tight bounds for a selected standalone
+cylinder (ADR-0039).
+A `union` of disjoint solids, or a `cut` that splits its base,
 leaves a compound: the one solid `fuse` or `cut` returns, with an outer shell
 per piece. Later calls act on it as on any solid (ADR-0016). A `union` on a chain
 holding no solid is its operand's solid where it stands, on the caller's

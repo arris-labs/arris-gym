@@ -13,6 +13,15 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ### Breaking
 
+- In the CadQuery dialect, build a world-space cylinder with
+  `cq.Solid.makeCylinder(radius, height, base[, direction])`. Pass vectors
+  for the base and optional direction, which defaults to +Z. Select the
+  cylinder as the program result or pass it to
+  `Workplane.cut(toCut: Workplane | Solid)`. Other factory forms return
+  `unsupported_api`. The `runtime` message for an invalid selected value
+  now names both accepted types. Newly supported programs receive
+  geometry-based scores under reward version 1.
+
 - `Workplane.box(length, width, height, *, centered=True)` now accepts a
   boolean for all three local axes or a tuple of three booleans for local
   x, y and the normal. Omit the keyword to keep the box centred on all

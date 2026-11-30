@@ -208,7 +208,14 @@ def run_program(
             cacheable=not found.out_of_memory,
         )
     else:
-        read = zygote.execute(JobKind.BODY, found.body, deadline=deadline, memory=memory)
+        # A cq program may only request another kernel bounds query. The
+        # body worker owns checking and measurement in either mode.
+        kind = (
+            JobKind.CYLINDER_BODY
+            if dialect is Dialect.CQ and found.standalone_cylinder
+            else JobKind.BODY
+        )
+        read = zygote.execute(kind, found.body, deadline=deadline, memory=memory)
         verdict = body_verdict(read, found.body, timeout)
     seconds = time.monotonic() - start
     result = ExecResult(

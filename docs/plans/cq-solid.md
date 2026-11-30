@@ -54,6 +54,11 @@ and upstream grades, arris 0.12.0 and reward version 1.
   `result` as an `arris.build.Solid`. ADR-0039 amends ADRs 0007, 0012 and
   0015 by reference. Update Architecture §Dialects, the sandbox `run`
   docstring and Glossary **Stack**.
+- The isolated body worker computes `Measures.bounds` for selected
+  standalone cylinders with `Model.tight_bounds`. A successful `cq`
+  program frame selects this query. The worker checks the
+  received body and computes every measure itself. Workplane, arris and
+  imported target measures use the existing query.
 - In the lift commit, revise `tests/test_cq.py`'s Workplane-only cut test
   and wrong-result message assertion, and the message expectations in
   `tests/fixtures/cq/runtime-{result,show-object}-not-a-workplane/`.
@@ -79,7 +84,7 @@ tiers in `.agents/tiers.md`.
   the desired `ok` outcome.
   Record runnable controls, hashes and the pre-lift Workplane cut body
   digest in ADR-0039 and index it.
-- [ ] Step 2 **[3]** Land the factory, subset forms, cut operand and result
+- [x] Step 2 **[3]** Land the factory, subset forms, cut operand and result
   resolution in one commit with their fixtures and sandboxed Hypothesis
   properties. Check both arities, branches and invalid forms under `run`.
   Document the public API, update provenance and Unreleased, and move the
@@ -145,11 +150,10 @@ tiers in `.agents/tiers.md`.
   seam-sensitive chamfer control. Oblique seam keys use the bounded rule.
   The kernel refuses zero and negative radius and height, zero direction
   and the tangent cut. The tangent regression keeps the desired `ok`.
-- ⚠ OPEN: The pinned wheel's `Model.tight_bounds` agrees with the projected
-  disc bounds for the oblique cylinder. The shared body worker's
-  `Model.bounds` reports a larger box. The strict arris regression
-  `arris-oblique-cylinder-bounds` preserves the analytic acceptance. A
-  change to the shared query needs fidelity and reward checks across both
-  dialects and imported targets.
+- *Settled in step 2.* Use the isolated body worker's tight bounds query
+  for selected standalone cylinders. Its bounds agree with the analytic
+  construction and oracle at the existing tolerance. The strict arris
+  regression `arris-oblique-cylinder-bounds` tracks changing the shared
+  bounds query outside this plan.
 - ⚠ OPEN: How many of the 21 cylinder-tool records reach paired and useful
   scores, and what blocks the rest? The agent records the replay in step 3.

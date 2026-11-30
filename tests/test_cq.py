@@ -118,7 +118,7 @@ def test_a_compound_resolves_to_its_one_solid_of_several_shells() -> None:
     [
         (cq.Workplane("XY"), "it is a Workplane holding no solid"),
         (cq.Workplane("XY")._derive("a pending sketch"), "it is a Workplane holding no solid"),
-        (box(0), "it is of type Solid, not cadquery.Workplane"),
+        (box(0), "it is of type Solid. Expected cadquery.Workplane or cadquery.Solid"),
     ],
     ids=["empty", "no-solid", "a-bare-solid"],
 )
@@ -180,7 +180,15 @@ def test_a_named_plane_outside_the_admitted_values_is_unsupported(plane: str) ->
 
 def test_the_caller_module_shows_cadquery_names_and_subset_metadata() -> None:
     public = sorted(n for n in vars(cq) if not _workplane.is_python_name(n))
-    assert public == ["CensusForm", "Subset", "UnsupportedApi", "Vector", "Workplane", "subset"]
+    assert public == [
+        "CensusForm",
+        "Solid",
+        "Subset",
+        "UnsupportedApi",
+        "Vector",
+        "Workplane",
+        "subset",
+    ]
 
 
 def test_the_docstring_examples_run() -> None:
@@ -358,11 +366,11 @@ def test_union_on_empty_chain_fixtures_agree_with_the_recorded_oracle(slug: str)
     assert compare(fixture_cases.run(case), report).outcome is FidelityOutcome.AGREE
 
 
-def test_union_and_cut_take_a_workplane_only() -> None:
+def test_union_takes_a_workplane_and_cut_needs_a_workplane_or_solid() -> None:
     boxed = cq.Workplane("XY").box(1, 1, 1)
     with pytest.raises(cq.UnsupportedApi, match=r"^Workplane\.union\(Workplane\) with int$"):
         boxed.union(5)  # type: ignore[arg-type]
-    with pytest.raises(cq.UnsupportedApi, match=r"^Workplane\.cut\(Workplane\) with str$"):
+    with pytest.raises(cq.UnsupportedApi, match=r"^Workplane\.cut\(Workplane \| Solid\) with str$"):
         boxed.cut("a")  # type: ignore[arg-type]
 
 

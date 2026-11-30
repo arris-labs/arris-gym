@@ -38,6 +38,7 @@ from arris_gym.cq._selector import (
     select_faces,
 )
 from arris_gym.cq._sketch import Sketch
+from arris_gym.cq._solid import Solid
 from arris_gym.cq._unsupported import UnsupportedApi, is_python_name
 from arris_gym.cq._vector import Vector, cross, dot, sub
 
@@ -2720,22 +2721,35 @@ class Workplane:
         return result._with_seams(toUnion._seams)
 
     @census_form("Workplane.cut", [None])
-    def cut(self, toCut: Workplane) -> Workplane:
-        """The chain's solid less the solid of `toCut`, on this plane.
+    def cut(self, toCut: Workplane | Solid) -> Workplane:
+        """The chain's solid less the tool, on a child on this plane.
 
         Raises `ValueError` (`runtime`) when the chain holds no solid, in
         CadQuery's words (read on the oracle: `runtime-cut-on-empty-chain`),
-        or `toCut` holds none. A cut that splits its base leaves a compound, one
-        solid with a shell per piece (ADR-0016).
+        or the Workplane operand holds none. A standalone solid is one
+        tool. A cut that splits its base leaves a compound, one solid with
+        a shell per piece (ADR-0016).
 
         >>> import arris_gym.cq as cq
         >>> a = cq.Workplane("XY").box(4, 4, 4)
         >>> b = cq.Workplane("XY").box(1, 1, 6)
         >>> round(a.cut(b)._solids()[0].measure().volume, 9)
         60.0
+        >>> tool = cq.Solid.makeCylinder(1, 6, cq.Vector(0, 0, -3))
+        >>> round(a.cut(tool)._solids()[0].measure().volume, 6)
+        51.433629
         """
         self._refuse_pending("Workplane.cut")
-        tools = self._operand(toCut, "Workplane.cut(Workplane)")
+        tools: tuple[arris.build.Solid, ...]
+        if isinstance(toCut, Solid):
+            tools = (toCut._solid,)
+        else:
+            form = (
+                "Workplane.cut(Workplane)"
+                if isinstance(toCut, Workplane)
+                else "Workplane.cut(Workplane | Solid)"
+            )
+            tools = self._operand(toCut, form)
         base = self._base_solid()
         if base is None:
             raise ValueError(_NO_SOLID)
