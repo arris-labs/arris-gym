@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     # plan/** so a plan's [CI] step runs on its own branch (.agents/rules/git.md).
-    branches: [main, "plan/**", "!plan/cq-solid"]
+    branches: [main, "plan/**"]
     tags: ["v*"]
   pull_request:
 
