@@ -1,0 +1,39 @@
+{
+  "dialect": "arris",
+  "status": "ok",
+  "xfail": "Measures.bounds uses the padded Model.bounds box, which overestimates the Y and Z extent of this oblique cylinder",
+  "measures": {
+    "volume": 18.84955592153876,
+    "area": 43.982297150257104,
+    "centroid": [
+      1.8571428571428572,
+      -0.2857142857142858,
+      5.571428571428571
+    ],
+    "bounds": [
+      [
+        0.041685152500090084,
+        -2.474936474333823,
+        2.4849212463622874
+      ],
+      [
+        3.6726005617856243,
+        1.9035079029052513,
+        8.657935896494855
+      ]
+    ],
+    "faces": 3,
+    "shells": 1,
+    "genus": 0,
+    "face_kinds": [
+      [
+        "cylinder",
+        1
+      ],
+      [
+        "plane",
+        2
+      ]
+    ]
+  }
+}

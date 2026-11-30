@@ -1,0 +1,28 @@
+{
+  "dialect": "arris",
+  "status": "ok",
+  "xfail": "arris 0.12.0: OpDegenerateError: degenerate result: two faces of one lump of the result meet at a tangent contact (+f3, +f7)",
+  "measures": {
+    "volume": 83.43362938564083,
+    "area": 146.84955592153875,
+    "centroid": [
+      -0.15061517408377156,
+      -0.15061517408377156,
+      0
+    ],
+    "bounds": [
+      [
+        -2,
+        -3,
+        -2
+      ],
+      [
+        2,
+        3,
+        2
+      ]
+    ],
+    "shells": 1,
+    "genus": 0
+  }
+}

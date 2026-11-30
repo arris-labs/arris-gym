@@ -55,3 +55,4 @@ training cycle starts from.
 | [0036](0036-compare-two-prompts-on-the-pinned-qwen-model.md) | Compare two prompts on the pinned Qwen model | accepted |
 | [0037](0037-cq-translate-moves-the-current-solid-in-world-coordinates.md) | `cq` translate moves the current solid in world coordinates | accepted |
 | [0038](0038-cq-box-centering-uses-the-local-workplane-axes.md) | `cq` box centering uses the local workplane axes | accepted |
+| [0039](0039-cq-solid-cylinders-are-placed-in-world-coordinates.md) | `cq.Solid` cylinders are placed in world coordinates | accepted |
