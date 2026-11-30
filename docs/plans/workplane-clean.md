@@ -84,7 +84,7 @@ tiers in `.agents/tiers.md`.
   placement checking `ok`, equal body digests and equal measures with
   and without repeated cleanup. Update the dialect docs, glossary,
   provenance and Unreleased changelog in the lift commit.
-- [ ] Step 3 **[2] [conductor-run]** Run the 11-arm replay in Acceptance.
+- [x] Step 3 **[2] [conductor-run]** Run the 11-arm replay in Acceptance.
   Join to the reviewed cylinder controls by arm, official ID and program
   hash. Record pair counts, outcome changes, deadlines and remaining
   blockers in `docs/reports/benchcad-vision2code-workplane-clean.md`.
@@ -146,6 +146,9 @@ tiers in `.agents/tiers.md`.
   two straight boundary edges against the oracle, and `edges(">X")`
   exercises the fragment refusal.
   [ADR-0040](../adr/0040-cq-workplane-clean-unifies-selection-on-the-current-solid.md)
-- ⚠ OPEN: How many of the six terminal programs reach paired and useful
-  scoring, and which row is slowest? The agent measures these in step 3
-  and selects any timing probe for step 4.
+- **Settled in step 3.** All six terminal programs reach paired scoring
+  and five give useful pairs. The slowest of the 249 Gym score calls was
+  matched Terra's `lobed_knob_006797_s20260505` at 11.19 s. The slowest
+  changed score took 6.81 s. Both are well within the 60 s deadline, so
+  step 4 needs no pre-matrix timing probe.
+  [Cleanup replay report](../reports/benchcad-vision2code-workplane-clean.md#deadlines)

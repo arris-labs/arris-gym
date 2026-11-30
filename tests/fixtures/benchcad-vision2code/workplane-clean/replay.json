@@ -1,0 +1,915 @@
+{
+  "expansion/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "a67fea181db91bb6717a96f2921b0f8998f8b67b481fb93db7f5c0fa05e1dba0",
+      "gym_digest": "67b8dc60eaa638f91b698568d739793da38627abf2321c4b0e7118f4274aaf34",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.15489755003591052,
+      "paired": 82,
+      "useful": 76
+    },
+    "before": {
+      "comparison_digest": "9dc47f8e42223fcaccb79e19ee85e07def4e4c8bed55ae9cd165a3647be577a9",
+      "gym_digest": "0035f66fd4a8cf363b32c6aa65c58eb11d020c34d6737efb3be9b11984a380d2",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.1267840869778432,
+      "paired": 80,
+      "useful": 74
+    },
+    "changed": {
+      "lobed_knob_007598_s20260505": {
+        "after": {
+          "candidate_sha256": "fa24079fe8c9c9adb78df0577e66adbc807877194f5a06b334599143346442fe",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_007598_s20260505",
+          "program_refusal": null,
+          "program_sha256": "b477d42338f8674f6be291b2638f2992197e0b41bea9b50ce6a57e6f2136c5a1",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 11.08402593442854,
+              "voxel_iou_64": 0.5516784121654137
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.21567435976692315,
+            "message": "",
+            "reward": 0.18574791546514433,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.03451885859773483,
+            "topology": 0.5774647887323944
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "0dc3faa6e1fed53dd2953c78e8dce4e5759b13f64464d721b8ee95eb7f662011",
+          "target_sha256": "31551870452692c9e2292931e9f6d88757eb0131e7be221c800f7c453a804724"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_007598_s20260505",
+          "program_refusal": null,
+          "program_sha256": "b477d42338f8674f6be291b2638f2992197e0b41bea9b50ce6a57e6f2136c5a1",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.clean",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "0dc3faa6e1fed53dd2953c78e8dce4e5759b13f64464d721b8ee95eb7f662011",
+          "target_sha256": "31551870452692c9e2292931e9f6d88757eb0131e7be221c800f7c453a804724"
+        },
+        "paired": true,
+        "upstream_voxel_iou": 0.5594,
+        "useful": true
+      },
+      "lobed_knob_007894_s20260505": {
+        "after": {
+          "candidate_sha256": "2a65f872e06f82fb6fe53bbdadfd91c0bb4656bf0963783624b397b73f1c8c76",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_007894_s20260505",
+          "program_refusal": null,
+          "program_sha256": "2a5c2c7ea80a3735d7bc8d1ebf49b9a02c683600d31561761ce29699d4ce560e",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.9752005681338706,
+              "voxel_iou_64": 0.9916382714046189
+            },
+            "iou": 0.2304419227024674,
+            "iou_route": "exact",
+            "measures": 0.4132339553098422,
+            "message": "",
+            "reward": 0.3444637597609108,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.09426207140750265,
+            "topology": 0.5723684210526316
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "53fa1b573da3c21ac300cc1bb869305837dae7305d0f7d719069e8eeb188b3d1",
+          "target_sha256": "e68296e4060386b5f7f05bb2b4c2ff614fe093282582c83d6a20b6a97df39c6c"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_007894_s20260505",
+          "program_refusal": null,
+          "program_sha256": "2a5c2c7ea80a3735d7bc8d1ebf49b9a02c683600d31561761ce29699d4ce560e",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.clean",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "53fa1b573da3c21ac300cc1bb869305837dae7305d0f7d719069e8eeb188b3d1",
+          "target_sha256": "e68296e4060386b5f7f05bb2b4c2ff614fe093282582c83d6a20b6a97df39c6c"
+        },
+        "paired": true,
+        "upstream_voxel_iou": 0.9913,
+        "useful": true
+      }
+    },
+    "inputs_sha256": "46a8b8a2c1c43214f694545ee41a305f59885c90854f560fc4e51d4b38483003",
+    "records": 90,
+    "unpaired_upstream_blockers": {
+      "Solid.makeCone": 2,
+      "cq.Plane": 2,
+      "the profile is not valid: loop 0 crosses itself: segments 1 and 4": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 2 and 7": 2
+    },
+    "upstream_scored": 89
+  },
+  "expansion/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "f2fbb43bd078fe400c0dbb0a634ad8b15b3c874c637a34237cb41b9f5a2f4a31",
+      "gym_digest": "afe23440107dfc50e8aa65210e70e097c098c6290d73a9723938c26121dcead8",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.058719826636292105,
+      "paired": 77,
+      "useful": 76
+    },
+    "before": {
+      "comparison_digest": "f2fbb43bd078fe400c0dbb0a634ad8b15b3c874c637a34237cb41b9f5a2f4a31",
+      "gym_digest": "afe23440107dfc50e8aa65210e70e097c098c6290d73a9723938c26121dcead8",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.058719826636292105,
+      "paired": 77,
+      "useful": 76
+    },
+    "changed": {},
+    "inputs_sha256": "3b0cbc5a26f8e022bf80220a267d3b70371bda42f58e7e174db91cf8c8aff413",
+    "records": 90,
+    "unpaired_upstream_blockers": {
+      "Workplane.rotate": 4,
+      "Workplane.val": 5,
+      "cq.Plane": 2,
+      "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f14)": 1,
+      "degenerate result: two faces of one lump of the result meet at a tangent contact (+f9, +f12)": 1
+    },
+    "upstream_scored": 90
+  },
+  "matched/bonsai": {
+    "after": {
+      "comparison_digest": "c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa",
+      "gym_digest": "6660ce0f007d9c2183846e4b99b03d1c4b35664c3155d016ccfe7464c53c64cf",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa",
+      "gym_digest": "6660ce0f007d9c2183846e4b99b03d1c4b35664c3155d016ccfe7464c53c64cf",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "f2952f6d0703e3091ddd0ed81fdb44d3f12797f18f64482638aeb80d34d6d067",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Workplane.translate(call)": 1,
+      "Workplane.translate(list)": 9
+    },
+    "upstream_scored": 10
+  },
+  "matched/gpt-6-luna": {
+    "after": {
+      "comparison_digest": "abbb205cbbd6de41b8e665826647d18bcc82cbda0abb22d4e0303626692afd60",
+      "gym_digest": "a1c7ca4e0e826aaf1ca25fd12c44580e63dbfee6deefbe6646e25de140959566",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.27355210574700617,
+      "paired": 17,
+      "useful": 9
+    },
+    "before": {
+      "comparison_digest": "abbb205cbbd6de41b8e665826647d18bcc82cbda0abb22d4e0303626692afd60",
+      "gym_digest": "a1c7ca4e0e826aaf1ca25fd12c44580e63dbfee6deefbe6646e25de140959566",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.27355210574700617,
+      "paired": 17,
+      "useful": 9
+    },
+    "changed": {},
+    "inputs_sha256": "58051ba6493ebd9abf78b3bb5b5d880d5e0f0d772c5bd009667ba9afdb901d61",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Solid.fuse": 3,
+      "Solid.makeLoft": 1,
+      "Vector.normalized": 1,
+      "Workplane.add": 1,
+      "Workplane.rotate": 2,
+      "cq.Wire": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 0 and 6": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 1 and 6": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 2 and 7": 1
+    },
+    "upstream_scored": 29
+  },
+  "matched/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "ceca4cb57203a1c4b53bea94ebd692ad2ba23bde8fd824a25a2e8934a75177f4",
+      "gym_digest": "642983540a462c322bee0e609e5129d7ecad229dd6e8cddb54f45d54c4395a66",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.21677315319581097,
+      "paired": 30,
+      "useful": 29
+    },
+    "before": {
+      "comparison_digest": "6069dec7ad0a15947c1dd3e55cd103127a1ad6a59109fea180a770b19f19181d",
+      "gym_digest": "1dd1582980396b474988a0d89ffb880d5b0862ed1defde3b9b76d4034042909f",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.17695408784310157,
+      "paired": 29,
+      "useful": 28
+    },
+    "changed": {
+      "lobed_knob_008148_s20260505": {
+        "after": {
+          "candidate_sha256": "f8f091d6eabed1b6d6448a7e601b3e8ec7b9a10833e99ccb99d36c0dd60c4bd4",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008148_s20260505",
+          "program_refusal": null,
+          "program_sha256": "d65dc268e48d0540c2d3e896331f2aa3f8fd91d8241059596931d08f1be2870b",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.8925233614881165,
+              "voxel_iou_64": 0.8540183531541912
+            },
+            "iou": 0.023255813953488372,
+            "iou_route": "sampled",
+            "measures": 0.22141453083155738,
+            "message": "",
+            "reward": 0.19457196058128184,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0014798700819330976,
+            "topology": 0.5769230769230769
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "3a64499826683f917dbece256fef15b5a31b671c20f6ba5df80e941b5aa88f63",
+          "target_sha256": "535810d773fdfe26ed975102b92f42b3f8f0e8e05484dc7e504de3510b432be6"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008148_s20260505",
+          "program_refusal": null,
+          "program_sha256": "d65dc268e48d0540c2d3e896331f2aa3f8fd91d8241059596931d08f1be2870b",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.clean",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "3a64499826683f917dbece256fef15b5a31b671c20f6ba5df80e941b5aa88f63",
+          "target_sha256": "535810d773fdfe26ed975102b92f42b3f8f0e8e05484dc7e504de3510b432be6"
+        },
+        "paired": true,
+        "upstream_voxel_iou": 0.8535,
+        "useful": true
+      }
+    },
+    "inputs_sha256": "b0a796007352fff536ba059d96d02d2c5c4a1dcd44775b94238c9ed46dd911b6",
+    "records": 30,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 30
+  },
+  "matched/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "c4b7e6eb887dc5966bf9dcdfbb68f40bf359de8c35e24b7619b3a1acad51da15",
+      "gym_digest": "0d41855c450649b870c32a4b018cdd7f9a115c315fb4da3f75ab475c4d161f7e",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.007532792330420841,
+      "paired": 25,
+      "useful": 24
+    },
+    "before": {
+      "comparison_digest": "c4b7e6eb887dc5966bf9dcdfbb68f40bf359de8c35e24b7619b3a1acad51da15",
+      "gym_digest": "0d41855c450649b870c32a4b018cdd7f9a115c315fb4da3f75ab475c4d161f7e",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.007532792330420841,
+      "paired": 25,
+      "useful": 24
+    },
+    "changed": {},
+    "inputs_sha256": "8fc3d54910b114b06655f578ad538b30c2abe369f8ce488782dcb63271eb39ee",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Workplane.rotate": 2,
+      "Workplane.val": 2,
+      "cq.Wire": 1
+    },
+    "upstream_scored": 30
+  },
+  "matched/gpt-6.2-sol": {
+    "after": {
+      "comparison_digest": "71323bb66a6d5618b180a8d0a1e2ef26347168982d44c625f3c51a46a2c28b3b",
+      "gym_digest": "44271062966333d84bfbfb208cbcb4195f3c8ce7d2fd18254a70bfebd05de2a2",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.3814328886444659,
+      "paired": 15,
+      "useful": 14
+    },
+    "before": {
+      "comparison_digest": "01ea731be9127cefe97ea3edda923ee26ed24c359eb8b0d690a001de741e372a",
+      "gym_digest": "167c5e26b3170459b54358680af2401d77e315044276db54e99f8a031efa0f85",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.5005340556789016,
+      "paired": 12,
+      "useful": 12
+    },
+    "changed": {
+      "lobed_knob_001098_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_001098_s20260505",
+          "program_refusal": null,
+          "program_sha256": "635d2dc4cdb6538cb813bdce5d3d9e100ad242bcf56654337e401ce0263dfb7e",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "7d5c93d1f3d2a87c8564ac5399497ca31661ef4c02f80ceb819ffc8ce07eaae9",
+          "target_sha256": "4f12f8093d98a744d26cbceb530220dc95f1256ffa904996a48e4ca9015153ff"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_001098_s20260505",
+          "program_refusal": null,
+          "program_sha256": "635d2dc4cdb6538cb813bdce5d3d9e100ad242bcf56654337e401ce0263dfb7e",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.clean",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "7d5c93d1f3d2a87c8564ac5399497ca31661ef4c02f80ceb819ffc8ce07eaae9",
+          "target_sha256": "4f12f8093d98a744d26cbceb530220dc95f1256ffa904996a48e4ca9015153ff"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.9606,
+        "useful": false
+      },
+      "lobed_knob_005851_s20260505": {
+        "after": {
+          "candidate_sha256": "70588b9b8200736230f02fc6daceed462ccdf0fc2ba60f346634fba1078c0548",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_005851_s20260505",
+          "program_refusal": null,
+          "program_sha256": "d5aa7319a1ec352089c41b024a81e3c44da0531fba5244892e0d319de75f9365",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.8744183075403615,
+              "voxel_iou_64": 0.8621195850287189
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.21662558085149117,
+            "message": "",
+            "reward": 0.18849354139048768,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.03636640988168093,
+            "topology": 0.6037735849056604
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "32f4aaaf1b9dfb555a7b4f39ce41c53d2297fe9aa785e9534de1ae76ab68c17a",
+          "target_sha256": "a7e353b8f66d6343d61ad286a2380a279203b143c1490147134a37eb240b603e"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_005851_s20260505",
+          "program_refusal": null,
+          "program_sha256": "d5aa7319a1ec352089c41b024a81e3c44da0531fba5244892e0d319de75f9365",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.clean",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "32f4aaaf1b9dfb555a7b4f39ce41c53d2297fe9aa785e9534de1ae76ab68c17a",
+          "target_sha256": "a7e353b8f66d6343d61ad286a2380a279203b143c1490147134a37eb240b603e"
+        },
+        "paired": true,
+        "upstream_voxel_iou": 0.867,
+        "useful": true
+      },
+      "lobed_knob_007888_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_007888_s20260505",
+          "program_refusal": null,
+          "program_sha256": "a559a7bce977fa7d75c7c9124e706ee3eb17ae575e63d95412092ec68bd4fd3f",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "020f196c324a27cfa3f83de22c77ec91820aa465c00c5aeb1248c9c7559472e8",
+          "target_sha256": "03aed7c6e5fe20a19b0a60f91e88cf85f1f74569129a613beb1a200f45f7d56c"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_007888_s20260505",
+          "program_refusal": null,
+          "program_sha256": "a559a7bce977fa7d75c7c9124e706ee3eb17ae575e63d95412092ec68bd4fd3f",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.clean",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "020f196c324a27cfa3f83de22c77ec91820aa465c00c5aeb1248c9c7559472e8",
+          "target_sha256": "03aed7c6e5fe20a19b0a60f91e88cf85f1f74569129a613beb1a200f45f7d56c"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.9638,
+        "useful": false
+      },
+      "lobed_knob_008148_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008148_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e635520badec57284deba221b71d3a66d16bdeab1651597ba0a705081f65bdc3",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "3a64499826683f917dbece256fef15b5a31b671c20f6ba5df80e941b5aa88f63",
+          "target_sha256": "535810d773fdfe26ed975102b92f42b3f8f0e8e05484dc7e504de3510b432be6"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008148_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e635520badec57284deba221b71d3a66d16bdeab1651597ba0a705081f65bdc3",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.clean",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "3a64499826683f917dbece256fef15b5a31b671c20f6ba5df80e941b5aa88f63",
+          "target_sha256": "535810d773fdfe26ed975102b92f42b3f8f0e8e05484dc7e504de3510b432be6"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.9641,
+        "useful": false
+      },
+      "lobed_knob_008476_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008476_s20260505",
+          "program_refusal": null,
+          "program_sha256": "8480cb47d9b05e251d90db71d3ca4b41d9afb9d7bb72bc1931de5ae31d90319e",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "09cf0a150711f82130aa89c944a7f23f2e8f3d10379013f7ba3e79b33355a3b7",
+          "target_sha256": "1e02d68a1e43310abe3292e20e3d7ff3641c3310d58fa3ced44e1feb0bc91593"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008476_s20260505",
+          "program_refusal": null,
+          "program_sha256": "8480cb47d9b05e251d90db71d3ca4b41d9afb9d7bb72bc1931de5ae31d90319e",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.clean",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "09cf0a150711f82130aa89c944a7f23f2e8f3d10379013f7ba3e79b33355a3b7",
+          "target_sha256": "1e02d68a1e43310abe3292e20e3d7ff3641c3310d58fa3ced44e1feb0bc91593"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.9346,
+        "useful": false
+      },
+      "lobed_knob_008970_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008970_s20260505",
+          "program_refusal": null,
+          "program_sha256": "52e8706ba03d3ad9e74e88bfb203638bb929449d87beb10f9a59a3dc4a647f08",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "8fb9e685d7ef5e0d8cd8614644a6aabf29598be8a740ae20fdd3ac65d4f636b9",
+          "target_sha256": "c7f865527312bf2856015e525f232a70b9eb57fe293750edf5c22f081b25add3"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008970_s20260505",
+          "program_refusal": null,
+          "program_sha256": "52e8706ba03d3ad9e74e88bfb203638bb929449d87beb10f9a59a3dc4a647f08",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.clean",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "8fb9e685d7ef5e0d8cd8614644a6aabf29598be8a740ae20fdd3ac65d4f636b9",
+          "target_sha256": "c7f865527312bf2856015e525f232a70b9eb57fe293750edf5c22f081b25add3"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.9637,
+        "useful": false
+      },
+      "lobed_knob_009650_s20260505": {
+        "after": {
+          "candidate_sha256": "7e6dce329a9753bd0c77e6bfd7744075cb42a5958bfb1dba9534b7337adad4ef",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_009650_s20260505",
+          "program_refusal": null,
+          "program_sha256": "cdcc8bce3f9e9c83d742185b47081339a6d6056141f1a1bcbdfd278723123c74",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.0631872326951388,
+              "voxel_iou_64": 0.9525085404246768
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.21644257724210667,
+            "message": "",
+            "reward": 0.19299804750368071,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.03724666352589863,
+            "topology": 0.6527777777777778
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "5903c956b9be3ae19110a692c1f5f18de9eb006b1968465812db647356cb0d94",
+          "target_sha256": "294a746e241ab347c7f8e379181e9ea2dbcb4c884f5e7bd0b026e5bbb3b4ca73"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_009650_s20260505",
+          "program_refusal": null,
+          "program_sha256": "cdcc8bce3f9e9c83d742185b47081339a6d6056141f1a1bcbdfd278723123c74",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.clean",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "5903c956b9be3ae19110a692c1f5f18de9eb006b1968465812db647356cb0d94",
+          "target_sha256": "294a746e241ab347c7f8e379181e9ea2dbcb4c884f5e7bd0b026e5bbb3b4ca73"
+        },
+        "paired": true,
+        "upstream_voxel_iou": 0.9847,
+        "useful": true
+      },
+      "lobed_knob_011510_s20260505": {
+        "after": {
+          "candidate_sha256": "ed4d3886988cc1b920d3da239a8531583bdf403a40e0b912e0c7092856e96f28",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_011510_s20260505",
+          "program_refusal": null,
+          "program_sha256": "dad5a4352033ab1a63f27847ed61ed937c190b0fd84eeb986e2f1d0d7b3112e0",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 10.29195246171034,
+              "voxel_iou_64": 0.6188465742268704
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.2181977556321074,
+            "message": "",
+            "reward": 0.19154342213890274,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.04762096586463803,
+            "topology": 0.618421052631579
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "0f5529b5596836756e61f64de3c7c73f898101048e8182d068aa81b091246824",
+          "target_sha256": "f906a452d1ee4faca94ae5c262551c5d0e90d8585566005db57c79ab63add005"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_011510_s20260505",
+          "program_refusal": null,
+          "program_sha256": "dad5a4352033ab1a63f27847ed61ed937c190b0fd84eeb986e2f1d0d7b3112e0",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.clean",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "0f5529b5596836756e61f64de3c7c73f898101048e8182d068aa81b091246824",
+          "target_sha256": "f906a452d1ee4faca94ae5c262551c5d0e90d8585566005db57c79ab63add005"
+        },
+        "paired": true,
+        "upstream_voxel_iou": 0.0,
+        "useful": false
+      }
+    },
+    "inputs_sha256": "01cfc6d62a66df5bfc3f328b8a134bad231c297cd23a1f9347b22015c7165cc6",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Solid.makeCone": 1,
+      "Workplane.rotate": 2,
+      "Workplane.val": 9,
+      "cq.Plane": 2,
+      "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f8)": 1
+    },
+    "upstream_scored": 30
+  },
+  "matched/qwen": {
+    "after": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 0
+  },
+  "pilot": {
+    "after": {
+      "comparison_digest": "f8acb946f4a54d49e3c7fe8c57163c5b4103faa33a6d072b17b764c964a98b76",
+      "gym_digest": "9933925f508a992191ff8aad1a76c2f1e00feaa5d7856a7e4bf218cbfd2cb0a1",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "before": {
+      "comparison_digest": "f8acb946f4a54d49e3c7fe8c57163c5b4103faa33a6d072b17b764c964a98b76",
+      "gym_digest": "9933925f508a992191ff8aad1a76c2f1e00feaa5d7856a7e4bf218cbfd2cb0a1",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "changed": {},
+    "inputs_sha256": "722aaafe558da7cd2f65763d835e4067634cf7ac593c4ad821a34e9fa88f9d5e",
+    "records": 300,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 2
+  },
+  "qwen-compact": {
+    "after": {
+      "comparison_digest": "7153d79ab9053aa7f6ae7283a2bec74a1a3e583311589d517f99d1c2577bae3f",
+      "gym_digest": "c6a98f4f229a4c248ce0992bb8cbefe2206435fcdae51d2b9fbdfe0a6bcef221",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "7153d79ab9053aa7f6ae7283a2bec74a1a3e583311589d517f99d1c2577bae3f",
+      "gym_digest": "c6a98f4f229a4c248ce0992bb8cbefe2206435fcdae51d2b9fbdfe0a6bcef221",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "49d4a36305c85f0bb280fdf9b703434dd9bdbb44974fef088430ee0b9713794e",
+    "records": 30,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 0
+  },
+  "qwen-default": {
+    "after": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 0
+  }
+}

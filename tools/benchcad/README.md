@@ -542,3 +542,21 @@ BENCHCAD_CQ_SOLID_BEFORE="$control" \
 ```
 
 [Standalone cylinder report](../../docs/reports/benchcad-vision2code-cq-solid.md)
+
+### Workplane cleanup replay
+
+Run the 11-arm [replay sequence](#translation-replay) with support for
+`Workplane.clean()`. Use the reviewed cylinder CI artifacts as the
+control, or reproduce that control with the same sequence at `16d3102`.
+The verification test checks the frozen inputs and re-scores all changed
+programs offline. Supply both artifact roots to also verify every Gym and
+comparison digest and compare all 720 Gym rows.
+[Cylinder CI artifacts](../../tests/fixtures/benchcad-vision2code/cq-solid/ci.md#full-matrices)
+
+```sh
+BENCHCAD_WORKPLANE_CLEAN_BEFORE="$control" \
+  BENCHCAD_WORKPLANE_CLEAN_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_workplane_clean_replay.py
+```
+
+[Workplane cleanup report](../../docs/reports/benchcad-vision2code-workplane-clean.md)
