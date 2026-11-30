@@ -149,6 +149,12 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   the caller as parent. The subset admits a positional three-number tuple
   on a stack holding a solid, including a compound. ADR-0037 records the
   CadQuery 2.3.0 controls.
+- `Workplane.clean` and `Workplane.newObject` (`cadquery/cq.py`) and
+  `Shape.clean` (`cadquery/occ_impl/shapes.py`): CadQuery cleans the
+  shapes on the current stack and returns a child. In the subset the
+  current solid or compound retains its arris body, and edge selection
+  and blends use the unified face boundaries. ADR-0040 records the
+  CadQuery 2.3.0 controls.
 - `Workplane.union`, `Workplane.cut` and `_combineWithBase` (`cadquery/cq.py`):
   the solid acted on is the nearest one up the chain (this stack, then the
   parent's). The tool is the solid of the Workplane given or, for

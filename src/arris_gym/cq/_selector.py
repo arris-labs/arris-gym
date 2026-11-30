@@ -408,7 +408,7 @@ def edges_of_faces(
 def edges_of_unified_solid(
     solid: arris.build.Solid,
 ) -> tuple[tuple[arris.Edge, ...], frozenset[int]]:
-    """Edges after unifying the coplanar pieces of a drafted solid (ADR-0027)."""
+    """Boundary edges of the solid's unified faces (ADR-0040)."""
     model = solid.model
     return edges_of_faces(solid, _face_groups(model, model.faces(solid.body)))
 

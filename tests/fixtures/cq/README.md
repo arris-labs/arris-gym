@@ -669,3 +669,8 @@ for default, reversed and oblique directions, and the bore's measures,
 seam-sensitive selection and tangent refusal. It also checks the
 pre-lift Workplane cut body digest. The two invalid-result fixtures
 expect the message to name both accepted result types.
+
+The [Workplane clean controls](../workplane-clean/) compare cleanup on a
+through cut, a compound and a split face with the oracle. The split face
+checks the parallel-edge chamfer and the refusal at a split boundary that
+requires joining edge fragments (ADR-0040).

@@ -76,7 +76,7 @@ tiers in `.agents/tiers.md`.
   prefix results in ADR-0040. Reference the pinned predictions and save
   constructed controls and oracle records under
   `tests/fixtures/workplane-clean/`. Index the ADR.
-- [ ] Step 2 **[2]** Land the declaration, child semantics, unified edge
+- [x] Step 2 **[2]** Land the declaration, child semantics, unified edge
   selection and docstring with `tests/test_cq_clean.py`. Check the
   oracle controls, compound, branch, translation, repeated cleanup,
   malformed forms, refusal on other stacks and census reach. Add a

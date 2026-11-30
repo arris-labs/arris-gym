@@ -584,10 +584,10 @@ class Workplane:
         "_parent",
         "_plane",
         "_revolve_seams",
-        "_rounded_draft",
         "_seams",
         "_stack",
         "_through_plane",
+        "_unified_edge_solid",
     )
 
     _plane: arris.build.Workplane
@@ -596,8 +596,8 @@ class Workplane:
     _carried: tuple[_PendingWire, ...]
     _through_plane: arris.build.Workplane | None
     _revolve_seams: RevolveSeams | None
-    # The rounded draft's cap is split into the faces of its analytic pieces.
-    _rounded_draft: arris.build.Solid | None
+    # Explicit cleanup and rounded drafts use unified face boundaries for edges.
+    _unified_edge_solid: arris.build.Solid | None
     # Where Open CASCADE puts the seam of each cylinder this chain built, or
     # one of its operands did; `None` once a call made a seam no record places
     # (ADR-0020 rule 2, amended). `edges` reads it.
@@ -621,7 +621,7 @@ class Workplane:
         object.__setattr__(self, "_carried", ())
         object.__setattr__(self, "_seams", ())
         object.__setattr__(self, "_revolve_seams", None)
-        object.__setattr__(self, "_rounded_draft", None)
+        object.__setattr__(self, "_unified_edge_solid", None)
         object.__setattr__(self, "_through_plane", None)
 
     def _derive(self, *objects: object) -> Workplane:
@@ -633,7 +633,7 @@ class Workplane:
         object.__setattr__(child, "_carried", self._carried)
         object.__setattr__(child, "_seams", self._seams)
         object.__setattr__(child, "_revolve_seams", self._revolve_seams)
-        object.__setattr__(child, "_rounded_draft", self._rounded_draft)
+        object.__setattr__(child, "_unified_edge_solid", self._unified_edge_solid)
         object.__setattr__(child, "_through_plane", self._through_plane)
         return child
 
@@ -1062,7 +1062,8 @@ class Workplane:
         is parallel); or `>Z or <Z`: both ends' edges, each once. Candidates are
         the solid's edges, the boundary edges of the unified faces `faces` kept
         (each edge once, in first-encounter order), or the edges a selector kept
-        before. A compound's edges are those of every piece.
+        before. Explicit cleanup and rounded drafts use the boundaries of unified
+        faces on the solid. A compound's edges are those of every piece.
         The selection is the one object on the new
         stack, which `fillet` and `chamfer` take; the solid stays in the chain.
         A degenerate edge is no candidate. The chain records where Open CASCADE
@@ -1127,8 +1128,8 @@ class Workplane:
     def _edge_candidates(
         self, solid: arris.build.Solid
     ) -> tuple[tuple[arris.Edge, ...], frozenset[int]]:
-        """Exclude seams between the analytic pieces of a rounded draft."""
-        if solid is self._rounded_draft:
+        """Use unified face boundaries for the solid marked for unified edge selection."""
+        if solid is self._unified_edge_solid:
             return edges_of_unified_solid(solid)
         return edges_of_solid(solid), frozenset()
 
@@ -2164,7 +2165,7 @@ class Workplane:
             solid = rect_draft(sketch, plane, sketch.width, sketch.height, height, inset)
         result = self._combined(solid)._with_seams(None)._consume_wires()
         if isinstance(sketch, _Rect) and inset < 0:
-            object.__setattr__(result, "_rounded_draft", result._solids()[0])
+            object.__setattr__(result, "_unified_edge_solid", result._solids()[0])
         return result
 
     @census_form("Workplane.loft", keywords={"combine": ("bool",)})
@@ -2652,6 +2653,32 @@ class Workplane:
             object.__setattr__(result, "_revolve_seams", placement)
         return result
 
+    @census_form("Workplane.clean", [])
+    def clean(self) -> Workplane:
+        """Use unified face boundaries to select edges and apply blends on the current solid.
+
+        The child keeps the drawing plane, solid or compound, pending context
+        and seam records. Cleanup leaves the body and its topology intact.
+        Arguments and stacks without a solid raise `UnsupportedApi`, even if
+        a parent holds stock. Selectors and blends still refuse a split
+        boundary that requires joining edge fragments (ADR-0040).
+
+        >>> import arris_gym.cq as cq
+        >>> box = cq.Workplane("XY").box(2, 4, 6)
+        >>> cleaned = box.clean()
+        >>> cleaned is box
+        False
+        >>> cleaned._solids() == box._solids()
+        True
+        """
+        solids = self._solids()
+        if not solids:
+            raise UnsupportedApi("Workplane.clean on a stack without a solid")
+        (solid,) = solids
+        child = self._derive(solid)
+        object.__setattr__(child, "_unified_edge_solid", solid)
+        return child
+
     @census_form("Workplane.translate", [("tuple",)])
     def translate(self, vec: tuple[float, float, float], /) -> Workplane:
         """The current solid moved by a three-number tuple in world coordinates.
@@ -2690,8 +2717,8 @@ class Workplane:
         if revolve is not None and revolve.solid is solid:
             placement = replace(revolve, solid=moved, origin=move_point(revolve.origin))
             object.__setattr__(child, "_revolve_seams", placement)
-        if self._rounded_draft is solid:
-            object.__setattr__(child, "_rounded_draft", moved)
+        if self._unified_edge_solid is solid:
+            object.__setattr__(child, "_unified_edge_solid", moved)
         return child
 
     @census_form("Workplane.union", [None])
