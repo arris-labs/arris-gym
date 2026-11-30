@@ -54,3 +54,4 @@ training cycle starts from.
 | [0035](0035-expand-the-matched-benchcad-vision2code-comparison.md) | Expand the matched BenchCAD Vision2Code comparison | accepted |
 | [0036](0036-compare-two-prompts-on-the-pinned-qwen-model.md) | Compare two prompts on the pinned Qwen model | accepted |
 | [0037](0037-cq-translate-moves-the-current-solid-in-world-coordinates.md) | `cq` translate moves the current solid in world coordinates | accepted |
+| [0038](0038-cq-box-centering-uses-the-local-workplane-axes.md) | `cq` box centering uses the local workplane axes | accepted |

@@ -3,7 +3,8 @@
 - Started 2026-11-30.
 - Milestone C3 re-scored benchmarks. [Roadmap](../ROADMAP.md#c3--re-scored-benchmarks)
 - **Idea:** `docs/ideas/workplane-box-centered.md` (absorbed). The human
-  accepted option A in `0a5fb75`. Step 1 records the decision in ADR-0038.
+  accepted option A in `0a5fb75`, recorded in
+  [ADR-0038](../adr/0038-cq-box-centering-uses-the-local-workplane-axes.md).
 - CI ref `plan/workplane-box-centered`. Run the Vision2Code and C2 replay
   matrices together on x86-64 and aarch64. Use the same ref for timing reruns.
 
@@ -64,7 +65,7 @@ targets, and upstream grades with arris 0.12.0 and reward version 1.
 **[3]** unproven, with semantics or an algorithm to establish. Grades select
 tiers in `.agents/tiers.md`.
 
-- [ ] Step 1 **[3]** Establish the remaining local-frame controls using
+- [x] Step 1 **[3]** Establish the remaining local-frame controls using
   `uv run --locked python tools/oracle_run.py` with CadQuery 2.3.0 and
   sandboxed `arris.build` equivalents. Check the shifted `XZ` reduction,
   an oblique `transformed` plane followed by `center`, and overlapping
