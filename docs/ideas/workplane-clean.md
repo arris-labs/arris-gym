@@ -1,6 +1,6 @@
 # Idea: Workplane.clean
 
-- Status: Open
+- Status: Accepted → plans/workplane-clean
 - Raised: 2026-12-01
 - Prompt (verbatim from the human): "$idea Workplane.clean"
 
@@ -150,3 +150,7 @@ and retained body topology as an extension of ADR-0022.
 *Later* — No dependent questions.
 
 ## Decision
+
+- 2026-12-01, Q1: “yes” (A). Admit zero-argument `Workplane.clean()`
+  on the current solid or compound, with unified selectors and the
+  existing arris body.
