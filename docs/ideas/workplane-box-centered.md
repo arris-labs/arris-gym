@@ -1,6 +1,6 @@
 # Idea: `Workplane.box` centering
 
-- Status: Open
+- Status: Accepted (A)
 - Raised: 2026-11-30
 - Prompt (verbatim from the human): "workplane-box-centered"
 
@@ -71,7 +71,7 @@ form without keywords, so the evidence for this lift comes from C3.
   [ADR-0032](../adr/0032-freeze-benchcad-vision2code-targets-from-the-pinned-regrader.md) ·
   [ADR-0034](../adr/0034-aggregate-matched-vision2code-grades-over-frozen-inputs.md)
 
-**The words.** Extend **Stack** in the glossary if the lift is accepted.
+**The words.** The accepted contract extends **Stack** in the glossary.
 [Glossary](../../GLOSSARY.md#corpora-and-fidelity)
 
 > `box` uses the drawing plane's origin or a lone `moveTo` point as its
@@ -129,3 +129,8 @@ the revision to ADR-0007's refusal example.
 *Later.* No dependent questions in this round.
 
 ## Decision
+
+- 2026-11-30, Q1. The human answered “A”, accepting both keyword forms
+  for C3. A boolean applies to all three axes, and a tuple supplies a
+  boolean for each of local x, y and the normal. The decision retains
+  the existing stack contexts and default fusion.

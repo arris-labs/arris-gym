@@ -22,10 +22,9 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
 - `fidelity/_oracle.py` imports the private `sandbox._run.ended` and `sandbox._zygote.Outcome`, so the public `parse_outcome` takes a private type: give `sandbox` a public outcome type or move the parse
 - A crash on both sides is `agree` under ADR-0006, so it never reaches the arris report; decide whether `arris_rows` lists every arris `crash` regardless of outcome (gym.md: an arris crash goes to arris as a fixture candidate)
 - `tools/check_layers.py` sees `import`, `from` and literal `importlib.import_module`; a computed name evades it, as it would evade any static check
-- Decide whether to admit bare `cq.Workplane()` and `box(..., centered=False)`.
-  C2 deferred both forms. The 19 programs in `tests/fixtures/fidelity/`
-  use at least one, and `tests/test_cq_calibration.py` checks their
-  `unsupported_api` outcomes.
+- Decide whether to admit bare `cq.Workplane()`. C2 deferred this form.
+  It is the first `unsupported_api` on 15 calibration programs in
+  `tests/fixtures/fidelity/`, as checked by `tests/test_cq_calibration.py`.
 - `tests/fixtures/cq/arris-refusal-three-point-arc-near-chord` keeps as expected a case the oracle builds and arris refuses (an arc 1e-8 off a chord of 2); gym.md wants such a case as an xfail `regression/` fixture with the desired `ok`: move it when the kernel's threshold is next read
 - `cq/_workplane.py` `_uv` takes a `str.format` template for its refusal message; pass the call's name and build the message inside it
 - arris 0.11.1 returns a top face with intersecting loops when two round posts sit on a box with footprints tangent to opposite edges. The same case predates sketches and is held by `regression/cq-rarray-posts-tangent-to-box`.

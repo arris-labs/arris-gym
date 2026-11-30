@@ -258,6 +258,11 @@ parent (ADR-0029).
 `translate` moves the solid on the current stack by a world-space
 displacement. The result has the same drawing plane and the caller as
 its parent. A compound moves as one body (ADR-0037).
+Under the accepted box centering contract, `box` uses the drawing plane's
+origin or a lone `moveTo` point as its reference point. It centers the box
+on that point along each enabled local axis and starts at that point along
+each other local axis. It puts the solid on the stack, fused with any stock
+further up the chain.
 
 **Sketch**:
 A mutable `cq` value on a workplane's plane, with an ordered fold of
