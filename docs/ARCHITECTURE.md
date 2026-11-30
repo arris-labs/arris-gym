@@ -401,9 +401,10 @@ module-level `result`, else module-level `r` (ADR-0015). A standalone
 solid. An invalid selected value ends `runtime`.
 `cq.Solid.makeCylinder(radius, height, pnt[, dir])` places a full cylinder
 at the world-space vector `pnt`. Its height extends along the unit
-direction of `dir`, which defaults to +Z. `Workplane.cut` accepts this
-cylinder as a tool and carries its seam placement when the direction is
-axial. The body worker reports tight bounds for a selected standalone
+direction of `dir`, which defaults to +Z. Calling the factory on a cylinder
+value ends `unsupported_api`. `Workplane.cut` accepts this cylinder as a
+tool and carries its seam placement when the direction is axial. The body
+worker reports tight bounds for a selected standalone
 cylinder (ADR-0039).
 A `union` of disjoint solids, or a `cut` that splits its base,
 leaves a compound: the one solid `fuse` or `cut` returns, with an outer shell

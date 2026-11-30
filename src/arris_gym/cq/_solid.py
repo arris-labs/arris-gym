@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import NoReturn
+from typing import NoReturn, cast
 
 import arris.build
 
@@ -15,33 +15,6 @@ _UP = Vector(0, 0, 1)
 
 
 class _SolidType(type):
-    def __getattr__(cls, name: str) -> NoReturn:
-        if is_python_name(name):
-            raise AttributeError(name)
-        raise UnsupportedApi(f"Solid.{name}")
-
-
-class Solid(metaclass=_SolidType):
-    """A frozen standalone solid made by `makeCylinder`.
-
-    It can be a `cq` program's selected result or a tool for `Workplane.cut`.
-    Direct construction, attribute changes and unadmitted CadQuery names
-    raise `UnsupportedApi`.
-
-    >>> import arris_gym.cq as cq
-    >>> isinstance(cq.Solid.makeCylinder(1, 6, cq.Vector(1, 1, 3)), cq.Solid)
-    True
-    """
-
-    __slots__ = ("_seams", "_solid")
-
-    _seams: tuple[Seam, ...] | None
-    _solid: arris.build.Solid
-
-    def __new__(cls, *args: object, **kwargs: object) -> Solid:
-        raise UnsupportedApi("cq.Solid")
-
-    @classmethod
     @census_form(
         "cq.Solid.makeCylinder",
         [("num",), ("num",), ("call",)],
@@ -75,10 +48,36 @@ class Solid(metaclass=_SolidType):
             sign = 1.0 if axial > 0 else -1.0
             side = (sign, 0.0, 0.0) if z else (0.0, 0.0, sign)
             seams = seams_of(built, side)
-        value = object.__new__(cls)
+        value = object.__new__(cast("type[Solid]", cls))
         object.__setattr__(value, "_solid", built)
         object.__setattr__(value, "_seams", seams)
         return value
+
+    def __getattr__(cls, name: str) -> NoReturn:
+        if is_python_name(name):
+            raise AttributeError(name)
+        raise UnsupportedApi(f"Solid.{name}")
+
+
+class Solid(metaclass=_SolidType):
+    """A frozen standalone solid made by the class factory `Solid.makeCylinder`.
+
+    It can be a `cq` program's selected result or a tool for `Workplane.cut`.
+    Direct construction, attribute changes and CadQuery methods on the value raise
+    `UnsupportedApi`.
+
+    >>> import arris_gym.cq as cq
+    >>> isinstance(cq.Solid.makeCylinder(1, 6, cq.Vector(1, 1, 3)), cq.Solid)
+    True
+    """
+
+    __slots__ = ("_seams", "_solid")
+
+    _seams: tuple[Seam, ...] | None
+    _solid: arris.build.Solid
+
+    def __new__(cls, *args: object, **kwargs: object) -> Solid:
+        raise UnsupportedApi("cq.Solid")
 
     def __copy__(self) -> Solid:
         return self

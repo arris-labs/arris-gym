@@ -258,15 +258,28 @@ def test_cylinder_value_is_frozen(change: str, message: str) -> None:
 
 def test_cut_finds_ancestor_stock_and_keeps_caller_plane_and_parent() -> None:
     program = f"""{PREFIX}stock = {STOCK}
-caller = stock.transformed(offset=cq.Vector(7, 0, 0))
+caller = stock.transformed(rotate=cq.Vector(0, 0, 90), offset=cq.Vector(7, 8, 9))
 result = caller.cut({TOOL})
 assert result._parent is caller
-assert result._plane is caller._plane
 """
     result = run(program, dialect="cq")
     assert result.status is Status.OK, result.message
     assert result.measures is not None
     assert fixture_cases.close(result.measures.volume, BORE_VOLUME)
+    placed = run(
+        program + "result = result.transformed().box(2, 4, 6, centered=False)\n",
+        dialect="cq",
+    )
+    assert placed.status is Status.OK, placed.message
+    assert placed.measures is not None
+    assert placed.measures.solids == 2
+    assert fixture_cases.close(placed.measures.volume, BORE_VOLUME + 2 * 4 * 6)
+    # Local +X follows world +Y, local +Y follows world -X.
+    for corner, expected in zip(placed.measures.bounds, ((-2, -3, -2), (7, 10, 15)), strict=True):
+        assert all(
+            fixture_cases.close(got, want) for got, want in zip(corner, expected, strict=True)
+        )
+
     empty_cut = run(f'{PREFIX}result = cq.Workplane("XY").cut({TOOL})', dialect="cq")
     assert empty_cut.status is Status.RUNTIME
     assert (

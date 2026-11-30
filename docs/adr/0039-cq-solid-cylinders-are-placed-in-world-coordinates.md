@@ -253,3 +253,10 @@ shared query. [Sandbox architecture](../ARCHITECTURE.md#the-sandbox)
 The factory delegates dimension validation to arris. A radius or height
 of zero is an `arris_refusal` in Gym and an `invalid` shape in the oracle.
 The fidelity comparison records these two outcomes as `by_design`.
+
+### Factory receiver
+
+`makeCylinder` is available on the `cq.Solid` class. Access through a
+cylinder value raises `UnsupportedApi("Solid.makeCylinder")` like other
+standalone solid methods.
+[Regression fixture](../../tests/fixtures/regression/cq-cylinder-instance-factory/).

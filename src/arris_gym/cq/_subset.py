@@ -149,10 +149,9 @@ def subset() -> Subset:
     from arris_gym.cq._workplane import Workplane
 
     forms = []
-    for cls in (Vector, Workplane, Sketch, Solid):
+    # Solid's class-only factory is declared on its metaclass.
+    for cls in (Vector, Workplane, Sketch, type(Solid)):
         for method in vars(cls).values():
-            if isinstance(method, classmethod):
-                method = method.__func__
             declared = getattr(method, "__census_form__", None)
             if isinstance(declared, CensusForm):
                 forms.append(declared)
