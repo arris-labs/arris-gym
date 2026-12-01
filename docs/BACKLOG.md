@@ -22,7 +22,6 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
 - `fidelity/_oracle.py` imports the private `sandbox._run.ended` and `sandbox._zygote.Outcome`, so the public `parse_outcome` takes a private type: give `sandbox` a public outcome type or move the parse
 - A crash on both sides is `agree` under ADR-0006, so it never reaches the arris report; decide whether `arris_rows` lists every arris `crash` regardless of outcome (gym.md: an arris crash goes to arris as a fixture candidate)
 - `tools/check_layers.py` sees `import`, `from` and literal `importlib.import_module`; a computed name evades it, as it would evade any static check
-- Evaluate standalone `Solid.scale`. It is the first blocker on ten upstream-scored records in the [val replay](reports/benchcad-vision2code-workplane-val.md).
 - Evaluate standalone `Solid.translate` after measuring the scale follow-ons. It is the first blocker on four upstream-scored records in the [val replay](reports/benchcad-vision2code-workplane-val.md).
 - Evaluate `Solid.makeCone`, `Solid.fuse` and `Solid.makeLoft` if their later blockers warrant widening the standalone solid subset. The cylinder replay records three, three and one upstream-scored records respectively.
 - Decide whether to admit bare `cq.Workplane()`. C2 deferred this form.
