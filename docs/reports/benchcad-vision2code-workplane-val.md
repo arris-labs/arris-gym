@@ -84,3 +84,36 @@ Of 251 timed Gym score calls in the local replay, the longest took
 row. The two newly scored calls took 7.08 s and 1.95 s in the order shown
 above. All calls finished within the 60 s score deadline. The 14 new
 unsupported calls ended in the program stage.
+
+## Cross-architecture verification
+
+All three workflow matrices run at `bdb8a5c46fc38170a877975b45c37ed674c75513` from `plan/workplane-val`.
+Both architectures reproduce every local Gym and comparison file byte for byte.
+Both compare equal to their reviewed cleanup controls on the other 704 Gym rows.
+Each run uses four workers. Vision2Code and C1 use a 60 s score deadline.
+C2 uses a 240 s program deadline for BenchCAD and 30 s for CAD-Recode.
+
+| Architecture | Vision2Code CPU | C1 CPUs | C1 rescore wall time |
+| --- | --- | ---: | ---: |
+| x86-64 | AMD EPYC 7763 64-Core Processor | 4 | 584.57 s |
+| aarch64 | Neoverse-N2 | 4 | 334.86 s |
+
+The C1 table matches the committed 300-program digest `7653aec26a1f12111b53e4ec7587b926431eb68a9628a3b95443a3107ba23551` with zero timeouts.
+
+| C2 corpus | Reach | Agreements | Full fidelity digest |
+| --- | ---: | ---: | --- |
+| benchcad | 15,656/17,900 | 12,791 | `86d23d15faec578dcd5e31859b8b718b3517dc8996746df49289a2852a6ec57e` |
+| cadrecode | 968/968 | 893 | `1e7423651529e79525b00ddd0565c6b9f2dbb72b48b1d3e124485366e5ed9204` |
+
+Both C2 tables have zero timeouts, unclassified rows and in-subset `cq_bug` rows.
+The fidelity workflow checks the committed oracle reports and compares the
+full tables at the package version under test.
+
+| Matrix | x86-64 artifact | aarch64 artifact |
+| --- | --- | --- |
+| Vision2Code | [Replay](https://github.com/arris-labs/arris-gym/actions/runs/46697883830/artifacts/15513449795) | [Replay](https://github.com/arris-labs/arris-gym/actions/runs/46697883830/artifacts/15515360635) |
+| C1 rescore | [Rescore](https://github.com/arris-labs/arris-gym/actions/runs/46697883580/artifacts/15515251701) | [Rescore](https://github.com/arris-labs/arris-gym/actions/runs/46697883580/artifacts/15514169859) |
+| C2 BenchCAD | [Fidelity](https://github.com/arris-labs/arris-gym/actions/runs/46697883625/artifacts/15518748215) | [Fidelity](https://github.com/arris-labs/arris-gym/actions/runs/46697883625/artifacts/15519190668) |
+| C2 CAD-Recode | [Fidelity](https://github.com/arris-labs/arris-gym/actions/runs/46697883625/artifacts/15515225631) | [Fidelity](https://github.com/arris-labs/arris-gym/actions/runs/46697883625/artifacts/15512929885) |
+
+[Vision2Code run](https://github.com/arris-labs/arris-gym/actions/runs/46697883830) · [C1 run](https://github.com/arris-labs/arris-gym/actions/runs/46697883580) · [C2 run](https://github.com/arris-labs/arris-gym/actions/runs/46697883625)

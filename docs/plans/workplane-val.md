@@ -95,7 +95,7 @@ tiers in `.agents/tiers.md`.
   offline replay test for the changed programs and an artifact check for
   both replay roots. Record counts, remaining blockers and timings in
   `docs/reports/benchcad-vision2code-workplane-val.md`.
-- [ ] Step 4 **[2] [CI] [conductor-run]** Run the Vision2Code matrix
+- [x] Step 4 **[2] [CI] [conductor-run]** Run the Vision2Code matrix
   using the cleanup workflow at `3ba99b17` as a reference, plus
   `ci.yml` and `fidelity.yml`. If step 3 finds a row near the deadline,
   time it on each architecture first with `replay --record-id` against
