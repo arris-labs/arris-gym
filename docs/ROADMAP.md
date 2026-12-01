@@ -200,6 +200,15 @@ C2 reach and fidelity reproduce against the committed oracle reports.
 `Workplane.clean` and `Workplane.val` each block 11 upstream-scored records.
 [Cylinder replay report](reports/benchcad-vision2code-cq-solid.md)
 
+With `Workplane.clean` (ADR-0040), the 720 Vision2Code arm records
+reproduce on both CI architectures with 248 paired scores, 230 useful
+pairs and zero Gym timeouts. Six of the 11 former cleanup blockers reach
+paired scoring and five reach `Workplane.val`. The C1 rescore and C2
+fidelity tables reproduce on both architectures. Evaluate
+`Workplane.val` next. It is the first blocker on 16 upstream-scored
+arm records.
+[Cleanup replay report](reports/benchcad-vision2code-workplane-clean.md)
+
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
 Text2CAD-Bench if its data is released and the licence permits use. Decide
 how to handle compound STEP targets before expanding BenchCAD beyond

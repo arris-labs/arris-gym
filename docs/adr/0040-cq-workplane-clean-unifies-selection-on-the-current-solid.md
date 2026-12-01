@@ -114,3 +114,5 @@ and five that subsequently need `Workplane.val`.
 | matched / `gpt-6.2-sol` | `lobed_knob_008970_s20260505` | 8 → 8 | 22 | `Workplane.val` |
 | matched / `gpt-6.2-sol` | `lobed_knob_009650_s20260505` | 11 → 11 | 36 | terminal |
 | matched / `gpt-6.2-sol` | `lobed_knob_011510_s20260505` | 9 → 9 | 38 | terminal |
+
+[Full cleanup replay and CI evidence](../reports/benchcad-vision2code-workplane-clean.md#cross-architecture-verification)

@@ -34,10 +34,10 @@ and aarch64 (ADR-0001 to ADR-0011). **0.1.0 published** (2026-11-10).
 unclassified rows and timeouts, and matching fidelity digests on x86-64
 and aarch64 against committed oracle reports (ADR-0030).
 **0.2.0 published** (2026-11-28). **0.3.0 release prepared** (2026-11-28).
-**C3 open.** The Vision2Code cylinder replay reproduces 720 arm records on
-both CI architectures, with 242 paired scores and 225 useful pairs.
-[Cylinder replay report](docs/reports/benchcad-vision2code-cq-solid.md)
-**Next:** evaluate `Workplane.clean`, a first blocker on 11 upstream-scored arm records.
+**C3 open.** The Vision2Code cleanup replay reproduces 720 arm records on
+both CI architectures, with 248 paired scores and 230 useful pairs.
+[Cleanup replay report](docs/reports/benchcad-vision2code-workplane-clean.md)
+**Next:** evaluate `Workplane.val`, the first blocker on 16 upstream-scored arm records.
 
 ## Rules that are not derivable from the code
 

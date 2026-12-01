@@ -1378,6 +1378,14 @@ Both CI architectures reproduce all 11 arms' Gym and comparison digests
 at four workers and a 60 s score deadline, with zero Gym timeouts.
 [Cylinder replay report](reports/benchcad-vision2code-cq-solid.md)
 
+The cleanup replay of the same 720 frozen records with `Workplane.clean`
+(ADR-0040) yields 248 paired scores and 230 useful pairs under reward
+version 1, up from 242 and 225. Six former cleanup blockers reach paired
+scoring, five reach `Workplane.val` and the other 709 Gym rows compare
+equal. Both CI architectures reproduce the Gym and comparison files
+with four workers, a 60 s score deadline and zero Gym timeouts.
+[Cleanup replay report](reports/benchcad-vision2code-workplane-clean.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a
