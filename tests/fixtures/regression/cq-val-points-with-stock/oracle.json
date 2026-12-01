@@ -1,0 +1,12 @@
+{
+  "measures": null,
+  "message": "no shape result: Vector",
+  "program_sha256": "5c6339674d0e747de2838d4b5263001404223d36abb0fa6770fffa876f35afe3",
+  "status": "no_result",
+  "step_sha256": null,
+  "versions": {
+    "cadquery": "2.3.0",
+    "ocp": "7.9.3.0",
+    "python": "3.12.3"
+  }
+}

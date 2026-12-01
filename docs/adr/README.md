@@ -57,3 +57,4 @@ training cycle starts from.
 | [0038](0038-cq-box-centering-uses-the-local-workplane-axes.md) | `cq` box centering uses the local workplane axes | accepted |
 | [0039](0039-cq-solid-cylinders-are-placed-in-world-coordinates.md) | `cq.Solid` cylinders are placed in world coordinates | accepted |
 | [0040](0040-cq-workplane-clean-unifies-selection-on-the-current-solid.md) | `cq.Workplane.clean` unifies selection on the current solid | accepted |
+| [0041](0041-cq-val-reads-the-current-solid-and-bounds-are-in-world-coordinates.md) | `cq` val reads the current solid and bounds are in world coordinates | accepted |

@@ -1,0 +1,29 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "xfail": "Workplane.val and its bounds query are outside the current subset.",
+  "measures": {
+    "area": 88,
+    "bounds": [
+      [
+        4,
+        -5,
+        -1
+      ],
+      [
+        6,
+        -1,
+        5
+      ]
+    ],
+    "centroid": [
+      5,
+      -3,
+      2
+    ],
+    "solids": 1,
+    "volume": 48,
+    "shells": 1,
+    "genus": 0
+  }
+}

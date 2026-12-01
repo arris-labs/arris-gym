@@ -270,6 +270,11 @@ A `cq` result may also be a **standalone solid**, a `cq.Solid` cylinder
 placed in world coordinates. `Workplane.cut` can use it as a tool
 and puts the cut solid on the stack (ADR-0039).
 
+**BoundBox**:
+A read-only box in world coordinates, returned by `cq.Solid.BoundingBox()`.
+Its lengths are the differences between the tight bounds along each axis
+and its center is their midpoint (ADR-0041).
+
 **Sketch**:
 A mutable `cq` value on a workplane's plane, with an ordered fold of
 placed regions, a selection of plane-local points, and free edges.
