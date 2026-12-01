@@ -92,6 +92,15 @@ A defect a run measured, one block each:
 - State: raw | measured | regression/<slug> | fixed
 ```
 
+### cq-split-cylinder-cap-chamfer
+
+- What: a parallel-edge selection after cutting a cylinder cap includes an interior edge of the split cylindrical surface. The chamfer refuses that tangent dihedral.
+- Where: `cq.Workplane.edges("|X").chamfer(0.25)` after a cut in arris 0.12.0.
+- Seen: `split-plain-parallel.py` in the constructed controls at `a697ddf` (ADR-0040).
+- Reproduce: `uv run --locked pytest --runxfail tests/test_regression.py -k cq-split-cylinder-cap-chamfer`.
+- Measured: the locked oracle bevels the two straight boundary edges and builds one solid of volume 117.10221651834222 and area 151.01116357904397. The Gym control with explicit cleanup agrees.
+- State: strict regression [cq-split-cylinder-cap-chamfer](../tests/fixtures/regression/cq-split-cylinder-cap-chamfer/). The arris roadmap already tracks same-domain face merging.
+
 ### cq-polygon-on-slab-fuse
 
 - What: arris refuses to fuse an offset hexagonal prism to the coplanar top of a slab.

@@ -1,0 +1,29 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "xfail": "the raw edge selection includes a tangent edge inside the split cylinder face, so arris 0.12.0 refuses the chamfer",
+  "measures": {
+    "volume": 117.10221651834222,
+    "area": 151.01116357904397,
+    "centroid": [
+      -2.4638236329136484e-16,
+      2.6751751775215973,
+      7.542783952358451e-16
+    ],
+    "bounds": [
+      [
+        -2.0000001,
+        0.9999999,
+        -4.84287148865157
+      ],
+      [
+        2.0000001000000003,
+        5.000000100000001,
+        4.842871488651569
+      ]
+    ],
+    "solids": 1,
+    "shells": 1,
+    "genus": 0
+  }
+}

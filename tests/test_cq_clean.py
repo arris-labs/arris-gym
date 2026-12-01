@@ -101,6 +101,9 @@ def test_split_face_cleanup_keeps_the_body_and_selects_only_boundary_edges() -> 
     blended = fixture("split-parallel")
     assert blended.status is Status.OK, blended.message
     assert compare(blended, ORACLE["split-parallel.py"]).outcome is FidelityOutcome.AGREE
+    program = (ROOT / "split-parallel.py").read_text(encoding="utf-8")
+    derived = run(program.replace(".clean()", ".clean().hole(0)"), dialect="cq")
+    assert_same_body(blended, derived)
 
 
 @pytest.mark.parametrize(
@@ -117,23 +120,20 @@ def test_cleanup_refuses_selections_that_need_a_joined_edge(slug: str, call: str
 
 def test_marker_is_scoped_to_the_cleaned_solid_and_branch() -> None:
     plain = fixture("split-plain-parallel")
-    assert plain.status is Status.ARRIS_REFUSAL, plain.message
-    assert plain.refusal is not None
-    assert plain.refusal.kind == "OpDegenerateError"
-    assert compare(plain, ORACLE["split-plain-parallel.py"]).disagreement is (
-        DisagreementClass.ARRIS_REFUSAL
-    )
-
     program = (ROOT / "split-plain-parallel.py").read_text(encoding="utf-8")
-    for marker in ("base.clean()", "cq.Workplane('YZ').cylinder(4, 5).clean()"):
-        # The clean call on a sibling or on the precursor to the cut leaves
-        # the cut body on the raw-edge path.
-        if marker == "base.clean()":
-            candidate = program.replace("result =", f"{marker}\nresult =")
-        else:
-            candidate = program.replace('cq.Workplane("YZ").cylinder(4, 5)', marker)
+    # Cleanup on a sibling or on the precursor to the cut leaves the cut
+    # body on the raw-edge path.
+    for candidate in (
+        program.replace("result =", "base.clean()\nresult ="),
+        program.replace(".cylinder(4, 5).cut(tool)", ".cylinder(4, 5).clean().cut(tool)"),
+    ):
         got = run(candidate, dialect="cq")
-        assert (got.status, got.refusal) == (plain.status, plain.refusal)
+        assert (got.status, got.message, got.body, got.refusal) == (
+            plain.status,
+            plain.message,
+            plain.body,
+            plain.refusal,
+        )
 
 
 def test_translation_retains_unified_edge_selection() -> None:
@@ -186,16 +186,14 @@ base = stock.transformed().circle(1).transformed(offset=cq.Vector(1, 0, 0)).box(
 
 def test_cleanup_keeps_cylindrical_seam_placement() -> None:
     program = (
-        PREFIX
-        + """\
-base = cq.Workplane("XY", origin=(1, 2, 3)).cylinder(6, 4)
-result = base.clean()
-assert base._seams
-assert result._seams == base._seams
-"""
+        PREFIX + 'base = cq.Workplane("XY", origin=(1, 2, 3)).cylinder(6, 4)\n'
+        'result = base.clean().edges(">X").chamfer(0.25)\n'
     )
     result = run(program, dialect="cq")
-    assert result.status is Status.OK, result.message
+    assert (result.status, result.message) == (
+        Status.RUNTIME,
+        "ValueError: Standard_Failure: There are no suitable edges for chamfer or fillet",
+    )
 
 
 @pytest.mark.parametrize(
@@ -238,6 +236,7 @@ def test_zero_argument_form_is_shared_by_the_census_and_runtime(arguments: str, 
     assert subset.admits(form) is (not arguments)
     corpus = CorpusProgram(stem="clean", family="fixture", text=program)
     assert reach([corpus], subset).in_subset == int(not arguments)
+    assert reach([corpus], fixture_cases.c1_subset()).in_subset == 0
     result = run(program, dialect="cq")
     if arguments:
         assert (result.status, result.message) == (Status.UNSUPPORTED_API, form)

@@ -40,7 +40,7 @@ BY_MACHINE = "message_by_machine"
 def c1_subset() -> cq.Subset:
     """The C1 declarations used for the committed census curves.
 
-    Today's subset less what C2 has lifted since: ADR-0015's `r = …`
+    Today's subset omits forms lifted in later cycles, including ADR-0015's `r = …`
     (plans/in-subset-cq-bugs step 2), `cq.Workplane`'s `origin=` (step 6),
     `Workplane.workplane` (step 7), `Workplane.cylinder` (plans/lift-cylinder),
     `Workplane.threePointArc` (plans/lift-three-point-arc),
@@ -54,8 +54,9 @@ def c1_subset() -> cq.Subset:
     plans/lift-edges-and-blends' forms: `Workplane.edges`, `Workplane.fillet`,
     `Workplane.chamfer`, `Workplane.sketch` and `Sketch.*` (ADR-0023),
     `Workplane.loft` (ADR-0026), `Workplane.mirrorY` (ADR-0028) and
-    `Workplane.shell` (ADR-0029), `Workplane.translate` (ADR-0037) and
-    `Workplane.box`'s `centered=` (ADR-0038) and `cq.Solid.makeCylinder` (ADR-0039).
+    `Workplane.shell` (ADR-0029), `Workplane.translate` (ADR-0037),
+    `Workplane.box`'s `centered=` (ADR-0038), `cq.Solid.makeCylinder` (ADR-0039)
+    and `Workplane.clean` (ADR-0040).
 
     A frozen record, never widened to admit a lifted form: `reach.json` is the
     C1 curve and `test_committed_benchcad_curve_repeats_offline` holds it.
@@ -102,6 +103,7 @@ def c1_subset() -> cq.Subset:
                     "Workplane.mirrorY",
                     "Workplane.shell",
                     "Workplane.translate",
+                    "Workplane.clean",
                 )
             ),
         ),

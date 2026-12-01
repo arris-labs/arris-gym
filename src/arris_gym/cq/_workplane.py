@@ -1142,7 +1142,9 @@ class Workplane:
     ) -> Workplane:
         """The chain's solid blended at the stack's edges in one call (ADR-0020 rule 5).
 
-        The edges are the stack's, or every edge of the stacked faces or solid.
+        The edges come from the stack's selection or the boundaries of its
+        faces or solid. A blend that needs to join fragments of a unified face
+        boundary raises `UnsupportedApi`.
         Raises, in CadQuery's order, `ValueError` (`runtime`) for a chain with
         no solid, then for no edges (`none_selected`, CadQuery's words), then for
         a list of seams alone. Seams are dropped otherwise. `value` goes to
@@ -1178,15 +1180,17 @@ class Workplane:
     def fillet(self, radius: float) -> Workplane:
         """The chain's solid with the stack's edges rounded to `radius`, in one call (ADR-0020).
 
-        The edges are those on the stack (`edges`), or every edge of the stacked
-        faces or of the stacked solid, a compound's pieces included, which come
-        out as one body. A seam, an edge with one face on both sides, is passed
-        over, as Open CASCADE does; a stack of seams alone is CadQuery's
-        `ValueError` (`runtime`), as is a chain with no solid or a stack with no
-        edge. `radius` goes to arris as written: zero, a negative and one past
-        what the edge's faces allow are `arris_refusal`, where CadQuery raises
-        `StdFail_NotDone`; both fail. No `clean()` follows, which on the oracle
-        moves no measure (`ok-fillet-*`).
+        Uses the selected edges, the boundaries of the selected unified faces,
+        or the edges of the stacked solid, including all pieces of a compound.
+        On solids using unified edge selection, including those from `clean()`,
+        only unified face boundary edges are candidates. A blend that needs to
+        join fragments of a unified face boundary raises `UnsupportedApi`
+        (ADR-0040, `split-fragment-blend`). A seam, an edge with one face on both
+        sides, is passed over as in Open CASCADE. A stack of seams alone, a
+        chain with no solid or a stack with no edge raises CadQuery's
+        `ValueError` (`runtime`). `radius` goes to arris as written. Zero, a
+        negative radius and one past what the edge's faces allow give
+        `arris_refusal`, where CadQuery raises `StdFail_NotDone`.
 
         >>> import arris_gym.cq as cq
         >>> wp = cq.Workplane("XY").box(10, 8, 4).edges("|Z").fillet(1)
@@ -1204,11 +1208,14 @@ class Workplane:
     def chamfer(self, length: float) -> Workplane:
         """The chain's solid with the stack's edges bevelled by `length`, in one call (ADR-0020).
 
-        The edges, the seams passed over and the refusals are `fillet`'s (ADR-0020
-        rule 5): a chain with no solid, a stack with no edge and a stack of seams
-        alone are CadQuery's `ValueError` (`runtime`); `length` goes to arris as
-        written, so zero, a negative and one past what the edge's faces allow are
-        `arris_refusal`, where CadQuery raises `StdFail_NotDone`; both fail.
+        Uses the same edge selection as `fillet`, including unified face
+        boundaries on solids from `clean()` and `UnsupportedApi` when the blend
+        needs to join boundary fragments (ADR-0040, `split-fragment-blend`).
+        Seams are passed over. A chain with no solid, a stack with no edge and a
+        stack of seams alone raise CadQuery's `ValueError` (`runtime`, ADR-0020
+        rule 5). `length` goes to arris as written. Zero, a negative length and
+        one past what the edge's faces allow give `arris_refusal`, where
+        CadQuery raises `StdFail_NotDone`.
 
         >>> import arris_gym.cq as cq
         >>> wp = cq.Workplane("XY").box(10, 8, 4).edges("|Z").chamfer(1)
