@@ -1401,6 +1401,15 @@ equal. Both CI architectures reproduce the Gym and comparison files
 with four workers, a 60 s score deadline and zero Gym timeouts.
 [Cleanup replay report](reports/benchcad-vision2code-workplane-clean.md)
 
+The val replay of the same 720 frozen records with `Workplane.val` and
+`Solid.BoundingBox` (ADR-0041) yields 250 paired scores and 232 useful
+pairs under reward version 1. Two former `val` blockers reach paired
+scoring, ten reach `Solid.scale`, four reach `Solid.translate`, and the
+other 704 Gym rows compare equal. Both CI architectures reproduce the
+Gym and comparison files with four workers, a 60 s score deadline and
+zero Gym timeouts.
+[Val replay report](reports/benchcad-vision2code-workplane-val.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a

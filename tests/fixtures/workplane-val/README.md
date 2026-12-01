@@ -22,6 +22,7 @@ Run from the repository root with the locked oracle.
 
 ```sh
 uv sync --locked --project tools/oracle
+mkdir -p .scratch
 uv run --locked python tools/oracle_run.py \
   tests/fixtures/regression/cq-val-*/program.py \
   --workers 4 --out .scratch/workplane-val-oracle.jsonl
