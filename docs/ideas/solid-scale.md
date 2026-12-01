@@ -1,6 +1,6 @@
 # Idea: solid-scale
 
-- Status: Open
+- Status: Accepted (A), awaiting a wheel with native uniform scale
 - Raised: 2026-12-01
 - Prompt (verbatim from the human): "$idea solid-scale"
 
@@ -152,3 +152,10 @@ factor boundary outcomes and the wheel API once there is a concrete
 kernel implementation and locked-oracle evidence.
 
 ## Decision
+
+- Q1: “yes” (A). Request native uniform scale in arris. Once a pinned
+  wheel supports it, admit the forms needed by the 14 frozen programs.
+  The consumer request is filed at
+  `../arris/docs/ideas/arris-gym-uniform-body-scale.md` relative to the
+  Gym repository root. The next decision round depends on the wheel
+  API and locked-oracle evidence.
