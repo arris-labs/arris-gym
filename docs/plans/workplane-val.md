@@ -88,7 +88,7 @@ tiers in `.agents/tiers.md`.
   equal body digests and measures through both result paths, and an
   equivalent cut using a Workplane or its `val()`. Update the dialect
   docs, provenance and Unreleased changelog in the same commit.
-- [ ] Step 3 **[2] [conductor-run]** Run the 11-arm replay in Acceptance.
+- [x] Step 3 **[2] [conductor-run]** Run the 11-arm replay in Acceptance.
   Compare all rows with the cleanup control and save the changed rows
   and per-arm digests in
   `tests/fixtures/benchcad-vision2code/workplane-val/replay.json`. Add an
@@ -147,5 +147,8 @@ tiers in `.agents/tiers.md`.
   reaches ten `Solid.scale` blockers, four `Solid.translate` blockers
   and two completed programs.
   [ADR-0041](../adr/0041-cq-val-reads-the-current-solid-and-bounds-are-in-world-coordinates.md)
-- ⚠ OPEN: How many new pairs are useful, and which row is closest to
-  the deadline? The agent measures both in step 3.
+- Settled in step 3. Both new paired scores are useful.
+  The slowest of the 251 Gym score calls was an unchanged matched Terra
+  row at 11.23 s against the 60 s deadline. The slowest new score took
+  7.08 s. Proceed with the full matrices.
+  [Val replay report](../reports/benchcad-vision2code-workplane-val.md)

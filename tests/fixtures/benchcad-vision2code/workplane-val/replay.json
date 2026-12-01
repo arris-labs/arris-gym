@@ -1,0 +1,1179 @@
+{
+  "expansion/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "a67fea181db91bb6717a96f2921b0f8998f8b67b481fb93db7f5c0fa05e1dba0",
+      "gym_digest": "67b8dc60eaa638f91b698568d739793da38627abf2321c4b0e7118f4274aaf34",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.15489755003591052,
+      "paired": 82,
+      "useful": 76
+    },
+    "before": {
+      "comparison_digest": "a67fea181db91bb6717a96f2921b0f8998f8b67b481fb93db7f5c0fa05e1dba0",
+      "gym_digest": "67b8dc60eaa638f91b698568d739793da38627abf2321c4b0e7118f4274aaf34",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.15489755003591052,
+      "paired": 82,
+      "useful": 76
+    },
+    "changed": {},
+    "inputs_sha256": "46a8b8a2c1c43214f694545ee41a305f59885c90854f560fc4e51d4b38483003",
+    "records": 90,
+    "unpaired_upstream_blockers": {
+      "Solid.makeCone": 2,
+      "cq.Plane": 2,
+      "the profile is not valid: loop 0 crosses itself: segments 1 and 4": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 2 and 7": 2
+    },
+    "upstream_scored": 89
+  },
+  "expansion/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "f2fbb43bd078fe400c0dbb0a634ad8b15b3c874c637a34237cb41b9f5a2f4a31",
+      "gym_digest": "afe23440107dfc50e8aa65210e70e097c098c6290d73a9723938c26121dcead8",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.058719826636292105,
+      "paired": 77,
+      "useful": 76
+    },
+    "before": {
+      "comparison_digest": "f2fbb43bd078fe400c0dbb0a634ad8b15b3c874c637a34237cb41b9f5a2f4a31",
+      "gym_digest": "afe23440107dfc50e8aa65210e70e097c098c6290d73a9723938c26121dcead8",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.058719826636292105,
+      "paired": 77,
+      "useful": 76
+    },
+    "changed": {
+      "phone_stand_001405_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_001405_s20260505",
+          "program_refusal": null,
+          "program_sha256": "529e7a7ef7c45f73a3bdc74be066c622a71dff8f115f7a61a9c7a11a9767d231",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "6c485d1f2f7ba804453a79164c962cee9f2e10f01f11a2bac4ab8b4f3b3ac06a",
+          "target_sha256": "27c1b0280b0f77967fa865e446f730ac4c7c087d42984da8b25e645fcf50e795"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_001405_s20260505",
+          "program_refusal": null,
+          "program_sha256": "529e7a7ef7c45f73a3bdc74be066c622a71dff8f115f7a61a9c7a11a9767d231",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "6c485d1f2f7ba804453a79164c962cee9f2e10f01f11a2bac4ab8b4f3b3ac06a",
+          "target_sha256": "27c1b0280b0f77967fa865e446f730ac4c7c087d42984da8b25e645fcf50e795"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.5907,
+        "useful": false
+      },
+      "phone_stand_001552_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_001552_s20260505",
+          "program_refusal": null,
+          "program_sha256": "3150b0b7e3df1694bedf4763063cac1fb267808a01b9ffe5b68eee45bb00c649",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "13c67a89e65df4161119573926647421b0e780694d646d8285a465460f6f0950",
+          "target_sha256": "e5cd64d19b41ae037b2fc54d720bc2ea4d9dbbcdb6176ea58231646e664d7edf"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_001552_s20260505",
+          "program_refusal": null,
+          "program_sha256": "3150b0b7e3df1694bedf4763063cac1fb267808a01b9ffe5b68eee45bb00c649",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "13c67a89e65df4161119573926647421b0e780694d646d8285a465460f6f0950",
+          "target_sha256": "e5cd64d19b41ae037b2fc54d720bc2ea4d9dbbcdb6176ea58231646e664d7edf"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.4404,
+        "useful": false
+      },
+      "phone_stand_004477_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_004477_s20260505",
+          "program_refusal": null,
+          "program_sha256": "afe1bb2545f76241c17c87ce5b0bbebba2bf79fa5aae3911353aa378f03e6b9a",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "0f40c7d7be7d508483fc295fa90871ebf9cd85ad8bd4e496603d00183117d995",
+          "target_sha256": "1783d036418514dcf648490aedf7c49ae3c443d393e97dedab161a80d8b63793"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_004477_s20260505",
+          "program_refusal": null,
+          "program_sha256": "afe1bb2545f76241c17c87ce5b0bbebba2bf79fa5aae3911353aa378f03e6b9a",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "0f40c7d7be7d508483fc295fa90871ebf9cd85ad8bd4e496603d00183117d995",
+          "target_sha256": "1783d036418514dcf648490aedf7c49ae3c443d393e97dedab161a80d8b63793"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.8767,
+        "useful": false
+      },
+      "phone_stand_005969_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_005969_s20260505",
+          "program_refusal": null,
+          "program_sha256": "13591718f1e89e0b1d56df70469dabe21666208a0f676835fb217a7c2f66e08f",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "236663e3f3a9b7de11d59f84b9b33cfed4389083c5ef98c1bceba21cbf404f35",
+          "target_sha256": "e4b077f172ef0b647a6dc12a9833b9821f0aa73540210bc9c0ecf19921097c5e"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_005969_s20260505",
+          "program_refusal": null,
+          "program_sha256": "13591718f1e89e0b1d56df70469dabe21666208a0f676835fb217a7c2f66e08f",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "236663e3f3a9b7de11d59f84b9b33cfed4389083c5ef98c1bceba21cbf404f35",
+          "target_sha256": "e4b077f172ef0b647a6dc12a9833b9821f0aa73540210bc9c0ecf19921097c5e"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.6398,
+        "useful": false
+      },
+      "phone_stand_010522_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_010522_s20260505",
+          "program_refusal": null,
+          "program_sha256": "7b91e36c454623d5f79dbd035113c71b3419081eff1e5d7a3cddfc9975419693",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "c1457635d97c019e55efcf489856126b72c120bfb67cbb4005f4b2e94074ce76",
+          "target_sha256": "a94b87af9e3356727c37231c7dc788680baf0850a4975a6342030afe0ccc264f"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_010522_s20260505",
+          "program_refusal": null,
+          "program_sha256": "7b91e36c454623d5f79dbd035113c71b3419081eff1e5d7a3cddfc9975419693",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "c1457635d97c019e55efcf489856126b72c120bfb67cbb4005f4b2e94074ce76",
+          "target_sha256": "a94b87af9e3356727c37231c7dc788680baf0850a4975a6342030afe0ccc264f"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.6066,
+        "useful": false
+      }
+    },
+    "inputs_sha256": "3b0cbc5a26f8e022bf80220a267d3b70371bda42f58e7e174db91cf8c8aff413",
+    "records": 90,
+    "unpaired_upstream_blockers": {
+      "Solid.scale": 5,
+      "Workplane.rotate": 4,
+      "cq.Plane": 2,
+      "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f14)": 1,
+      "degenerate result: two faces of one lump of the result meet at a tangent contact (+f9, +f12)": 1
+    },
+    "upstream_scored": 90
+  },
+  "matched/bonsai": {
+    "after": {
+      "comparison_digest": "c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa",
+      "gym_digest": "6660ce0f007d9c2183846e4b99b03d1c4b35664c3155d016ccfe7464c53c64cf",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa",
+      "gym_digest": "6660ce0f007d9c2183846e4b99b03d1c4b35664c3155d016ccfe7464c53c64cf",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "f2952f6d0703e3091ddd0ed81fdb44d3f12797f18f64482638aeb80d34d6d067",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Workplane.translate(call)": 1,
+      "Workplane.translate(list)": 9
+    },
+    "upstream_scored": 10
+  },
+  "matched/gpt-6-luna": {
+    "after": {
+      "comparison_digest": "abbb205cbbd6de41b8e665826647d18bcc82cbda0abb22d4e0303626692afd60",
+      "gym_digest": "a1c7ca4e0e826aaf1ca25fd12c44580e63dbfee6deefbe6646e25de140959566",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.27355210574700617,
+      "paired": 17,
+      "useful": 9
+    },
+    "before": {
+      "comparison_digest": "abbb205cbbd6de41b8e665826647d18bcc82cbda0abb22d4e0303626692afd60",
+      "gym_digest": "a1c7ca4e0e826aaf1ca25fd12c44580e63dbfee6deefbe6646e25de140959566",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.27355210574700617,
+      "paired": 17,
+      "useful": 9
+    },
+    "changed": {},
+    "inputs_sha256": "58051ba6493ebd9abf78b3bb5b5d880d5e0f0d772c5bd009667ba9afdb901d61",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Solid.fuse": 3,
+      "Solid.makeLoft": 1,
+      "Vector.normalized": 1,
+      "Workplane.add": 1,
+      "Workplane.rotate": 2,
+      "cq.Wire": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 0 and 6": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 1 and 6": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 2 and 7": 1
+    },
+    "upstream_scored": 29
+  },
+  "matched/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "ceca4cb57203a1c4b53bea94ebd692ad2ba23bde8fd824a25a2e8934a75177f4",
+      "gym_digest": "642983540a462c322bee0e609e5129d7ecad229dd6e8cddb54f45d54c4395a66",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.21677315319581097,
+      "paired": 30,
+      "useful": 29
+    },
+    "before": {
+      "comparison_digest": "ceca4cb57203a1c4b53bea94ebd692ad2ba23bde8fd824a25a2e8934a75177f4",
+      "gym_digest": "642983540a462c322bee0e609e5129d7ecad229dd6e8cddb54f45d54c4395a66",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.21677315319581097,
+      "paired": 30,
+      "useful": 29
+    },
+    "changed": {},
+    "inputs_sha256": "b0a796007352fff536ba059d96d02d2c5c4a1dcd44775b94238c9ed46dd911b6",
+    "records": 30,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 30
+  },
+  "matched/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "c4b7e6eb887dc5966bf9dcdfbb68f40bf359de8c35e24b7619b3a1acad51da15",
+      "gym_digest": "0d41855c450649b870c32a4b018cdd7f9a115c315fb4da3f75ab475c4d161f7e",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.007532792330420841,
+      "paired": 25,
+      "useful": 24
+    },
+    "before": {
+      "comparison_digest": "c4b7e6eb887dc5966bf9dcdfbb68f40bf359de8c35e24b7619b3a1acad51da15",
+      "gym_digest": "0d41855c450649b870c32a4b018cdd7f9a115c315fb4da3f75ab475c4d161f7e",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.007532792330420841,
+      "paired": 25,
+      "useful": 24
+    },
+    "changed": {
+      "phone_stand_005924_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_005924_s20260505",
+          "program_refusal": null,
+          "program_sha256": "ee291f441a442d5d28eedb772e05eb84e79aa38de785e064d496107168e4d402",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "bbbcae17fc9e02c062b3c7579e6babfc066b870e8138637434b3eb2065c8e7a9",
+          "target_sha256": "0ebdae1c6ac43b53c8b986943cd2b4afd1ceef031a347135b2dc5b88f19db3e2"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_005924_s20260505",
+          "program_refusal": null,
+          "program_sha256": "ee291f441a442d5d28eedb772e05eb84e79aa38de785e064d496107168e4d402",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "bbbcae17fc9e02c062b3c7579e6babfc066b870e8138637434b3eb2065c8e7a9",
+          "target_sha256": "0ebdae1c6ac43b53c8b986943cd2b4afd1ceef031a347135b2dc5b88f19db3e2"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.747,
+        "useful": false
+      },
+      "phone_stand_007980_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_007980_s20260505",
+          "program_refusal": null,
+          "program_sha256": "6f8004aeb4d18c581a51e0d249e0d75902ab0f1eadbb4913fbda49d90ed40b43",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "789307223fb4efb81a76a76c2fb042807f04ecbbf4e3f61119f5021be21d2f50",
+          "target_sha256": "39e7ba50c0ec18cd4d0f80c344299be76db24ff74fbc96cad201a77db805b310"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_007980_s20260505",
+          "program_refusal": null,
+          "program_sha256": "6f8004aeb4d18c581a51e0d249e0d75902ab0f1eadbb4913fbda49d90ed40b43",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "789307223fb4efb81a76a76c2fb042807f04ecbbf4e3f61119f5021be21d2f50",
+          "target_sha256": "39e7ba50c0ec18cd4d0f80c344299be76db24ff74fbc96cad201a77db805b310"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.2903,
+        "useful": false
+      }
+    },
+    "inputs_sha256": "8fc3d54910b114b06655f578ad538b30c2abe369f8ce488782dcb63271eb39ee",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Solid.scale": 2,
+      "Workplane.rotate": 2,
+      "cq.Wire": 1
+    },
+    "upstream_scored": 30
+  },
+  "matched/gpt-6.2-sol": {
+    "after": {
+      "comparison_digest": "28aeb3210d3469432e0ac2438b7e9a5d7941c404df63de3f7a5a9b55ea4f6cc8",
+      "gym_digest": "b87bdf1d44ade34a3e90f1671b0acb1ba76063801ddb0125aba258e452f5c112",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.30202561827032287,
+      "paired": 17,
+      "useful": 16
+    },
+    "before": {
+      "comparison_digest": "71323bb66a6d5618b180a8d0a1e2ef26347168982d44c625f3c51a46a2c28b3b",
+      "gym_digest": "44271062966333d84bfbfb208cbcb4195f3c8ce7d2fd18254a70bfebd05de2a2",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.3814328886444659,
+      "paired": 15,
+      "useful": 14
+    },
+    "changed": {
+      "lobed_knob_001098_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_001098_s20260505",
+          "program_refusal": null,
+          "program_sha256": "635d2dc4cdb6538cb813bdce5d3d9e100ad242bcf56654337e401ce0263dfb7e",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.translate",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "7d5c93d1f3d2a87c8564ac5399497ca31661ef4c02f80ceb819ffc8ce07eaae9",
+          "target_sha256": "4f12f8093d98a744d26cbceb530220dc95f1256ffa904996a48e4ca9015153ff"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_001098_s20260505",
+          "program_refusal": null,
+          "program_sha256": "635d2dc4cdb6538cb813bdce5d3d9e100ad242bcf56654337e401ce0263dfb7e",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "7d5c93d1f3d2a87c8564ac5399497ca31661ef4c02f80ceb819ffc8ce07eaae9",
+          "target_sha256": "4f12f8093d98a744d26cbceb530220dc95f1256ffa904996a48e4ca9015153ff"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.9606,
+        "useful": false
+      },
+      "lobed_knob_002911_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_002911_s20260505",
+          "program_refusal": null,
+          "program_sha256": "dca56d420307b2067590780663241632ae4470656d4f3164782b98bacfb8243d",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.translate",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "3cd9dd976c814dedfd856cb07b8e618e49b0e40e3c5a0a257367d5db167ed547",
+          "target_sha256": "cf7f0cd9cd8a6005a92f3a19711ad079d08612da30a6a189437c576eac7a72ac"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_002911_s20260505",
+          "program_refusal": null,
+          "program_sha256": "dca56d420307b2067590780663241632ae4470656d4f3164782b98bacfb8243d",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "3cd9dd976c814dedfd856cb07b8e618e49b0e40e3c5a0a257367d5db167ed547",
+          "target_sha256": "cf7f0cd9cd8a6005a92f3a19711ad079d08612da30a6a189437c576eac7a72ac"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.9913,
+        "useful": false
+      },
+      "lobed_knob_007888_s20260505": {
+        "after": {
+          "candidate_sha256": "76aa052ce7b854432889aa36383e79201fff40dbc6a27dc3bd61e8b842064401",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_007888_s20260505",
+          "program_refusal": null,
+          "program_sha256": "a559a7bce977fa7d75c7c9124e706ee3eb17ae575e63d95412092ec68bd4fd3f",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.1005556415103146,
+              "voxel_iou_64": 0.9400811673598454
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.21652603370708717,
+            "message": "",
+            "reward": 0.18616793275084886,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.03436756224514645,
+            "topology": 0.5810810810810811
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "020f196c324a27cfa3f83de22c77ec91820aa465c00c5aeb1248c9c7559472e8",
+          "target_sha256": "03aed7c6e5fe20a19b0a60f91e88cf85f1f74569129a613beb1a200f45f7d56c"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_007888_s20260505",
+          "program_refusal": null,
+          "program_sha256": "a559a7bce977fa7d75c7c9124e706ee3eb17ae575e63d95412092ec68bd4fd3f",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "020f196c324a27cfa3f83de22c77ec91820aa465c00c5aeb1248c9c7559472e8",
+          "target_sha256": "03aed7c6e5fe20a19b0a60f91e88cf85f1f74569129a613beb1a200f45f7d56c"
+        },
+        "paired": true,
+        "upstream_voxel_iou": 0.9638,
+        "useful": true
+      },
+      "lobed_knob_008148_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008148_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e635520badec57284deba221b71d3a66d16bdeab1651597ba0a705081f65bdc3",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.translate",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "3a64499826683f917dbece256fef15b5a31b671c20f6ba5df80e941b5aa88f63",
+          "target_sha256": "535810d773fdfe26ed975102b92f42b3f8f0e8e05484dc7e504de3510b432be6"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008148_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e635520badec57284deba221b71d3a66d16bdeab1651597ba0a705081f65bdc3",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "3a64499826683f917dbece256fef15b5a31b671c20f6ba5df80e941b5aa88f63",
+          "target_sha256": "535810d773fdfe26ed975102b92f42b3f8f0e8e05484dc7e504de3510b432be6"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.9641,
+        "useful": false
+      },
+      "lobed_knob_008476_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008476_s20260505",
+          "program_refusal": null,
+          "program_sha256": "8480cb47d9b05e251d90db71d3ca4b41d9afb9d7bb72bc1931de5ae31d90319e",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "09cf0a150711f82130aa89c944a7f23f2e8f3d10379013f7ba3e79b33355a3b7",
+          "target_sha256": "1e02d68a1e43310abe3292e20e3d7ff3641c3310d58fa3ced44e1feb0bc91593"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008476_s20260505",
+          "program_refusal": null,
+          "program_sha256": "8480cb47d9b05e251d90db71d3ca4b41d9afb9d7bb72bc1931de5ae31d90319e",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "09cf0a150711f82130aa89c944a7f23f2e8f3d10379013f7ba3e79b33355a3b7",
+          "target_sha256": "1e02d68a1e43310abe3292e20e3d7ff3641c3310d58fa3ced44e1feb0bc91593"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.9346,
+        "useful": false
+      },
+      "lobed_knob_008970_s20260505": {
+        "after": {
+          "candidate_sha256": "9d75f52b611efc71ad4e981d3ecbf735b12f7b173024df11ca61d161fe8a3a29",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008970_s20260505",
+          "program_refusal": null,
+          "program_sha256": "52e8706ba03d3ad9e74e88bfb203638bb929449d87beb10f9a59a3dc4a647f08",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.1960373239385291,
+              "voxel_iou_64": 0.9441119015533758
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.2159480915607705,
+            "message": "",
+            "reward": 0.1960501784734407,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.04098925740074308,
+            "topology": 0.6818181818181819
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "8fb9e685d7ef5e0d8cd8614644a6aabf29598be8a740ae20fdd3ac65d4f636b9",
+          "target_sha256": "c7f865527312bf2856015e525f232a70b9eb57fe293750edf5c22f081b25add3"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008970_s20260505",
+          "program_refusal": null,
+          "program_sha256": "52e8706ba03d3ad9e74e88bfb203638bb929449d87beb10f9a59a3dc4a647f08",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "8fb9e685d7ef5e0d8cd8614644a6aabf29598be8a740ae20fdd3ac65d4f636b9",
+          "target_sha256": "c7f865527312bf2856015e525f232a70b9eb57fe293750edf5c22f081b25add3"
+        },
+        "paired": true,
+        "upstream_voxel_iou": 0.9637,
+        "useful": true
+      },
+      "phone_stand_004478_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_004478_s20260505",
+          "program_refusal": null,
+          "program_sha256": "86113a3c830476a00ee13aec4a6ad5d5e9448884c60836c712ccf1d9e2c2ec9a",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "fcd403d63aec54a02812c2a9ab1e1fdffa2550573013ccd60d2c84baa04cba61",
+          "target_sha256": "fbf8bc1cd7bffc7b8b91a1261cc7bc1bf51c5a42545afde8e9040872fca46994"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_004478_s20260505",
+          "program_refusal": null,
+          "program_sha256": "86113a3c830476a00ee13aec4a6ad5d5e9448884c60836c712ccf1d9e2c2ec9a",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "fcd403d63aec54a02812c2a9ab1e1fdffa2550573013ccd60d2c84baa04cba61",
+          "target_sha256": "fbf8bc1cd7bffc7b8b91a1261cc7bc1bf51c5a42545afde8e9040872fca46994"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.5704,
+        "useful": false
+      },
+      "phone_stand_007788_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_007788_s20260505",
+          "program_refusal": null,
+          "program_sha256": "7f9b7f265b4b5c5ad076fafdcdb30277cb6e7e56dd483de3ff38bfd2c746b43d",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "565a0fe58c8a3b1ba163bc63ec0b115915206ee120ca54e2173d46d4ea0ac440",
+          "target_sha256": "93dd02eeadc2adf6d1e1d08139c8eb278628e16b59b129bb1d4768cb2c2299cb"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_007788_s20260505",
+          "program_refusal": null,
+          "program_sha256": "7f9b7f265b4b5c5ad076fafdcdb30277cb6e7e56dd483de3ff38bfd2c746b43d",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "565a0fe58c8a3b1ba163bc63ec0b115915206ee120ca54e2173d46d4ea0ac440",
+          "target_sha256": "93dd02eeadc2adf6d1e1d08139c8eb278628e16b59b129bb1d4768cb2c2299cb"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.0983,
+        "useful": false
+      },
+      "phone_stand_007980_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_007980_s20260505",
+          "program_refusal": null,
+          "program_sha256": "318a9392e81252499a97aa76759f6874f626d391afb43c2d1503dd02e1ef82c5",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.translate",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "789307223fb4efb81a76a76c2fb042807f04ecbbf4e3f61119f5021be21d2f50",
+          "target_sha256": "39e7ba50c0ec18cd4d0f80c344299be76db24ff74fbc96cad201a77db805b310"
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_007980_s20260505",
+          "program_refusal": null,
+          "program_sha256": "318a9392e81252499a97aa76759f6874f626d391afb43c2d1503dd02e1ef82c5",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Workplane.val",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "789307223fb4efb81a76a76c2fb042807f04ecbbf4e3f61119f5021be21d2f50",
+          "target_sha256": "39e7ba50c0ec18cd4d0f80c344299be76db24ff74fbc96cad201a77db805b310"
+        },
+        "paired": false,
+        "upstream_voxel_iou": 0.2299,
+        "useful": false
+      }
+    },
+    "inputs_sha256": "01cfc6d62a66df5bfc3f328b8a134bad231c297cd23a1f9347b22015c7165cc6",
+    "records": 30,
+    "unpaired_upstream_blockers": {
+      "Solid.makeCone": 1,
+      "Solid.scale": 3,
+      "Solid.translate": 4,
+      "Workplane.rotate": 2,
+      "cq.Plane": 2,
+      "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f8)": 1
+    },
+    "upstream_scored": 30
+  },
+  "matched/qwen": {
+    "after": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 0
+  },
+  "pilot": {
+    "after": {
+      "comparison_digest": "f8acb946f4a54d49e3c7fe8c57163c5b4103faa33a6d072b17b764c964a98b76",
+      "gym_digest": "9933925f508a992191ff8aad1a76c2f1e00feaa5d7856a7e4bf218cbfd2cb0a1",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "before": {
+      "comparison_digest": "f8acb946f4a54d49e3c7fe8c57163c5b4103faa33a6d072b17b764c964a98b76",
+      "gym_digest": "9933925f508a992191ff8aad1a76c2f1e00feaa5d7856a7e4bf218cbfd2cb0a1",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "changed": {},
+    "inputs_sha256": "722aaafe558da7cd2f65763d835e4067634cf7ac593c4ad821a34e9fa88f9d5e",
+    "records": 300,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 2
+  },
+  "qwen-compact": {
+    "after": {
+      "comparison_digest": "7153d79ab9053aa7f6ae7283a2bec74a1a3e583311589d517f99d1c2577bae3f",
+      "gym_digest": "c6a98f4f229a4c248ce0992bb8cbefe2206435fcdae51d2b9fbdfe0a6bcef221",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "7153d79ab9053aa7f6ae7283a2bec74a1a3e583311589d517f99d1c2577bae3f",
+      "gym_digest": "c6a98f4f229a4c248ce0992bb8cbefe2206435fcdae51d2b9fbdfe0a6bcef221",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "49d4a36305c85f0bb280fdf9b703434dd9bdbb44974fef088430ee0b9713794e",
+    "records": 30,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 0
+  },
+  "qwen-default": {
+    "after": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 0
+  }
+}

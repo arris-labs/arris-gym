@@ -560,3 +560,21 @@ BENCHCAD_WORKPLANE_CLEAN_BEFORE="$control" \
 ```
 
 [Workplane cleanup report](../../docs/reports/benchcad-vision2code-workplane-clean.md)
+
+### Workplane val replay
+
+Run the 11-arm [replay sequence](#translation-replay) with support for
+`Workplane.val()` and `Solid.BoundingBox()`. Use the reviewed cleanup CI
+artifacts as the control, or reproduce that control with the same sequence
+at `3ba99b17`. The verification test checks the frozen inputs and re-scores
+all 16 changed programs offline. Supply both artifact roots to also
+verify every Gym and comparison digest and compare all 720 Gym rows.
+[Cleanup CI artifacts](../../docs/reports/benchcad-vision2code-workplane-clean.md#artifacts)
+
+```sh
+BENCHCAD_WORKPLANE_VAL_BEFORE="$control" \
+  BENCHCAD_WORKPLANE_VAL_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_workplane_val_replay.py
+```
+
+[Workplane val report](../../docs/reports/benchcad-vision2code-workplane-val.md)
