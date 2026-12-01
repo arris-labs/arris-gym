@@ -92,7 +92,7 @@ tiers in `.agents/tiers.md`.
   `tests/fixtures/benchcad-vision2code/workplane-clean/`. Add an offline
   verification test for the frozen inputs and changed programs that
   also checks the full diff and digests when given both replay roots.
-- [ ] Step 4 **[2] [CI] [conductor-run]** Run the Vision2Code, C1 and C2
+- [x] Step 4 **[2] [CI] [conductor-run]** Run the Vision2Code, C1 and C2
   matrices on the plan ref using the cylinder CI configuration as a
   reference. Before the full matrices, time any near-deadline score
   from step 3 with `replay --record-id` against its full frozen bundle
@@ -152,3 +152,17 @@ tiers in `.agents/tiers.md`.
   changed score took 6.81 s. Both are well within the 60 s deadline, so
   step 4 needs no pre-matrix timing probe.
   [Cleanup replay report](../reports/benchcad-vision2code-workplane-clean.md#deadlines)
+
+- **Settled during step 4 preparation.** The polygon property found a
+  native fuse refusal on a slab. The property checks the same native
+  operation when the subset reports an arris refusal and checks the volume
+  of the standalone extrusion in that case. The strict regression
+  requires the fused result. The shell property checks geometry and
+  branch behavior with the ordinary program deadline. Its Hypothesis
+  deadline is disabled because the detached checkout's Python 3.12.13
+  took about 0.96 s per uncached worker call on this host.
+  [Polygon regression](../../tests/fixtures/regression/cq-polygon-on-slab-fuse/)
+
+- **Verified in step 4.** Both architectures reproduce the local cleanup
+  replay, the C1 rescore and the C2 fidelity tables.
+  [CI runs and artifacts](../reports/benchcad-vision2code-workplane-clean.md#cross-architecture-verification)

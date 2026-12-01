@@ -78,3 +78,74 @@ Wall-clock measurements around 249 Gym score calls put the slowest at
 row. The slowest changed row was expansion Terra's
 `lobed_knob_007598_s20260505` at 6.81 s. Both finish well within the
 60 s score deadline on the local machine.
+
+## Cross-architecture verification
+
+All three matrices ran on `plan/workplane-clean` at
+`3ba99b17e4d34eb76915bf961d22b007f7e810f5`. Each replay used four CPUs
+and four workers.
+
+### Vision2Code
+
+Both runners reproduced all 11 local Gym tables and all 11 comparison
+files byte-for-byte. The 720 Gym rows compare against the reviewed
+cylinder artifacts on the same architecture. Exactly 11 rows change,
+six finish `ok` and five reach `Workplane.val`. Paired scores rise
+from 242 to 248 and useful pairs from 225 to 230. Both runs record
+zero Gym timeouts.
+[Vision2Code run](https://github.com/arris-labs/arris-gym/actions/runs/46601802179)
+· [Per-arm Gym and comparison digests](../../tests/fixtures/benchcad-vision2code/workplane-clean/replay.json)
+· [Cylinder artifacts](../../tests/fixtures/benchcad-vision2code/cq-solid/ci.md#full-matrices)
+
+The score deadline was 60 s. Expansion Terra was the longest arm on
+both runners. Its elapsed time includes all 90 records.
+
+| Architecture | CPU | Expansion Terra elapsed |
+|---|---|---:|
+| x86-64 | AMD EPYC 9V45 | 70.67 s |
+| aarch64 | ARM Neoverse-N2 | 64.36 s |
+
+### C1 test and rescore
+
+Both hosted gates passed. Both 300-program rescores match the committed
+digest `7653aec26a1f12111b53e4ec7587b926431eb68a9628a3b95443a3107ba23551`
+with zero timeouts. The score deadline was 60 s.
+[C1 test and rescore run](https://github.com/arris-labs/arris-gym/actions/runs/46601801880)
+
+| Architecture | Rescore CPU | Rescore elapsed |
+|---|---|---:|
+| x86-64 | AMD EPYC 9V74 | 476.40 s |
+| aarch64 | ARM Neoverse-N2 | 335.05 s |
+
+### C2 fidelity
+
+Both corpora reproduced the committed oracle rows, reach reports and
+arris reports. The fidelity checker validates the committed table and
+updates its recorded Gym version to the tested version before comparing
+the full digest. Both architectures record zero unclassified rows,
+timeouts and in-subset `cq_bug` rows.
+[C2 fidelity run](https://github.com/arris-labs/arris-gym/actions/runs/46601801950)
+
+| Corpus | Reach | Agreements | Full fidelity digest |
+|---|---:|---:|---|
+| BenchCAD | 15,656/17,900 | 12,791 | `86d23d15faec578dcd5e31859b8b718b3517dc8996746df49289a2852a6ec57e` |
+| CAD-Recode | 968/968 | 893 | `1e7423651529e79525b00ddd0565c6b9f2dbb72b48b1d3e124485366e5ed9204` |
+
+| Corpus | Architecture | CPU | Python | Program deadline |
+|---|---|---|---|---:|
+| BenchCAD | x86-64 | AMD EPYC 9V74 80-Core Processor | 3.12.16 | 240 s |
+| BenchCAD | aarch64 | Neoverse-N2 | 3.12.3 | 240 s |
+| CAD-Recode | x86-64 | AMD EPYC 7763 | 3.12.16 | 30 s |
+| CAD-Recode | aarch64 | ARM Neoverse-N2 | 3.12.3 | 30 s |
+
+### Artifacts
+
+The archives include the full replay tables and machine settings and
+expire on 2027-03-01.
+
+| Replay | x86-64 artifact | aarch64 artifact |
+|---|---|---|
+| Vision2Code | [Replay](https://github.com/arris-labs/arris-gym/actions/runs/46601802179/artifacts/15464452001) | [Replay](https://github.com/arris-labs/arris-gym/actions/runs/46601802179/artifacts/15463993524) |
+| C1 rescore | [Rescore](https://github.com/arris-labs/arris-gym/actions/runs/46601801880/artifacts/15464338079) | [Rescore](https://github.com/arris-labs/arris-gym/actions/runs/46601801880/artifacts/15464890795) |
+| C2 BenchCAD | [Fidelity](https://github.com/arris-labs/arris-gym/actions/runs/46601801950/artifacts/15468760992) | [Fidelity](https://github.com/arris-labs/arris-gym/actions/runs/46601801950/artifacts/15467470125) |
+| C2 CAD-Recode | [Fidelity](https://github.com/arris-labs/arris-gym/actions/runs/46601801950/artifacts/15464396440) | [Fidelity](https://github.com/arris-labs/arris-gym/actions/runs/46601801950/artifacts/15464107711) |
