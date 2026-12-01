@@ -154,6 +154,10 @@ def test_literal_loft_reach_counts_the_edges_after_close_snaps_the_endpoint() ->
         ("cq.Solid.makeCylinder(num, num, call, tuple)", False),
         ("cq.Solid.makeCylinder(num, num; pnt=call)", False),
         ("cq.Solid.makeCylinder(num, num, call, call, num)", False),
+        ("Workplane.val()", True),
+        ("Workplane.val(index=num)", False),
+        ("Solid.BoundingBox()", True),
+        ("Solid.BoundingBox(num)", False),
     ],
 )
 def test_admits_checks_literal_kinds_count_and_canonical_keywords(
@@ -208,6 +212,36 @@ def test_solid_factory_reach_covers_inline_calls_names_and_aliases(text: str, fo
     assert reach([saved], fixture_cases.c1_subset()).stems == ()
     result = run(source.text, dialect="cq")
     assert result.status is Status.OK, result.message
+
+
+@pytest.mark.parametrize(
+    "solid",
+    [
+        "cq.Workplane('XY').box(2, 4, 6).val()",
+        "cq.Solid.makeCylinder(1, 6, cq.Vector(1, 1, 3))",
+    ],
+)
+@pytest.mark.parametrize("assign", [False, True])
+@pytest.mark.parametrize(
+    ("suffix", "form", "admitted"),
+    [
+        (".BoundingBox()", "Solid.BoundingBox()", True),
+        (".BoundingBox(tolerance=0.1)", "Solid.BoundingBox(tolerance=num)", False),
+        (".scale(2)", "Solid.scale(num)", False),
+        (".translate((1, 2, 3))", "Solid.translate(tuple)", False),
+        (".BoundingBox().add(1)", "BoundBox.add(num)", False),
+    ],
+)
+def test_solid_receiver_is_tracked_through_chains_and_assignments(
+    solid: str, assign: bool, suffix: str, form: str, admitted: bool
+) -> None:
+    text = "import cadquery as cq\n"
+    text += f"s = {solid}\nresult = s{suffix}" if assign else f"result = {solid}{suffix}"
+    saved = census_program(program(text))
+    assert isinstance(saved, ProgramCensus)
+    assert (form, 1) in saved.forms
+    assert reach([saved], SUBSET).stems == (("p",) if admitted else ())
+    assert reach([saved], fixture_cases.c1_subset()).stems == ()
 
 
 def test_selectors_are_required_even_after_a_call_form_is_admitted() -> None:
@@ -334,6 +368,8 @@ def declared_programs(draw: st.DrawFn) -> tuple[CorpusProgram, cq.CensusForm]:
             if (declaration == removed and shared_default) or draw(st.booleans())
         ]
         callee = declaration.name.replace("Workplane.", "wp.").replace("Sketch.", "sk.")
+        if declaration.name.startswith("Solid."):
+            callee = declaration.name.replace("Solid.", "wp.val().")
         lines.append(f"{callee}({', '.join(args)})")
     lines.append("result = wp")
     return program("\n".join(lines)), removed
@@ -405,7 +441,7 @@ def test_programs_see_the_public_cadquery_names() -> None:
     text = """
 import cadquery as cq
 assert sorted(name for name in vars(cq) if not name.startswith('_')) == [
-    'Solid', 'UnsupportedApi', 'Vector', 'Workplane'
+    'BoundBox', 'Solid', 'UnsupportedApi', 'Vector', 'Workplane'
 ]
 assert cq.__name__ == 'arris_gym.cq'
 try:

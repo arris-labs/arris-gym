@@ -209,6 +209,10 @@ class _Receiver:
             return _Receiver(self.root, in_sketch=True)
         if method == "finalize" and self.in_sketch:
             return _Receiver(self.root)
+        if self.name == "Workplane" and method == "val":
+            return _Receiver("Solid")
+        if self.name == "Solid" and method == "BoundingBox":
+            return _Receiver("BoundBox")
         return self
 
 
@@ -300,7 +304,7 @@ class _Program:
         receivers: dict[str, _Chain],
         memo: dict[ast.expr, _Chain] | None = None,
     ) -> _Chain:
-        """Walk to a known receiver, then apply sketch transitions from the inside out."""
+        """Walk to a known receiver, then apply transitions from the inside out."""
         links: list[tuple[ast.Call, str]] = []
         receiver: _Chain = None
         while True:
@@ -311,7 +315,12 @@ class _Program:
                 path = self.dotted(node.func)
                 if path is not None:
                     if _is_cadquery(path) and "." in path:
-                        receiver = _Receiver(path.rsplit(".", 1)[-1])
+                        root = (
+                            "Solid"
+                            if path == "cadquery.Solid.makeCylinder"
+                            else path.rsplit(".", 1)[-1]
+                        )
+                        receiver = _Receiver(root)
                     break
                 if isinstance(node.func, ast.Attribute):
                     links.append((node, node.func.attr))

@@ -25,7 +25,7 @@ class NotASolid(Exception):
 
 
 def solid_of(value: object, where: str) -> arris.build.Solid:
-    """The standalone solid or the solid on `value`'s stack.
+    """The `Solid` value or the solid on `value`'s stack.
 
     A compound is one such solid, its body holding a shell per piece
     (ADR-0016). Raises `NotASolid` for another value or a `Workplane`

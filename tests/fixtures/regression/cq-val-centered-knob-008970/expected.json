@@ -1,7 +1,6 @@
 {
   "dialect": "cq",
   "status": "ok",
-  "xfail": "Workplane.val and its bounds query are outside the current subset.",
   "measures": {
     "area": 3.380772569016355,
     "bounds": [

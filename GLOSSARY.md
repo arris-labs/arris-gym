@@ -214,7 +214,10 @@ _Avoid_: invalid program
 What the census says a call is made on: `cq`, a root constructor
 (`Workplane`), `Sketch` for calls after `sketch()` through `finalize()`,
 `builtin`, an imported module, or `?` when it cannot place it. The chain
-returns to its root receiver after `finalize()` (ADR-0003).
+returns to its root receiver after `finalize()` (ADR-0003). A call on
+the value from `Workplane.val()` or `cq.Solid.makeCylinder()` has
+receiver `Solid`, and a call on the value from `Solid.BoundingBox()`
+has receiver `BoundBox` (ADR-0041).
 
 **API form**:
 A call with its argument form, the kinds of its arguments:
@@ -266,9 +269,10 @@ reference point. Each true `centered` flag centres the box on that point
 along its local axis, and each false flag starts it at the point along the
 positive axis. The result puts the solid on the stack, fused with stock
 further up the chain (ADR-0038).
-A `cq` result may also be a **standalone solid**, a `cq.Solid` cylinder
-placed in world coordinates. `Workplane.cut` can use it as a tool
-and puts the cut solid on the stack (ADR-0039).
+`val()` wraps the first solid or compound on the current stack as a
+`cq.Solid` value. A `cq.Solid` from `val()` or the cylinder factory can
+be a `cq` result or a tool for `Workplane.cut`, which puts the cut solid
+on the stack (ADR-0039, ADR-0041).
 
 **BoundBox**:
 A read-only box in world coordinates, returned by `cq.Solid.BoundingBox()`.

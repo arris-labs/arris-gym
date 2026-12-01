@@ -1,4 +1,4 @@
-"""CadQuery's standalone solid. Publicly available as `arris_gym.cq.Solid`."""
+"""CadQuery's solid value. Publicly available as `arris_gym.cq.Solid`."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ from typing import NoReturn, cast
 
 import arris.build
 
+from arris_gym.cq._bound_box import BoundBox
 from arris_gym.cq._forms import census_form
 from arris_gym.cq._selector import Seam, seams_of
 from arris_gym.cq._unsupported import UnsupportedApi, is_python_name
@@ -48,10 +49,7 @@ class _SolidType(type):
             sign = 1.0 if axial > 0 else -1.0
             side = (sign, 0.0, 0.0) if z else (0.0, 0.0, sign)
             seams = seams_of(built, side)
-        value = object.__new__(cast("type[Solid]", cls))
-        object.__setattr__(value, "_solid", built)
-        object.__setattr__(value, "_seams", seams)
-        return value
+        return cast("type[Solid]", cls)._from_solid(built, seams, standalone_cylinder=True)
 
     def __getattr__(cls, name: str) -> NoReturn:
         if is_python_name(name):
@@ -60,24 +58,55 @@ class _SolidType(type):
 
 
 class Solid(metaclass=_SolidType):
-    """A frozen standalone solid made by the class factory `Solid.makeCylinder`.
+    """A frozen solid from `Workplane.val` or `Solid.makeCylinder`.
 
-    It can be a `cq` program's selected result or a tool for `Workplane.cut`.
-    Direct construction, attribute changes and CadQuery methods on the value raise
-    `UnsupportedApi`.
+    It can be a `cq` program's selected result or a tool for `Workplane.cut`,
+    and `BoundingBox()` gives its world-space bounds. Direct construction,
+    attribute changes and other CadQuery methods raise `UnsupportedApi`.
 
     >>> import arris_gym.cq as cq
     >>> isinstance(cq.Solid.makeCylinder(1, 6, cq.Vector(1, 1, 3)), cq.Solid)
     True
     """
 
-    __slots__ = ("_seams", "_solid")
+    __slots__ = ("_seams", "_solid", "_standalone_cylinder")
 
     _seams: tuple[Seam, ...] | None
     _solid: arris.build.Solid
+    _standalone_cylinder: bool
 
     def __new__(cls, *args: object, **kwargs: object) -> Solid:
         raise UnsupportedApi("cq.Solid")
+
+    @classmethod
+    def _from_solid(
+        cls,
+        solid: arris.build.Solid,
+        seams: tuple[Seam, ...] | None,
+        *,
+        standalone_cylinder: bool,
+    ) -> Solid:
+        value = object.__new__(cls)
+        object.__setattr__(value, "_solid", solid)
+        object.__setattr__(value, "_seams", seams)
+        object.__setattr__(value, "_standalone_cylinder", standalone_cylinder)
+        return value
+
+    @census_form("Solid.BoundingBox", [])
+    def BoundingBox(self) -> BoundBox:
+        """Return the tight world-space bounds of this solid or compound.
+
+        Arguments, including an explicit tolerance, raise `UnsupportedApi`.
+
+        >>> import arris_gym.cq as cq
+        >>> bounds = cq.Solid.makeCylinder(1, 6, cq.Vector(1, 1, 3)).BoundingBox()
+        >>> bounds.xlen, bounds.zmin, bounds.zmax
+        (2.0, 3.0, 9.0)
+        """
+        bounds = self._solid.model.tight_bounds(self._solid.body)
+        if bounds is None:
+            raise ValueError("the kernel reports no bounds for the body")
+        return BoundBox._from_corners(*bounds)
 
     def __copy__(self) -> Solid:
         return self

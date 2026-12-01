@@ -140,7 +140,7 @@ def test_a_call_returns_a_new_workplane_and_changes_none() -> None:
         del second._parent
 
 
-@pytest.mark.parametrize("name", ["text", "vertices", "val", "objects", "plane"])
+@pytest.mark.parametrize("name", ["text", "vertices", "vals", "objects", "plane"])
 def test_a_workplane_name_outside_the_subset_is_unsupported_never_attribute_error(
     name: str,
 ) -> None:
@@ -181,6 +181,7 @@ def test_a_named_plane_outside_the_admitted_values_is_unsupported(plane: str) ->
 def test_the_caller_module_shows_cadquery_names_and_subset_metadata() -> None:
     public = sorted(n for n in vars(cq) if not _workplane.is_python_name(n))
     assert public == [
+        "BoundBox",
         "CensusForm",
         "Solid",
         "Subset",

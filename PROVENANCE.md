@@ -155,6 +155,13 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   current solid or compound retains its arris body, and edge selection
   and blends use the unified face boundaries. ADR-0040 records the
   CadQuery 2.3.0 controls.
+- `Workplane.val` (`cadquery/cq.py`) returns the current stack's first
+  object. The subset admits a solid or a compound held as one object.
+  `Shape.BoundingBox` (`cadquery/occ_impl/shapes.py`) delegates to
+  `BoundBox._fromTopoDS` (`cadquery/occ_impl/geom.py`), which uses the
+  optimal bounds query by default. The subset uses arris's tight bounds
+  in world coordinates, with interval lengths and the midpoint vector.
+  ADR-0041 records the CadQuery 2.3.0 controls.
 - `Workplane.union`, `Workplane.cut` and `_combineWithBase` (`cadquery/cq.py`):
   the solid acted on is the nearest one up the chain (this stack, then the
   parent's). The tool is the solid of the Workplane given or, for

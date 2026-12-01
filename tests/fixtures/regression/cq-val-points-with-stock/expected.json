@@ -1,6 +1,5 @@
 {
   "dialect": "cq",
   "status": "unsupported_api",
-  "xfail": "Workplane.val is currently refused before it reads the stack.",
   "message": "Workplane.val on a stack without a solid"
 }

@@ -136,7 +136,12 @@ def test_translate_replay_retains_frozen_records(arm: str, pilot: dict[str, byte
         before = _check_replay(Path(control) / arm, evidence, "before", inputs)
         assert {record_id for record_id, row in before.items() if row == _BEFORE} == changed.keys()
 
-    blocked = {record_id: row for record_id, row in changed.items() if row["blocker"] is not None}
+    # The current outcomes of the historical val blockers are checked in test_cq_val.
+    blocked = {
+        record_id: row
+        for record_id, row in changed.items()
+        if row["blocker"] not in (None, "Workplane.val")
+    }
     if blocked:
         with Sandbox() as sandbox:
             for record_id, expected in blocked.items():

@@ -80,7 +80,7 @@ tiers in `.agents/tiers.md`.
   by arm, official ID and program hash. Save constructed controls, oracle
   rows and strict regression fixtures under `tests/fixtures/`, and index
   ADR-0041 with the measured scope and tolerances.
-- [ ] Step 2 **[3]** Land both operations, the bounds value, census receiver
+- [x] Step 2 **[3]** Land both operations, the bounds value, census receiver
   transition, and result and cut controls with public docstrings and
   examples. Lift the regression marks and migrate the historical live
   assertions to current outcome tests. Add sandboxed Hypothesis checks

@@ -17,6 +17,7 @@ import fixture_cases
 from arris_gym import ExecResult, Measures, Status, read_target, run, score
 from arris_gym.cq import _solid
 from arris_gym.fidelity import (
+    BOUNDS_ABS,
     DisagreementClass,
     DocAnchor,
     FidelityOutcome,
@@ -118,17 +119,36 @@ def test_tight_bounds_are_scoped_to_the_standalone_cq_result() -> None:
     assert original.measures.bounds == model.bounds(body)
     assert standalone.measures.bounds == model.tight_bounds(body)
     assert score(standalone, original.body).digest() == score(original, original.body).digest()
-    workplane = run(
-        PREFIX
-        + 'result = cq.Workplane("XY").transformed(rotate=cq.Vector(25, 30, 0)).cylinder(6, 1)',
+    _, bounds = cylinder_geometry(1, 6, BASE, OBLIQUE)
+    cylinder_program = (ROOT / "oblique.py").read_text(encoding="utf-8")
+    queried = run(
+        cylinder_program
+        + f"""
+bounds = result.BoundingBox()
+actual = (bounds.xmin, bounds.ymin, bounds.zmin, bounds.xmax, bounds.ymax, bounds.zmax)
+expected = {(*bounds[0], *bounds[1])!r}
+assert all(abs(a - b) <= {BOUNDS_ABS!r} for a, b in zip(actual, expected, strict=True))
+""",
         dialect="cq",
     )
+    assert queried.status is Status.OK, queried.message
+    assert queried.body == standalone.body
+    assert queried.measures == standalone.measures
+    workplane_program = (
+        PREFIX
+        + 'result = cq.Workplane("XY").transformed(rotate=cq.Vector(25, 30, 0)).cylinder(6, 1)'
+    )
+    workplane = run(workplane_program, dialect="cq")
     assert workplane.status is Status.OK, workplane.message
     assert workplane.measures is not None
     assert workplane.body is not None
     decoded_workplane = model.read_body(workplane.body.data).body
     assert workplane.measures.bounds == model.bounds(decoded_workplane)
     assert workplane.measures.bounds != model.tight_bounds(decoded_workplane)
+    selected = run(workplane_program + ".val()", dialect="cq")
+    assert selected.status is Status.OK, selected.message
+    assert selected.body == workplane.body
+    assert selected.measures == workplane.measures
     target = read_target(model.write_step([body]))
     assert target.status is Status.OK, target.message
     assert target.measures is not None

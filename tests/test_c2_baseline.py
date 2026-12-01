@@ -132,9 +132,20 @@ def pre_shell_subset() -> cq.Subset:
 
 @pytest.mark.parametrize(("corpus", "expected"), [("cadrecode", 968), ("benchcad", 15_656)])
 def test_current_subset_reach_over_the_committed_census(corpus: str, expected: int) -> None:
-    measured = reach(census_rows(corpus), cq.subset())
+    rows = census_rows(corpus)
+    current = cq.subset()
+    before_val = replace(
+        current,
+        forms=tuple(
+            form
+            for form in current.forms
+            if form.name not in ("Workplane.val", "Solid.BoundingBox")
+        ),
+    )
+    measured = reach(rows, current)
     assert measured.programs == CORPORA[corpus][1]
     assert measured.in_subset == expected
+    assert measured.stems == reach(rows, before_val).stems
 
 
 def test_shell_reach_adds_only_the_enclosures_and_trays() -> None:

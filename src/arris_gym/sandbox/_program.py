@@ -208,7 +208,10 @@ def _cq_result(namespace: dict[str, object], shown: list[object]) -> ProgramFram
     """
 
     def deliver(value: object, where: str) -> ProgramFrame:
-        return _deliver(solid_of(value, where), standalone_cylinder=isinstance(value, Solid))
+        return _deliver(
+            solid_of(value, where),
+            standalone_cylinder=isinstance(value, Solid) and value._standalone_cylinder,
+        )
 
     if shown:
         return deliver(shown[-1], f"the last `{SHOW_NAME}` argument")

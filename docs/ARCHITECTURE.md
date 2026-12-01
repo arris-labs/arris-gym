@@ -113,8 +113,8 @@ fall through to `r`. BenchCAD programs assign `result` and end in
 `show_object(result)`. In the `arris` dialect, the
 module-level `result`, an `arris.build.Solid`. The census counted BenchCAD's
 end forms: all 17,900 programs end in `show_object(result)`. A `cq` result
-resolves from a standalone `cq.Solid` or from the solid on a `Workplane`'s
-stack (ADR-0007, ADR-0039). A missing or invalid result is `runtime`. A CadQuery
+resolves from a `cq.Solid` value or from the solid on a `Workplane`'s
+stack (ADR-0007, ADR-0039, ADR-0041). A missing or invalid result is `runtime`. A CadQuery
 **compound** is that one solid, its body holding an outer shell per
 material piece and a shell for each sealed cavity (ADR-0016).
 CAD-Recode's original validation split ends in `r = …` on all 968 programs.
@@ -350,7 +350,7 @@ axis selectors `>X <X >Y <Y >Z <Z` (a second `faces(sel)` ranks only the faces
 the first kept), `edges` and `edges(sel)`, `fillet`, `chamfer`, `shell`, `pushPoints`,
 `rarray`, `polarArray`, `hole` (a diameter, with `depth=`), `cboreHole`,
 `cskHole`, `cutBlind`, `cutThruAll`, `center`, `box`, `cylinder`, `sphere`,
-`circle`, `rect`, `slot2D`, `polygon`, `extrude`, `loft`, `clean`, `translate`, `union`,
+`circle`, `rect`, `slot2D`, `polygon`, `extrude`, `loft`, `clean`, `translate`, `val`, `union`,
 `cut`, `moveTo`, `lineTo`, `threePointArc`, `polyline`, `close`, `mirrorY`, `revolve` and
 `Workplane.sketch()`. The edge selectors include the six axis selectors,
 `|X |Y |Z` and `'>Z or <Z'`. Edge selections rank by centre of mass.
@@ -406,16 +406,31 @@ CadQuery STEP export ends `unsupported_api`.
 Every implemented call checks its form (`cq/_forms.py`): a keyword, count or
 kind of argument outside the declaration ends `unsupported_api` naming
 the form. A program's result is the last `show_object` argument, else
-module-level `result`, else module-level `r` (ADR-0015). A standalone
-`cq.Solid` or the solid on a `Workplane`'s stack resolves to one kernel
+module-level `result`, else module-level `r` (ADR-0015). A
+`cq.Solid` value or the solid on a `Workplane`'s stack resolves to one kernel
 solid. An invalid selected value ends `runtime`.
+
+`Workplane.val()` reads the first object on the current stack when it is a
+solid or compound. It returns a frozen `cq.Solid` holding the same body
+and seam records. The value works as a result with its source Workplane's
+measures policy and as a tool for `Workplane.cut`. The census reads calls
+on the returned value as calls on `Solid` through chains and assignments.
+Arguments and other stack contents end `unsupported_api`, including
+when the parent chain holds stock.
+
+`Solid.BoundingBox()` reads tight world-space bounds for values from
+`val()` and `makeCylinder()`. The read-only `cq.BoundBox` provides the six
+coordinates `xmin`, `ymin`, `zmin`, `xmax`, `ymax` and `zmax`, the interval
+lengths `xlen`, `ylen` and `zlen`, and the interval midpoint as a
+`center` vector. Arguments, direct construction and other public
+members end `unsupported_api` (ADR-0041).
+
 `cq.Solid.makeCylinder(radius, height, pnt[, dir])` places a full cylinder
 at the world-space vector `pnt`. Its height extends along the unit
 direction of `dir`, which defaults to +Z. Calling the factory on a cylinder
 value ends `unsupported_api`. `Workplane.cut` accepts this cylinder as a
 tool and carries its seam placement when the direction is axial. The body
-worker reports tight bounds for a selected standalone
-cylinder (ADR-0039).
+worker reports tight bounds for a selected factory cylinder (ADR-0039).
 A `union` of disjoint solids, or a `cut` that splits its base,
 leaves a compound: the one solid `fuse` or `cut` returns, with an outer shell
 per piece. Later calls act on it as on any solid (ADR-0016). A `union` on a chain

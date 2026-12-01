@@ -2660,6 +2660,24 @@ class Workplane:
             object.__setattr__(result, "_revolve_seams", placement)
         return result
 
+    @census_form("Workplane.val", [])
+    def val(self) -> Solid:
+        """Read the solid or compound at the first position on this stack.
+
+        The value keeps the body and its seam records. It can be a program's
+        selected result or a tool for `Workplane.cut`. Arguments and a stack
+        whose first object is absent or belongs to another kind raise
+        `UnsupportedApi`, even if a parent holds a solid.
+
+        >>> import arris_gym.cq as cq
+        >>> part = cq.Workplane("XY", origin=(5, -3, 2)).box(2, 4, 6)
+        >>> part.val().BoundingBox().center
+        Vector: (5.0, -3.0, 2.0)
+        """
+        if not self._stack or not isinstance(self._stack[0], arris.build.Solid):
+            raise UnsupportedApi("Workplane.val on a stack without a solid")
+        return Solid._from_solid(self._stack[0], self._seams, standalone_cylinder=False)
+
     @census_form("Workplane.clean", [])
     def clean(self) -> Workplane:
         """Use unified face boundaries to select edges and apply blends on the current solid.
@@ -2760,9 +2778,9 @@ class Workplane:
 
         Raises `ValueError` (`runtime`) when the chain holds no solid, in
         CadQuery's words (read on the oracle: `runtime-cut-on-empty-chain`),
-        or the Workplane operand holds none. A standalone solid is one
-        tool. A cut that splits its base leaves a compound, one solid with
-        a shell per piece (ADR-0016).
+        or the Workplane operand holds none. A `Solid` value is one tool,
+        including the solid or compound from `val()`. A cut that splits its
+        base leaves a compound, one solid with a shell per piece (ADR-0016).
 
         >>> import arris_gym.cq as cq
         >>> a = cq.Workplane("XY").box(4, 4, 4)

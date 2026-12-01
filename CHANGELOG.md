@@ -5,6 +5,14 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- In the CadQuery dialect, use `Workplane.val()` to return the current
+  solid or compound, pass it to `Workplane.cut()`, or read its tight
+  world-space bounds with `Solid.BoundingBox()`. The returned
+  `cq.BoundBox` gives the corners, side lengths and center. Stacks
+  without a solid and arguments to either query return
+  `unsupported_api`. Newly supported programs receive geometry-based
+  scores under reward version 1.
+
 - In the CadQuery dialect, use `Workplane.clean()` on a solid or compound
   to use unified face boundaries for edge selection and blends while
   preserving the body. Stacks without a solid and selections that need a

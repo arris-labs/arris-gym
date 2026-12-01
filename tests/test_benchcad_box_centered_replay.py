@@ -26,6 +26,7 @@ from benchcad_replay_cases import pilot as pilot
 _RECORD = json.loads((FIXTURES / "box-centered/replay.json").read_bytes())
 _TRANSLATE = json.loads((FIXTURES / "translate/replay.json").read_bytes())
 _BOX_BLOCKER = "Workplane.box(num, num, num; centered=tuple)"
+_VAL = "Workplane.val"
 
 
 def _changed_row(gym: dict[str, Any], grade: dict[str, Any]) -> dict[str, Any]:
@@ -109,11 +110,23 @@ def test_box_centering_replays_the_frozen_inputs(arm: str, pilot: dict[str, byte
         assert {name for name in inputs if old_rows[name] != new_rows[name]} == changed.keys()
 
 
-@pytest.mark.parametrize("arm", [arm for arm, evidence in _RECORD.items() if evidence["changed"]])
+@pytest.mark.parametrize(
+    "arm",
+    [
+        arm
+        for arm, evidence in _RECORD.items()
+        if any(row["score"]["message"] != _VAL for row in evidence["changed"].values())
+    ],
+)
 def test_box_centering_scores_each_changed_program_offline(
     arm: str, pilot: dict[str, bytes]
 ) -> None:
-    changed = _RECORD[arm]["changed"]
+    # The current outcomes of the historical val blockers are checked in test_cq_val.
+    changed = {
+        name: row
+        for name, row in _RECORD[arm]["changed"].items()
+        if row["score"]["message"] != _VAL
+    }
     inputs, predictions = frozen_inputs(arm, pilot)
     table = rescore(
         [
