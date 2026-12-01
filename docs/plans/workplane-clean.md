@@ -152,3 +152,13 @@ tiers in `.agents/tiers.md`.
   changed score took 6.81 s. Both are well within the 60 s deadline, so
   step 4 needs no pre-matrix timing probe.
   [Cleanup replay report](../reports/benchcad-vision2code-workplane-clean.md#deadlines)
+
+- **Settled during step 4 preparation.** The polygon property found a
+  native fuse refusal on a slab. The property checks the same native
+  operation when the subset reports an arris refusal and checks the volume
+  of the standalone extrusion in that case. The strict regression
+  requires the fused result. The shell property checks geometry and
+  branch behavior with the ordinary program deadline. Its Hypothesis
+  deadline is disabled because the detached checkout's Python 3.12.13
+  took about 0.96 s per uncached worker call on this host.
+  [Polygon regression](../../tests/fixtures/regression/cq-polygon-on-slab-fuse/)

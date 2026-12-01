@@ -92,6 +92,15 @@ A defect a run measured, one block each:
 - State: raw | measured | regression/<slug> | fixed
 ```
 
+### cq-polygon-on-slab-fuse
+
+- What: arris refuses to fuse an offset hexagonal prism to the coplanar top of a slab.
+- Where: `arris.build.Solid.fuse` in arris 0.12.0, reached by `cq.Workplane.extrude`.
+- Seen: the polygon property in the Workplane.clean CI preparation at `cc7d429`.
+- Reproduce: `uv run --locked pytest tests/test_regression.py -k cq-polygon-on-slab-fuse`.
+- Measured: the locked oracle builds one solid of volume 171.7319378918923 and area 244.75. The native fuse and the `cq` program give the same `OpUnsupportedError`. Moving the prism to the centre clears the refusal in the original 40 × 40 slab.
+- State: strict regression [cq-polygon-on-slab-fuse](../tests/fixtures/regression/cq-polygon-on-slab-fuse/). Filed with arris in `../arris/docs/ideas/fuse-offset-hexagonal-prism-on-slab.md`.
+
 ### benchcad-voxelization-lobed-cap
 
 - What: the pinned upstream scorer catches a voxelization `MemoryError` and returns zero for a lobed solid.

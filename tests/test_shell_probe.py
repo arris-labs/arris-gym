@@ -8,7 +8,7 @@ import math
 from pathlib import Path
 
 import pytest
-from hypothesis import given
+from hypothesis import given, settings
 from hypothesis import strategies as st
 
 import arris_gym as ag
@@ -341,6 +341,9 @@ def test_shell_keeps_the_chamfered_opening(
             assert fixture_cases.close(got, expected)
 
 
+# Worker startup and execution time vary with the Python installation.
+# ag.run still enforces the program deadline.
+@settings(deadline=None)
 @given(
     length=st.integers(5, 40),
     width=st.integers(5, 40),

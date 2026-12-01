@@ -2,7 +2,7 @@ name: C2 fidelity replay
 
 on:
   push:
-    branches: [plan/c2-cross-architecture-digest]
+    branches: [plan/workplane-clean]
   workflow_dispatch:
 
 permissions:
@@ -72,7 +72,31 @@ jobs:
             ${{ env.REPLAY_DIR }}/out/arris-report.md
             ${{ env.REPLAY_DIR }}/out/machine.txt
           if-no-files-found: error
-      - name: Compare the validated table and reports with the committed fixtures
+      - name: Compare with the validated historical table at this package version
+        shell: bash
         run: |
+          reference="$RUNNER_TEMP/c2-reference"
+          cp -a "tests/fixtures/c2/$CORPUS" "$reference"
+          uv run --locked python - "$reference/fidelity.json.gz" <<'PY'
+          import gzip
+          import hashlib
+          import json
+          import sys
+          from importlib.metadata import version
+          from pathlib import Path
+
+          from arris_gym.fidelity import FidelityTable
+
+          path = Path(sys.argv[1])
+          with gzip.open(path, "rt", encoding="utf-8") as stream:
+              historical = FidelityTable.from_json(stream.read())
+          data = historical.model_dump(mode="json", exclude={"digest"})
+          for entry in data["entries"]:
+              entry["row"]["versions"]["arris_gym"] = version("arris-gym")
+          canonical = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+          data["digest"] = hashlib.sha256(canonical.encode("ascii")).hexdigest()
+          expected = FidelityTable.model_validate(data)
+          path.write_bytes(gzip.compress(expected.to_json().encode("ascii"), mtime=0))
+          PY
           uv run --locked python tools/check_fidelity_replay.py --corpus "$CORPUS" \
-            --replay-dir "$REPLAY_DIR/out"
+            --replay-dir "$REPLAY_DIR/out" --reference-dir "$reference"

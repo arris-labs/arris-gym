@@ -11,7 +11,7 @@ and its `extrude` is fused with a solid in the chain (`combine=True`).
 import math
 
 import pytest
-from hypothesis import given, settings
+from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
 import arris_gym as ag
@@ -220,6 +220,27 @@ def test_two_sides_agree_with_the_oracles_zero_volume_solid() -> None:
     assert compare(result, report).outcome is FidelityOutcome.AGREE, result.message
 
 
+def _fuse_polygon_on_slab(
+    plane: str, point: tuple[int, int] | None, sides: int, diameter: float
+) -> ag.ExecResult:
+    # Construct the same stock and prism without the CadQuery stack or sketch.
+    x, y = point if point is not None else (0, 0)
+    radius = diameter / 2
+    vertices = [
+        (x + radius * math.cos(angle), y + radius * math.sin(angle))
+        for angle in (math.tau / sides * i for i in range(sides))
+    ]
+    normal = _world(plane, 0, 0, 1)
+    x_axis = _world(plane, 1, 0, 0)
+    return ag.run(
+        "import arris.build as b\n"
+        f"plane = b.Workplane.of((0, 0, 0), {normal}, {x_axis})\n"
+        "stock = plane.offset(-1).rect(40, 40).extrude(2)\n"
+        f"prism = plane.offset(1).polygon({vertices}).extrude(1)\n"
+        "result = stock.fuse(prism)\n"
+    )
+
+
 @settings(max_examples=30, deadline=None)
 @given(
     plane=st.sampled_from(PLANES),
@@ -229,30 +250,40 @@ def test_two_sides_agree_with_the_oracles_zero_volume_solid() -> None:
     sides=st.integers(-8, 8).filter(lambda n: n != 2),
     diameter=st.integers(-20, 20).map(lambda n: n / 4),
 )
-def test_a_polygon_ends_runtime_or_builds_as_its_arguments_say_in_every_admitted_context(
+@example(plane="XY", point=(1, -3), on_slab=True, sides=6, diameter=4.25)
+def test_polygon_arguments_and_extrusion_agree_with_the_construction(
     plane: str, point: tuple[int, int] | None, on_slab: bool, sides: int, diameter: float
 ) -> None:
     # Read on the oracle (`runtime-polygon-*`, `ok-polygon-negative-diameter`):
     # fewer than three sides (two aside) or a zero diameter end `runtime`;
     # otherwise a negative diameter builds the polygon turned by pi, of the
     # same area as its positive twin.
-    chain = (".box(40, 40, 2).workplane(offset=1)" if on_slab else "") + (
-        "" if point is None else f".moveTo{point}"
-    )
-    program = (
-        f"import cadquery as cq\nr = cq.Workplane('{plane}'){chain}"
-        f".polygon({sides}, {diameter}).extrude(1)\n"
-    )
+    slab = ".box(40, 40, 2).workplane(offset=1)" if on_slab else ""
+    move = "" if point is None else f".moveTo{point}"
+    start = f"import cadquery as cq\nr = cq.Workplane('{plane}')"
+    prism = f"{move}.polygon({sides}, {diameter}).extrude(1)\n"
+    program = start + slab + prism
     result = ag.run(program, dialect="cq")
     if sides < 3 or diameter == 0:
         assert result.status is ag.Status.RUNTIME, result.message
         error = "ZeroDivisionError" if sides == 0 else "ValueError"
         assert result.message.startswith(f"{error}: "), result.message
         return
+    stock_volume = 3200 if on_slab else 0
+    if on_slab and result.status is ag.Status.ARRIS_REFUSAL:
+        # The strict polygon-on-slab regression requires a successful union.
+        # Here a refusal must come from the same native fuse. The polygon
+        # itself must still build on the same plane and at the same point.
+        native = _fuse_polygon_on_slab(plane, point, sides, diameter)
+        assert native.status is ag.Status.ARRIS_REFUSAL, native.message
+        assert result.refusal == native.refusal
+        result = ag.run(start + ".workplane(offset=1)" + prism, dialect="cq")
+        stock_volume = 0
+
     assert result.status is ag.Status.OK, result.message
     assert result.measures is not None
     radius = diameter / 2
     area = sides / 2 * radius**2 * math.sin(2 * math.pi / sides)
     # The slab is centred on the plane, its top face at offset 1, where the
     # prism starts: the prism stands on it, wholly inside its 40 x 40 top.
-    assert fixture_cases.close(result.measures.volume - (3200 if on_slab else 0), area)
+    assert fixture_cases.close(result.measures.volume - stock_volume, area)

@@ -1,0 +1,75 @@
+name: Vision2Code Workplane.clean replay
+
+on:
+  push:
+    branches: [plan/workplane-clean]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Prepare frozen bundles
+        shell: bash
+        run: |
+          root="$RUNNER_TEMP/workplane-clean"
+          fixture=tests/fixtures/benchcad-vision2code
+          vision2code=(uv run --locked --offline python tools/benchcad/vision2code.py)
+          mkdir -p "$root/pilot" "$root/inputs"
+          tar -xzf "$fixture/baseline/bundle.tar.gz" -C "$root/pilot"
+          "${vision2code[@]}" prepare-matched --include-api-arms --out "$root/inputs/matched"
+          "${vision2code[@]}" prepare-matched --cohort expansion --include-api-arms --out "$root/inputs/expansion"
+          "${vision2code[@]}" prepare-qwen --cohort probe --out "$root/inputs/qwen-input"
+          for arm in default compact; do
+            frozen="$fixture/qwen-prompt/probe/$arm"
+            "${vision2code[@]}" grade-qwen --bundle "$root/inputs/qwen-input" \
+              --capture "$frozen" --frozen "$frozen" --out "$root/inputs/qwen-$arm"
+          done
+      - name: Replay the 720 frozen records
+        shell: bash
+        run: |
+          root="$RUNNER_TEMP/workplane-clean"
+          out="$RUNNER_TEMP/workplane-clean-replay"
+          mkdir -p "$out"
+          {
+            git rev-parse HEAD
+            uname -m
+            lscpu
+            printf 'workers=4\nscore_timeout_seconds=60\n'
+          } | tee "$out/machine.txt"
+          for bundle in "$root/pilot" "$root"/inputs/matched/{qwen,bonsai,gpt-6-luna,gpt-6.1-terra,gpt-6.2-sol,gpt-6.2-astra} "$root"/inputs/expansion/{gpt-6.1-terra,gpt-6.2-astra} "$root"/inputs/qwen-{default,compact}; do
+            arm=${bundle##*/}
+            case "$bundle" in
+              */inputs/matched/*) arm=matched/$arm ;;
+              */inputs/expansion/*) arm=expansion/$arm ;;
+            esac
+            mkdir -p "$out/$(dirname "$arm")"
+            /usr/bin/time -a -o "$out/machine.txt" -f "$arm wall_seconds=%e" \
+              uv run --locked --offline python tools/benchcad/vision2code.py replay \
+                --bundle "$bundle" --out "$out/$arm" --workers 4 --score-timeout 60
+          done
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: workplane-clean-replay-${{ matrix.os }}
+          path: ${{ runner.temp }}/workplane-clean-replay/
+          if-no-files-found: error
+      - name: Verify the replay against the committed Workplane.clean record
+        env:
+          BENCHCAD_WORKPLANE_CLEAN_REPLAY: ${{ runner.temp }}/workplane-clean-replay
+        run: |
+          uv run --locked --offline pytest tests/test_benchcad_workplane_clean_replay.py \
+            -k 'not scores_each_changed_program_offline'
