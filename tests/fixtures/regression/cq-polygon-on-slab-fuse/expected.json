@@ -1,0 +1,36 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "xfail": "arris 0.12.0 refuses to fuse the offset hexagonal prism to the coplanar top of the slab",
+  "measures": {
+    "volume": 171.73193789189233,
+    "area": 244.75,
+    "centroid": [
+      0.06831541084266887,
+      -0.20494623252800664,
+      0.10247311626400332
+    ],
+    "bounds": [
+      [
+        -4,
+        -5,
+        -1
+      ],
+      [
+        4,
+        5,
+        2
+      ]
+    ],
+    "faces": 13,
+    "face_kinds": [
+      [
+        "plane",
+        13
+      ]
+    ],
+    "solids": 1,
+    "shells": 1,
+    "genus": 0
+  }
+}
