@@ -76,7 +76,7 @@ design. **[3]** unproven semantics or algorithm. Grades select tiers in
   existing C2 verdict files from `fidelity.yml`. Review changed rows, resolve
   stale verdicts and reduce new disagreements with `inspect`. Commit the
   canonical fidelity tables, reach and arris reports and their offline checks.
-- [ ] Step 4 **[2] [conductor-run]** Run C1 rescore and the 11-arm Vision2Code
+- [x] Step 4 **[2] [conductor-run]** Run C1 rescore and the 11-arm Vision2Code
   replay in Acceptance. Diff C1 with `tools/rescore_diff.py` and join all
   Vision2Code rows to the val control. Commit C1 `rescore.json` and `.md` and
   `tests/fixtures/benchcad-vision2code/arris-0.13.0/replay.json` with per-arm
@@ -141,7 +141,10 @@ design. **[3]** unproven semantics or algorithm. Grades select tiers in
   need `occt_wrong` verdicts supported by boundary integration. The
   [pin report](../reports/arris-0.13.0.md#fidelity-replay) records the cases
   and evidence against the frozen oracle rows.
-- ⚠ OPEN: Which Vision2Code programs, targets or scores change under the
-  wheel? The agent accounts for the changed rows and blocker counts in step 4.
+- *Settled (step 4):* All frozen inputs are identical. Pair membership is
+  unchanged at 250 paired scores and 232 useful pairs. One matched Terra
+  row moves from sampled to exact IoU. The other 719 rows change only in
+  software versions. The 14 scale records keep their first blockers.
+  [Pin report](../reports/arris-0.13.0.md#vision2code-replay)
 - ⚠ OPEN: The human authorizes the diagnostic and verification refs and their
   CI runs before steps 2 and 5, including reruns for fixes to this plan.

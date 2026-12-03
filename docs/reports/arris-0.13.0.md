@@ -201,3 +201,49 @@ edges from the integral, with a centered box as its closed-form control.
 
 The relative errors compare each side with the independent measures.
 The three verdicts apply the existing ADR-0005 limits.
+
+## C1 rescore
+
+At four workers and a 60 s score deadline, all 300 programs were `ok`
+with exact IoU of 1.0 and zero timeouts. Mean reward over all 300 was
+0.9645609971926299. Relative to the 0.12.0 control at `bdb8a5c4`,
+`tools/rescore_diff.py` found 300 version-only rows and a changed table
+digest. The full row comparison preserves the program and STEP hashes,
+candidate and target body digests, statuses, IoU routes, and every score
+at reward version 1. The 0.13.0 table digest is
+`51725f9290e773ea691a977f590ee48dae4fe0dbf6dec046ce1489bca02f177e`.
+[C1 fixture](../../tests/fixtures/c1/README.md#the-re-scored-table)
+
+## Vision2Code replay
+
+The 11-arm replay ran the same 720 frozen records with four workers
+and a 60 s score deadline. All 310 upstream scores, program hashes, STEP
+hashes, source and licence fields match the val control at `bdb8a5c4`.
+Gym reported zero timeouts. Pair membership is unchanged at 250 paired
+scores and 232 useful pairs, with zero gains or losses for either metric.
+[Val control](benchcad-vision2code-workplane-val.md) ·
+[Per-arm inputs, digests and changed rows](../../tests/fixtures/benchcad-vision2code/arris-0.13.0/replay.json)
+
+Of the 720 Gym rows joined by arm, official record ID and program hash,
+719 changed only in the recorded arris version. Matched Terra's
+`lobed_knob_008148_s20260505` moved from sampled IoU
+0.023255813953488372 to exact IoU 0.024047244121140936. The reward
+increased from 0.19457196058128184 to 0.19499933287181426. Both body
+digests, both statuses, the other score terms and field metrics match
+the control. The row is a useful pair on both pins.
+
+On the same body bytes and the same 10,000,000-step budget,
+`Model.interference` on 0.12.0 and 0.12.1 raised `OpInternalError`
+with the message `kernel bug: the face arrangement is not a subdivision:
+a section edge of f45 ends at a node nothing else reaches`. The query
+returned overlapping on 0.12.2 and 0.13.0 with intersection volume
+7210.446451707587 and both containment flags false. The switch to the
+exact route first appears in the 0.12.2 wheel.
+[arris 0.12.2 changes](https://github.com/arris-labs/arris/blob/v0.12.2/CHANGELOG.md#0122--2026-12-01) ·
+[IoU route decision](../adr/0008-the-iou-is-exact-where-the-kernel-answers-and-sampled-on-a-jittered-grid-elsewhere.md)
+
+The 14 upstream-scored records in the scale plan all remain unpaired at
+the program stage with `unsupported_api`. The first blocker is
+`Solid.scale` on ten records and `Solid.translate` on four. The per-arm
+record keeps each official ID, program hash and first blocker for the
+same-pin scale comparison.

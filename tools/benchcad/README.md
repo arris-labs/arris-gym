@@ -578,3 +578,19 @@ BENCHCAD_WORKPLANE_VAL_BEFORE="$control" \
 ```
 
 [Workplane val report](../../docs/reports/benchcad-vision2code-workplane-val.md)
+
+### arris 0.13.0 replay
+
+Run the 11-arm [replay sequence](#translation-replay) with the locked
+arris 0.13.0 wheel. Use the val replay artifacts as the 0.12.0 control, or
+reproduce them with the same sequence at `bdb8a5c4`. Verify all 11 Gym and
+comparison digests, frozen inputs and first blockers with the new root.
+Supply both roots to also compare all 720 Gym rows to the control.
+
+```sh
+BENCHCAD_ARRIS_0_13_0_BEFORE="$control" \
+  BENCHCAD_ARRIS_0_13_0_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_arris_0_13_0_replay.py
+```
+
+[Pin replay report](../../docs/reports/arris-0.13.0.md#vision2code-replay)

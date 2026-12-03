@@ -68,7 +68,7 @@ uses the defaults of 30 s and 512 MiB. Digests for arris 0.13.0:
 
 All 300 programs build and agree with the oracle under ADR-0005 with
 zero timeouts. Every row differs from the 0.12.0 control only in the
-recorded arris version. The 0.12.0 fidelity digest was
+recorded software versions. The 0.12.0 fidelity digest was
 `34c28fcc2fcef4ae2635fadd4d3975d06b3c0f14fe6ef46c7b2030bec3979a22`.
 
 On 0.12.0 the 100 `lobed_knob` programs first completed their chained
@@ -111,7 +111,14 @@ uv run --locked --extra corpus arris-gym rescore benchcad \
 uv run --locked python tools/rescore_diff.py tests/fixtures/c1/rescore.json rescore-out/rescore.json
 ```
 
-Both jobs at `6a4538f` matched the committed table with digest
+At arris 0.13.0 the table digest is
+`51725f9290e773ea691a977f590ee48dae4fe0dbf6dec046ce1489bca02f177e`.
+`tools/rescore_diff.py` against the 0.12.0 control reports versions for
+all 300 rows. The program and STEP hashes, both body digests, statuses,
+IoU routes and every score match.
+[Pin replay report](../../../docs/reports/arris-0.13.0.md#c1-rescore)
+
+On arris 0.12.0, both jobs at `6a4538f` matched the earlier digest
 `7653aec26a1f12111b53e4ec7587b926431eb68a9628a3b95443a3107ba23551`.
 The `rescore-ubuntu-latest` (x86-64) and `rescore-ubuntu-24.04-arm`
 (aarch64) artifacts each contain both tables and `run-evidence.txt`.

@@ -1,0 +1,459 @@
+{
+  "expansion/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "f9419c99c8f6b3f2de2c982af150cb0facde27a13bd68d58f682162a89c03984",
+      "gym_digest": "ed982fc3e64767b8a8a040427a0a7b7376fec23e8277e051760ca5317a521c2b",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.15489755003591052,
+      "paired": 82,
+      "useful": 76
+    },
+    "before": {
+      "comparison_digest": "a67fea181db91bb6717a96f2921b0f8998f8b67b481fb93db7f5c0fa05e1dba0",
+      "gym_digest": "67b8dc60eaa638f91b698568d739793da38627abf2321c4b0e7118f4274aaf34",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.15489755003591052,
+      "paired": 82,
+      "useful": 76
+    },
+    "changed": {},
+    "inputs_sha256": "46a8b8a2c1c43214f694545ee41a305f59885c90854f560fc4e51d4b38483003",
+    "records": 90,
+    "scale_blockers": {},
+    "unpaired_upstream_blockers": {
+      "Solid.makeCone": 2,
+      "cq.Plane": 2,
+      "the profile is not valid: loop 0 crosses itself: segments 1 and 4": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 2 and 7": 2
+    },
+    "upstream_scored": 89,
+    "version_only": 90
+  },
+  "expansion/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "4e30c76f83668b473e5fe8d33c2b02a3b334121ebe454592d8e0f7df90656ded",
+      "gym_digest": "ec614ce0d8ec6adfb38db1fc5a040cc77be304567c4d0675cb1edd6b18d11a52",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.058719826636292105,
+      "paired": 77,
+      "useful": 76
+    },
+    "before": {
+      "comparison_digest": "f2fbb43bd078fe400c0dbb0a634ad8b15b3c874c637a34237cb41b9f5a2f4a31",
+      "gym_digest": "afe23440107dfc50e8aa65210e70e097c098c6290d73a9723938c26121dcead8",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.058719826636292105,
+      "paired": 77,
+      "useful": 76
+    },
+    "changed": {},
+    "inputs_sha256": "3b0cbc5a26f8e022bf80220a267d3b70371bda42f58e7e174db91cf8c8aff413",
+    "records": 90,
+    "scale_blockers": {
+      "phone_stand_001405_s20260505": {
+        "first_blocker": "Solid.scale",
+        "program_sha256": "529e7a7ef7c45f73a3bdc74be066c622a71dff8f115f7a61a9c7a11a9767d231"
+      },
+      "phone_stand_001552_s20260505": {
+        "first_blocker": "Solid.scale",
+        "program_sha256": "3150b0b7e3df1694bedf4763063cac1fb267808a01b9ffe5b68eee45bb00c649"
+      },
+      "phone_stand_004477_s20260505": {
+        "first_blocker": "Solid.scale",
+        "program_sha256": "afe1bb2545f76241c17c87ce5b0bbebba2bf79fa5aae3911353aa378f03e6b9a"
+      },
+      "phone_stand_005969_s20260505": {
+        "first_blocker": "Solid.scale",
+        "program_sha256": "13591718f1e89e0b1d56df70469dabe21666208a0f676835fb217a7c2f66e08f"
+      },
+      "phone_stand_010522_s20260505": {
+        "first_blocker": "Solid.scale",
+        "program_sha256": "7b91e36c454623d5f79dbd035113c71b3419081eff1e5d7a3cddfc9975419693"
+      }
+    },
+    "unpaired_upstream_blockers": {
+      "Solid.scale": 5,
+      "Workplane.rotate": 4,
+      "cq.Plane": 2,
+      "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f14)": 1,
+      "degenerate result: two faces of one lump of the result meet at a tangent contact (+f9, +f12)": 1
+    },
+    "upstream_scored": 90,
+    "version_only": 90
+  },
+  "matched/bonsai": {
+    "after": {
+      "comparison_digest": "58aec95fafa9df1cab9135f6de631eba6867899967585aac64d8ee61d2045e78",
+      "gym_digest": "7b6d6dda0338c875b8de78b603ca4ec5e61991b7dedf6a6054a006444e1014ed",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa",
+      "gym_digest": "6660ce0f007d9c2183846e4b99b03d1c4b35664c3155d016ccfe7464c53c64cf",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "f2952f6d0703e3091ddd0ed81fdb44d3f12797f18f64482638aeb80d34d6d067",
+    "records": 30,
+    "scale_blockers": {},
+    "unpaired_upstream_blockers": {
+      "Workplane.translate(call)": 1,
+      "Workplane.translate(list)": 9
+    },
+    "upstream_scored": 10,
+    "version_only": 30
+  },
+  "matched/gpt-6-luna": {
+    "after": {
+      "comparison_digest": "5a88caa1c2016f31f3218448397ae67b923605d744cc3d7694695b9f2e4dc470",
+      "gym_digest": "e802ca883cd2820f2a8e41cd20fbae5b8f346fa0a87f264737a15d5c1296d083",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.27355210574700617,
+      "paired": 17,
+      "useful": 9
+    },
+    "before": {
+      "comparison_digest": "abbb205cbbd6de41b8e665826647d18bcc82cbda0abb22d4e0303626692afd60",
+      "gym_digest": "a1c7ca4e0e826aaf1ca25fd12c44580e63dbfee6deefbe6646e25de140959566",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.27355210574700617,
+      "paired": 17,
+      "useful": 9
+    },
+    "changed": {},
+    "inputs_sha256": "58051ba6493ebd9abf78b3bb5b5d880d5e0f0d772c5bd009667ba9afdb901d61",
+    "records": 30,
+    "scale_blockers": {},
+    "unpaired_upstream_blockers": {
+      "Solid.fuse": 3,
+      "Solid.makeLoft": 1,
+      "Vector.normalized": 1,
+      "Workplane.add": 1,
+      "Workplane.rotate": 2,
+      "cq.Wire": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 0 and 6": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 1 and 6": 1,
+      "the profile is not valid: loop 0 crosses itself: segments 2 and 7": 1
+    },
+    "upstream_scored": 29,
+    "version_only": 30
+  },
+  "matched/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "74dda6f70acffe4a14e3829cc976ddd0af4cb77b6819833202c33b666b47e3b1",
+      "gym_digest": "4edab20dd6f7352608d51d45eb340dc0ff09e1a28e4784cef4f57a523fbfcef8",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.2167873989388287,
+      "paired": 30,
+      "useful": 29
+    },
+    "before": {
+      "comparison_digest": "ceca4cb57203a1c4b53bea94ebd692ad2ba23bde8fd824a25a2e8934a75177f4",
+      "gym_digest": "642983540a462c322bee0e609e5129d7ecad229dd6e8cddb54f45d54c4395a66",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.21677315319581097,
+      "paired": 30,
+      "useful": 29
+    },
+    "changed": {
+      "lobed_knob_008148_s20260505": {
+        "after": {
+          "candidate_sha256": "f8f091d6eabed1b6d6448a7e601b3e8ec7b9a10833e99ccb99d36c0dd60c4bd4",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008148_s20260505",
+          "program_refusal": null,
+          "program_sha256": "d65dc268e48d0540c2d3e896331f2aa3f8fd91d8241059596931d08f1be2870b",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.8925233614881165,
+              "voxel_iou_64": 0.8540183531541912
+            },
+            "iou": 0.024047244121140936,
+            "iou_route": "exact",
+            "measures": 0.22141453083155738,
+            "message": "",
+            "reward": 0.19499933287181426,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0014798700819330976,
+            "topology": 0.5769230769230769,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "3a64499826683f917dbece256fef15b5a31b671c20f6ba5df80e941b5aa88f63",
+          "target_sha256": "535810d773fdfe26ed975102b92f42b3f8f0e8e05484dc7e504de3510b432be6",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "f8f091d6eabed1b6d6448a7e601b3e8ec7b9a10833e99ccb99d36c0dd60c4bd4",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008148_s20260505",
+          "program_refusal": null,
+          "program_sha256": "d65dc268e48d0540c2d3e896331f2aa3f8fd91d8241059596931d08f1be2870b",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.8925233614881165,
+              "voxel_iou_64": 0.8540183531541912
+            },
+            "iou": 0.023255813953488372,
+            "iou_route": "sampled",
+            "measures": 0.22141453083155738,
+            "message": "",
+            "reward": 0.19457196058128184,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0014798700819330976,
+            "topology": 0.5769230769230769,
+            "versions": {
+              "arris": "0.12.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "3a64499826683f917dbece256fef15b5a31b671c20f6ba5df80e941b5aa88f63",
+          "target_sha256": "535810d773fdfe26ed975102b92f42b3f8f0e8e05484dc7e504de3510b432be6",
+          "versions": {
+            "arris": "0.12.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "paired": {
+          "after": true,
+          "before": true
+        },
+        "upstream_voxel_iou": 0.8535,
+        "useful": {
+          "after": true,
+          "before": true
+        }
+      }
+    },
+    "inputs_sha256": "b0a796007352fff536ba059d96d02d2c5c4a1dcd44775b94238c9ed46dd911b6",
+    "records": 30,
+    "scale_blockers": {},
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 30,
+    "version_only": 29
+  },
+  "matched/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "cbebe750cdf55dfdc899d703dacb43995aec7ee4643228c20ecd32e9766ab14f",
+      "gym_digest": "6ec6d465bbd3c81831750420c4d061e46cca40beccfa389e3fba93624a870e36",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.007532792330420841,
+      "paired": 25,
+      "useful": 24
+    },
+    "before": {
+      "comparison_digest": "c4b7e6eb887dc5966bf9dcdfbb68f40bf359de8c35e24b7619b3a1acad51da15",
+      "gym_digest": "0d41855c450649b870c32a4b018cdd7f9a115c315fb4da3f75ab475c4d161f7e",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.007532792330420841,
+      "paired": 25,
+      "useful": 24
+    },
+    "changed": {},
+    "inputs_sha256": "8fc3d54910b114b06655f578ad538b30c2abe369f8ce488782dcb63271eb39ee",
+    "records": 30,
+    "scale_blockers": {
+      "phone_stand_005924_s20260505": {
+        "first_blocker": "Solid.scale",
+        "program_sha256": "ee291f441a442d5d28eedb772e05eb84e79aa38de785e064d496107168e4d402"
+      },
+      "phone_stand_007980_s20260505": {
+        "first_blocker": "Solid.scale",
+        "program_sha256": "6f8004aeb4d18c581a51e0d249e0d75902ab0f1eadbb4913fbda49d90ed40b43"
+      }
+    },
+    "unpaired_upstream_blockers": {
+      "Solid.scale": 2,
+      "Workplane.rotate": 2,
+      "cq.Wire": 1
+    },
+    "upstream_scored": 30,
+    "version_only": 30
+  },
+  "matched/gpt-6.2-sol": {
+    "after": {
+      "comparison_digest": "ee878dc025b24c0218be83a128efdc36ba02a6ce2170c3e4b6ce592e9547f79e",
+      "gym_digest": "3f7d26634acca724b71f06256371d1a06a7cdea0658c754b8b05b6cfcfea617f",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.30202561827032287,
+      "paired": 17,
+      "useful": 16
+    },
+    "before": {
+      "comparison_digest": "28aeb3210d3469432e0ac2438b7e9a5d7941c404df63de3f7a5a9b55ea4f6cc8",
+      "gym_digest": "b87bdf1d44ade34a3e90f1671b0acb1ba76063801ddb0125aba258e452f5c112",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.30202561827032287,
+      "paired": 17,
+      "useful": 16
+    },
+    "changed": {},
+    "inputs_sha256": "01cfc6d62a66df5bfc3f328b8a134bad231c297cd23a1f9347b22015c7165cc6",
+    "records": 30,
+    "scale_blockers": {
+      "lobed_knob_001098_s20260505": {
+        "first_blocker": "Solid.translate",
+        "program_sha256": "635d2dc4cdb6538cb813bdce5d3d9e100ad242bcf56654337e401ce0263dfb7e"
+      },
+      "lobed_knob_002911_s20260505": {
+        "first_blocker": "Solid.translate",
+        "program_sha256": "dca56d420307b2067590780663241632ae4470656d4f3164782b98bacfb8243d"
+      },
+      "lobed_knob_008148_s20260505": {
+        "first_blocker": "Solid.translate",
+        "program_sha256": "e635520badec57284deba221b71d3a66d16bdeab1651597ba0a705081f65bdc3"
+      },
+      "lobed_knob_008476_s20260505": {
+        "first_blocker": "Solid.scale",
+        "program_sha256": "8480cb47d9b05e251d90db71d3ca4b41d9afb9d7bb72bc1931de5ae31d90319e"
+      },
+      "phone_stand_004478_s20260505": {
+        "first_blocker": "Solid.scale",
+        "program_sha256": "86113a3c830476a00ee13aec4a6ad5d5e9448884c60836c712ccf1d9e2c2ec9a"
+      },
+      "phone_stand_007788_s20260505": {
+        "first_blocker": "Solid.scale",
+        "program_sha256": "7f9b7f265b4b5c5ad076fafdcdb30277cb6e7e56dd483de3ff38bfd2c746b43d"
+      },
+      "phone_stand_007980_s20260505": {
+        "first_blocker": "Solid.translate",
+        "program_sha256": "318a9392e81252499a97aa76759f6874f626d391afb43c2d1503dd02e1ef82c5"
+      }
+    },
+    "unpaired_upstream_blockers": {
+      "Solid.makeCone": 1,
+      "Solid.scale": 3,
+      "Solid.translate": 4,
+      "Workplane.rotate": 2,
+      "cq.Plane": 2,
+      "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f8)": 1
+    },
+    "upstream_scored": 30,
+    "version_only": 30
+  },
+  "matched/qwen": {
+    "after": {
+      "comparison_digest": "c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591",
+      "gym_digest": "d3b2027f273262fe1c00e5e8d263a307d6179f7d697b86ce5ed969486c9ec0fc",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "scale_blockers": {},
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 0,
+    "version_only": 30
+  },
+  "pilot": {
+    "after": {
+      "comparison_digest": "279a0cc2d9441268453913152b8c1707e42335d8a60881c5dcbe9629522a575a",
+      "gym_digest": "c2a8897ecdffea59d1d9ef4eec21a6c5cf1aacb9b9fa02550321013004584f7f",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "before": {
+      "comparison_digest": "f8acb946f4a54d49e3c7fe8c57163c5b4103faa33a6d072b17b764c964a98b76",
+      "gym_digest": "9933925f508a992191ff8aad1a76c2f1e00feaa5d7856a7e4bf218cbfd2cb0a1",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "changed": {},
+    "inputs_sha256": "722aaafe558da7cd2f65763d835e4067634cf7ac593c4ad821a34e9fa88f9d5e",
+    "records": 300,
+    "scale_blockers": {},
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 2,
+    "version_only": 300
+  },
+  "qwen-compact": {
+    "after": {
+      "comparison_digest": "ae7294631b9be12f5439e07154353da0848b8c8ba17f6417c557e34262a21e40",
+      "gym_digest": "e22fbf31da87eccc479409697025df9bc7ffb14d5a03f20ba8c28d6c8c6cfbb6",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "7153d79ab9053aa7f6ae7283a2bec74a1a3e583311589d517f99d1c2577bae3f",
+      "gym_digest": "c6a98f4f229a4c248ce0992bb8cbefe2206435fcdae51d2b9fbdfe0a6bcef221",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "49d4a36305c85f0bb280fdf9b703434dd9bdbb44974fef088430ee0b9713794e",
+    "records": 30,
+    "scale_blockers": {},
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 0,
+    "version_only": 30
+  },
+  "qwen-default": {
+    "after": {
+      "comparison_digest": "c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591",
+      "gym_digest": "d3b2027f273262fe1c00e5e8d263a307d6179f7d697b86ce5ed969486c9ec0fc",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+      "gym_digest": "ec74b7beaae1128f76ae1c520ed1f6893ddd0cabb74b6fc3937fadb8ad14e152",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "scale_blockers": {},
+    "unpaired_upstream_blockers": {},
+    "upstream_scored": 0,
+    "version_only": 30
+  }
+}
