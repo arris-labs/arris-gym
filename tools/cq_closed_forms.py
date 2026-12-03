@@ -119,6 +119,7 @@ import math
 import multiprocessing
 import re
 import sys
+import time
 from collections.abc import Callable, Iterator, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
@@ -5565,11 +5566,11 @@ def _check_propeller_bounds(result: ExecResult, report: OracleReport, text: str)
 
 def _check_released_collar_bounds(result: ExecResult, report: OracleReport) -> None:
     """Verify that the raw bounds alone miss the independent section geometry."""
-    import arris
-
     from arris_gym import Status
     from arris_gym.fidelity import BOUNDS_ABS, ClosedForm, OracleStatus
     from arris_gym.fidelity._agreement import figures_agree
+    from arris_gym.sandbox._run import DEFAULT_MEMORY, DEFAULT_TIMEOUT, body_verdict
+    from arris_gym.sandbox._zygote import JobKind, Zygote
 
     measures = result.measures
     oracle = report.measures
@@ -5590,10 +5591,20 @@ def _check_released_collar_bounds(result: ExecResult, report: OracleReport) -> N
     ]
     if max(excess) <= BOUNDS_ABS or min(excess) < -BOUNDS_ABS:
         raise ValueError("the collar's raw bounds lack the outward-only gap")
-    model = arris.Model()
-    body = model.read_body(result.body.data).body
-    bounds = model.tight_bounds(body)
-    if bounds is None or not figures_agree(measures.model_copy(update={"bounds": bounds}), form):
+    # The standalone cylinder worker uses the same tight-bounds query on any body.
+    with Zygote() as zygote:
+        outcome = zygote.execute(
+            JobKind.CYLINDER_BODY,
+            result.body.data,
+            deadline=time.monotonic() + DEFAULT_TIMEOUT,
+            memory=DEFAULT_MEMORY,
+        )
+    tight = body_verdict(outcome, result.body.data, DEFAULT_TIMEOUT)
+    if tight.status is not Status.OK or tight.measures is None:
+        raise ValueError(
+            f"the collar's tight bounds job ended {tight.status.value}: {tight.message}"
+        )
+    if not figures_agree(measures.model_copy(update={"bounds": tight.measures.bounds}), form):
         raise ValueError("the collar's geometry disagrees with the independent section integral")
     oracle_bounds_gap = max(
         abs(actual - expected)

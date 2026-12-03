@@ -1616,6 +1616,30 @@ def test_keyway_bound_evidence_requires_material_above_the_original_end_plane() 
         cf.check_bug_cause(result.model_copy(update={"measures": tightened}), report, path)
 
 
+def test_collar_tight_bounds_evidence_reads_the_body_in_a_worker(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import arris
+
+    fixture_path = "tests/fixtures/regression/cq-cross-hole-bounds"
+    fixture = Path(fixture_path)
+    result = ag.run((fixture / "program.py").read_text(), dialect="cq")
+    report = OracleReport.model_validate_json((fixture / "oracle.json").read_text())
+    assert result.program_sha256 == report.program_sha256
+    expected = json.loads((fixture / "expected.json").read_bytes())
+    form = {key: expected["measures"][key] for key in ("volume", "area", "centroid", "bounds")}
+    form.update(kind="closed_form", note=expected["note"])
+    # Register the reduced fixture in place of a full BenchCAD collar.
+    monkeypatch.setitem(cf._RELEASED_COLLARS, result.program_sha256, (2, 1, 2, 1, 0, 0))
+    monkeypatch.setattr(cf, "_released_collar_form", lambda _sha: form)
+
+    def forbid_caller_model() -> None:
+        pytest.fail("the fidelity caller must send the body bytes to a body worker")
+
+    monkeypatch.setattr(arris, "Model", forbid_caller_model)
+    cf.check_bug_cause(result, report, fixture_path)
+
+
 def test_the_chamfered_collar_is_what_arris_builds_and_what_the_family_flag_never_takes(
     tmp_path: Path,
 ) -> None:

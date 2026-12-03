@@ -250,3 +250,14 @@ section integrals and checks the resulting `ClosedForm` against both
 reports. Each of the 62 verdicts passes ADR-0005 against arris and exceeds
 it against the pinned oracle. The [shell replay](../../tests/fixtures/c2/benchcad/shell-replay/README.md)
 records the runs and reduced cases.
+
+## Evidence for the CAD-Recode replay on arris 0.13.0 (2026-12-03)
+
+The independent boundary integral settles the GProp measure disagreements
+on stems `380`, `453` and `614`. arris agrees with each integral within
+ADR-0005 and the frozen oracle measures differ. For `614` the integral
+excludes an internal cap imprint edge, which contributes nothing to the
+face boundary. A centered box with an internal imprint gives a closed-form
+control for that exclusion.
+[Frozen inputs and reproduction](../reports/arris-0.13.0.md#cad-recode) ·
+[Internal trim edge control](../../tests/fixtures/regression/oracle-sketch-internal-trim-edge/README.md)

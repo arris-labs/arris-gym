@@ -17,9 +17,9 @@ On arris 0.13.0, four additional previously refused, end-drilled
 collars build and show the same loose bounds. Their exact program
 hashes and the independent section integrals are checked by
 `tools/cq_closed_forms.py`. The published bounds miss the construction
-only outward past ADR-0005's limit. Reading back the native bodies and
-checking with `Model.tight_bounds` brings every judged measure inside
-the independent limits. The pinned Open CASCADE bounds agree with the
-construction and its default integrated measures differ. The fidelity
+only outward past ADR-0005's limit. The isolated body worker reads the
+native bodies and checks them with `Model.tight_bounds`, bringing every
+judged measure inside the independent limits. The pinned Open CASCADE
+bounds agree with the construction and its default integrated measures differ. The fidelity
 rows keep the published bounds and cite this regression.
 [Source-geometry integrals](https://github.com/arris-labs/arris/blob/v0.13.0/tests/fixtures/regression/benchcad-shaft-collars.md#independent-integration-of-the-source-geometry)

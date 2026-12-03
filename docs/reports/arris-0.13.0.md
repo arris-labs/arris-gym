@@ -145,6 +145,23 @@ moves from `arris_refusal` to `occt_wrong`. The closed form in the
 verdict checks both sources under ADR-0005.
 [Sprocket reduction and independent integration](https://github.com/arris-labs/arris/blob/v0.13.0/tests/fixtures/blend/benchcad-sprocket-point-contact/README.md#independent-integration-of-the-full-program)
 
+The inspection runs the full BenchCAD `code_gen` program at revision
+`5919f578ab09ec283603a082fab07c7639ab56eb`. Its source SHA-256 is
+`6bbf8daa9497bf7315cd776eecd76a8bb21c68d9101d97918acebda24dfe5d9f`.
+The following command reproduces the candidate dump with the pinned wheel.
+
+```sh
+uv run --locked --extra corpus python - <<'PY'
+import arris_gym as ag
+from arris_gym.census import benchcad
+
+program = next(p for p in benchcad.read() if p.stem == "double_simplex_sprocket_006913_s20260505")
+result = ag.run(program.text, dialect="cq", timeout=240)
+assert result.program_sha256 == "6bbf8daa9497bf7315cd776eecd76a8bb21c68d9101d97918acebda24dfe5d9f"
+print(ag.dump_text(result))
+PY
+```
+
 The 0.12.2 I-beam cut repairs bring `i_beam_008928` into agreement
 and build a solid on `i_beam_010860`. The latter's frozen Open CASCADE default volume 4206101.181531956 differs from
 the source-geometry integral 4206101.175169931 by more than the existing
@@ -153,11 +170,11 @@ all other judged measures, and the verdict is `occt_wrong`.
 [Beam reduction and independent integration](https://github.com/arris-labs/arris/blob/v0.13.0/tests/fixtures/regression/benchcad-i-beams.md#independent-integration-of-the-source-geometry)
 
 Seven previously refused shaft collars now build after the transverse
-cut repairs. All seven agree with the source integrals using native
-`Model.tight_bounds` as a diagnostic. In the committed comparison
-`001810`, `013346`, `016133` and `017799` keep the raw conservative
-bounds. Their outward gaps exceed the bounds limit, so their verdicts
-cite the cross-hole bounds fixture as `arris_bug`. The other three
+cut repairs. For `001810`, `013346`, `016133` and `017799`, the isolated
+body worker's diagnostic `Model.tight_bounds` agrees with the source
+integrals. The committed comparison uses the raw conservative bounds.
+Their outward gaps exceed the bounds limit, so their verdicts cite the
+cross-hole bounds fixture as `arris_bug`. The other three
 (`003754`, `017017` and `018706`) meet every independent limit with
 raw measures and their frozen oracle measures miss at least one, so
 they are `occt_wrong`.
@@ -183,10 +200,8 @@ agreements changed diagnostic deltas only. Stems `351`, `606` and
 Stem `380` builds after the release series corrected sketch validation
 to check the actual arcs. The deciding union of `453` builds in the
 0.12.1 series, and `614` builds with the tangent rim arrangement
-repair. Fresh CadQuery runs
-reproduce the three pinned reports' measures and STEP digests. The
-boundary integral computes planar and cylindrical face area and flux
-along their trims, independently of the default GProp integration.
+repair. The boundary integral computes planar and cylindrical face area
+and flux along their trims, independently of the default GProp integration.
 Stem `614` has an internal cap imprint. The probe now excludes such
 edges from the integral, with a centered box as its closed-form control.
 [Arc validation evidence](https://github.com/arris-labs/arris/blob/v0.13.0/tests/fixtures/sweep/assemble-notched-arc/README.md#notched-arc-release-wheel-replay) ·
@@ -201,6 +216,30 @@ edges from the integral, with a centered box as its closed-form control.
 
 The relative errors compare each side with the independent measures.
 The three verdicts apply the existing ADR-0005 limits.
+
+The comparisons use these frozen CAD-Recode val reports at revision
+`17d554bbc50a23de6cf6a742a3e0ed867f000153`. Their oracle versions are
+CadQuery 2.3.0, OCP 7.9.3.0 and Python 3.12.3.
+[Frozen oracle rows](../../tests/fixtures/c2/cadrecode/oracle.jsonl.gz) ·
+[Committed verdicts](../../tests/fixtures/c2/cadrecode/verdicts.json)
+
+| Stem | Program SHA-256 | STEP data SHA-256 |
+| --- | --- | --- |
+| `380` | `ab67e1a7621aa0ed7dd60e4a40d27629d67f90989dd614f6e1a84242a6c407d1` | `d9b3c902a28ce347ffdbf13c09472d089ef2c701c353477cdcdb1eb92bd2b025` |
+| `453` | `02d70fcba28ec638632c51ae7632f443bc9747986a09bbe64c7979d51a83891a` | `35af9a2cb551b2cc8bccfd99ddbb2a6805753576a24ab74920c68cd38f1c087f` |
+| `614` | `23c223d318138d53956c85759b7d17597b7ec879e1659778155df14eec7064e8` | `ad86870b2d1f927702e91fd417f69e9618d81749760f3eaab31604e8dedcd26a` |
+
+With the locked oracle environment set up via
+`uv sync --locked --project tools/oracle`, the following command
+regenerates the three boundary verdicts and checks them against the frozen rows.
+
+```sh
+root=tests/fixtures/c2/cadrecode
+out=$(mktemp -d)
+uv run --locked --extra corpus tools/cq_closed_forms.py --corpus cadrecode \
+  --oracle-rows "$root/oracle.jsonl.gz" --boundary 380 --boundary 453 --boundary 614 \
+  --out "$out/verdicts.json"
+```
 
 ## C1 rescore
 
