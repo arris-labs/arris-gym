@@ -271,13 +271,21 @@ increased from 0.19457196058128184 to 0.19499933287181426. Both body
 digests, both statuses, the other score terms and field metrics match
 the control. The row is a useful pair on both pins.
 
-On the same body bytes and the same 10,000,000-step budget,
-`Model.interference` on 0.12.0 and 0.12.1 raised `OpInternalError`
-with the message `kernel bug: the face arrangement is not a subdivision:
-a section edge of f45 ends at a node nothing else reaches`. The query
-returned overlapping on 0.12.2 and 0.13.0 with intersection volume
-7210.446451707587 and both containment flags false. The switch to the
-exact route first appears in the 0.12.2 wheel.
+The isolated interference probe used these body hashes from the
+committed before and after rows.
+
+| Body | SHA-256 |
+|---|---|
+| Candidate | `f8f091d6eabed1b6d6448a7e601b3e8ec7b9a10833e99ccb99d36c0dd60c4bd4` |
+| Target | `535810d773fdfe26ed975102b92f42b3f8f0e8e05484dc7e504de3510b432be6` |
+
+With a 10,000,000-step budget, `Model.interference` raised `OpInternalError`
+on 0.12.0 and 0.12.1 with the message `kernel bug: the face arrangement
+is not a subdivision: a section edge of f45 ends at a node nothing else reaches`.
+The query returned `overlapping` on 0.12.2 and 0.13.0 with intersection
+volume 7210.446451707587 and both containment flags false. The first
+tested wheel to return an overlap for this pair was 0.12.2. The
+full replay on 0.13.0 used that query result for exact IoU.
 [arris 0.12.2 changes](https://github.com/arris-labs/arris/blob/v0.12.2/CHANGELOG.md#0122--2026-12-01) ·
 [IoU route decision](../adr/0008-the-iou-is-exact-where-the-kernel-answers-and-sampled-on-a-jittered-grid-elsewhere.md)
 
@@ -286,6 +294,82 @@ the program stage with `unsupported_api`. The first blocker is
 `Solid.scale` on ten records and `Solid.translate` on four. The per-arm
 record keeps each official ID, program hash and first blocker for the
 same-pin scale comparison.
+
+### Reproduce the Terra interference probe
+
+The local x86-64 probe ran at
+`6c4383f372584c6333484ec316f480b3ca88baf5` with CPython 3.12.13 and
+NumPy 2.3.4. From the repository root at that revision, use Bash to
+rebuild the pair from the frozen Terra prediction and STEP in program
+and step workers on arris 0.13.0. The loop gives each wheel the same
+serialized bodies and reads them into a fresh model inside an isolated
+worker with a 60 s deadline and 512 MiB memory limit.
+
+```bash
+set -eu
+probe_dir="$(mktemp -d)"
+trap 'rm -rf "$probe_dir"' EXIT
+UV_PROJECT_ENVIRONMENT="$probe_dir/venv" uv sync --locked --no-dev --python 3.12
+probe_python="$probe_dir/venv/bin/python"
+
+"$probe_python" - "$probe_dir" <<'PY'
+import json
+import sys
+import tarfile
+from pathlib import Path
+
+import arris_gym as ag
+
+record = "lobed_knob_008148_s20260505"
+fixtures = Path("tests/fixtures/benchcad-vision2code")
+predictions = fixtures / "matched/gpt-6.1-terra/predictions.jsonl"
+rows = map(json.loads, predictions.read_text().splitlines())
+program = next(row["program"] for row in rows if row["record_id"] == record)
+with tarfile.open(fixtures / "baseline/bundle.tar.gz") as bundle:
+    step = bundle.extractfile(f"targets/{record}.step").read().decode()
+root = Path(sys.argv[1])
+candidate = ag.run(program, dialect="cq")
+target = ag.read_target(step)
+for label, result in (("candidate", candidate), ("target", target)):
+    assert result.status.value == "ok" and result.body is not None, result.message
+    print(label, result.body.sha256)
+    (root / f"{label}.body").write_bytes(result.body.data)
+PY
+
+for wheel in 0.12.0 0.12.1 0.12.2 0.13.0; do
+  uv pip install --python "$probe_python" --no-deps --only-binary :all: "arris==$wheel"
+  OPENBLAS_NUM_THREADS=1 "$probe_python" - "$probe_dir" "$wheel" <<'PY'
+import sys
+from importlib.metadata import version
+from pathlib import Path
+
+import arris
+from arris_gym.sandbox._isolate import EndKind, Limits, run
+
+root = Path(sys.argv[1])
+candidate = (root / "candidate.body").read_bytes()
+target = (root / "target.body").read_bytes()
+assert version("arris") == sys.argv[2]
+print("arris", version("arris"), flush=True)
+
+
+def probe():
+    model = arris.Model()
+    a = model.read_body(candidate).body
+    b = model.read_body(target).body
+    try:
+        found = model.interference(a, b, budget=10_000_000)
+    except arris.ArrisError as error:
+        print(type(error).__name__, str(error), file=sys.stderr, flush=True)
+    else:
+        print(found, file=sys.stderr, flush=True)
+
+limits = Limits(memory=512 << 20, readable=())
+ending = run(probe, timeout=60, limits=limits, stderr_fd=2)
+assert (ending.kind, ending.value, ending.armed) == (EndKind.EXITED, 0, True), ending
+PY
+done
+```
 
 ## Cross-architecture verification
 
