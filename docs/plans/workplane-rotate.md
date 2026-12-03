@@ -90,7 +90,7 @@ Grades select tiers in `.agents/tiers.md`.
   `docs/reports/benchcad-vision2code-workplane-rotate.md`. Add an offline
   verification test that checks all rows when given both replay roots.
   Measure next outcomes, pair counts and any cases close to the deadline.
-- [ ] Step 4 **[2] [CI] [conductor-run]** Verify the three replay matrices on
+- [x] Step 4 **[2] [CI] [conductor-run]** Verify the three replay matrices on
   the plan ref using the scale replay CI evidence and the combined val
   Vision2Code workflow as references. Before full runs, use
   `replay --record-id` against the full frozen bundle for any near-deadline

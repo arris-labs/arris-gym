@@ -3,8 +3,8 @@
 `Workplane.rotate` raises paired scores from 264 to 274 and useful pairs
 from 246 to 256 on the 720 frozen arm records. All ten former rotation
 blockers run and score successfully. The other 710 Gym rows compare equal
-field for field to the scale control. The local replay records zero Gym
-timeouts.
+field for field to the scale control. The local replay and both CI
+architectures record zero Gym timeouts.
 [Rotation semantics](../adr/0043-cq-workplane-rotate-turns-the-current-solid-about-a-world-line.md) ·
 [Scale control](benchcad-vision2code-solid-scale.md#cross-architecture-verification)
 
@@ -95,3 +95,68 @@ found no changed record close to a deadline.
 | Expansion Astra | `venturi_tube_000559_s20260505` | 0.152 | 0.099 | 1.180 | 1.322–1.350 | 58.650 |
 | Expansion Astra | `venturi_tube_001921_s20260505` | 0.153 | 0.100 | 1.323 | 1.508–1.515 | 58.485 |
 | Expansion Astra | `venturi_tube_004538_s20260505` | 0.151 | 0.099 | 1.222 | 1.316–1.334 | 58.666 |
+
+## Cross-architecture verification
+
+The three CI matrices ran on `plan/workplane-rotate` at
+`72660f8552ca1e17c45c77b22134a32c1eba6b39` with arris 0.13.0,
+NumPy 2.3.4 and reward version 1. The gate jobs passed in 14m 18s
+on x86-64 and 12m 49s on aarch64. The local deadline margins
+supported running the full matrices directly.
+[Vision2Code workflow](https://github.com/arris-labs/arris-gym/blob/72660f8552ca1e17c45c77b22134a32c1eba6b39/.github/workflows/vision2code-workplane-rotate-replay.yml) ·
+[Vision2Code run](https://github.com/arris-labs/arris-gym/actions/runs/47188858871) ·
+[C1 and gate run](https://github.com/arris-labs/arris-gym/actions/runs/47188858982) ·
+[C2 fidelity run](https://github.com/arris-labs/arris-gym/actions/runs/47188858561) ·
+[x86-64 gate log](https://github.com/arris-labs/arris-gym/actions/runs/47188858982/job/144548392539) ·
+[aarch64 gate log](https://github.com/arris-labs/arris-gym/actions/runs/47188858982/job/144548392501)
+
+Every replay used four logical CPUs and four workers. The x86-64
+`ubuntu-latest` jobs used Python 3.12.16 and glibc 2.43. The aarch64
+`ubuntu-24.04-arm` jobs used Neoverse-N2, Python 3.12.3 and glibc 2.39.
+C1 fidelity and CAD-Recode used 30 s program deadlines, and BenchCAD
+used 240 s. C1 rescore and Vision2Code used 60 s score deadlines.
+The wall times come from the artifact logs. The Vision2Code times
+sum the eleven replay commands.
+
+| Replay | x86-64 CPU | x86-64 wall (s) | aarch64 wall (s) | Artifacts |
+|---|---|---:|---:|---|
+| C1 fidelity | AMD EPYC 9V74 | 67.92 | 43.77 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47188858982/artifacts/15767526080) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47188858982/artifacts/15766741814) |
+| C1 rescore | AMD EPYC 7763 | 593.56 | 339.99 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47188858982/artifacts/15768630760) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47188858982/artifacts/15768465367) |
+| C2 BenchCAD | AMD EPYC 7763 | 4304.17 | 2258.18 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47188858561/artifacts/15773581456) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47188858561/artifacts/15769656981) |
+| C2 CAD-Recode | AMD EPYC 9V74 | 128.14 | 69.08 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47188858561/artifacts/15766931618) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47188858561/artifacts/15767081419) |
+| Vision2Code | AMD EPYC 7763 | 402.68 | 226.01 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47188858871/artifacts/15766679639) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47188858871/artifacts/15766584602) |
+
+All 22 Gym and comparison JSON files match byte for byte across the
+two Vision2Code artifact roots. The offline verifier passed using
+each architecture's rotation artifacts and its corresponding scale
+control. Both reproduce all eleven pairs of digests, with 310 upstream
+scores, 274 paired scores, 256 useful pairs and zero Gym timeouts
+across 720 records. The verifier accounts for all ten changed rows
+and checks equality of the other 710 Gym rows against the scale control.
+[Full per-arm digests](../../tests/fixtures/benchcad-vision2code/workplane-rotate/replay.json) ·
+[Offline verifier](../../tests/test_benchcad_workplane_rotate_replay.py)
+
+C1 fidelity reproduced all 300 agreements. C1 rescore reproduced all
+300 `ok` rows and exact IoUs of 1.0. The C1 reports matched the
+committed files byte for byte on both architectures.
+[C1 fixture](../../tests/fixtures/c1/README.md)
+
+Both C2 fidelity tables, reach reports and arris reports match the
+scale control on each architecture. The replay used the committed
+oracle reports, and the uncompressed oracle bytes match the control.
+The rotation and scale subsets reach the same stems in the pinned
+corpora, 15,656 of 17,900 for BenchCAD and 968 of 968 for CAD-Recode.
+C2 records zero timeouts, unclassified rows and
+in-subset `cq_bug` rows. The agreement counts are 12,824 and 916,
+respectively, equal to the scale control. All C2 fidelity rows
+match the control, including all 156 `twisted_drill` rows.
+[BenchCAD fixture](../../tests/fixtures/c2/benchcad/README.md#the-table) ·
+[CAD-Recode fixture](../../tests/fixtures/c2/cadrecode/README.md#the-table) ·
+[Scale CI evidence](benchcad-vision2code-solid-scale.md#cross-architecture-verification)
+
+| Replay | Matching canonical table digest |
+|---|---|
+| C1 fidelity | `1d4c45df5c6fe1d78ed31d589a53cbfb79140f00bca0e963310715de4cd27295` |
+| C1 rescore | `51725f9290e773ea691a977f590ee48dae4fe0dbf6dec046ce1489bca02f177e` |
+| C2 BenchCAD | `c305ae84738b819ca4c69c17d9cc18de50fdd8216253fede8027c83f40928782` |
+| C2 CAD-Recode | `deb1789fa4e1bfddbc108c3bb58bfb247ee3673221caa9f4637a62e8aa66153d` |
