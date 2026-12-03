@@ -1,0 +1,1835 @@
+{
+  "expansion/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "f9419c99c8f6b3f2de2c982af150cb0facde27a13bd68d58f682162a89c03984",
+      "gym_digest": "ed982fc3e64767b8a8a040427a0a7b7376fec23e8277e051760ca5317a521c2b",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.15489755003591052,
+      "paired": 82,
+      "useful": 76
+    },
+    "before": {
+      "comparison_digest": "f9419c99c8f6b3f2de2c982af150cb0facde27a13bd68d58f682162a89c03984",
+      "gym_digest": "ed982fc3e64767b8a8a040427a0a7b7376fec23e8277e051760ca5317a521c2b",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.15489755003591052,
+      "paired": 82,
+      "useful": 76
+    },
+    "changed": {},
+    "inputs_sha256": "46a8b8a2c1c43214f694545ee41a305f59885c90854f560fc4e51d4b38483003",
+    "pin_changed": [],
+    "records": 90,
+    "unpaired_upstream_rows": {
+      "phone_stand_002633_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "cq.Plane",
+        "program_sha256": "737a77f57553073e700d3d5b76b9bac9350c5f7a1bcf65b8da92c490a04426aa",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_004002_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "cq.Plane",
+        "program_sha256": "38bbd4803c3bee2aec165ce62fd2da56310eacea65417fcf374b8bcd3ade739f",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_005044_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 1 and 4",
+        "program_sha256": "10a96d47253d12b6834a4e9ffbc44e7f3c28f89214ea1e1a708a26d5be3543a6",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_000151_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 2 and 7",
+        "program_sha256": "f0f2af967757828c5b548a5064d18fb612c6cef3f2e3cc1f108a4589f14298b1",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_000559_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 2 and 7",
+        "program_sha256": "b2ac898e86082ab1c5414afb64f0ac784e547930fd9369cb306a7e46dab8ec89",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_001778_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Solid.makeCone",
+        "program_sha256": "8921cf07ac7f5cf5a254ece7094e0fe54751c85f2b15c119457b69f180d19317",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "venturi_tube_005998_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Solid.makeCone",
+        "program_sha256": "b1fc7b542c842406b725b0ebb16bb4ace8c21d8d48b339e6ccfb22ee27f8718f",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      }
+    },
+    "upstream_scored": 89
+  },
+  "expansion/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "b6f905c1af03c5dc48a911a0ac69bf1dd6b13066cac68fc82bd5faf50837d8a9",
+      "gym_digest": "8713a608743e331b3a2ef00f023f4f99943f36eb025143541353fc93cb677985",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.1256570348434246,
+      "paired": 82,
+      "useful": 81
+    },
+    "before": {
+      "comparison_digest": "4e30c76f83668b473e5fe8d33c2b02a3b334121ebe454592d8e0f7df90656ded",
+      "gym_digest": "ec614ce0d8ec6adfb38db1fc5a040cc77be304567c4d0675cb1edd6b18d11a52",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.058719826636292105,
+      "paired": 77,
+      "useful": 76
+    },
+    "changed": {
+      "phone_stand_001405_s20260505": {
+        "after": {
+          "candidate_sha256": "c2079e43d871649c9ddb3d191dc5775d40ac968ff9760fa8cddcc31f26d83c10",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_001405_s20260505",
+          "program_refusal": null,
+          "program_sha256": "529e7a7ef7c45f73a3bdc74be066c622a71dff8f115f7a61a9c7a11a9767d231",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.0701050809591224,
+              "voxel_iou_64": 0.5906768471209599
+            },
+            "iou": 6.683172498790577e-07,
+            "iou_route": "exact",
+            "measures": 0.19339417248417404,
+            "message": "",
+            "reward": 0.18507147554722292,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.03200032761249873,
+            "topology": 0.6071428571428572,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "6c485d1f2f7ba804453a79164c962cee9f2e10f01f11a2bac4ab8b4f3b3ac06a",
+          "target_sha256": "27c1b0280b0f77967fa865e446f730ac4c7c087d42984da8b25e645fcf50e795",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_001405_s20260505",
+          "program_refusal": null,
+          "program_sha256": "529e7a7ef7c45f73a3bdc74be066c622a71dff8f115f7a61a9c7a11a9767d231",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "6c485d1f2f7ba804453a79164c962cee9f2e10f01f11a2bac4ab8b4f3b3ac06a",
+          "target_sha256": "27c1b0280b0f77967fa865e446f730ac4c7c087d42984da8b25e645fcf50e795",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "first_blocker": "Solid.scale",
+        "paired": {
+          "after": true,
+          "before": false
+        },
+        "upstream_voxel_iou": 0.5907,
+        "useful": {
+          "after": true,
+          "before": false
+        }
+      },
+      "phone_stand_001552_s20260505": {
+        "after": {
+          "candidate_sha256": "5213c5ccb1e2a6ad077c41251075564d5f7fd56e87880f28d207512d3bd4bacf",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_001552_s20260505",
+          "program_refusal": null,
+          "program_sha256": "3150b0b7e3df1694bedf4763063cac1fb267808a01b9ffe5b68eee45bb00c649",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.3493987396743647,
+              "voxel_iou_64": 0.4403992216433369
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.18420589463303125,
+            "message": "",
+            "reward": 0.2167250426237756,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.027646272950491588,
+            "topology": 0.9791666666666667,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "13c67a89e65df4161119573926647421b0e780694d646d8285a465460f6f0950",
+          "target_sha256": "e5cd64d19b41ae037b2fc54d720bc2ea4d9dbbcdb6176ea58231646e664d7edf",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_001552_s20260505",
+          "program_refusal": null,
+          "program_sha256": "3150b0b7e3df1694bedf4763063cac1fb267808a01b9ffe5b68eee45bb00c649",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "13c67a89e65df4161119573926647421b0e780694d646d8285a465460f6f0950",
+          "target_sha256": "e5cd64d19b41ae037b2fc54d720bc2ea4d9dbbcdb6176ea58231646e664d7edf",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "first_blocker": "Solid.scale",
+        "paired": {
+          "after": true,
+          "before": false
+        },
+        "upstream_voxel_iou": 0.4404,
+        "useful": {
+          "after": true,
+          "before": false
+        }
+      },
+      "phone_stand_004477_s20260505": {
+        "after": {
+          "candidate_sha256": "9f20a618e2d4b3d9b7f1859054c63481eb87133b4283f70d1fa4a8bd695180dd",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_004477_s20260505",
+          "program_refusal": null,
+          "program_sha256": "afe1bb2545f76241c17c87ce5b0bbebba2bf79fa5aae3911353aa378f03e6b9a",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.8375093003069486,
+              "voxel_iou_64": 0.8767123287671232
+            },
+            "iou": 1.326327738747396e-06,
+            "iou_route": "exact",
+            "measures": 0.1964551686198674,
+            "message": "",
+            "reward": 0.21611136474416925,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.03399407972969061,
+            "topology": 0.9444444444444444,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "0f40c7d7be7d508483fc295fa90871ebf9cd85ad8bd4e496603d00183117d995",
+          "target_sha256": "1783d036418514dcf648490aedf7c49ae3c443d393e97dedab161a80d8b63793",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_004477_s20260505",
+          "program_refusal": null,
+          "program_sha256": "afe1bb2545f76241c17c87ce5b0bbebba2bf79fa5aae3911353aa378f03e6b9a",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "0f40c7d7be7d508483fc295fa90871ebf9cd85ad8bd4e496603d00183117d995",
+          "target_sha256": "1783d036418514dcf648490aedf7c49ae3c443d393e97dedab161a80d8b63793",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "first_blocker": "Solid.scale",
+        "paired": {
+          "after": true,
+          "before": false
+        },
+        "upstream_voxel_iou": 0.8767,
+        "useful": {
+          "after": true,
+          "before": false
+        }
+      },
+      "phone_stand_005969_s20260505": {
+        "after": {
+          "candidate_sha256": "2aba2f7485fda284899543f919c3deef8c466e2930f47bba5d2254c36c276f55",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_005969_s20260505",
+          "program_refusal": null,
+          "program_sha256": "13591718f1e89e0b1d56df70469dabe21666208a0f676835fb217a7c2f66e08f",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.7089369526949171,
+              "voxel_iou_64": 0.639834270494229
+            },
+            "iou": 4.0939497946836485e-07,
+            "iou_route": "exact",
+            "measures": 0.1922961077492805,
+            "message": "",
+            "reward": 0.21538821946205677,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.03280017661196283,
+            "topology": 0.9444444444444444,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "236663e3f3a9b7de11d59f84b9b33cfed4389083c5ef98c1bceba21cbf404f35",
+          "target_sha256": "e4b077f172ef0b647a6dc12a9833b9821f0aa73540210bc9c0ecf19921097c5e",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_005969_s20260505",
+          "program_refusal": null,
+          "program_sha256": "13591718f1e89e0b1d56df70469dabe21666208a0f676835fb217a7c2f66e08f",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "236663e3f3a9b7de11d59f84b9b33cfed4389083c5ef98c1bceba21cbf404f35",
+          "target_sha256": "e4b077f172ef0b647a6dc12a9833b9821f0aa73540210bc9c0ecf19921097c5e",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "first_blocker": "Solid.scale",
+        "paired": {
+          "after": true,
+          "before": false
+        },
+        "upstream_voxel_iou": 0.6398,
+        "useful": {
+          "after": true,
+          "before": false
+        }
+      },
+      "phone_stand_010522_s20260505": {
+        "after": {
+          "candidate_sha256": "268d09703061a85e6d3744bdc4898a83a217ae6e237a78ee32a15ef8203ee0eb",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_010522_s20260505",
+          "program_refusal": null,
+          "program_sha256": "7b91e36c454623d5f79dbd035113c71b3419081eff1e5d7a3cddfc9975419693",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.1963886189363,
+              "voxel_iou_64": 0.60667215815486
+            },
+            "iou": 1.0061812613971611e-06,
+            "iou_route": "exact",
+            "measures": 0.18815715553570872,
+            "message": "",
+            "reward": 0.19105263626470093,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.03074723651480784,
+            "topology": 0.6833333333333333,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "c1457635d97c019e55efcf489856126b72c120bfb67cbb4005f4b2e94074ce76",
+          "target_sha256": "a94b87af9e3356727c37231c7dc788680baf0850a4975a6342030afe0ccc264f",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_010522_s20260505",
+          "program_refusal": null,
+          "program_sha256": "7b91e36c454623d5f79dbd035113c71b3419081eff1e5d7a3cddfc9975419693",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "c1457635d97c019e55efcf489856126b72c120bfb67cbb4005f4b2e94074ce76",
+          "target_sha256": "a94b87af9e3356727c37231c7dc788680baf0850a4975a6342030afe0ccc264f",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "first_blocker": "Solid.scale",
+        "paired": {
+          "after": true,
+          "before": false
+        },
+        "upstream_voxel_iou": 0.6066,
+        "useful": {
+          "after": true,
+          "before": false
+        }
+      }
+    },
+    "inputs_sha256": "3b0cbc5a26f8e022bf80220a267d3b70371bda42f58e7e174db91cf8c8aff413",
+    "pin_changed": [],
+    "records": 90,
+    "unpaired_upstream_rows": {
+      "lobed_knob_000203_s20260507": {
+        "licence": "CC-BY-4.0",
+        "message": "degenerate result: two faces of one lump of the result meet at a tangent contact (+f9, +f12)",
+        "program_sha256": "3821522b9055420ceb8004cadc4c32e915bb4658c3d8225e6b74e211e740b167",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "phone_stand_003032_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "cq.Plane",
+        "program_sha256": "500ebb92fd5fded708766e62a6959a8916d12f210060daa48cbf88a1a718a524",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_004002_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "cq.Plane",
+        "program_sha256": "af3895d396079c942d0bd19af8c64ee9eda0b50b05396879f6ace9959f635fe2",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_005218_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f14)",
+        "program_sha256": "88bd3e2f2e941ec96313c51f31d4320d9cbb23a7570621708f8aa6a967d2e8be",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_000151_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.rotate",
+        "program_sha256": "77ca3d423e448028ded2e568932a3640760bceadca6537f496291c28e38fbffd",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "venturi_tube_000559_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.rotate",
+        "program_sha256": "7cfe49964189fbdcc36f7d56253819ac25e4b891bf4a05d90db0fbecb79907f6",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "venturi_tube_001921_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.rotate",
+        "program_sha256": "32954f040cd28bdaa4c24754c6106a78af367865ae727af51bd255ca59d87c12",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "venturi_tube_004538_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.rotate",
+        "program_sha256": "81437ca08ef3473412a2af61ddc1233466d76c9b2dbd7ca849629147bde90438",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      }
+    },
+    "upstream_scored": 90
+  },
+  "matched/bonsai": {
+    "after": {
+      "comparison_digest": "58aec95fafa9df1cab9135f6de631eba6867899967585aac64d8ee61d2045e78",
+      "gym_digest": "7b6d6dda0338c875b8de78b603ca4ec5e61991b7dedf6a6054a006444e1014ed",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "58aec95fafa9df1cab9135f6de631eba6867899967585aac64d8ee61d2045e78",
+      "gym_digest": "7b6d6dda0338c875b8de78b603ca4ec5e61991b7dedf6a6054a006444e1014ed",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "f2952f6d0703e3091ddd0ed81fdb44d3f12797f18f64482638aeb80d34d6d067",
+    "pin_changed": [],
+    "records": 30,
+    "unpaired_upstream_rows": {
+      "phone_stand_003541_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.translate(list)",
+        "program_sha256": "c8ec258237088a99a74f2ec4f416bcf1d0a67f6e18d179ba9aa1b493fb273a4d",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_004217_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.translate(list)",
+        "program_sha256": "4d683be492fd6b963eca00015e84b9ea9f82366ca7472b9a20d4ef6bac9b1a84",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_004478_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.translate(list)",
+        "program_sha256": "200b9988b34058b971e93c901953b1ebfbe41298222929c182c45410c3539bd5",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_004697_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.translate(list)",
+        "program_sha256": "6b921acec0c4eafb6a1c64fc4177b9040954868ed880f37680123ff2a5ada317",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_005924_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.translate(list)",
+        "program_sha256": "6352794f759d23751ef27951235a5f5675884843e621b64739540d04481e650a",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_007788_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.translate(list)",
+        "program_sha256": "6cac576314e250e2833716e5ce99d1d769705939a663bbb5810add6861b365df",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_007980_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.translate(call)",
+        "program_sha256": "923b834046f7ea897dff99ddfbdffe8e4d1ca10a43450089aa13641756ee186c",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_009177_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.translate(list)",
+        "program_sha256": "a2b093f88f47110b83d5ad01c708f69bc7f27d002378d4c43233dcd26919be1f",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_010322_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.translate(list)",
+        "program_sha256": "4cf48cc5b2534614807a0a881e973ede9d32bfc0f4c8c564bd2d63b7c5de4637",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "venturi_tube_006562_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.translate(list)",
+        "program_sha256": "ebb1aad986f8a7926e9b7af960355441e26c6aa10bdc10bd49167f58b3bbe89a",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      }
+    },
+    "upstream_scored": 10
+  },
+  "matched/gpt-6-luna": {
+    "after": {
+      "comparison_digest": "5a88caa1c2016f31f3218448397ae67b923605d744cc3d7694695b9f2e4dc470",
+      "gym_digest": "e802ca883cd2820f2a8e41cd20fbae5b8f346fa0a87f264737a15d5c1296d083",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.27355210574700617,
+      "paired": 17,
+      "useful": 9
+    },
+    "before": {
+      "comparison_digest": "5a88caa1c2016f31f3218448397ae67b923605d744cc3d7694695b9f2e4dc470",
+      "gym_digest": "e802ca883cd2820f2a8e41cd20fbae5b8f346fa0a87f264737a15d5c1296d083",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.27355210574700617,
+      "paired": 17,
+      "useful": 9
+    },
+    "changed": {},
+    "inputs_sha256": "58051ba6493ebd9abf78b3bb5b5d880d5e0f0d772c5bd009667ba9afdb901d61",
+    "pin_changed": [],
+    "records": 30,
+    "unpaired_upstream_rows": {
+      "lobed_knob_002911_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Solid.fuse",
+        "program_sha256": "dcd8f0523e939e4bf7e3eb54199ee9d7eaf5c41f613e3750a96fe94bc77489e4",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "lobed_knob_008476_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Solid.fuse",
+        "program_sha256": "18b9a4a7c331d59f02089fc8851cf2b7d4cf9a0aa399e5dd70d0607270e09bdc",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "lobed_knob_008970_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Solid.fuse",
+        "program_sha256": "0ddb2b2da6df4f71f7a21f3d28e38b7064dbd024d29b9a1a3f50a0d96692ce30",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_004217_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.rotate",
+        "program_sha256": "5160aa1d45f0412ec583e78105e3f264fa9e94a9341e6466a6788880f658d2d6",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_004478_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.rotate",
+        "program_sha256": "7a602c22cbd07b1ae8635c9e0d5810dc3abfc5cc48f345f5ae670b89219273f0",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_007788_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "cq.Wire",
+        "program_sha256": "dc8f20c2748f4ffc5d799534ca0bc1328169081c96e63def5f8f6011c0a4e279",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_009177_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 0 and 6",
+        "program_sha256": "9bd2d9815816351fdd0eef1755f44d613bc4a8f15b7c5e42936cf28998055688",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_000123_s20260507": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 2 and 7",
+        "program_sha256": "ceaa6959d135df828e003daad2c186b4aa5f0f054cdfce24ce69c08f19f07fec",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_000483_s20260507": {
+        "licence": "CC-BY-4.0",
+        "message": "Vector.normalized",
+        "program_sha256": "f8ca570c1920c9240ed3b45fbd09d2417547c30cf92de4fcb22ca3c997bc1332",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "venturi_tube_001886_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 1 and 6",
+        "program_sha256": "9ad64dbad8b4b7c7457680cd5a4caf452c7a006f09446a6477215916348e50a0",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_002867_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Solid.makeLoft",
+        "program_sha256": "aec818f15f5bb2bd4a2bbc62678b85d497bb1c80d1bc44c9c525ac1724f98add",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "venturi_tube_009069_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.add",
+        "program_sha256": "03bcbc8651f3ecfd3e3390d6ae057b7dc4aa0c7eddd8800a576106c30cf44259",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      }
+    },
+    "upstream_scored": 29
+  },
+  "matched/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "74dda6f70acffe4a14e3829cc976ddd0af4cb77b6819833202c33b666b47e3b1",
+      "gym_digest": "4edab20dd6f7352608d51d45eb340dc0ff09e1a28e4784cef4f57a523fbfcef8",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.2167873989388287,
+      "paired": 30,
+      "useful": 29
+    },
+    "before": {
+      "comparison_digest": "74dda6f70acffe4a14e3829cc976ddd0af4cb77b6819833202c33b666b47e3b1",
+      "gym_digest": "4edab20dd6f7352608d51d45eb340dc0ff09e1a28e4784cef4f57a523fbfcef8",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.2167873989388287,
+      "paired": 30,
+      "useful": 29
+    },
+    "changed": {},
+    "inputs_sha256": "b0a796007352fff536ba059d96d02d2c5c4a1dcd44775b94238c9ed46dd911b6",
+    "pin_changed": [
+      "lobed_knob_008148_s20260505"
+    ],
+    "records": 30,
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 30
+  },
+  "matched/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "ff16be0c3fd2aac0fff18a677132c3202736e2602dab7d3be6a9742f0f1124fc",
+      "gym_digest": "9b8323863d418015fddd5837c800601f5c0b0fe2b3ffdc4b664f7a0e72841dab",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.08709397915543585,
+      "paired": 27,
+      "useful": 26
+    },
+    "before": {
+      "comparison_digest": "cbebe750cdf55dfdc899d703dacb43995aec7ee4643228c20ecd32e9766ab14f",
+      "gym_digest": "6ec6d465bbd3c81831750420c4d061e46cca40beccfa389e3fba93624a870e36",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.007532792330420841,
+      "paired": 25,
+      "useful": 24
+    },
+    "changed": {
+      "phone_stand_005924_s20260505": {
+        "after": {
+          "candidate_sha256": "71c1c4a923b7da343961c2915468910510191887997dbc5ab32f2fb9495e0cd9",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_005924_s20260505",
+          "program_refusal": null,
+          "program_sha256": "ee291f441a442d5d28eedb772e05eb84e79aa38de785e064d496107168e4d402",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.5998113851680392,
+              "voxel_iou_64": 0.7471208882146059
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.17572055300725437,
+            "message": "",
+            "reward": 0.19088553516308301,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.026491140632329834,
+            "topology": 0.7065217391304348,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "bbbcae17fc9e02c062b3c7579e6babfc066b870e8138637434b3eb2065c8e7a9",
+          "target_sha256": "0ebdae1c6ac43b53c8b986943cd2b4afd1ceef031a347135b2dc5b88f19db3e2",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_005924_s20260505",
+          "program_refusal": null,
+          "program_sha256": "ee291f441a442d5d28eedb772e05eb84e79aa38de785e064d496107168e4d402",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "bbbcae17fc9e02c062b3c7579e6babfc066b870e8138637434b3eb2065c8e7a9",
+          "target_sha256": "0ebdae1c6ac43b53c8b986943cd2b4afd1ceef031a347135b2dc5b88f19db3e2",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "first_blocker": "Solid.scale",
+        "paired": {
+          "after": true,
+          "before": false
+        },
+        "upstream_voxel_iou": 0.747,
+        "useful": {
+          "after": true,
+          "before": false
+        }
+      },
+      "phone_stand_007980_s20260505": {
+        "after": {
+          "candidate_sha256": "efd838b005b205ea9765ae9b5dea123be3d4822ce19fa4aa46535cd9cb78cc25",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_007980_s20260505",
+          "program_refusal": null,
+          "program_sha256": "6f8004aeb4d18c581a51e0d249e0d75902ab0f1eadbb4913fbda49d90ed40b43",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 4.887544613436694,
+              "voxel_iou_64": 0.2903115760745963
+            },
+            "iou": 4.4374358427547164e-07,
+            "iou_route": "exact",
+            "measures": 0.19482878865904796,
+            "message": "",
+            "reward": 0.1959500695873669,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.032577359235999415,
+            "topology": 0.725,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "789307223fb4efb81a76a76c2fb042807f04ecbbf4e3f61119f5021be21d2f50",
+          "target_sha256": "39e7ba50c0ec18cd4d0f80c344299be76db24ff74fbc96cad201a77db805b310",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_007980_s20260505",
+          "program_refusal": null,
+          "program_sha256": "6f8004aeb4d18c581a51e0d249e0d75902ab0f1eadbb4913fbda49d90ed40b43",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "789307223fb4efb81a76a76c2fb042807f04ecbbf4e3f61119f5021be21d2f50",
+          "target_sha256": "39e7ba50c0ec18cd4d0f80c344299be76db24ff74fbc96cad201a77db805b310",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "first_blocker": "Solid.scale",
+        "paired": {
+          "after": true,
+          "before": false
+        },
+        "upstream_voxel_iou": 0.2903,
+        "useful": {
+          "after": true,
+          "before": false
+        }
+      }
+    },
+    "inputs_sha256": "8fc3d54910b114b06655f578ad538b30c2abe369f8ce488782dcb63271eb39ee",
+    "pin_changed": [],
+    "records": 30,
+    "unpaired_upstream_rows": {
+      "phone_stand_000985_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "cq.Wire",
+        "program_sha256": "9a3de1a22c289025d2979b97cda849ae192c7233732938ed3bb6a47e51141beb",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "venturi_tube_000123_s20260507": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.rotate",
+        "program_sha256": "a52a95ef620f7b8c3283ec37844b6464b0125a25f55b5b1490290ad934dec83a",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "venturi_tube_000887_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.rotate",
+        "program_sha256": "f59ff189c2b51d94e561fa05241c20c2d6590d816dbf710ee7b788b3149b9ae3",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      }
+    },
+    "upstream_scored": 30
+  },
+  "matched/gpt-6.2-sol": {
+    "after": {
+      "comparison_digest": "5cfd00e2ed16130bcec8142239105dee9c6a920d8f6f483f3dc6d16b0d995542",
+      "gym_digest": "f15be22a423aa178b6ca6606a4a0b718d1fc1194608f0d62aaa120ea259e914f",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.02113313630115384,
+      "paired": 24,
+      "useful": 23
+    },
+    "before": {
+      "comparison_digest": "ee878dc025b24c0218be83a128efdc36ba02a6ce2170c3e4b6ce592e9547f79e",
+      "gym_digest": "3f7d26634acca724b71f06256371d1a06a7cdea0658c754b8b05b6cfcfea617f",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.30202561827032287,
+      "paired": 17,
+      "useful": 16
+    },
+    "changed": {
+      "lobed_knob_001098_s20260505": {
+        "after": {
+          "candidate_sha256": "9f570dc71f77f435e2b081310a06520a2e5c04a1653ad8e4a41899f5e0d71e6a",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_001098_s20260505",
+          "program_refusal": null,
+          "program_sha256": "635d2dc4cdb6538cb813bdce5d3d9e100ad242bcf56654337e401ce0263dfb7e",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.052020586216092,
+              "voxel_iou_64": 0.9742612627159697
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.216553589521944,
+            "message": "",
+            "reward": 0.18679944472880805,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.03578026032107856,
+            "topology": 0.5859375,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "7d5c93d1f3d2a87c8564ac5399497ca31661ef4c02f80ceb819ffc8ce07eaae9",
+          "target_sha256": "4f12f8093d98a744d26cbceb530220dc95f1256ffa904996a48e4ca9015153ff",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_001098_s20260505",
+          "program_refusal": null,
+          "program_sha256": "635d2dc4cdb6538cb813bdce5d3d9e100ad242bcf56654337e401ce0263dfb7e",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.translate",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "7d5c93d1f3d2a87c8564ac5399497ca31661ef4c02f80ceb819ffc8ce07eaae9",
+          "target_sha256": "4f12f8093d98a744d26cbceb530220dc95f1256ffa904996a48e4ca9015153ff",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "first_blocker": "Solid.translate",
+        "paired": {
+          "after": true,
+          "before": false
+        },
+        "upstream_voxel_iou": 0.9606,
+        "useful": {
+          "after": true,
+          "before": false
+        }
+      },
+      "lobed_knob_002911_s20260505": {
+        "after": {
+          "candidate_sha256": "c6ea3835f6bd4efcbf18fbbcd6e365a8707218995bca725feb2e5a5bb7e22ab5",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_002911_s20260505",
+          "program_refusal": null,
+          "program_sha256": "dca56d420307b2067590780663241632ae4470656d4f3164782b98bacfb8243d",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.1533028146607587,
+              "voxel_iou_64": 0.9567755371768428
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.21791145357144392,
+            "message": "",
+            "reward": 0.2247061619006528,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.039171227174132295,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "3cd9dd976c814dedfd856cb07b8e618e49b0e40e3c5a0a257367d5db167ed547",
+          "target_sha256": "cf7f0cd9cd8a6005a92f3a19711ad079d08612da30a6a189437c576eac7a72ac",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_002911_s20260505",
+          "program_refusal": null,
+          "program_sha256": "dca56d420307b2067590780663241632ae4470656d4f3164782b98bacfb8243d",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.translate",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "3cd9dd976c814dedfd856cb07b8e618e49b0e40e3c5a0a257367d5db167ed547",
+          "target_sha256": "cf7f0cd9cd8a6005a92f3a19711ad079d08612da30a6a189437c576eac7a72ac",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "first_blocker": "Solid.translate",
+        "paired": {
+          "after": true,
+          "before": false
+        },
+        "upstream_voxel_iou": 0.9913,
+        "useful": {
+          "after": true,
+          "before": false
+        }
+      },
+      "lobed_knob_008148_s20260505": {
+        "after": {
+          "candidate_sha256": "8b45efea88da1f8e2e4ba41c103dcac910c5b3219bf3711255828fc5e5783e21",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008148_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e635520badec57284deba221b71d3a66d16bdeab1651597ba0a705081f65bdc3",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.16808008969207,
+              "voxel_iou_64": 0.9534108385403783
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.21850356661969125,
+            "message": "",
+            "reward": 0.1874653683241858,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.04397138392983312,
+            "topology": 0.578125,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "3a64499826683f917dbece256fef15b5a31b671c20f6ba5df80e941b5aa88f63",
+          "target_sha256": "535810d773fdfe26ed975102b92f42b3f8f0e8e05484dc7e504de3510b432be6",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008148_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e635520badec57284deba221b71d3a66d16bdeab1651597ba0a705081f65bdc3",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.translate",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "3a64499826683f917dbece256fef15b5a31b671c20f6ba5df80e941b5aa88f63",
+          "target_sha256": "535810d773fdfe26ed975102b92f42b3f8f0e8e05484dc7e504de3510b432be6",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "first_blocker": "Solid.translate",
+        "paired": {
+          "after": true,
+          "before": false
+        },
+        "upstream_voxel_iou": 0.9641,
+        "useful": {
+          "after": true,
+          "before": false
+        }
+      },
+      "lobed_knob_008476_s20260505": {
+        "after": {
+          "candidate_sha256": "48a6b58713e29d2c0fc88f37ecf404f8ebeeac69da6082d07e618bfdc90dc50b",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008476_s20260505",
+          "program_refusal": null,
+          "program_sha256": "8480cb47d9b05e251d90db71d3ca4b41d9afb9d7bb72bc1931de5ae31d90319e",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.1707411344772083,
+              "voxel_iou_64": 0.9299499280342193
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.21652230929440225,
+            "message": "",
+            "reward": 0.1938316456529405,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.037666702710652845,
+            "topology": 0.6612903225806451,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "09cf0a150711f82130aa89c944a7f23f2e8f3d10379013f7ba3e79b33355a3b7",
+          "target_sha256": "1e02d68a1e43310abe3292e20e3d7ff3641c3310d58fa3ced44e1feb0bc91593",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008476_s20260505",
+          "program_refusal": null,
+          "program_sha256": "8480cb47d9b05e251d90db71d3ca4b41d9afb9d7bb72bc1931de5ae31d90319e",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "09cf0a150711f82130aa89c944a7f23f2e8f3d10379013f7ba3e79b33355a3b7",
+          "target_sha256": "1e02d68a1e43310abe3292e20e3d7ff3641c3310d58fa3ced44e1feb0bc91593",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "first_blocker": "Solid.scale",
+        "paired": {
+          "after": true,
+          "before": false
+        },
+        "upstream_voxel_iou": 0.9346,
+        "useful": {
+          "after": true,
+          "before": false
+        }
+      },
+      "phone_stand_004478_s20260505": {
+        "after": {
+          "candidate_sha256": "d609f2aaa980ff6ea2222450a2d24d8568382477ed0cada5216178427a4ce9b9",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_004478_s20260505",
+          "program_refusal": null,
+          "program_sha256": "86113a3c830476a00ee13aec4a6ad5d5e9448884c60836c712ccf1d9e2c2ec9a",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.239827897301903,
+              "voxel_iou_64": 0.5704098454932331
+            },
+            "iou": 1.7634269024928106e-06,
+            "iou_route": "exact",
+            "measures": 0.18506161074721994,
+            "message": "",
+            "reward": 0.21384974811244828,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.02863317341515726,
+            "topology": 0.9444444444444444,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fcd403d63aec54a02812c2a9ab1e1fdffa2550573013ccd60d2c84baa04cba61",
+          "target_sha256": "fbf8bc1cd7bffc7b8b91a1261cc7bc1bf51c5a42545afde8e9040872fca46994",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_004478_s20260505",
+          "program_refusal": null,
+          "program_sha256": "86113a3c830476a00ee13aec4a6ad5d5e9448884c60836c712ccf1d9e2c2ec9a",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "fcd403d63aec54a02812c2a9ab1e1fdffa2550573013ccd60d2c84baa04cba61",
+          "target_sha256": "fbf8bc1cd7bffc7b8b91a1261cc7bc1bf51c5a42545afde8e9040872fca46994",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "first_blocker": "Solid.scale",
+        "paired": {
+          "after": true,
+          "before": false
+        },
+        "upstream_voxel_iou": 0.5704,
+        "useful": {
+          "after": true,
+          "before": false
+        }
+      },
+      "phone_stand_007788_s20260505": {
+        "after": {
+          "candidate_sha256": "95036fe8d8e968a5b735c1acf931bcd91964661d4464eff2e27cfa0d88607f3b",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_007788_s20260505",
+          "program_refusal": null,
+          "program_sha256": "7f9b7f265b4b5c5ad076fafdcdb30277cb6e7e56dd483de3ff38bfd2c746b43d",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 6.249735667362006,
+              "voxel_iou_64": 0.09829675651413858
+            },
+            "iou": 7.107450446008045e-07,
+            "iou_route": "exact",
+            "measures": 0.18421038635184867,
+            "message": "",
+            "reward": 0.21338179288403253,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0260222735126581,
+            "topology": 0.9444444444444444,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "565a0fe58c8a3b1ba163bc63ec0b115915206ee120ca54e2173d46d4ea0ac440",
+          "target_sha256": "93dd02eeadc2adf6d1e1d08139c8eb278628e16b59b129bb1d4768cb2c2299cb",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_007788_s20260505",
+          "program_refusal": null,
+          "program_sha256": "7f9b7f265b4b5c5ad076fafdcdb30277cb6e7e56dd483de3ff38bfd2c746b43d",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.scale",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "565a0fe58c8a3b1ba163bc63ec0b115915206ee120ca54e2173d46d4ea0ac440",
+          "target_sha256": "93dd02eeadc2adf6d1e1d08139c8eb278628e16b59b129bb1d4768cb2c2299cb",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "first_blocker": "Solid.scale",
+        "paired": {
+          "after": true,
+          "before": false
+        },
+        "upstream_voxel_iou": 0.0983,
+        "useful": {
+          "after": true,
+          "before": false
+        }
+      },
+      "phone_stand_007980_s20260505": {
+        "after": {
+          "candidate_sha256": "ff48ba74de10611b5b1364b1436b7db1e9f3ef8fb8c0b49e742a32abc5242b3a",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_007980_s20260505",
+          "program_refusal": null,
+          "program_sha256": "318a9392e81252499a97aa76759f6874f626d391afb43c2d1503dd02e1ef82c5",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 2.1837978521087646,
+              "voxel_iou_64": 0.22992287553951743
+            },
+            "iou": 3.6768413050288004e-07,
+            "iou_route": "exact",
+            "measures": 0.19480325198614154,
+            "message": "",
+            "reward": 0.20674029747200395,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.03264575663573098,
+            "topology": 0.8448275862068966,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "789307223fb4efb81a76a76c2fb042807f04ecbbf4e3f61119f5021be21d2f50",
+          "target_sha256": "39e7ba50c0ec18cd4d0f80c344299be76db24ff74fbc96cad201a77db805b310",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_007980_s20260505",
+          "program_refusal": null,
+          "program_sha256": "318a9392e81252499a97aa76759f6874f626d391afb43c2d1503dd02e1ef82c5",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.translate",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "789307223fb4efb81a76a76c2fb042807f04ecbbf4e3f61119f5021be21d2f50",
+          "target_sha256": "39e7ba50c0ec18cd4d0f80c344299be76db24ff74fbc96cad201a77db805b310",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "first_blocker": "Solid.translate",
+        "paired": {
+          "after": true,
+          "before": false
+        },
+        "upstream_voxel_iou": 0.2299,
+        "useful": {
+          "after": true,
+          "before": false
+        }
+      }
+    },
+    "inputs_sha256": "01cfc6d62a66df5bfc3f328b8a134bad231c297cd23a1f9347b22015c7165cc6",
+    "pin_changed": [],
+    "records": 30,
+    "unpaired_upstream_rows": {
+      "phone_stand_004697_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.rotate",
+        "program_sha256": "05b94aaca784efe501471f75d898746207e927cba7f9feb8bd9b90f1a1d06e75",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_005924_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f8)",
+        "program_sha256": "ed816723fa9d9459751f9de2e0fb0ba22b1b9ad84055dfa5de5eaf57f5d18782",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "phone_stand_009177_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "cq.Plane",
+        "program_sha256": "72ce069d888b98d2e84bc1029e9c8459e70cad37ef86e6eef507e8b90654454c",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_010322_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "cq.Plane",
+        "program_sha256": "bde14979ed49f49452b6b1eb993692b4502046b6e5dc4cd7b7cfd2a7c63a33c9",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "venturi_tube_006810_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.rotate",
+        "program_sha256": "99cf514644a3c71cd24b41518fd43e1372aaecce3a3c88c16db1ff6e27b513c3",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "venturi_tube_009069_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Solid.makeCone",
+        "program_sha256": "be807955ce33e812f58e068169fb8c1ba3f067fc5c1fef84a591e3ba3fd59103",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      }
+    },
+    "upstream_scored": 30
+  },
+  "matched/qwen": {
+    "after": {
+      "comparison_digest": "c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591",
+      "gym_digest": "d3b2027f273262fe1c00e5e8d263a307d6179f7d697b86ce5ed969486c9ec0fc",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591",
+      "gym_digest": "d3b2027f273262fe1c00e5e8d263a307d6179f7d697b86ce5ed969486c9ec0fc",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "pin_changed": [],
+    "records": 30,
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 0
+  },
+  "pilot": {
+    "after": {
+      "comparison_digest": "279a0cc2d9441268453913152b8c1707e42335d8a60881c5dcbe9629522a575a",
+      "gym_digest": "c2a8897ecdffea59d1d9ef4eec21a6c5cf1aacb9b9fa02550321013004584f7f",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "before": {
+      "comparison_digest": "279a0cc2d9441268453913152b8c1707e42335d8a60881c5dcbe9629522a575a",
+      "gym_digest": "c2a8897ecdffea59d1d9ef4eec21a6c5cf1aacb9b9fa02550321013004584f7f",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "changed": {},
+    "inputs_sha256": "722aaafe558da7cd2f65763d835e4067634cf7ac593c4ad821a34e9fa88f9d5e",
+    "pin_changed": [],
+    "records": 300,
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 2
+  },
+  "qwen-compact": {
+    "after": {
+      "comparison_digest": "ae7294631b9be12f5439e07154353da0848b8c8ba17f6417c557e34262a21e40",
+      "gym_digest": "e22fbf31da87eccc479409697025df9bc7ffb14d5a03f20ba8c28d6c8c6cfbb6",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "ae7294631b9be12f5439e07154353da0848b8c8ba17f6417c557e34262a21e40",
+      "gym_digest": "e22fbf31da87eccc479409697025df9bc7ffb14d5a03f20ba8c28d6c8c6cfbb6",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "49d4a36305c85f0bb280fdf9b703434dd9bdbb44974fef088430ee0b9713794e",
+    "pin_changed": [],
+    "records": 30,
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 0
+  },
+  "qwen-default": {
+    "after": {
+      "comparison_digest": "c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591",
+      "gym_digest": "d3b2027f273262fe1c00e5e8d263a307d6179f7d697b86ce5ed969486c9ec0fc",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591",
+      "gym_digest": "d3b2027f273262fe1c00e5e8d263a307d6179f7d697b86ce5ed969486c9ec0fc",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "pin_changed": [],
+    "records": 30,
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 0
+  }
+}

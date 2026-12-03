@@ -94,7 +94,7 @@ design. **[3]** unproven semantics or algorithm. Grades select tiers in
   Test old declaration construction and static/runtime form agreement.
   Use Hypothesis to verify the default XY plane, compound preservation
   and translation of the wrapped stack.
-- [ ] Step 5 **[2] [conductor-run]** Run the 11-arm replay in Acceptance.
+- [x] Step 5 **[2] [conductor-run]** Run the 11-arm replay in Acceptance.
   Compare the pin-plan artifacts with the val replay and the lifted run.
   Record per-arm digests, changed rows and all remaining blockers in
   `tests/fixtures/benchcad-vision2code/solid-scale/replay.json`. Add offline
@@ -156,5 +156,9 @@ design. **[3]** unproven semantics or algorithm. Grades select tiers in
   outcomes with the historical rows and artifact roots. The live val test
   asserts the next outcome for each prediction. Offline scoring still
   reproduces both paired val scores. Step 5 replays all 720 records.
-- ⚠ OPEN: How many of the 14 records reach paired scoring and which are
-  useful pairs? Step 5 measures both counts and deadline margins.
+- **Settled in Step 5.** The same-pin lift changes 14 rows. All 14 reach
+  paired scoring and are useful pairs, bringing the totals to 264 and
+  246. Forty-six upstream-scored records remain unpaired. The local
+  replay has zero Gym timeouts. The smallest score wall margin in the
+  14 local four-way probes is 55.680 s.
+  [Scale replay report](../reports/benchcad-vision2code-solid-scale.md)
