@@ -5,6 +5,11 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- In the CadQuery dialect, use `Workplane.translate([dx, dy, dz])` to
+  move the current solid or compound in world coordinates. The list
+  takes three numbers and works like the tuple form. Newly supported
+  programs receive geometry-based scores under reward version 1.
+
 - In the CadQuery dialect, use `Workplane.rotate(start, end, angle)` to
   turn the current solid or compound about the world line through two
   three-number tuples. The angle is in signed degrees. The turn also

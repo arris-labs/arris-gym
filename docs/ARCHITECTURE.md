@@ -389,9 +389,10 @@ keeps its prior selection behavior, and newly built bodies use their own
 selection rules. Arguments and stacks without a solid return
 `unsupported_api`, including when the chain holds stock (ADR-0040).
 
-`translate((dx, dy, dz))` moves the current stack's solid in world
-coordinates, including a compound as one body. The result keeps the
-drawing plane and pending placement and links the caller as its parent.
+`translate((dx, dy, dz))` and `translate([dx, dy, dz])` move the current
+stack's solid in world coordinates, including a compound as one body.
+Both API forms require three numbers and exclude booleans. The result keeps
+the drawing plane and pending placement and links the caller as its parent.
 The source branch keeps its solid. Selectors and booleans use the moved
 solid, and cylindrical seam records and an applicable full-revolve
 meridian move with it. Cleaned solids and rounded drafts keep their

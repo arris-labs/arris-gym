@@ -22,13 +22,15 @@ _EXPECTED = {
             "0.13.0": "c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591",
         },
         0,
+        0,
     ),
     "bonsai": (
         {
             "0.12.0": "c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa",
-            "0.13.0": "58aec95fafa9df1cab9135f6de631eba6867899967585aac64d8ee61d2045e78",
+            "0.13.0": "bfb879bb720da1bfb7386fd484d85e0242b68a4a96b792c06fd15c9a7a5a8116",
         },
         10,
+        2,
     ),
 }
 
@@ -56,10 +58,10 @@ def test_matched_local_arm_replays(matched: Path, tmp_path: Path, arm: str) -> N
         "venturi_tube": 10,
     }
     (arris_version,) = {row["gym"]["versions"]["arris"] for row in rows}
-    digests, scored = _EXPECTED[arm]
+    digests, scored, paired = _EXPECTED[arm]
     assert report["digest"] == digests[arris_version]
     assert report["aggregates"]["upstream_outcomes"]["scored"] == scored
-    assert report["aggregates"]["paired_scored"]["records"] == 0
+    assert report["aggregates"]["paired_scored"]["records"] == paired
 
 
 def test_bonsai_responses_preserve_output_and_usage(matched: Path) -> None:

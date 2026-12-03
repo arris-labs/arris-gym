@@ -65,7 +65,7 @@ upstream grades.
 **[3]** unproven with semantics or an algorithm to establish.
 Grades select tiers in `.agents/tiers.md`.
 
-- [ ] Step 1 **[2]** Verify the three-number list and the oracle's
+- [x] Step 1 **[2]** Verify the three-number list and the oracle's
   zero-Z behavior for a two-number list on the constructed YZ box
   using `uv run --locked python tools/oracle_run.py`.
   Land the declaration, shared runtime path and runnable docstring with

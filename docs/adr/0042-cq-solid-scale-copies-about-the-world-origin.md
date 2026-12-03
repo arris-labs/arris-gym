@@ -47,7 +47,8 @@ conversion for an integer subclass.
 subclasses, and uses `arris.build.Solid.moved` in world coordinates.
 `Vector.__neg__`
 returns a new frozen value with its three components negated.
-`Workplane.translate` retains its tuple API form.
+`Workplane.translate` retained its tuple API form in this decision.
+The 2026-12-04 amendment to ADR-0037 also admits three-number lists.
 [ADR-0037](0037-cq-translate-moves-the-current-solid-in-world-coordinates.md)
 
 Transform each known cylindrical seam record with the body. Under scale,

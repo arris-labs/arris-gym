@@ -146,13 +146,25 @@ def test_translate_replay_retains_frozen_records(arm: str, pilot: dict[str, byte
         with Sandbox() as sandbox:
             for record_id, expected in blocked.items():
                 result = sandbox.run(predictions[record_id]["program"], dialect="cq")
-                assert result.status.value == expected["program_status"]
-                if record_id == "venturi_tube_009069_s20260505":
+                status = expected["program_status"]
+                message = expected["blocker"]
+                if message == "Workplane.translate(list)":
+                    # The 2026-12-04 amendment to ADR-0037 lifts the list API form.
+                    if record_id in {
+                        "phone_stand_007788_s20260505",
+                        "venturi_tube_006562_s20260505",
+                    }:
+                        status, message = "ok", ""
+                    elif record_id == "venturi_tube_002456_s20260505":
+                        message = "Workplane.rotate(call, num)"
+                    else:
+                        message = "Workplane.translate on a stack without a solid"
+                elif record_id == "venturi_tube_009069_s20260505":
                     # The frozen row predates ADR-0039. The live subset reaches the cone.
-                    assert expected["blocker"] == "cq.Solid"
-                    assert result.message == "Solid.makeCone"
-                else:
-                    assert result.message == expected["blocker"]
+                    assert message == "cq.Solid"
+                    message = "Solid.makeCone"
+                assert result.status.value == status
+                assert result.message == message
 
 
 def test_translate_replay_pilot_outcomes(pilot: dict[str, bytes]) -> None:

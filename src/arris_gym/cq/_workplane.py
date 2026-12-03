@@ -19,7 +19,7 @@ import arris
 import arris.build
 
 from arris_gym.cq._draft import disc_draft, rect_draft
-from arris_gym.cq._forms import census_form, numbers_of, shape_of
+from arris_gym.cq._forms import census_form, kind_of, numbers_of, shape_of
 from arris_gym.cq._profile_limits import CLOSE_GAP, MAX_CURVED_SIDES
 from arris_gym.cq._selector import (
     AXIS_SELECTORS,
@@ -2732,25 +2732,26 @@ class Workplane:
         object.__setattr__(child, "_unified_edge_solid", solid)
         return child
 
-    @census_form("Workplane.translate", [("tuple",)])
-    def translate(self, vec: tuple[float, float, float], /) -> Workplane:
-        """The current solid moved by a three-number tuple in world coordinates.
+    @census_form("Workplane.translate", [("tuple", "list")])
+    def translate(self, vec: tuple[float, float, float] | list[int] | list[float], /) -> Workplane:
+        """Move the current solid by a three-number tuple or list in world coordinates.
 
         The result keeps the drawing plane and pending placement and has this
         workplane as its parent. A compound moves as one solid. The source
-        retains its original solid. An argument outside the declared form or
-        a stack without a solid raises `UnsupportedApi`, even if a parent
-        holds stock. The kernel validates the displacement.
+        retains its original solid. The argument must contain three numbers
+        and excludes booleans. A malformed argument or a stack without a
+        solid raises `UnsupportedApi`, even if a parent holds stock. The
+        kernel validates the displacement.
 
         >>> import arris_gym.cq as cq
         >>> box = cq.Workplane("YZ", origin=(1, 2, 3)).box(4, 6, 2)
-        >>> moved = box.translate((7, -5, 3))
-        >>> tuple(round(value, 9) for value in moved._solids()[0].measure().centroid)
-        (8.0, -3.0, 6.0)
+        >>> moved = box.translate([7, -5, 3])
+        >>> moved.val().BoundingBox().center
+        Vector: (8.0, -3.0, 6.0)
         """
         displacement = numbers_of(vec, (3,))
         if displacement is None:
-            raise UnsupportedApi(f"Workplane.translate(tuple with {shape_of(vec)})")
+            raise UnsupportedApi(f"Workplane.translate({kind_of(vec)} with {shape_of(vec)})")
         solids = self._solids()
         if not solids:
             raise UnsupportedApi("Workplane.translate on a stack without a solid")

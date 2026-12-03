@@ -221,3 +221,37 @@ for path in sorted((root / "arris").glob("*.py")):
         dump_png(outcome, root / "cylinder.arris.png")
 PY
 ```
+
+## Amendment (2026-12-04). List displacements
+
+`Workplane.translate(self, vec: tuple[float, float, float] | list[int] |
+list[float], /) -> Workplane` accepts a positional list of three numbers on
+the current solid or compound. Both API forms exclude booleans and use
+the same world displacement, pending placement and parent link. The
+declaration admits the argument kind, and runtime checks the component
+count, element types and stack under ADR-0012. A two-number list ends
+`unsupported_api` with `Workplane.translate(list with 2 numbers)`.
+Nonfinite numbers still reach the wheel and keep its typed refusal
+verbatim. Newly supported programs are scored under reward version 1.
+
+On x86-64, arris 0.13.0 and the locked CadQuery 2.3.0 oracle agree
+under ADR-0005 on the constructed YZ box moved by `[7, -5, 3]`. It
+has volume 48, area 88, centroid `(8, -3, 6)` and bounds
+`(7, -5, 3)` to `(9, -1, 9)` with six faces and one solid.
+The four-view sheets of the arris result and the imported oracle STEP show
+the same box proportions. The reported centroid and bounds check its
+placement. In the oracle, `[7, -5]` supplies zero Z displacement. Its box
+keeps volume 48 and area 88, with centroid `(8, -3, 3)` and bounds
+`(7, -5, 0)` to `(9, -1, 6)`. The Gym boundary stays at three numbers.
+The list moves the two-cube compound with both solids intact. In the pending
+rectangle control, the cut stays where it was drawn while its stock moves.
+[Constructed controls and oracle reports](../../tests/fixtures/translate/)
+· [ADR-0005](0005-the-agreement-tolerance-is-set-from-a-calibration-set.md)
+· [ADR-0012](0012-reach-is-decided-statically-from-the-subsets-declarations.md)
+
+```sh
+mkdir -p .scratch/inspect/workplane-translate-list
+uv run --locked python tools/oracle_run.py --workers 2 \
+  --out .scratch/inspect/workplane-translate-list/oracle.jsonl \
+  tests/fixtures/translate/{box-moved-list,box-list-zero-z,compound-list,pending-rectangle-list}/program.py
+```

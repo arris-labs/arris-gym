@@ -29,6 +29,22 @@ def test_translation_controls(case: fixture_cases.Case) -> None:
         assert result.measures is not None
         assert result.measures.solids == result.measures.shells
         assert compare(result, oracle).outcome is FidelityOutcome.AGREE
+    elif case.expected["status"] == "unsupported_api":
+        assert result.body is None
+        assert oracle.status is OracleStatus.OK
+        measures = oracle.measures
+        assert measures is not None
+        assert measures.faces == 6
+        assert measures.solids == 1
+        actual = (
+            measures.volume,
+            measures.area,
+            *measures.centroid,
+            *measures.bounds[0],
+            *measures.bounds[1],
+        )
+        expected = (48, 88, 8, -3, 3, 7, -5, 0, 9, -1, 6)
+        assert all(fixture_cases.close(a, e) for a, e in zip(actual, expected, strict=True))
     else:
         assert oracle.status is OracleStatus.RUNTIME
         assert oracle.message == (
@@ -51,14 +67,12 @@ def test_a_box_moves_by_world_displacement_on_each_named_plane(
 ) -> None:
     # Quarters include fractional and negative displacements with exact inputs.
     displacement = tuple(value / 4 for value in steps)
-    source = (
-        _CQ + f"result = cq.Workplane({plane!r}, origin={origin!r}).box{sizes!r}"
-        f".translate({displacement!r})\n"
-    )
+    source = _CQ + f"result = cq.Workplane({plane!r}, origin={origin!r}).box{sizes!r}"
+    programs = [f"{source}.translate({vec!r})\n" for vec in (displacement, list(displacement))]
+    results = ag.run_many(programs, dialect="cq")
     centroid = [a + b for a, b in zip(origin, displacement, strict=True)]
     a, b, c = sizes
     half_extents = [sizes[axis] / 2 for axis in _PLANES[plane]]
-    result = ag.run(source, dialect="cq")
     expected: dict[str, object] = {
         "dialect": "cq",
         "status": "ok",
@@ -77,9 +91,14 @@ def test_a_box_moves_by_world_displacement_on_each_named_plane(
             "genus": 0,
         },
     }
-    assert fixture_cases.check(result, expected) == [], result.message
-    assert result.measures is not None
-    assert result.measures.solids == 1
+    for result in results:
+        assert fixture_cases.check(result, expected) == [], result.message
+        assert result.measures is not None
+        assert result.measures.solids == 1
+    as_tuple, as_list = results
+    assert as_tuple.body is not None
+    assert as_list.body is not None
+    assert as_tuple.body.sha256 == as_list.body.sha256
 
 
 def test_rounded_draft_retains_its_cap_rim_for_edge_selection() -> None:
@@ -113,13 +132,14 @@ def test_rounded_draft_retains_its_cap_rim_for_edge_selection() -> None:
     ("args", "form", "admitted"),
     [
         ("(7, -5, 3)", "Workplane.translate(tuple)", True),
-        ("[7, -5, 3]", "Workplane.translate(list)", False),
+        ("[7, -5, 3]", "Workplane.translate(list)", True),
         ("vec=(7, -5, 3)", "Workplane.translate(vec=tuple)", False),
+        ("vec=[7, -5, 3]", "Workplane.translate(vec=list)", False),
         ("7, -5, 3", "Workplane.translate(num, num, num)", False),
         ("", "Workplane.translate()", False),
     ],
 )
-def test_census_and_worker_agree_on_the_positional_tuple_form(
+def test_census_and_worker_agree_on_the_positional_displacement_forms(
     args: str, form: str, admitted: bool
 ) -> None:
     program = _CQ + f"result = {_BOX}.translate({args})\n"
@@ -148,17 +168,24 @@ def test_census_matches_a_dynamic_argument_before_the_worker_knows_its_kind() ->
 @pytest.mark.parametrize(
     ("vec", "description"),
     [
-        ("()", "0 numbers"),
-        ("(1, 2)", "2 numbers"),
-        ("(1, 2, 3, 4)", "4 numbers"),
-        ("(1, 2, True)", "tuple of non-numbers"),
-        ('(1, 2, "3")', "tuple of non-numbers"),
+        ("()", "tuple with 0 numbers"),
+        ("(1, 2)", "tuple with 2 numbers"),
+        ("(1, 2, 3, 4)", "tuple with 4 numbers"),
+        ("(1, 2, True)", "tuple with tuple of non-numbers"),
+        ('(1, 2, "3")', "tuple with tuple of non-numbers"),
+        ("[]", "list with 0 numbers"),
+        ("[1, 2, 3, 4]", "list with 4 numbers"),
+        ("[1, 2, True]", "list with list of non-numbers"),
+        ('[1, 2, "3"]', "list with list of non-numbers"),
     ],
 )
-def test_malformed_tuples_are_refused_by_the_worker(vec: str, description: str) -> None:
-    result = ag.run(_CQ + f"result = {_BOX}.translate({vec})\n", dialect="cq")
+def test_malformed_displacements_are_refused_by_the_worker(vec: str, description: str) -> None:
+    program = _CQ + f"result = {_BOX}.translate({vec})\n"
+    item = CorpusProgram(stem="translation", family="constructed", text=program)
+    assert reach([item], ag.cq.subset()).in_subset == 1
+    result = ag.run(program, dialect="cq")
     assert result.status is ag.Status.UNSUPPORTED_API
-    assert result.message == f"Workplane.translate(tuple with {description})"
+    assert result.message == f"Workplane.translate({description})"
     assert result.body is None
 
 
@@ -174,16 +201,24 @@ def test_malformed_tuples_are_refused_by_the_worker(vec: str, description: str) 
         f'{_BOX}.edges(">Z")',
     ],
 )
-def test_translation_requires_a_solid_on_the_current_stack(stack: str) -> None:
-    result = ag.run(_CQ + f"result = {stack}.translate({_DISPLACEMENT})\n", dialect="cq")
+@pytest.mark.parametrize("vec", [_DISPLACEMENT, list(_DISPLACEMENT)])
+def test_translation_requires_a_solid_on_the_current_stack(
+    stack: str, vec: tuple[int, int, int] | list[int]
+) -> None:
+    result = ag.run(_CQ + f"result = {stack}.translate({vec!r})\n", dialect="cq")
     assert result.status is ag.Status.UNSUPPORTED_API
     assert result.message == "Workplane.translate on a stack without a solid"
     assert result.body is None
 
 
 @pytest.mark.parametrize("value", ["nan", "inf", "-inf"])
-def test_nonfinite_displacement_keeps_the_kernels_typed_refusal(value: str) -> None:
-    result = ag.run(_CQ + f"result = {_BOX}.translate((0, float({value!r}), 0))\n", dialect="cq")
+@pytest.mark.parametrize("brackets", [("(", ")"), ("[", "]")])
+def test_nonfinite_displacement_keeps_the_kernels_typed_refusal(
+    value: str, brackets: tuple[str, str]
+) -> None:
+    opening, closing = brackets
+    vec = f"{opening}0, float({value!r}), 0{closing}"
+    result = ag.run(_CQ + f"result = {_BOX}.translate({vec})\n", dialect="cq")
     assert result.status is ag.Status.ARRIS_REFUSAL
     assert result.refusal is not None
     assert result.refusal.kind == "OpDegenerateError"
@@ -194,9 +229,12 @@ def test_nonfinite_displacement_keeps_the_kernels_typed_refusal(value: str) -> N
     assert result.body is None
 
 
-def test_the_moved_workplane_keeps_the_caller_as_parent() -> None:
+@pytest.mark.parametrize("vec", [_DISPLACEMENT, list(_DISPLACEMENT)])
+def test_the_moved_workplane_keeps_the_caller_as_parent(
+    vec: tuple[int, int, int] | list[int],
+) -> None:
     source = ag.cq.Workplane("YZ", origin=(1, 2, 3)).box(4, 6, 2)
-    moved = source.translate(_DISPLACEMENT)
+    moved = source.translate(vec)
     assert moved._parent is source
 
 
