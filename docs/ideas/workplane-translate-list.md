@@ -1,6 +1,6 @@
 # Idea: workplane-translate-list
 
-- Status: Open
+- Status: Accepted (A), awaiting plan
 - Raised: 2026-12-04
 - Prompt (verbatim from the human): "$idea workplane-translate-list"
 
@@ -119,3 +119,7 @@ Amend ADR-0037 if A or B is accepted. B also needs a decision on
 branch-local placement and consumption in relation to ADR-0026.
 
 ## Decision
+
+- **Q1** — "yes" (A). Accept a positional list of three numbers on a
+  current solid or compound, using the existing world-space translation
+  behavior. Amend ADR-0037 when the API form is added.
