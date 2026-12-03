@@ -1,6 +1,6 @@
 # Idea: workplane-rotate
 
-- Status: Open
+- Status: Accepted → plans/workplane-rotate
 - Raised: 2026-12-03
 - Prompt (verbatim from the human): "$idea  workplane.rotate"
 
@@ -136,3 +136,7 @@ the observed demand.
 An ADR should record the accepted stack, axis and selector semantics.
 
 ## Decision
+
+- **Q1 — “yes” (A).** Admit `Workplane.rotate(tuple, tuple, num)` in C3
+  for the solid or compound on the current stack, using native motion on
+  the pinned arris wheel.
