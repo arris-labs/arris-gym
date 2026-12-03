@@ -83,7 +83,7 @@ design. **[3]** unproven semantics or algorithm. Grades select tiers in
   input hashes, digests, changed rows and blocker counts. Test the frozen
   inputs and verify both artifact roots. Summarize changes in
   `docs/reports/arris-0.13.0.md`.
-- [ ] Step 5 **[2] [CI] [conductor-run]** Reproduce the committed evidence at
+- [x] Step 5 **[2] [CI] [conductor-run]** Reproduce the committed evidence at
   one revision on x86-64 and aarch64. Use `ci.yml`, `fidelity.yml` and the
   Vision2Code workflow from `bdb8a5c4`. Include C1 fidelity beside C1 rescore.
   Record matching digests, CI machine settings, wall times and artifact links
@@ -146,5 +146,7 @@ design. **[3]** unproven semantics or algorithm. Grades select tiers in
   row moves from sampled to exact IoU. The other 719 rows change only in
   software versions. The 14 scale records keep their first blockers.
   [Pin report](../reports/arris-0.13.0.md#vision2code-replay)
-- ⚠ OPEN: The human authorizes the diagnostic and verification refs and their
-  CI runs before steps 2 and 5, including reruns for fixes to this plan.
+- *Settled (step 5):* The human authorized both plan refs and their CI
+  runs, including reruns for fixes. All twelve verification jobs passed
+  on one revision. The replays on both architectures match the committed
+  evidence. [Pin report](../reports/arris-0.13.0.md#cross-architecture-verification)

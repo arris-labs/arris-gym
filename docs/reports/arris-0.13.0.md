@@ -247,3 +247,65 @@ the program stage with `unsupported_api`. The first blocker is
 `Solid.scale` on ten records and `Solid.translate` on four. The per-arm
 record keeps each official ID, program hash and first blocker for the
 same-pin scale comparison.
+
+## Cross-architecture verification
+
+The three matrices passed on the same verification revision,
+`1837c5abc0418b424bdfc3bdbe3f235899987b53`, with arris 0.13.0,
+NumPy 2.3.4 and reward version 1. The gate ran successfully on both architectures
+(1,090 s on x86-64 and 698 s on aarch64, from the gate step timestamps).
+[x86-64 gate log](https://github.com/arris-labs/arris-gym/actions/runs/47072950764/job/144136756714) ·
+[aarch64 gate log](https://github.com/arris-labs/arris-gym/actions/runs/47072950764/job/144136757205)
+
+Every replay used four logical CPUs and four workers. The x86-64
+`ubuntu-latest` jobs used Python 3.12.16 and glibc 2.43. The aarch64
+`ubuntu-24.04-arm` jobs used Python 3.12.3, glibc 2.39 and ARM Neoverse-N2.
+Program deadlines were 30 s for C1 fidelity and CAD-Recode and 240 s for
+BenchCAD fidelity. C1 rescore and Vision2Code used a 60 s score deadline.
+
+| Replay | x86-64 CPU | x86-64 wall (s) | aarch64 wall (s) | Artifacts |
+|---|---|---:|---:|---|
+| C1 fidelity | AMD EPYC 9V74 | 61.11 | 37.59 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47072950764/artifacts/15702476715) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47072950764/artifacts/15703256070) |
+| C1 rescore | AMD EPYC 9V74 | 474.49 | 324.69 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47072950764/artifacts/15704010297) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47072950764/artifacts/15702502440) |
+| C2 BenchCAD | AMD EPYC 9V45 | 2382.24 | 2280.28 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47072950609/artifacts/15705087581) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47072950609/artifacts/15705147267) |
+| C2 CAD-Recode | AMD EPYC 7763 | 155.79 | 69.36 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47072950609/artifacts/15703370488) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47072950609/artifacts/15702860714) |
+| Vision2Code | Intel Xeon 6973P-C | 258.80 | 220.72 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47072950513/artifacts/15702766742) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47072950513/artifacts/15702432288) |
+
+The timings come from the artifact telemetry. Vision2Code reports the sum
+of its eleven replay commands, with times and digest pairs for each arm in
+`machine.txt`. The two jobs matched every committed Gym and comparison
+digest across 720 records, including 310 upstream scores, 250 paired
+scores, 232 useful pairs and zero Gym timeouts.
+[Vision2Code run](https://github.com/arris-labs/arris-gym/actions/runs/47072950513) ·
+[All eleven matching digest pairs](../../tests/fixtures/benchcad-vision2code/arris-0.13.0/replay.json)
+
+C1 fidelity reproduced all 300 agreements. C1 rescore reproduced all
+300 `ok` rows and exact IoUs. Both C1 replays reproduced the committed
+reports byte for byte on each architecture. C2 reproduced the reference
+tables, reach and arris reports, and uncompressed oracle bytes. BenchCAD
+and CAD-Recode kept their reach at 15,656 and 968, respectively, with zero
+timeouts, unclassified rows or in-subset `cq_bug` rows.
+[C1 run](https://github.com/arris-labs/arris-gym/actions/runs/47072950764) ·
+[C2 run](https://github.com/arris-labs/arris-gym/actions/runs/47072950609)
+
+| Replay | Matching canonical table digest |
+|---|---|
+| C1 fidelity | `1d4c45df5c6fe1d78ed31d589a53cbfb79140f00bca0e963310715de4cd27295` |
+| C1 rescore | `51725f9290e773ea691a977f590ee48dae4fe0dbf6dec046ce1489bca02f177e` |
+| C2 BenchCAD | `c305ae84738b819ca4c69c17d9cc18de50fdd8216253fede8027c83f40928782` |
+| C2 CAD-Recode | `deb1789fa4e1bfddbc108c3bb58bfb247ee3673221caa9f4637a62e8aa66153d` |
+
+The C2 BenchCAD uncompressed oracle SHA-256 is
+`db298f073af368bc5a73f6856134cd0c8bcafa4bb3a9f6a7911de668fd49136b`.
+The C2 CAD-Recode uncompressed oracle SHA-256 is
+`8d28ce1199f0b98f0878bdd63789fcfed2ee2e2648178b9a7289b17f2c1f195f`.
+
+GitHub recorded these SHA-256 values for the artifact archives linked above.
+
+| Replay | x86-64 | aarch64 |
+|---|---|---|
+| C1 fidelity | `d876912e5cce79add9221259f662e0388c982cc29621aa1533cbd13d0a8127fe` | `0e1cc99d921907cd9b5678eac3c9626f2305a26484fa10529d66ab5f7e6d5102` |
+| C1 rescore | `fdd2f9c83ae79bb004eb21180eb00ed5cbc5e059c71495afcb217a4c8927c098` | `e79c505182e95704f043fef252b5611c605eddd69b93af1140864ddc578c85a5` |
+| C2 BenchCAD | `cbe16356c22e2954c7f818c07973cfca11f78148eafbacbedefab04b3a9c3e6f` | `83c9ddfa945be64c2147900aed43d1e9b71ef74adf2eb8bf714b97eb3c41ccde` |
+| C2 CAD-Recode | `405e14c3296fcfd0d00a2f9aaa9529c58888e4cbf39262314b18c35cf4ae5e47` | `54d52d5b8ad90ec89e5f4b80f4a784b04e9cf7f4fbe1a445c83c55328e2a6409` |
+| Vision2Code | `37b49d3082be853bb1aa6b52a11a97cc8ce6675481da290c8749483f4888fc7d` | `c6d38a2f1aa68a549f204466a3c18ed562f4af258ddcb1c457d82c6d9dac6f08` |
