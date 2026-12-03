@@ -100,7 +100,7 @@ design. **[3]** unproven semantics or algorithm. Grades select tiers in
   `tests/fixtures/benchcad-vision2code/solid-scale/replay.json`. Add offline
   checks for affected programs and both artifact roots. Record counts and
   stage timings in `docs/reports/benchcad-vision2code-solid-scale.md`.
-- [ ] Step 6 **[2] [CI] [conductor-run]** Use the val workflow at `bdb8a5c4`
+- [x] Step 6 **[2] [CI] [conductor-run]** Use the val workflow at `bdb8a5c4`
   as the Vision2Code reference, plus `ci.yml` and `fidelity.yml`. Time any
   row near a deadline on both architectures before the full matrix.
   Use `replay --record-id` with its full bundle and the intended worker

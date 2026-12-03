@@ -118,3 +118,62 @@ for a concurrent score.
 | Expansion Astra | `phone_stand_004477_s20260505` | 0.154 | 0.013 | 0.334 | 0.362–0.377 | 59.623 |
 | Expansion Astra | `phone_stand_005969_s20260505` | 0.147 | 0.014 | 0.252 | 0.267–0.276 | 59.724 |
 | Expansion Astra | `phone_stand_010522_s20260505` | 0.149 | 0.017 | 0.270 | 0.293–0.298 | 59.702 |
+
+## Cross-architecture verification
+
+The three CI matrices ran on `plan/solid-scale` at
+`721455ff3a8927eabe7be19ef831e1158d00d954`, with arris 0.13.0,
+NumPy 2.3.4 and reward version 1. The gate jobs passed in 14m 20s on
+x86-64 and 11m 55s on aarch64. The Vision2Code matrix adapted the val
+workflow at `bdb8a5c4` to verify the scale replay.
+[Val workflow](https://github.com/arris-labs/arris-gym/blob/bdb8a5c46fc38170a877975b45c37ed674c75513/.github/workflows/vision2code-workplane-val-replay.yml) ·
+[C1 and gate run](https://github.com/arris-labs/arris-gym/actions/runs/47134514721) ·
+[C2 fidelity run](https://github.com/arris-labs/arris-gym/actions/runs/47134514867) ·
+[Vision2Code run](https://github.com/arris-labs/arris-gym/actions/runs/47134514939) ·
+[x86-64 gate log](https://github.com/arris-labs/arris-gym/actions/runs/47134514721/job/144352830990) ·
+[aarch64 gate log](https://github.com/arris-labs/arris-gym/actions/runs/47134514721/job/144352831272)
+
+Every replay used four logical CPUs and four workers. The x86-64
+`ubuntu-latest` jobs used Python 3.12.16 and glibc 2.43. The aarch64
+`ubuntu-24.04-arm` jobs used Neoverse-N2, Python 3.12.3 and glibc 2.39.
+Program deadlines were 30 s for C1 fidelity and CAD-Recode and 240 s for
+BenchCAD. C1 rescore and Vision2Code used a 60 s score deadline.
+
+| Replay | x86-64 CPU | x86-64 wall (s) | aarch64 wall (s) | Artifacts |
+|---|---|---:|---:|---|
+| C1 fidelity | AMD EPYC 9V74 | 61.09 | 42.84 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47134514721/artifacts/15737847608) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47134514721/artifacts/15739707459) |
+| C1 rescore | AMD EPYC 7763 | 578.22 | 335.17 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47134514721/artifacts/15737758807) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47134514721/artifacts/15739422340) |
+| C2 BenchCAD | Intel Xeon Platinum 8573C | 3700.68 | 2266.21 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47134514867/artifacts/15748360831) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47134514867/artifacts/15743692910) |
+| C2 CAD-Recode | AMD EPYC 9V74 | 145.59 | 68.35 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47134514867/artifacts/15739232918) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47134514867/artifacts/15737822618) |
+| Vision2Code | AMD EPYC 9V74 | 325.28 | 225.54 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47134514939/artifacts/15739957281) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47134514939/artifacts/15737643219) |
+
+Wall times come from the artifact telemetry. Vision2Code times sum the
+11 replay commands. Both artifact roots match the 11 committed Gym
+and comparison digest pairs and preserve the frozen inputs across all
+720 records. Both record 310 upstream scores, 264 paired scores,
+246 useful pairs and zero Gym timeouts. The local four-way probes above
+gave the 14 affected records margins of at least 4.618 s for program
+execution, 4.926 s for target loading and 55.680 s for scoring. Those
+margins and the prior same-pin CI probes on both architectures supported
+running the full matrices directly.
+[Verified per-arm digests](../../tests/fixtures/benchcad-vision2code/solid-scale/replay.json) ·
+[Pin deadline probes](arris-0.13.0.md#deadline-probes)
+
+C1 fidelity reproduced all 300 agreements. C1 rescore reproduced all
+300 `ok` rows and exact IoUs. Both reports match the committed files
+byte for byte on each architecture. The C2 checker verified both tables,
+reach and arris reports and uncompressed oracle bytes on each
+architecture. Both corpora have zero timeouts, unclassified rows or
+in-subset `cq_bug` rows. The committed censuses give identical stem sets
+under the pin control at `1837c5a` and the lifted subset, with reach of
+15,656/17,900 on BenchCAD and 968/968 on CAD-Recode.
+[C1 fixture](../../tests/fixtures/c1/README.md) ·
+[BenchCAD fixture](../../tests/fixtures/c2/benchcad/README.md#the-table) ·
+[CAD-Recode fixture](../../tests/fixtures/c2/cadrecode/README.md#the-table)
+
+| Replay | Matching canonical table digest |
+|---|---|
+| C1 fidelity | `1d4c45df5c6fe1d78ed31d589a53cbfb79140f00bca0e963310715de4cd27295` |
+| C1 rescore | `51725f9290e773ea691a977f590ee48dae4fe0dbf6dec046ce1489bca02f177e` |
+| C2 BenchCAD | `c305ae84738b819ca4c69c17d9cc18de50fdd8216253fede8027c83f40928782` |
+| C2 CAD-Recode | `deb1789fa4e1bfddbc108c3bb58bfb247ee3673221caa9f4637a62e8aa66153d` |
