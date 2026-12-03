@@ -256,7 +256,6 @@ def test_kernel_refusals_are_verbatim(slug: str, reason: str, entities: tuple[st
         ),
         ("cq.Solid.makeCone(2, 1, 4)", "Solid.makeCone"),
         ("cq.Solid.makeTorus(5, 1)", "Solid.makeTorus"),
-        (f"({TOOL}).translate(cq.Vector(0, 0, 1))", "Solid.translate"),
         (f"{STOCK}.union({TOOL})", "Workplane.union(Workplane) with Solid"),
         (f"{STOCK}.cut(({TOOL},))", "Workplane.cut(Workplane | Solid) with tuple"),
         (f"{STOCK}.transformed().circle(0.25).cut({TOOL})", "Workplane.cut on a pending wire"),
@@ -402,3 +401,13 @@ def test_result_precedence_is_decided_before_resolving_a_solid(choices: tuple[st
             result.message
             == "the program ended without calling `show_object` or binding `result` or `r`"
         )
+
+
+def test_factory_cylinder_translation_is_admitted_and_keeps_tight_result_bounds() -> None:
+    result = run(f"{PREFIX}result = ({TOOL}).translate(cq.Vector(0, 0, 1))", dialect="cq")
+    assert result.status is Status.OK, result.message
+    assert result.body is not None
+    assert result.measures is not None
+    model = arris.Model()
+    body = model.read_body(result.body.data).body
+    assert result.measures.bounds == model.tight_bounds(body)

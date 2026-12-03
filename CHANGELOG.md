@@ -5,6 +5,12 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- In the CadQuery dialect, use `Solid.translate` with a three-number tuple
+  or a vector to move a solid or compound in world coordinates. Negate a
+  vector with `-vector` to reverse its direction. A translated copy can be
+  selected as the result or used as a cut tool. Newly supported programs
+  receive geometry-based scores under reward version 1.
+
 - In the CadQuery dialect, use `Solid.scale(factor)` to copy a solid or
   compound at a new uniform size about the world origin. The copy can be
   selected as the result, queried for bounds or used as a cut tool. The

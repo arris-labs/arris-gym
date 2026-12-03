@@ -8,7 +8,7 @@ from typing import NoReturn, cast
 import arris.build
 
 from arris_gym.cq._bound_box import BoundBox
-from arris_gym.cq._forms import census_form
+from arris_gym.cq._forms import census_form, numbers_of, shape_of
 from arris_gym.cq._selector import Seam, seams_of
 from arris_gym.cq._unsupported import UnsupportedApi, is_python_name
 from arris_gym.cq._vector import Vector
@@ -134,6 +134,29 @@ class Solid(metaclass=_SolidType):
                 for seam in self._seams
             )
         return Solid._from_solid(scaled, seams, standalone_cylinder=self._standalone_cylinder)
+
+    @census_form("Solid.translate", [("tuple", "call")])
+    def translate(self, vec: tuple[float, float, float] | Vector, /) -> Solid:
+        """Copy the solid or compound with a world-space displacement.
+
+        Accept a three-number tuple or a vector. Other forms raise
+        `UnsupportedApi`. The source keeps its original placement.
+
+        >>> import arris_gym.cq as cq
+        >>> source = cq.Workplane("XY", origin=(5, -3, 2)).box(2, 4, 6).val()
+        >>> source.translate(-source.BoundingBox().center).BoundingBox().center
+        Vector: (0.0, 0.0, 0.0)
+        """
+        displacement = vec._xyz if isinstance(vec, Vector) else numbers_of(vec, (3,))
+        if displacement is None:
+            raise UnsupportedApi(
+                f"Solid.translate requires a Vector or tuple of 3 numbers, got {shape_of(vec)}"
+            )
+        moved = self._solid.moved(displacement)
+        seams = None
+        if self._seams is not None:
+            seams = tuple(seam.translated(displacement) for seam in self._seams)
+        return Solid._from_solid(moved, seams, standalone_cylinder=self._standalone_cylinder)
 
     def __copy__(self) -> Solid:
         return self

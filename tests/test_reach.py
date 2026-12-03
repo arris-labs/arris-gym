@@ -228,7 +228,9 @@ def test_solid_factory_reach_covers_inline_calls_names_and_aliases(text: str, fo
         (".BoundingBox()", "Solid.BoundingBox()", True),
         (".BoundingBox(tolerance=0.1)", "Solid.BoundingBox(tolerance=num)", False),
         (".scale(2)", "Solid.scale(num)", True),
-        (".translate((1, 2, 3))", "Solid.translate(tuple)", False),
+        (".translate((1, 2, 3))", "Solid.translate(tuple)", True),
+        (".translate(cq.Vector(1, 2, 3))", "Solid.translate(call)", True),
+        (".translate([1, 2, 3])", "Solid.translate(list)", False),
         (".BoundingBox().add(1)", "BoundBox.add(num)", False),
     ],
 )
@@ -496,6 +498,28 @@ def test_scale_retains_solid_receiver_through_an_imported_factory_alias(
     assert isinstance(saved, ProgramCensus)
     assert (f"Solid.scale({kind})", 1) in saved.forms
     assert ("Solid.BoundingBox()", 1) in saved.forms
+    assert reach([saved], SUBSET).stems == ("p",)
+    result = run(source.text, dialect="cq")
+    assert result.status is Status.OK, result.message
+
+
+@pytest.mark.parametrize(
+    ("arg", "kind"), [("shift", "name"), ("-bounds.center", "expr"), ("Vec(1, 2, 3)", "call")]
+)
+def test_translation_retains_solid_receiver_with_dynamic_displacements(arg: str, kind: str) -> None:
+    source = program(
+        "from cadquery import Solid as Shape, Vector as Vec\n"
+        "part = Shape.makeCylinder(1, 6, Vec(1, 1, 3))\n"
+        "bounds = part.BoundingBox()\n"
+        "shift = (1, 2, 3)\n"
+        f"moved = part.translate({arg})\n"
+        "check = moved.BoundingBox()\n"
+        "result = moved\n"
+    )
+    saved = census_program(source)
+    assert isinstance(saved, ProgramCensus)
+    assert (f"Solid.translate({kind})", 1) in saved.forms
+    assert ("Solid.BoundingBox()", 2) in saved.forms
     assert reach([saved], SUBSET).stems == ("p",)
     result = run(source.text, dialect="cq")
     assert result.status is Status.OK, result.message

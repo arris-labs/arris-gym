@@ -75,6 +75,15 @@ class Vector:
     def __repr__(self) -> str:
         return f"Vector: {self._xyz!r}"
 
+    def __neg__(self) -> Vector:
+        """Return a frozen vector with each component negated.
+
+        >>> import arris_gym.cq as cq
+        >>> -cq.Vector(2, -3, 1)
+        Vector: (-2.0, 3.0, -1.0)
+        """
+        return Vector(-self.x, -self.y, -self.z)
+
     def __copy__(self) -> Vector:
         return self
 

@@ -74,6 +74,10 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   uniform transform about the world origin to return a copy. The native
   scale operation supplies the geometry on the Gym path. ADR-0042
   records the oracle comparisons and the wheel's numeric boundaries.
+- `Shape.translate` in CadQuery 2.3.0 (`cadquery/occ_impl/shapes.py`) uses
+  a rigid transform in world coordinates to return a copy. `Vector.__neg__`
+  (`cadquery/occ_impl/geom.py`) negates all three components. ADR-0042
+  records the placement and seam controls.
 - `Solid.makeCylinder` (`cadquery/occ_impl/shapes.py`) uses
   `BRepPrimAPI_MakeCylinder` with a `gp_Ax2` at the supplied base and a
   direction of +Z by default. The oracle controls in ADR-0039 establish

@@ -2736,7 +2736,7 @@ class Workplane:
             return (point[0] + dx, point[1] + dy, point[2] + dz)
 
         if self._seams is not None:
-            seams = tuple(replace(seam, point=move_point(seam.point)) for seam in self._seams)
+            seams = tuple(seam.translated(displacement) for seam in self._seams)
             object.__setattr__(child, "_seams", seams)
         revolve = self._revolve_seams
         if revolve is not None and revolve.solid is solid:

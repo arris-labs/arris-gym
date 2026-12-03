@@ -32,6 +32,12 @@ _ROOT = fixture_cases.ROOT / "workplane-val"
 _REGRESSION = fixture_cases.ROOT / "regression"
 _CONTROLS = json.loads((_ROOT / "bounds-controls.json").read_bytes())
 _PREDICTIONS = list(map(json.loads, (_ROOT / "vision2code.jsonl").read_text().splitlines()))
+_SCALE_PLACEMENT = {
+    (row["arm"], row["record_id"]): row["stages"]["placement"]["oracle"]
+    for row in map(
+        json.loads, (_ROOT.parent / "solid-scale" / "vision2code.jsonl").read_text().splitlines()
+    )
+}
 _CLEANUP = json.loads((FIXTURES / "workplane-clean/replay.json").read_bytes())
 _PREFIX = "import cadquery as cq\n"
 _STOCK = 'cq.Workplane("XY").box(2, 4, 6)'
@@ -148,18 +154,22 @@ def test_each_frozen_val_blocker_advances_to_the_measured_outcome(
         timeout=fixture_cases.FIXTURE_DEADLINE,
     )
     assert result.program_sha256 == row["program_sha256"]
-    next_call = row["next"]
-    if next_call == "Solid.scale":
-        next_call = (
-            "cq.Workplane(obj=Solid)"
-            if row["record_id"] == "phone_stand_010522_s20260505"
-            else "Solid.translate"
+    placement = _SCALE_PLACEMENT.get((row["arm"], row["record_id"]))
+    if row["record_id"] == "phone_stand_010522_s20260505":
+        assert (result.status, result.message) == (
+            Status.UNSUPPORTED_API,
+            "cq.Workplane(obj=Solid)",
         )
-    if next_call is None:
+    else:
         assert result.status is Status.OK, result.message
         assert result.body is not None
-    else:
-        assert (result.status, result.message) == (Status.UNSUPPORTED_API, next_call)
+        if placement is not None:
+            oracle = OracleReport.model_validate(placement)
+            assert result.program_sha256 == oracle.program_sha256
+            assert result.measures is not None
+            assert oracle.measures is not None
+            assert result.measures.solids == oracle.measures.solids
+            assert within_tolerance(measure_deltas(result.measures, oracle.measures))
 
 
 @pytest.mark.parametrize(
@@ -220,7 +230,6 @@ def test_val_refuses_non_solid_stacks_even_with_ancestor_stock(receiver: str) ->
         (_STOCK + ".val().BoundingBox().add", "BoundBox.add"),
         ("cq.BoundBox.add", "BoundBox.add"),
         ("cq.BoundBox()", "cq.BoundBox"),
-        (_STOCK + ".val().translate(cq.Vector(1, 2, 3))", "Solid.translate"),
         (_STOCK + f".union({_STOCK}.val())", "Workplane.union(Workplane) with Solid"),
     ],
 )

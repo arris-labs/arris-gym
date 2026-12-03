@@ -10,7 +10,7 @@ import itertools
 import math
 import struct
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import arris
 import arris.build
@@ -124,6 +124,12 @@ class Seam:
     axis: tuple[float, float, float]
     radius: float
     side: tuple[float, float, float]
+
+    def translated(self, displacement: Sequence[float]) -> Seam:
+        """Copy this record with its axis point displaced in world coordinates."""
+        dx, dy, dz = displacement
+        x, y, z = self.point
+        return replace(self, point=(x + dx, y + dy, z + dz))
 
 
 @dataclass(frozen=True)

@@ -432,6 +432,12 @@ and preserves provenance through the operation. The copy keeps its
 source's result measures policy and can be used as a cut tool
 (ADR-0042).
 
+`Solid.translate(vec)` copies a solid or compound with a world-space
+displacement and carries its cylindrical seam placement. It accepts a
+three-number tuple or a vector. Unary minus on a `Vector` returns the
+three negated components, so `solid.translate(-solid.BoundingBox().center)`
+centers the solid's tight bounds at the world origin (ADR-0042).
+
 `cq.Solid.makeCylinder(radius, height, pnt[, dir])` places a full cylinder
 at the world-space vector `pnt`. Its height extends along the unit
 direction of `dir`, which defaults to +Z. Calling the factory on a cylinder

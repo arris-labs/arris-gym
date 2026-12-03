@@ -84,7 +84,7 @@ design. **[3]** unproven semantics or algorithm. Grades select tiers in
   public example. Lift scale regressions and migrate live val expectations.
   Use sandboxed Hypothesis programs to check scaled box measures, bounds
   and source reuse across placements and factors, including identity.
-- [ ] Step 3 **[2]** Land `Solid.translate` and vector negation with public
+- [x] Step 3 **[2]** Land `Solid.translate` and vector negation with public
   examples. Migrate the live translation blockers and lift the
   scaled-and-translated seam regression. Use Hypothesis to check
   tuple/vector equivalence, centering with `-bb.center`, placement before
