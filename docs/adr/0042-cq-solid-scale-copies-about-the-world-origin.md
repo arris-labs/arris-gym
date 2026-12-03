@@ -63,8 +63,9 @@ results keep their source's bounds policy under ADR-0039 and ADR-0041.
 
 The keyword-only `Workplane(obj=solid)` starts at the world origin
 on the XY plane with the supplied solid or compound and its seam
-records on the stack. It starts with a fresh drawing context. The
-named-plane form retains its optional `origin`. The two are separate
+records on the stack. It accepts `Solid` subclasses and starts with
+a fresh drawing context. The named-plane form retains its optional
+`origin`. The two are separate
 subset declarations. `cq.CensusForm.required_keywords` is a
 keyword-only tuple with default `()`. The object form requires `obj`.
 A bare call, a non-solid `obj` or `obj` combined with plane or origin

@@ -620,6 +620,7 @@ class Workplane:
         [("str",)],
         keywords={"origin": ("tuple",)},
         keyword_only={"obj": ("Solid",)},
+        runtime_alias=(Solid, "Solid"),
     )
     def __init__(
         self,
@@ -629,7 +630,7 @@ class Workplane:
         origin: tuple[float, float, float] = (0, 0, 0),
         obj: Solid | None = None,
     ) -> None:
-        if obj is not None and not isinstance(obj, Solid):
+        if obj is not None and not issubclass(type(obj), Solid):
             raise UnsupportedApi("cq.Workplane requires a solid for obj")
         if type(inPlane) is not str or inPlane not in _NAMED_PLANES:
             raise UnsupportedApi(f"cq.Workplane({inPlane!r})")

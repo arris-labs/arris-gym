@@ -6,8 +6,9 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 ## Unreleased
 
 - In the CadQuery dialect, use `cq.Workplane(obj=solid)` to start a new
-  world XY workplane with a solid or compound on its stack. Newly supported
-  programs receive geometry-based scores under reward version 1.
+  world XY workplane with a solid or compound on its stack. The object can
+  be a `Solid` subclass. Newly supported programs receive geometry-based
+  scores under reward version 1.
 
 - In the CadQuery dialect, use `Solid.translate` with a three-number tuple
   or a vector, including vector subclasses, to move a solid or compound
