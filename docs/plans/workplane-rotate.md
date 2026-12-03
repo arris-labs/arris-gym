@@ -66,7 +66,7 @@ with arris 0.13.0 and reward version 1.
 **[3]** unproven with semantics or an algorithm to establish.
 Grades select tiers in `.agents/tiers.md`.
 
-- [ ] Step 1 **[3]** Run constructed controls in the sandbox using native
+- [x] Step 1 **[3]** Run constructed controls in the sandbox using native
   rotation and in the locked oracle via `uv run --locked python tools/oracle_run.py`.
   Check axis direction, offset and oblique axes, source reuse, and
   numeric boundaries. Use a rotated cylinder and a verified revolve
@@ -135,8 +135,18 @@ Grades select tiers in `.agents/tiers.md`.
 
 ## Open questions
 
-- ⚠ OPEN: Which rotated meridians qualify for exact selector ranking,
-  and what validation order preserves the numeric boundary outcomes?
-  The agent settles both from the probes in step 1.
+- **Settled in step 1.** A verified meridian keeps the exact projection
+  when its rotated axis aligns with a world axis within the model's
+  angular tolerance. The side can be oblique in the radial plane.
+  An oblique axis uses the interval. Use the same angular tolerance
+  for perpendicular placement on rotated cylindrical seam records.
+  Preserve the native direction-before-angle checks with neutral
+  translation for invalid directions or nonfinite angles. Rescale
+  finite direction arithmetic that would overflow. ADR-0043 records
+  the controlled differences and the verbatim refusals.
+- ⚠ OPEN: The native cap bounds for a cylinder rotated about its own
+  axis by 45° are too wide. The strict
+  [native regression](../../tests/fixtures/regression/arris-rotated-cylinder-cap-bounds/)
+  keeps the closed-form bounds until arris corrects them.
 - ⚠ OPEN: Which of the ten records reach paired and useful scoring?
   The agent measures this and selects any timing cases in step 3.

@@ -1,0 +1,13 @@
+{
+  "dialect": "arris",
+  "status": "ok",
+  "measures": {
+    "volume": 48.0,
+    "area": 88.0,
+    "centroid": [-5.0, 3.0, 7.0],
+    "bounds": [[-7.0, 2.0, 4.0], [-3.0, 4.0, 10.0]],
+    "shells": 1,
+    "genus": 0
+  },
+  "xfail": "Native motion with an overflowing axis norm silently leaves the box in place."
+}
