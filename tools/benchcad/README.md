@@ -566,9 +566,10 @@ BENCHCAD_WORKPLANE_CLEAN_BEFORE="$control" \
 Run the 11-arm [replay sequence](#translation-replay) with support for
 `Workplane.val()` and `Solid.BoundingBox()`. Use the reviewed cleanup CI
 artifacts as the control, or reproduce that control with the same sequence
-at `3ba99b17`. The verification test checks the frozen inputs and re-scores
-all 16 changed programs offline. Supply both artifact roots to also
-verify every Gym and comparison digest and compare all 720 Gym rows.
+at `3ba99b17`. The verification test checks the frozen inputs and
+reproduces the two paired val scores offline. Supply both artifact roots
+to verify every Gym and comparison digest and compare all 720 Gym rows,
+including the 14 historical blocker outcomes.
 [Cleanup CI artifacts](../../docs/reports/benchcad-vision2code-workplane-clean.md#artifacts)
 
 ```sh
@@ -594,3 +595,20 @@ BENCHCAD_ARRIS_0_13_0_BEFORE="$control" \
 ```
 
 [Pin replay report](../../docs/reports/arris-0.13.0.md#vision2code-replay)
+
+### Solid scale and placement replay
+
+Run the 11-arm [replay sequence](#translation-replay) with support for
+`Solid.scale`, `Solid.translate` and `Workplane(obj=solid)`. Use the
+arris 0.13.0 pin replay as the control. The verification test checks the
+frozen inputs and reproduces all 14 changed scores offline. Supply both
+artifact roots to verify the per-arm digests and compare all 720 Gym rows
+with the same-pin control.
+
+```sh
+BENCHCAD_SOLID_SCALE_BEFORE="$same_pin_control" \
+  BENCHCAD_SOLID_SCALE_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_solid_scale_replay.py
+```
+
+[Scale replay and CI artifacts](../../docs/reports/benchcad-vision2code-solid-scale.md#cross-architecture-verification)

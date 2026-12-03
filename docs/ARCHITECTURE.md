@@ -1449,6 +1449,15 @@ only in their recorded kernel version. Both CI architectures reproduce
 the new Gym and comparison digests across all 11 arms.
 [Pin report](reports/arris-0.13.0.md)
 
+The scale and placement replay uses the same 720 frozen inputs and reward
+version 1. `Solid.scale`, `Solid.translate` and `Workplane(obj=solid)`
+bring all 14 affected records to useful paired scoring (ADR-0042).
+Totals rise to 264 paired scores and 246 useful pairs. The other 706
+Gym rows match the same-pin control. All 11 arms reproduce their Gym
+and comparison digests on both CI architectures with zero Gym timeouts
+at four workers and a 60 s score deadline.
+[Scale replay report](reports/benchcad-vision2code-solid-scale.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a

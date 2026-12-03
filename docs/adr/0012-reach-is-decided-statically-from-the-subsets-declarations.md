@@ -143,3 +143,11 @@ An endpoint within 1e-6 drawing units of the start shares the start vertex.
 Counting it as a separate vertex can exclude a supported loft with 48
 nonplanar sides. The reach test covers that boundary with two literal
 48-sided outlines whose final points are within the closing tolerance.
+
+## Amendment (2026-12-03). Required keywords
+
+A declaration may require a keyword through `CensusForm.required_keywords`.
+Clause 2 also requires every declared required keyword to be present in
+the call. The runtime decorator reads the same requirement. Other
+declared keywords remain optional.
+[ADR-0042](0042-cq-solid-scale-copies-about-the-world-origin.md)

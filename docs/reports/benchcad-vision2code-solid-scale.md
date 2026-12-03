@@ -177,3 +177,17 @@ under the pin control at `1837c5a` and the lifted subset, with reach of
 | C1 rescore | `51725f9290e773ea691a977f590ee48dae4fe0dbf6dec046ce1489bca02f177e` |
 | C2 BenchCAD | `c305ae84738b819ca4c69c17d9cc18de50fdd8216253fede8027c83f40928782` |
 | C2 CAD-Recode | `deb1789fa4e1bfddbc108c3bb58bfb247ee3673221caa9f4637a62e8aa66153d` |
+
+## Retirement verification
+
+The retirement review added regressions for numeric subclass conversion
+and for vector and solid subclasses and same-name impostors. The full
+gate on the final repair at `1ea74bf` passed 4,526 tests. The focused
+acceptance and artifact checks passed 361 tests. A fresh four-worker,
+60 s replay reproduced all 22 Gym and comparison JSON files byte for
+byte against both CI artifacts above.
+
+The pinned C2 input ASTs contain no class declarations, scale calls or
+`obj` keywords, and the committed censuses contain no `Solid.translate`
+forms. The subclass and numeric-form repairs preserve the paths used
+by C1 and C2. Their cross-architecture evidence is from `721455f`.

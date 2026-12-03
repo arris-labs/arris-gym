@@ -263,7 +263,11 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   the component values. `Workplane.__init__` (`cadquery/cq.py`) uses
   world XY by default and puts the supplied object on the new stack.
   The scale and placement controls are recorded in ADR-0042 and
-  `tests/fixtures/solid-scale/`.
+  `tests/fixtures/solid-scale/`. The scale replay uses the same frozen
+  programs, STEP targets and upstream grades as the val and arris 0.13.0
+  replays. The replay record joins those inputs by arm, official ID and
+  program hash.
+  [Scale replay](docs/reports/benchcad-vision2code-solid-scale.md)
 
 ## Benchmark scorers read
 
