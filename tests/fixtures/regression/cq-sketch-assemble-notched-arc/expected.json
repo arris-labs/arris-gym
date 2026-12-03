@@ -1,10 +1,13 @@
 {
   "dialect": "cq",
   "status": "ok",
-  "xfail": "arris 0.11.1 reports a self-crossing where the arc and the notch edge are disjoint",
+  "historical_xfail": {
+    "0.12.0": "arris reports a self-crossing where the arc and the notch edge are disjoint"
+  },
   "measures": {
     "volume": 339.3646827287006,
     "area": 374.65796470781663,
+    "centroid": [32.55601619926087, 17.77625149218885, 2.5],
     "bounds": [
       [
         28,
@@ -16,6 +19,8 @@
         26,
         5
       ]
-    ]
+    ],
+    "shells": 1,
+    "genus": 0
   }
 }

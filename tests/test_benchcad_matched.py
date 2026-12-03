@@ -16,8 +16,20 @@ from benchcad._matched import _EXPANSION, _MATCHED, _PILOT, _prepare_matched
 from benchcad._replay import _replay
 
 _EXPECTED = {
-    "qwen": ("87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe", 0),
-    "bonsai": ("c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa", 10),
+    "qwen": (
+        {
+            "0.12.0": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
+            "0.13.0": "c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591",
+        },
+        0,
+    ),
+    "bonsai": (
+        {
+            "0.12.0": "c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa",
+            "0.13.0": "58aec95fafa9df1cab9135f6de631eba6867899967585aac64d8ee61d2045e78",
+        },
+        10,
+    ),
 }
 
 
@@ -43,8 +55,9 @@ def test_matched_local_arm_replays(matched: Path, tmp_path: Path, arm: str) -> N
         "phone_stand": 10,
         "venturi_tube": 10,
     }
-    digest, scored = _EXPECTED[arm]
-    assert report["digest"] == digest
+    (arris_version,) = {row["gym"]["versions"]["arris"] for row in rows}
+    digests, scored = _EXPECTED[arm]
+    assert report["digest"] == digests[arris_version]
     assert report["aggregates"]["upstream_outcomes"]["scored"] == scored
     assert report["aggregates"]["paired_scored"]["records"] == 0
 

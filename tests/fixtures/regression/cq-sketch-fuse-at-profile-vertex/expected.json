@@ -1,9 +1,13 @@
 {
   "dialect": "cq",
   "status": "ok",
-  "xfail": "arris 0.11.1 finds a section edge ending at a node nothing else reaches",
+  "historical_xfail": {
+    "0.12.0": "arris finds a section edge ending at a node nothing else reaches"
+  },
   "measures": {
     "volume": 923.25,
+    "area": 720.7705098312484,
+    "centroid": [-5.9573517465475225, 1.0338478202003791, 9.402518277822907],
     "bounds": [
       [
         -12,
@@ -15,6 +19,8 @@
         5,
         19
       ]
-    ]
+    ],
+    "shells": 1,
+    "genus": 0
   }
 }

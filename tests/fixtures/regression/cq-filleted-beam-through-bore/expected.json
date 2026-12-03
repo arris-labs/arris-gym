@@ -2,7 +2,15 @@
   "dialect": "cq",
   "status": "ok",
   "measures": {
-    "solids": 1
+    "volume": 24978601.530838046,
+    "area": 4831847.434722224,
+    "centroid": [2.5499235146670545e-11, -1717.630460001049, 177.71166468401694],
+    "bounds": [[-88.8250001, -3434.59, -1.000000004440892e-7], [88.8250001, 1.000000004440892e-7, 355.30000010000003]],
+    "shells": 1,
+    "solids": 1,
+    "genus": 0
   },
-  "xfail": "The kernel's face arrangement fails while boring the filleted flange."
+  "historical_xfail": {
+    "0.12.0": "The kernel's face arrangement fails while boring the filleted flange."
+  }
 }

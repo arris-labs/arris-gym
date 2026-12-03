@@ -5,6 +5,12 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- Upgrade the geometry kernel to arris 0.13.0. Native arris programs can
+  scale solids uniformly with `Model.scale_body`. The kernel repairs
+  checker failures on bearing retainer caps and chamfers on shallow
+  sprocket joints. Outcomes and scores under reward version 1 can change
+  with the recorded kernel version.
+
 - In the CadQuery dialect, use `Workplane.val()` to return the current
   solid or compound, pass it to `Workplane.cut()`, or read its tight
   world-space bounds with `Solid.BoundingBox()`. The returned

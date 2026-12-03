@@ -1,0 +1,15 @@
+{
+  "dialect": "arris",
+  "status": "ok",
+  "measures": {
+    "volume": 384,
+    "area": 352,
+    "centroid": [10, -6, 4],
+    "bounds": [[8, -10, -2], [12, -2, 10]],
+    "faces": 6,
+    "shells": 1,
+    "solids": 1,
+    "genus": 0,
+    "face_kinds": [["plane", 6]]
+  }
+}

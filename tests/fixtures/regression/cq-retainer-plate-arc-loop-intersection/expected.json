@@ -2,5 +2,15 @@
   "dialect": "cq",
   "status": "ok",
   "note": "The plate and cylinder overlap over the interior of the plate and a positive axial interval. Their union should be a valid solid.",
-  "xfail": "the fuse of the plate's nearly tangent arc with the cylinder leaves intersecting loops in the result"
+  "measures": {
+    "volume": 59683.574124586376,
+    "area": 12099.627666532504,
+    "centroid": [0.0, 0.006353925167984791, -1.3860704551598926],
+    "bounds": [[-49.933, -28.19, -10.075], [49.933, 28.19, 9.575]],
+    "shells": 1,
+    "genus": 0
+  },
+  "historical_xfail": {
+    "0.12.0": "the fuse of the plate's nearly tangent arc with the cylinder leaves intersecting loops in the result"
+  }
 }

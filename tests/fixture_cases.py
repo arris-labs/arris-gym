@@ -244,6 +244,8 @@ def _measures_differ(
     for name in ("shells", "genus"):
         if getattr(result.measures, name) != expected[name]:
             problems.append(f"{name} {getattr(result.measures, name)}, expected {expected[name]}")
+    if "solids" in expected and result.measures.solids != expected["solids"]:
+        problems.append(f"solids {result.measures.solids}, expected {expected['solids']}")
     # Only a regression fixture may leave the face counts out: its desired body
     # is not built yet, and how the kernel splits faces is carried, never
     # judged (ADR-0005), so no construction gives them.

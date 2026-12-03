@@ -1169,12 +1169,28 @@ def test_a_refusal_fixture_identifies_the_corpus_failure(slug: str) -> None:
 def test_failure_replay_requires_the_fixtures_failure_signature(
     slug: str, disagreement: str
 ) -> None:
-    """Check the evidence against live fixtures and reject unrelated failures."""
+    """Check the live refusal and historical checker failure, and reject unrelated failures."""
     from arris_gym.fidelity import OracleReport, OracleStatus, Verdict, compare
 
     fixture = REGRESSION / slug
     result = ag.run((fixture / "program.py").read_text(), dialect="cq")
     report = OracleReport.model_validate_json((fixture / "oracle.json").read_text())
+    if slug == "cq-retainer-plate-arc-loop-intersection":
+        assert compare(result, report).outcome is FidelityOutcome.AGREE
+        with pytest.raises(ValueError, match="self-intersecting loops"):
+            cf._failure_replay_verdict(result, report, slug)
+        # The same body failed the arris 0.12.0 checker with these two violations.
+        result = result.model_copy(
+            update={
+                "status": ag.Status.CHECKER_FAIL,
+                "measures": None,
+                "violations": (
+                    "L5 f10: loop 0 intersects itself",
+                    "L5 f11: loop 0 intersects itself",
+                ),
+                "versions": result.versions.model_copy(update={"arris": "0.12.0"}),
+            }
+        )
     verdict = Verdict.model_validate(cf._failure_replay_verdict(result, report, slug))
     assert verdict.disagreement.value == disagreement
     assert compare(result, report, verdict).verdict == verdict

@@ -7,7 +7,8 @@ of the notch stays inside the disc because both endpoints are strictly
 inside it and the disc is convex. The prism is 5 deep.
 
 `oracle.json` records this program on CadQuery 2.3.0 and Open CASCADE
-7.9.3.0.
+7.9.3.0, including the centroid. Arris 0.13.0 builds the extruded
+profile as one genus-zero shell and matches the measures.
 
 Adapted from CAD-Recode validation by Danila Rukhovich, Elona Dupont,
 Dimitrios Mallis, Kseniya Cherenkova, Anis Kacem and Djamila Aouada.
