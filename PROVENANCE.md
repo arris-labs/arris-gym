@@ -78,6 +78,9 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   a rigid transform in world coordinates to return a copy. `Vector.__neg__`
   (`cadquery/occ_impl/geom.py`) negates all three components. ADR-0042
   records the placement and seam controls.
+- `Workplane.__init__` in CadQuery 2.3.0 (`cadquery/cq.py`) defaults to
+  the world XY plane and seeds its stack from `obj`. ADR-0042 records the
+  control for that constructor form with a solid.
 - `Solid.makeCylinder` (`cadquery/occ_impl/shapes.py`) uses
   `BRepPrimAPI_MakeCylinder` with a `gp_Ax2` at the supplied base and a
   direction of +Z by default. The oracle controls in ADR-0039 establish

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 # A census cannot tell the value of a name, expression or call without running
 # the program. These kinds may supply any runtime kind; literal kinds may not.
@@ -12,18 +12,26 @@ _KINDS = ("str", "num", "bool", "none", "tuple", "list", *_DYNAMIC)
 
 @dataclass(frozen=True)
 class CensusForm:
-    """One subset declaration: a call name, positional kinds and optional keywords.
+    """One subset declaration with a call name, positional kinds and keywords.
 
     Each positional slot is a tuple of runtime kinds, or `None` for any
     runtime kind. Keywords are `(name, kinds)` pairs, sorted and unique;
-    each is optional. Collections are copied to tuples, so a declaration
-    stays frozen even when constructed from lists. Refuses duplicate keywords.
-    `cq` uses stdlib frozen records to keep its dependency boundary.
+    each is optional unless named in the keyword-only `required_keywords`.
+    Collections are copied to tuples. Required names must be distinct and
+    present in `keywords`.
+
+    >>> declaration = CensusForm("cq.Workplane", keywords=(("obj", ("Solid",)),),
+    ...                          required_keywords=("obj",))
+    >>> Subset((declaration,)).admits("cq.Workplane(obj=call)")
+    True
+    >>> Subset((declaration,)).admits("cq.Workplane()")
+    False
     """
 
     name: str
     positional: tuple[tuple[str, ...] | None, ...] = ()
     keywords: tuple[tuple[str, tuple[str, ...]], ...] = ()
+    required_keywords: tuple[str, ...] = field(default=(), kw_only=True)
 
     def __post_init__(self) -> None:
         object.__setattr__(
@@ -35,6 +43,12 @@ class CensusForm:
         keys = [key for key, _ in self.keywords]
         if len(set(keys)) != len(keys):
             raise ValueError("a keyword is declared twice")
+        required = tuple(sorted(self.required_keywords))
+        if len(set(required)) != len(required):
+            raise ValueError("a required keyword is declared twice")
+        if not all(key in keys for key in required):
+            raise ValueError("a required keyword is missing from the declaration")
+        object.__setattr__(self, "required_keywords", required)
 
 
 def _parts(form: str) -> tuple[str, tuple[str, ...], tuple[tuple[str, str], ...]] | None:
@@ -87,7 +101,17 @@ class Subset:
         object.__setattr__(
             self,
             "forms",
-            tuple(sorted(self.forms, key=lambda f: (f.name, repr(f.positional), repr(f.keywords)))),
+            tuple(
+                sorted(
+                    self.forms,
+                    key=lambda f: (
+                        f.name,
+                        repr(f.positional),
+                        repr(f.keywords),
+                        f.required_keywords,
+                    ),
+                )
+            ),
         )
         object.__setattr__(self, "selectors", tuple(sorted(self.selectors)))
         object.__setattr__(self, "end_forms", tuple(sorted(self.end_forms)))
@@ -102,8 +126,9 @@ class Subset:
         """Whether a census API form matches one declaration (ADR-0012).
 
         Literal kinds must fit; `name`, `expr` and `call` may have any runtime
-        kind. Counts and keyword names must fit exactly. Starred arguments
-        and malformed forms return False. No program is run.
+        kind. Counts and keyword names must fit each declaration, including
+        its required keywords. Starred arguments and malformed forms return
+        False. No program is run.
 
         >>> from arris_gym.cq import subset
         >>> subset().admits("Workplane.box(num, name, expr)")
@@ -115,6 +140,7 @@ class Subset:
         if parts is None:
             return False
         name, positional, keywords = parts
+        given_keywords = dict(keywords)
         for declared in self.forms:
             if name != declared.name or len(positional) != len(declared.positional):
                 continue
@@ -124,7 +150,7 @@ class Subset:
             ):
                 continue
             allowed_keywords = dict(declared.keywords)
-            if all(
+            if all(key in given_keywords for key in declared.required_keywords) and all(
                 key in allowed_keywords and _fits(kind, allowed_keywords[key])
                 for key, kind in keywords
             ):
@@ -140,7 +166,7 @@ def subset() -> Subset:
 
     >>> from arris_gym.cq import subset
     >>> len(subset().forms), subset().selectors
-    (59, ('<X', '<Y', '<Z', '>X', '>Y', '>Z', '>Z or <Z', '|X', '|Y', '|Z'))
+    (60, ('<X', '<Y', '<Z', '>X', '>Y', '>Z', '>Z or <Z', '|X', '|Y', '|Z'))
     """
     from arris_gym.cq._selector import SELECTORS
     from arris_gym.cq._sketch import Sketch

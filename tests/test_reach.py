@@ -355,6 +355,7 @@ def declared_programs(draw: st.DrawFn) -> tuple[CorpusProgram, cq.CensusForm]:
     lines = ["import cadquery as cq", "dimension = 2", "wp = cq.Workplane('XY')"]
     if any(form.name.startswith("Sketch.") for form in chosen):
         lines.append("sk = wp.sketch()")
+    keyword_values = {**VALUES, "Solid": "wp.box(2, 4, 6).val()"}
     for declaration in chosen:
         # A selector is a literal for the census; a name or expression is no selector.
         dynamic = (
@@ -365,9 +366,13 @@ def declared_programs(draw: st.DrawFn) -> tuple[CorpusProgram, cq.CensusForm]:
             for kinds in (slot or tuple(VALUES) for slot in declaration.positional)
         ]
         args += [
-            f"{key}={VALUES[draw(st.sampled_from((*kinds, 'name', 'expr')))]}"
+            f"{key}={keyword_values[draw(st.sampled_from((*kinds, 'name', 'expr')))]}"
             for key, kinds in declaration.keywords
-            if (declaration == removed and shared_default) or draw(st.booleans())
+            if (
+                key in declaration.required_keywords
+                or (declaration == removed and shared_default)
+                or draw(st.booleans())
+            )
         ]
         callee = declaration.name.replace("Workplane.", "wp.").replace("Sketch.", "sk.")
         if declaration.name.startswith("Solid."):
@@ -469,7 +474,12 @@ def test_decorators_copy_the_same_declaration_the_subset_reads() -> None:
     # must agree, including bool's distinction from num.
     by_name = {form.name: form for form in cq.subset().forms}
     assert by_name["cq.Vector"] is vars(cq.Vector.__init__)["__census_form__"]
-    assert by_name["cq.Workplane"] is vars(cq.Workplane.__init__)["__census_form__"]
+    workplane_forms = [form for form in SUBSET.forms if form.name == "cq.Workplane"]
+    workplane_init = vars(cq.Workplane.__init__)
+    expected = (workplane_init["__census_form__"], *workplane_init["__census_alternatives__"])
+    assert len(workplane_forms) == len(expected) == 2
+    for form in expected:
+        assert any(form is declared for declared in workplane_forms)
     for value, kind in ((True, "bool"), (1, "num"), ("XY", "str"), (None, "none")):
         fits = SUBSET.admits(f"cq.Vector({kind}, num, num)")
         if fits:
@@ -523,3 +533,68 @@ def test_translation_retains_solid_receiver_with_dynamic_displacements(arg: str,
     assert reach([saved], SUBSET).stems == ("p",)
     result = run(source.text, dialect="cq")
     assert result.status is Status.OK, result.message
+
+
+@pytest.mark.parametrize(
+    ("arguments", "form", "admitted", "status"),
+    [
+        ("", "", False, Status.UNSUPPORTED_API),
+        ('"XY"', "str", True, Status.OK),
+        ('"XY", origin=(1, 2, 3)', "str; origin=tuple", True, Status.OK),
+        ("origin=(1, 2, 3)", "origin=tuple", False, Status.UNSUPPORTED_API),
+        ("obj=source", "obj=name", True, Status.OK),
+        ("obj=source.scale(2)", "obj=call", True, Status.OK),
+        ("obj=source if True else None", "obj=expr", True, Status.OK),
+        ("obj=None", "obj=none", False, Status.UNSUPPORTED_API),
+        ("obj=unset", "obj=name", True, Status.UNSUPPORTED_API),
+        ("obj=cq.Vector(1, 2, 3)", "obj=call", True, Status.UNSUPPORTED_API),
+        ("obj=Solid()", "obj=call", True, Status.UNSUPPORTED_API),
+        ("source", "name", True, Status.UNSUPPORTED_API),
+        ('"XY", obj=source', "str; obj=name", False, Status.UNSUPPORTED_API),
+        ("obj=source, origin=(1, 2, 3)", "obj=name, origin=tuple", False, Status.UNSUPPORTED_API),
+    ],
+)
+def test_workplane_constructor_alternatives_share_static_and_runtime_forms(
+    arguments: str, form: str, admitted: bool, status: Status
+) -> None:
+    text = (
+        "import cadquery as cq\n"
+        "from cadquery import Workplane as Plane\n"
+        "class Solid: pass\n"
+        "source = cq.Workplane('YZ').box(2, 4, 6).val()\n"
+        "unset = None\n"
+        f"wrapped = Plane({arguments})\n"
+        "result = source\n"
+    )
+    saved = census_program(program(text))
+    assert isinstance(saved, ProgramCensus)
+    assert dict(saved.forms)[f"cq.Workplane({form})"] == (2 if form == "str" else 1)
+    assert SUBSET.admits(f"cq.Workplane({form})") == admitted
+    result = run(text, dialect="cq")
+    assert result.status is status, result.message
+
+
+def test_census_form_keeps_old_constructor_and_validates_required_keywords() -> None:
+    old = cq.CensusForm("a", (("num",),), (("a", ("num",)),))
+    assert old.required_keywords == ()
+    assert cq.Subset((old,)).admits("a(num)")
+
+    required = ["b", "a"]
+    with_required = cq.CensusForm(
+        "a",
+        (),
+        (("a", ("num",)), ("b", ("str",))),
+        required_keywords=required,  # type: ignore[arg-type]
+    )
+    required.clear()
+    assert with_required.required_keywords == ("a", "b")
+    subset = cq.Subset((with_required,))
+    assert subset.admits("a(a=call, b=str)")
+    assert not subset.admits("a(a=num)")
+    assert not subset.admits("a(b=str)")
+    assert not subset.admits("a()")
+    assert not subset.admits("a(a=num, b=bool)")
+    with pytest.raises(ValueError, match="required keyword"):
+        cq.CensusForm("a", required_keywords=("absent",))
+    with pytest.raises(ValueError, match="required keyword"):
+        cq.CensusForm("a", keywords=(("a", ("num",)),), required_keywords=("a", "a"))

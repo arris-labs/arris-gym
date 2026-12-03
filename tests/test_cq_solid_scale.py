@@ -1,4 +1,4 @@
-"""ADR-0042's native scale controls on the pinned wheel and the locked oracle."""
+"""ADR-0042 scale and placement controls on the pinned wheel and live subset."""
 
 from __future__ import annotations
 
@@ -102,9 +102,6 @@ def test_native_factor_boundaries_keep_kernel_status_and_words(case: dict[str, A
     )
 
 
-_LIFTED_CONTROLS = [
-    row for row in _CONTROLS if Path(row["path"]).parent.name != "cq-scale-wrap-and-translate"
-]
 _DIMENSION = st.integers(1, 24).map(lambda value: value / 4)
 _POSITION = st.integers(-20, 20).map(lambda value: value / 4)
 _DIMENSIONS = st.tuples(_DIMENSION, _DIMENSION, _DIMENSION)
@@ -113,9 +110,7 @@ _FACTOR = st.integers(1, 16).map(lambda value: value / 4)
 _PREFIX = "import cadquery as cq\n"
 
 
-@pytest.mark.parametrize(
-    "row", _LIFTED_CONTROLS, ids=[Path(row["path"]).parent.name for row in _LIFTED_CONTROLS]
-)
+@pytest.mark.parametrize("row", _CONTROLS, ids=[Path(row["path"]).parent.name for row in _CONTROLS])
 def test_live_scale_control_agrees_with_its_locked_oracle(row: dict[str, Any]) -> None:
     report = OracleReport.model_validate(row["report"])
     path = _ROOT.parent / "regression" / Path(row["path"]).parent.name / "program.py"
@@ -356,3 +351,78 @@ after_scale = scaled.translate(-scaled.BoundingBox().center)
     assert cut_with_source.measures is not None
     assert cut_with_source.measures.genus == 1
     assert fixture_cases.close(cut_with_source.measures.volume, 256 - 4 * math.pi * radius**2)
+
+
+@settings(max_examples=30, deadline=None)
+@given(_DIMENSIONS, _PLACEMENT)
+def test_wrapped_compound_keeps_its_pieces_and_draws_in_world_xy(
+    dimensions: tuple[float, float, float], displacement: tuple[float, float, float]
+) -> None:
+    setup = f"""{_PREFIX}left = cq.Workplane("YZ", origin=(-5, 1, -2)).box{dimensions}
+right = cq.Workplane("YZ", origin=(5, 1, -2)).box{dimensions}
+pieces = left.union(right)
+source = pieces.val()
+wrapped = cq.Workplane(obj=source)
+"""
+    source = run(setup + "result = source\n", dialect="cq")
+    copied_stack = run(setup + "result = wrapped\n", dialect="cq")
+    assert source.status is Status.OK, source.message
+    assert copied_stack.status is Status.OK, copied_stack.message
+    assert source.body is not None
+    assert source.body == copied_stack.body
+    assert source.measures is not None
+    assert source.measures == copied_stack.measures
+    assert source.measures.solids == 2
+
+    move = setup + f"moved = wrapped.translate({displacement})\n"
+    moved_stack = run(move + "result = moved\n", dialect="cq")
+    assert moved_stack.status is Status.OK, moved_stack.message
+    assert moved_stack.measures is not None
+    assert moved_stack.measures.solids == moved_stack.measures.shells == 2
+    assert fixture_cases.close(moved_stack.measures.volume, 2 * math.prod(dimensions))
+    assert moved_stack.measures.centroid == pytest.approx(
+        (displacement[0], 1 + displacement[1], -2 + displacement[2]), abs=BOUNDS_ABS
+    )
+    for before, after in zip(source.measures.bounds, moved_stack.measures.bounds, strict=True):
+        expected_corner = tuple(at + shift for at, shift in zip(before, displacement, strict=True))
+        assert after == pytest.approx(expected_corner, abs=BOUNDS_ABS)
+    reused = run(move + "result = wrapped.val()\n", dialect="cq")
+    assert reused.status is Status.OK, reused.message
+    assert reused.body == source.body
+
+    drawn = run(
+        setup + "result = wrapped.transformed().box(1, 2, 3, centered=False)\n", dialect="cq"
+    )
+    y_length, z_length, x_length = dimensions
+    stock_volume = 2 * math.prod(dimensions)
+    volume = stock_volume + 6
+    expected: dict[str, object] = {
+        "dialect": "cq",
+        "status": "ok",
+        "measures": {
+            "volume": volume,
+            "area": 4 * (x_length * y_length + y_length * z_length + z_length * x_length) + 22,
+            "centroid": (3 / volume, 1, (9 - 2 * stock_volume) / volume),
+            "bounds": (
+                (-5 - x_length / 2, min(0, 1 - y_length / 2), -2 - z_length / 2),
+                (5 + x_length / 2, max(2, 1 + y_length / 2), 3),
+            ),
+            "shells": 3,
+            "solids": 3,
+            "genus": 0,
+        },
+    }
+    assert fixture_cases.check(drawn, expected) == []
+
+
+def test_wrapping_the_cut_solid_retains_the_translated_cylindrical_seam() -> None:
+    path = _ROOT.parent / "regression" / "cq-scale-translated-seam" / "program.py"
+    setup, _ = path.read_text().rsplit("result =", 1)
+    result = run(
+        setup + 'result = cq.Workplane(obj=stock.cut(tool).val()).edges("<X").chamfer(0.1)',
+        dialect="cq",
+    )
+    assert result.status is Status.RUNTIME
+    assert result.message == (
+        "ValueError: Standard_Failure: There are no suitable edges for chamfer or fillet"
+    )

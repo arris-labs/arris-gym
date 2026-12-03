@@ -1,7 +1,6 @@
 {
   "dialect": "cq",
   "status": "ok",
-  "xfail": "ADR-0042: solid-backed Workplane construction is outside the subset",
   "measures": {
     "volume": 384,
     "area": 352,

@@ -342,9 +342,12 @@ Both yield the same `ExecResult`.
 
 `cq` is an API-compatible reimplementation over `arris.build`, nothing copied:
 the **subset**, grown in the knee's bundle order, riskiest first (ADR-0014).
-It requires a named plane in the constructor: `Workplane("XY")`,
+The constructor accepts a named plane, `Workplane("XY")`,
 `Workplane("YZ")`, `Workplane("XZ")` or `Workplane("ZX")`, each with an
-optional `origin=`. Other forms include `Vector`,
+optional `origin=`. `Workplane(obj=solid)` starts at the world origin on
+XY, with the supplied solid or compound and its seam records on the
+stack. It starts with a fresh drawing context (ADR-0042). Other forms
+include `Vector`,
 `transformed`, `workplane` (with an optional `offset=`), `faces` with the six
 axis selectors `>X <X >Y <Y >Z <Z` (a second `faces(sel)` ranks only the faces
 the first kept), `edges` and `edges(sel)`, `fillet`, `chamfer`, `shell`, `pushPoints`,
@@ -735,6 +738,9 @@ selectors, and end forms (`r = …`, `result = …` and
 `show_object(…)`, which includes the census's `show_object(result)`
 family for a positional argument that is a variable name).
 `Subset.admits(form)` matches counts, keyword names and literal kinds.
+`CensusForm.required_keywords` names keywords required by the declaration.
+The named-plane and solid-backed constructors use separate declarations
+(ADR-0042).
 A `name`, `expr` or `call` may
 supply any runtime kind; starred arguments are outside. Values and stack
 context are unproved: static membership does not predict successful
@@ -743,7 +749,8 @@ or `invalid` counts as `cq_bug`, including for in-subset programs.
 ADR-0025 permits `by_design` for differences confined to vertex-blend
 corner patches. These
 metadata exports belong to the caller's `arris_gym.cq`; the program-facing
-module keeps `UnsupportedApi`, `Vector` and `Workplane`. The metadata uses
+module exposes `UnsupportedApi`, `Vector`, `BoundBox`, `Solid` and `Workplane`.
+The metadata uses
 frozen standard-library dataclasses to keep `cq`'s import boundary.
 
 ## The reward

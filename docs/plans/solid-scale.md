@@ -89,7 +89,7 @@ design. **[3]** unproven semantics or algorithm. Grades select tiers in
   scaled-and-translated seam regression. Use Hypothesis to check
   tuple/vector equivalence, centering with `-bb.center`, placement before
   and after scaling, and source reuse on the cut and result paths.
-- [ ] Step 4 **[2]** Land `Workplane(obj=solid)` and required keyword
+- [x] Step 4 **[2]** Land `Workplane(obj=solid)` and required keyword
   declarations with examples. Lift the wrap-and-translate regression.
   Test old declaration construction and static/runtime form agreement.
   Use Hypothesis to verify the default XY plane, compound preservation

@@ -5,6 +5,10 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- In the CadQuery dialect, use `cq.Workplane(obj=solid)` to start a new
+  world XY workplane with a solid or compound on its stack. Newly supported
+  programs receive geometry-based scores under reward version 1.
+
 - In the CadQuery dialect, use `Solid.translate` with a three-number tuple
   or a vector to move a solid or compound in world coordinates. Negate a
   vector with `-vector` to reverse its direction. A translated copy can be
@@ -44,6 +48,10 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
   geometry-based scores under reward version 1.
 
 ### Breaking
+
+- `cq.CensusForm` includes a keyword-only `required_keywords` tuple that
+  defaults to empty. Include the field when serializing declarations so
+  consumers can distinguish required keywords from optional ones.
 
 - In the CadQuery dialect, build a world-space cylinder with
   `cq.Solid.makeCylinder(radius, height, base[, direction])`. Pass vectors

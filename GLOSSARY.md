@@ -234,8 +234,10 @@ _Avoid_: coverage
 
 **Subset declaration**:
 One `cq.CensusForm`: a call name, the runtime kinds of each positional
-argument, and its optional keywords. The same frozen record supplies the
-runtime decorator and static form matching (ADR-0012).
+argument, and optional or required keywords. The same frozen record
+supplies the runtime decorator and static form matching (ADR-0012).
+A required keyword must appear in that API form. For example, the
+keyword-only form `cq.Workplane(obj=call)` requires `obj` (ADR-0042).
 
 **Stack**:
 A `cq` `Workplane`'s objects, the ones its call made, newest last. Its

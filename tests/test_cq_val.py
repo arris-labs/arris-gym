@@ -154,22 +154,15 @@ def test_each_frozen_val_blocker_advances_to_the_measured_outcome(
         timeout=fixture_cases.FIXTURE_DEADLINE,
     )
     assert result.program_sha256 == row["program_sha256"]
-    placement = _SCALE_PLACEMENT.get((row["arm"], row["record_id"]))
-    if row["record_id"] == "phone_stand_010522_s20260505":
-        assert (result.status, result.message) == (
-            Status.UNSUPPORTED_API,
-            "cq.Workplane(obj=Solid)",
-        )
-    else:
-        assert result.status is Status.OK, result.message
-        assert result.body is not None
-        if placement is not None:
-            oracle = OracleReport.model_validate(placement)
-            assert result.program_sha256 == oracle.program_sha256
-            assert result.measures is not None
-            assert oracle.measures is not None
-            assert result.measures.solids == oracle.measures.solids
-            assert within_tolerance(measure_deltas(result.measures, oracle.measures))
+    assert result.status is Status.OK, result.message
+    assert result.body is not None
+    if row["next"] is not None:
+        oracle = OracleReport.model_validate(_SCALE_PLACEMENT[row["arm"], row["record_id"]])
+        assert result.program_sha256 == oracle.program_sha256
+        assert result.measures is not None
+        assert oracle.measures is not None
+        assert result.measures.solids == oracle.measures.solids
+        assert within_tolerance(measure_deltas(result.measures, oracle.measures))
 
 
 @pytest.mark.parametrize(

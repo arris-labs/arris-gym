@@ -62,6 +62,7 @@ def census_form[**P, R, S](
     *,
     alternatives: Sequence[Sequence[Sequence[str] | None]] = (),
     keyword_alternatives: Sequence[Mapping[str, Sequence[str]]] = (),
+    keyword_only: Mapping[str, Sequence[str]] | None = None,
 ) -> Callable[[Callable[Concatenate[S, P], R]], Callable[Concatenate[S, P], R]]:
     """Decorate a method so that only the census's form of it runs.
 
@@ -72,7 +73,9 @@ def census_form[**P, R, S](
     shapes of the same call (`edges()` beside `edges(str)`).
     `keyword_alternatives` gives further independent sets of keywords.
     Each positional shape and keyword set produces its own declaration for
-    `subset()`. Any other form raises `UnsupportedApi` before the method runs.
+    `subset()`. `keyword_only` adds a separate declaration with no positional
+    arguments and all its named arguments required. Any other form raises
+    `UnsupportedApi` before the method runs.
     """
     forms = tuple(
         CensusForm(
@@ -83,7 +86,15 @@ def census_form[**P, R, S](
         for slots in (positional, *alternatives)
         for named in (keywords or {}, *keyword_alternatives)
     )
-    checks = tuple((form.positional, dict(form.keywords)) for form in forms)
+    if keyword_only is not None:
+        forms += (
+            CensusForm(
+                name,
+                keywords=tuple((key, tuple(kinds)) for key, kinds in keyword_only.items()),
+                required_keywords=tuple(keyword_only),
+            ),
+        )
+    checks = tuple((form.positional, dict(form.keywords), form.required_keywords) for form in forms)
 
     def decorate(
         method: Callable[Concatenate[S, P], R],
@@ -96,11 +107,12 @@ def census_form[**P, R, S](
                     kinds is None or kind_of(arg) in kinds
                     for arg, kinds in zip(args, slots, strict=True)
                 )
+                and all(key in kwargs for key in required)
                 and all(
                     key in allowed and kind_of(value) in allowed[key]
                     for key, value in kwargs.items()
                 )
-                for slots, allowed in checks
+                for slots, allowed, required in checks
             )
             if not fits:
                 raise UnsupportedApi(_form_text(name, args, kwargs))
