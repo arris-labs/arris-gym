@@ -140,19 +140,22 @@ class Solid(metaclass=_SolidType):
             )
         return Solid._from_solid(scaled, seams, standalone_cylinder=self._standalone_cylinder)
 
-    @census_form("Solid.translate", [("tuple", "call")])
+    @census_form("Solid.translate", [("tuple", "call")], runtime_alias=(Vector, "call"))
     def translate(self, vec: tuple[float, float, float] | Vector, /) -> Solid:
         """Copy the solid or compound with a world-space displacement.
 
-        Accept a three-number tuple or a vector. Other forms raise
-        `UnsupportedApi`. The source keeps its original placement.
+        Accept a three-number tuple or a vector, including vector subclasses.
+        Other forms raise `UnsupportedApi`. The source keeps its original placement.
 
         >>> import arris_gym.cq as cq
         >>> source = cq.Workplane("XY", origin=(5, -3, 2)).box(2, 4, 6).val()
         >>> source.translate(-source.BoundingBox().center).BoundingBox().center
         Vector: (0.0, 0.0, 0.0)
         """
-        displacement = vec._xyz if isinstance(vec, Vector) else numbers_of(vec, (3,))
+        if issubclass(type(vec), Vector):
+            displacement: tuple[float, ...] | None = cast("Vector", vec)._xyz
+        else:
+            displacement = numbers_of(vec, (3,)) if issubclass(type(vec), tuple) else None
         if displacement is None:
             raise UnsupportedApi(
                 f"Solid.translate requires a Vector or tuple of 3 numbers, got {shape_of(vec)}"

@@ -43,8 +43,9 @@ reads the stored value of a float subclass and uses Python's float
 conversion for an integer subclass.
 
 `Solid.translate(self, vec: tuple[float, float, float] | Vector, /)
--> Solid` takes a three-number tuple or a `cq.Vector` and uses
-`arris.build.Solid.moved` in world coordinates. `Vector.__neg__`
+-> Solid` takes a three-number tuple or a `cq.Vector`, including vector
+subclasses, and uses `arris.build.Solid.moved` in world coordinates.
+`Vector.__neg__`
 returns a new frozen value with its three components negated.
 `Workplane.translate` retains its tuple API form.
 [ADR-0037](0037-cq-translate-moves-the-current-solid-in-world-coordinates.md)
