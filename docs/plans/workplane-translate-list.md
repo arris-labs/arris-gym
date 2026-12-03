@@ -75,7 +75,7 @@ Grades select tiers in `.agents/tiers.md`.
   lists, nonfinite components and a pending rectangle. Use the inspect
   skill on the moved box. Append ADR-0037 and update the dialect docs,
   provenance and Unreleased changelog in this commit.
-- [ ] Step 2 **[2] [conductor-run]** Run the 11-arm offline sequence in
+- [x] Step 2 **[2] [conductor-run]** Run the 11-arm offline sequence in
   Acceptance. Join to the rotation control by arm, official record ID
   and program hash. Commit per-arm digests, all changed rows and
   remaining first blockers in `tests/fixtures/benchcad-vision2code/workplane-translate-list/replay.json`.
@@ -130,6 +130,8 @@ Grades select tiers in `.agents/tiers.md`.
 
 ## Open questions
 
-- ⚠ OPEN: What are the Gym outcomes of the three upstream export errors
-  after admitting lists, and does any changed row need a timing probe
-  on both CI architectures? The agent measures both in step 2.
+- *Settled in step 2.* Two upstream export errors reach the translation
+  stack refusal and one reaches `Workplane.rotate(call, num)`. Local
+  four-worker probes leave at least 4.807 s of program margin and
+  58.676 s of score margin. Step 3 can run the full CI matrices directly.
+  [Replay report](../reports/benchcad-vision2code-workplane-translate-list.md)
