@@ -1269,6 +1269,14 @@ agree with the same oracle reports. CAD-Recode keeps reach 968/968, 19
 `occt_wrong` rows and zero unclassified rows, with table digest
 `7cc30ad7…6b92`.
 
+On arris 0.13.0, C1 has 300 agreements. C2 has 12,824 BenchCAD
+agreements at reach 15,656/17,900 and 916 CAD-Recode agreements at reach
+968/968. Both C2 corpora have zero unclassified rows, timeouts and
+in-subset `cq_bug` rows. The new tables reproduce on both CI architectures
+against the same oracle bytes. The two BenchCAD vertex-blend verdicts
+remain `by_design` under ADR-0025.
+[Pin report](reports/arris-0.13.0.md#fidelity-replay)
+
 The oracle's 240 s corpus deadline covers the slowest measured oracle run.
 The arris corpus run defaults to 30 s. The fidelity workflow gives the
 BenchCAD replay 240 s and CAD-Recode 30 s with four workers (ADR-0030).
@@ -1324,6 +1332,10 @@ on x86-64 and aarch64 (ADR-0031).
   numerical scores. Digest `7653aec2…3551` matches at 2 and 16 workers
   and in CI on x86-64 and aarch64. The CI run and per-family comparisons
   are in `tests/fixtures/c1/README.md`.
+- **Measured on the slice (arris 0.13.0, reward 1).** All 300 scores
+  match the 0.12.0 numerical scores and input hashes. The recorded kernel
+  version moves the digest to `51725f92…177e`, which matches on both CI
+  architectures. [Pin report](reports/arris-0.13.0.md)
 - `tools/rescore_diff.py A B` names the rows two tables differ at and the first
   stage each differs at.
 
@@ -1409,6 +1421,13 @@ other 704 Gym rows compare equal. Both CI architectures reproduce the
 Gym and comparison files with four workers, a 60 s score deadline and
 zero Gym timeouts.
 [Val replay report](reports/benchcad-vision2code-workplane-val.md)
+
+The arris 0.13.0 replay keeps those 720 frozen inputs, 250 paired scores
+and 232 useful pairs. One matched Terra row moves from sampled to exact
+IoU on the same candidate and target bodies. The other 719 rows change
+only in their recorded kernel version. Both CI architectures reproduce
+the new Gym and comparison digests across all 11 arms.
+[Pin report](reports/arris-0.13.0.md)
 
 ## Inspection
 

@@ -212,7 +212,7 @@ A defect a run measured, one block each:
 - Reproduce: `uv run --locked pytest --runxfail tests/test_regression.py
   -k "tangent-end-disc or cone-box-rim-point-far-side"`.
 - Measured: `cotter_pin` 159 of 159 (tangent cylinders, the first union; their oracle report is `invalid`), `hinge` 61 of 61, `pull_handle` 176 of 176 (`OpInternalError`), `bucket` 3 at +x (`OpDegenerateError`, "shells would touch along an edge or at a vertex") and 3 at -x (`OpInternalError`, "a hole of f9 lies inside no region"); the oracle's volume and area equal each shrunk fixture's closed form to 1e-9 or better
-- State: on arris 0.12.0, `cq-tangent-cylinders`, `cq-tangent-cylinder-and-box` and `cq-cone-box-rim-point` pass. `cq-tangent-end-disc` and `cq-cone-box-rim-point-far-side` remain strict `xfail`. The 159 `cotter_pin` rows refuse at the head union and cite `cq-cotter-pin-self-contact` or `cq-cotter-pin-tangent-faces`. The 176 `pull_handle` rows still refuse at a plane against a circle. The C2 consumer report links the pinned rows.
+- State: on arris 0.12.0, `cq-tangent-cylinders`, `cq-tangent-cylinder-and-box` and `cq-cone-box-rim-point` pass. On arris 0.13.0, `cq-cone-box-rim-point-far-side` passes and `cq-tangent-end-disc` remains a strict `xfail`. The six bucket rows agree with the frozen oracle. The 159 `cotter_pin` rows refuse at the head union and cite `cq-cotter-pin-self-contact` or `cq-cotter-pin-tangent-faces`. The 176 `pull_handle` rows still refuse at a plane against a circle. The C2 consumer report links the pinned rows.
 
 ### spindle-torus-revolve
 - What: arris refuses a revolve of an arc that stays on one side of the axis while its circle crosses it (the outer part of a spindle torus), `OpDegenerateError` "an arc's circle crosses the revolve axis: a spindle torus"; Open CASCADE builds it, V = pi (236 + 225 pi - 225 asin(4/5)) / 3 on the fixtures; the horn-torus finding (a circle that touches the axis) is its neighbour
@@ -242,7 +242,7 @@ A defect a run measured, one block each:
 - Reproduce: `uv run --locked pytest --runxfail tests/test_regression.py
   -k retainer-plate-arc-loop-intersection`.
 - Measured: 65 of 160 `bearing_retainer_cap` rows, all in the subset: 22 `checker_fail` slotted plates whose middle arc's rounded ends fall outside the cylinder, 25 `OpInternalError` whose ends fall inside it, 15 `checker_fail` and 3 `OpInternalError` bars with tangent end bosses (2 more of those `OpUnsupportedError`, 21 `ok`); the oracle's volume, area and centroid equal each fixture's closed form
-- State: the three original tangent-union fixtures pass on arris 0.12.0. The 24 cap builds that fail the checker have verified plate-union verdicts citing `regression/cq-retainer-plate-arc-loop-intersection` (strict `xfail`). The kernel repository records the [retainer plate replay](../../arris/docs/ROADMAP.md#retainer-plate-arc-union-replay).
+- State: the three original tangent-union fixtures pass on arris 0.12.0. On arris 0.13.0, all 24 former checker failures agree with the frozen oracle and the retainer plate regression passes. [Pin report](reports/arris-0.13.0.md#fidelity-replay). The kernel repository records the [retainer plate replay](../../arris/docs/ROADMAP.md#retainer-plate-arc-union-replay).
 
 ### box-upright-planar-fuse
 - arris 0.12.0 refuses a planar `fuse` when a box and upright prism overlap on a triangle whose diagonal joins the stock's top face and bottom rear edge. Two newly reached Vision2Code predictions hit `OpDegenerateError` here in the local replay at `6843ec1`.
@@ -256,7 +256,7 @@ A defect a run measured, one block each:
 - Reproduce: `uv run --locked pytest --runxfail tests/test_regression.py -k "cross-hole-bounds or chamfer-slot-bounds"`.
 - Measured: those 5 rows, all in the subset, bounds 5e-4 to 1e-3 past the closed form along the set screw's axis; the oracle's volume 3e-6 to 1e-5 off it where computed (`_004211`, quadrature at 30 digits: arris 1.3e-10, the oracle 7.0e-6)
 - Seen again: plans/lift-edges-and-blends step 7c: 81 `clevis_pin` programs (a cylinder chamfered at both rims, one or two cross holes; bounds 1e-3 to 5e-3 wide, the oracle's volume to 2.2e-5 off) and `spacer_ring_008375` (a chamfered ring slotted to a floor inside its thickness: the slot's walls cut the chamfer's cone in two NURBS hyperbolas, x max 0.037 past the part)
-- State: `regression/cq-cross-hole-bounds` and `regression/cq-chamfer-slot-bounds` remain strict `xfail`. The 0.12.0 replay adds 11 verified `shaft_collar` bounds verdicts. Filed with arris as `tight-body-bounds`. The C2 consumer report links the current bounds verdicts.
+- State: `regression/cq-cross-hole-bounds` and `regression/cq-chamfer-slot-bounds` remain strict `xfail`. The 0.12.0 replay adds 11 verified `shaft_collar` bounds verdicts. The 0.13.0 replay adds four more where `Model.bounds` overestimates the extent and `Model.tight_bounds` agrees with the independent reference. Filed with arris as `tight-body-bounds`. The C2 consumer report links the current bounds verdicts.
 
 ### revolved-cone-notch-bounds
 - What: a blind cut clips a conical rim, but the reported X bounds still extend to the uncut rim.
@@ -332,9 +332,10 @@ A defect a run measured, one block each:
   at revision `5919f578ab09ec283603a082fab07c7639ab56eb`.
 - Reproduce: `uv run --locked pytest --runxfail tests/test_regression.py
   -k filleted-beam-through-bore`.
-- State. `regression/cq-filleted-beam-through-bore` retains the desired
-  one solid. Removing the fillet lets the bore build. The consumer report
-  is `../arris/docs/ideas/bore-through-a-filleted-beam.md`.
+- State. On arris 0.13.0, `regression/cq-filleted-beam-through-bore` and
+  both source programs build one solid. The independent section integral
+  supports an `occt_wrong` verdict for `i_beam_010860_s20260505`.
+  [Pin report](reports/arris-0.13.0.md#fidelity-replay).
 
 ### loft-bounds-too-wide
 - What: the bounds are wider than the extreme points of the lofted solid

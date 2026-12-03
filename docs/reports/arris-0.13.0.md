@@ -89,6 +89,21 @@ on both architectures.
 | x86-64 | 0.81 / 4.19 | 0.13 / 4.87 | 11.31 / 48.69 | 17.19–17.23 | 42.77 |
 | aarch64 | 1.04 / 3.96 | 0.11 / 4.89 | 15.43 / 44.57 | 15.89–16.26 | 43.74 |
 
+### Timing export verification
+
+The timing ref reran both probes at
+`3b2f1ba1922e8a33037bbc484d04e4989809aafc` after adding source, licence,
+revision and dialect to corpus timing rows and frozen task attribution
+to Vision2Code timing rows. Both architectures reproduced the fidelity,
+C1 score and Terra score digests above. The smallest measured margins
+were 186.98 s for BenchCAD execution, 27.57 s for C1 scoring and 31.18 s
+for Terra scoring. The deadlines remain 240 s for BenchCAD, 30 s for
+CAD-Recode and 60 s for scoring.
+[Timing rerun](https://github.com/arris-labs/arris-gym/actions/runs/47082503916) ·
+[Gate rerun](https://github.com/arris-labs/arris-gym/actions/runs/47082503497) ·
+[x86-64 artifact](https://github.com/arris-labs/arris-gym/actions/runs/47082503916/artifacts/15706048843) ·
+[aarch64 artifact](https://github.com/arris-labs/arris-gym/actions/runs/47082503916/artifacts/15707885754)
+
 ## Fidelity replay
 
 ### C1 slice

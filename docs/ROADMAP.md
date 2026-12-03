@@ -212,8 +212,15 @@ Vision2Code arm records reproduce on both CI architectures with 250
 paired scores, 232 useful pairs and zero Gym timeouts. Two former
 `val` blockers reach paired scoring, ten reach `Solid.scale` and four
 reach `Solid.translate`. The C1 rescore and C2 fidelity tables also
-reproduce on both architectures. Evaluate `Solid.scale` next.
+reproduce on both architectures.
 [Val replay report](reports/benchcad-vision2code-workplane-val.md)
+
+On arris 0.13.0, C1 reproduces 300 fidelity agreements and 300 `ok`
+scores. C2 keeps its reach with 12,824 BenchCAD and 916 CAD-Recode
+agreements. The 720 Vision2Code arm records retain 250 paired scores and
+232 useful pairs. Both CI architectures reproduce the new digests with
+zero timeouts. Evaluate `Solid.scale` next against this baseline.
+[Pin report](reports/arris-0.13.0.md)
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
 Text2CAD-Bench if its data is released and the licence permits use. Decide
