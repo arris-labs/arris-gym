@@ -266,6 +266,9 @@ and uses unified face boundaries for its edge selections and blends
 `translate` moves the solid on the current stack by a world-space
 displacement. The result has the same drawing plane and the caller as
 its parent. A compound moves as one body (ADR-0037).
+`rotate` turns the solid or compound on the current stack by signed
+degrees about a directed world line. The result has the same drawing
+plane and pending placement, and the caller as its parent (ADR-0043).
 `box` uses the drawing plane's origin or a lone `moveTo` point as its
 reference point. Each true `centered` flag centres the box on that point
 along its local axis, and each false flag starts it at the point along the

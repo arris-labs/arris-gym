@@ -74,7 +74,7 @@ Grades select tiers in `.agents/tiers.md`.
   Use the inspect skill on the reduced curved control. Commit the
   constructed controls and oracle records under
   `tests/fixtures/workplane-rotate/`, ADR-0043 and its index entry.
-- [ ] Step 2 **[3]** Land the subset declaration, native motion, child
+- [x] Step 2 **[3]** Land the subset declaration, native motion, child
   semantics, selector records and runnable docstring. Add
   `tests/test_cq_rotate.py` with the constructed and oracle checks, a
   compound and boolean, the argument and stack refusals, census checks,

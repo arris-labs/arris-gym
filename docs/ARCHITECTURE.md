@@ -353,8 +353,9 @@ axis selectors `>X <X >Y <Y >Z <Z` (a second `faces(sel)` ranks only the faces
 the first kept), `edges` and `edges(sel)`, `fillet`, `chamfer`, `shell`, `pushPoints`,
 `rarray`, `polarArray`, `hole` (a diameter, with `depth=`), `cboreHole`,
 `cskHole`, `cutBlind`, `cutThruAll`, `center`, `box`, `cylinder`, `sphere`,
-`circle`, `rect`, `slot2D`, `polygon`, `extrude`, `loft`, `clean`, `translate`, `val`, `union`,
-`cut`, `moveTo`, `lineTo`, `threePointArc`, `polyline`, `close`, `mirrorY`, `revolve` and
+`circle`, `rect`, `slot2D`, `polygon`, `extrude`, `loft`, `clean`, `translate`,
+`rotate`, `val`, `union`, `cut`, `moveTo`, `lineTo`, `threePointArc`,
+`polyline`, `close`, `mirrorY`, `revolve` and
 `Workplane.sketch()`. The edge selectors include the six axis selectors,
 `|X |Y |Z` and `'>Z or <Z'`. Edge selections rank by centre of mass.
 `fillet` and `chamfer` blend selected edges, or every edge of the stacked
@@ -383,8 +384,8 @@ It preserves the arris body, the drawing plane, pending sections and seam
 records. The child uses the boundaries of unified faces for direct
 `edges` selections and blends. Selectors and blends that require a joined
 boundary edge return `unsupported_api`. The selection rule follows the
-same solid through derivation and translation. The caller's branch keeps
-its prior selection behavior, and newly built bodies use their own
+same solid through derivation, translation and rotation. The caller's branch
+keeps its prior selection behavior, and newly built bodies use their own
 selection rules. Arguments and stacks without a solid return
 `unsupported_api`, including when the chain holds stock (ADR-0040).
 
@@ -398,11 +399,23 @@ unified edge selection. Other argument forms and stacks without a solid end
 `unsupported_api`, even if the chain holds stock. The kernel validates
 numeric displacements and the body worker checks the result (ADR-0037).
 
+`rotate(start, end, angle)` turns the current stack's solid or compound by
+a signed angle in degrees about the directed world line from `start` to
+`end`. The two points are positional three-number tuples. The child keeps
+the drawing plane and pending placement and links the caller as parent.
+The source branch keeps its solid. Cylindrical seam records and unified
+edge selection follow the copy. A verified full-revolve meridian keeps
+its placement when its axis aligns with a world axis within the model's
+angular tolerance. An oblique axis uses the selector interval. Other
+argument forms and stacks without a solid end `unsupported_api`. The
+kernel validates the axis and angle, and the body worker checks the
+result (ADR-0043).
+
 For verified full revolves of a cylinder or rivet profile on a plane
-with exact world axis directions, `edges` ranks the seams in the original
-drawing plane, shifted with any translation of the solid. The placement
-applies to the revolved solid and selections on it (ADR-0020, amendment
-of 2026-11-24, and ADR-0037).
+with exact world axis directions, `edges` ranks the seams from the
+meridian placement and its applicable translations and rotations. The
+placement applies to the revolved solid and selections on it (ADR-0020,
+amendment of 2026-11-24, ADR-0037 and ADR-0043).
 The sketch forms are `push`, `reset`, `circle`, `rect`, `face`, `segment`,
 `arc`, `close`, `assemble` and `finalize` (ADR-0023).
 CadQuery STEP export ends `unsupported_api`.

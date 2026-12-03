@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 from collections import Counter
 from pathlib import Path
@@ -10,6 +11,8 @@ from typing import Any
 
 import pytest
 
+import fixture_cases
+from arris_gym import Status, run
 from arris_gym.rescore import RescoreEntry, rescore
 from arris_gym.sandbox import Dialect
 from benchcad_replay_cases import (
@@ -143,7 +146,48 @@ def test_box_centering_scores_each_changed_program_offline(
         workers=4,
         score_timeout=60,
     )
-    assert {
+    actual = {
         row.name: _changed_row(row.model_dump(mode="json"), inputs[row.name][2])
         for row in table.rows
-    } == changed
+    }
+    assert actual.keys() == changed.keys()
+    for name, old in changed.items():
+        if old["score"]["message"] == "Workplane.rotate":
+            # The frozen row records the box-centering result before ADR-0043.
+            assert name == "phone_stand_004478_s20260505"
+            row = actual[name]
+            assert row["program_sha256"] == old["program_sha256"]
+            assert row["program_status"] == row["score"]["status"] == "ok"
+            assert row["paired"]
+            assert row["useful"]
+            _check_rotated_phone_stand(predictions[name]["program"])
+        else:
+            assert actual[name] == old
+
+
+def _check_rotated_phone_stand(program: str) -> None:
+    result = run(program, dialect="cq", timeout=fixture_cases.FIXTURE_DEADLINE)
+    assert result.status is Status.OK, result.message
+    assert result.measures is not None
+    assert (result.measures.solids, result.measures.genus) == (1, 1)
+
+    # Each pair of adjacent vanes overlaps on a square. Each outer flange
+    # sits on top of a vane, clear of the other three flanges.
+    length, root, width, thickness, height = 1.0, 0.05, 0.52, 0.025, 0.62
+    overlap = width / 2 - root
+    base_area = 4 * ((length - root) * width - overlap * overlap)
+    base_perimeter = 4 * (2 * (length - root + width) - 4 * overlap)
+    flange_volume = 4 * thickness * width * height
+    volume = base_area * thickness + flange_volume
+    surface_area = 2 * base_area + base_perimeter * thickness + 8 * (width + thickness) * height
+    centroid_z = flange_volume * (thickness + height) / (2 * volume)
+    reach = (length + width / 2) / math.sqrt(2)
+    assert fixture_cases.close(result.measures.volume, volume)
+    assert fixture_cases.close(result.measures.area, surface_area)
+    assert result.measures.centroid == pytest.approx((0, 0, centroid_z))
+    for got, want in zip(
+        (*result.measures.bounds[0], *result.measures.bounds[1]),
+        (-reach, -reach, -thickness / 2, reach, reach, thickness / 2 + height),
+        strict=True,
+    ):
+        assert fixture_cases.close(got, want), (got, want)

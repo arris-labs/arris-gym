@@ -5,6 +5,13 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- In the CadQuery dialect, use `Workplane.rotate(start, end, angle)` to
+  turn the current solid or compound about the world line through two
+  three-number tuples. The angle is in signed degrees. Use the rotated
+  copy in another operation while keeping the original. Other argument
+  forms and stacks without a solid return `unsupported_api`. Newly
+  supported programs receive geometry-based scores under reward version 1.
+
 - In the CadQuery dialect, use `cq.Workplane(obj=solid)` to start a new
   world XY workplane with a solid or compound on its stack. The object can
   be a `Solid` subclass. Newly supported programs receive geometry-based

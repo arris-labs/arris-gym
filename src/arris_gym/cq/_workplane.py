@@ -2773,6 +2773,117 @@ class Workplane:
             object.__setattr__(child, "_unified_edge_solid", moved)
         return child
 
+    @census_form("Workplane.rotate", [("tuple",), ("tuple",), ("num",)])
+    def rotate(
+        self,
+        axisStartPoint: tuple[float, float, float],
+        axisEndPoint: tuple[float, float, float],
+        angleDegrees: float,
+        /,
+    ) -> Workplane:
+        """Turn the current solid or compound about the directed world line through two points.
+
+        The angle is signed degrees. The child keeps the drawing plane and
+        pending placement, and the caller retains its original solid.
+        Other argument forms and stacks without a solid raise `UnsupportedApi`.
+        The kernel validates the axis and angle.
+
+        >>> import arris_gym.cq as cq
+        >>> stock = cq.Workplane("XY", origin=(3, 5, 7)).box(2, 4, 6)
+        >>> turned = stock.rotate((1, 2, 0), (1, 2, 1), -90)
+        >>> tuple(round(value, 9) for value in turned._solids()[0].measure().centroid)
+        (4.0, 0.0, 7.0)
+        """
+        start = numbers_of(axisStartPoint, (3,))
+        end = numbers_of(axisEndPoint, (3,))
+        if start is None or end is None:
+            raise UnsupportedApi(
+                f"Workplane.rotate(start with {shape_of(axisStartPoint)}, "
+                f"end with {shape_of(axisEndPoint)}, num)"
+            )
+        solids = self._solids()
+        if not solids:
+            raise UnsupportedApi("Workplane.rotate on a stack without a solid")
+        (solid,) = solids
+
+        direction = sub(end, start)
+        if all(map(math.isfinite, (*start, *end))):
+            # Scale by a positive factor to preserve the direction (ADR-0043).
+            if not all(map(math.isfinite, direction)):
+                direction = sub([value / 2 for value in end], [value / 2 for value in start])
+            if not math.isfinite(dot(direction, direction)):
+                dx, dy, dz = direction
+                largest = max(abs(dx), abs(dy), abs(dz))
+                direction = (dx / largest, dy / largest, dz / largest)
+        angle = math.radians(angleDegrees)
+        if (
+            not all(map(math.isfinite, direction))
+            or dot(direction, direction) == 0.0
+            or not math.isfinite(angle)
+        ):
+            # Native validation owns the order and words of these refusals.
+            return self._derive(solid.moved(axis=direction, angle=angle))
+
+        length = math.hypot(*direction)
+        unit = tuple(component / length for component in direction)
+        sine = math.sin(angle)
+        half_sine = math.sin(angle / 2)
+        versine = 2 * half_sine * half_sine
+
+        def turn_delta(vector: Sequence[float]) -> _XYZ:
+            # Rodrigues' formula gives R(vector) minus vector directly.
+            once = cross(unit, vector)
+            twice = cross(unit, once)
+            return (
+                sine * once[0] + versine * twice[0],
+                sine * once[1] + versine * twice[1],
+                sine * once[2] + versine * twice[2],
+            )
+
+        # Scale the axis point before the cross products. A large offset
+        # and a small angle can have a finite shift even when their
+        # unscaled cross products overflow.
+        scale = max(1.0, *map(abs, start))
+        dx, dy, dz = turn_delta([value / scale for value in start])
+        sx, sy, sz = dx * scale, dy * scale, dz * scale
+        moved = solid.moved((-sx, -sy, -sz), axis=direction, angle=angle)
+        child = self._derive(moved)
+
+        def turn_vector(vector: _XYZ) -> _XYZ:
+            dx, dy, dz = turn_delta(vector)
+            return (vector[0] + dx, vector[1] + dy, vector[2] + dz)
+
+        def turn_point(point: _XYZ) -> _XYZ:
+            x, y, z = turn_vector(point)
+            return (x - sx, y - sy, z - sz)
+
+        if self._seams is not None:
+            seams = tuple(
+                replace(
+                    seam,
+                    point=turn_point(seam.point),
+                    axis=turn_vector(seam.axis),
+                    side=turn_vector(seam.side),
+                    rotated=True,
+                )
+                for seam in self._seams
+            )
+            object.__setattr__(child, "_seams", seams)
+        revolve = self._revolve_seams
+        if revolve is not None and revolve.solid is solid:
+            axes = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+            turned_axis = turn_vector(axes[revolve.axial])
+            axial = max(range(3), key=lambda index: abs(turned_axis[index]))
+            placement = None
+            if math.hypot(*cross(turned_axis, axes[axial])) <= solid.model.angular_tolerance:
+                placement = RevolveSeams(
+                    moved, turn_point(revolve.origin), axial, turn_vector(revolve.side)
+                )
+            object.__setattr__(child, "_revolve_seams", placement)
+        if self._unified_edge_solid is solid:
+            object.__setattr__(child, "_unified_edge_solid", moved)
+        return child
+
     @census_form("Workplane.union", [None])
     def union(self, toUnion: Workplane) -> Workplane:
         """The chain's solid fused with the solid of `toUnion`, on this plane.

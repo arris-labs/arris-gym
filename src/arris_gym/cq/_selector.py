@@ -118,12 +118,15 @@ class Seam:
     `cylinder` and the circles `extrude` and `cutBlind` sweep have their seam
     on the workplane's +x, and a bore (`hole`, `cboreHole`, `cskHole`), swept
     along -z, on its -x. arris places its own seams by its own rule.
+    `rotated` lets the perpendicularity check account for roundoff from rigid
+    motion within the model's angular tolerance (ADR-0043).
     """
 
     point: tuple[float, float, float]
     axis: tuple[float, float, float]
     radius: float
     side: tuple[float, float, float]
+    rotated: bool = False
 
     def translated(self, displacement: Sequence[float]) -> Seam:
         """Copy this record with its axis point displaced in world coordinates."""
@@ -523,7 +526,8 @@ def _placed_key(
         return None
     if info.origin is None or info.axis is None or info.radius is None:
         return None
-    if info.axis[axis] != 0.0:
+    gap = abs(info.axis[axis])
+    if gap > model.angular_tolerance:
         return None
     sides: list[tuple[float, float, float]] = []
     for seam in seams:
@@ -535,6 +539,11 @@ def _placed_key(
         along = _dot(v, seam.axis)
         if _length([v[k] - along * seam.axis[k] for k in range(3)]) > model.tolerance:
             continue
+        if seam.rotated:
+            if abs(seam.axis[axis]) > model.angular_tolerance:
+                return None
+        elif gap != 0.0:
+            return None
         sides.append(seam.side)
     if not sides:
         return None
