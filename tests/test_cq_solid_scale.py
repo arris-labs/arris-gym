@@ -4,14 +4,18 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from pathlib import Path
 from typing import Any
 
 import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 import fixture_cases
 from arris_gym import Measures, Status, run
 from arris_gym.fidelity import (
+    BOUNDS_ABS,
     FidelityOutcome,
     OracleReport,
     OracleStatus,
@@ -95,4 +99,156 @@ def test_native_factor_boundaries_keep_kernel_status_and_words(case: dict[str, A
     assert (
         result.model_dump(mode="json", include={"status", "message", "refusal", "program_sha256"})
         == case["native"]
+    )
+
+
+_SCALE_ONLY = [
+    row
+    for row in _CONTROLS
+    if Path(row["path"]).parent.name
+    not in {"cq-scale-translated-seam", "cq-scale-wrap-and-translate"}
+]
+_DIMENSION = st.integers(1, 24).map(lambda value: value / 4)
+_POSITION = st.integers(-20, 20).map(lambda value: value / 4)
+_DIMENSIONS = st.tuples(_DIMENSION, _DIMENSION, _DIMENSION)
+_PLACEMENT = st.tuples(_POSITION, _POSITION, _POSITION)
+_FACTOR = st.integers(1, 16).map(lambda value: value / 4)
+_PREFIX = "import cadquery as cq\n"
+
+
+@pytest.mark.parametrize(
+    "row", _SCALE_ONLY, ids=[Path(row["path"]).parent.name for row in _SCALE_ONLY]
+)
+def test_live_scale_control_agrees_with_its_locked_oracle(row: dict[str, Any]) -> None:
+    report = OracleReport.model_validate(row["report"])
+    path = _ROOT.parent / "regression" / Path(row["path"]).parent.name / "program.py"
+    result = run(path.read_text(), dialect="cq", timeout=fixture_cases.FIXTURE_DEADLINE)
+    assert result.program_sha256 == report.program_sha256
+    assert compare(result, report).outcome is FidelityOutcome.AGREE
+
+
+@pytest.mark.parametrize("case", _FACTORS, ids=[case["name"] for case in _FACTORS])
+def test_live_scale_preserves_factor_boundary_status_and_words(case: dict[str, Any]) -> None:
+    program = case["oracle_program"].removesuffix("result.Volume()\n")
+    result = run(program, dialect="cq")
+    expected = case["native"]
+    assert result.model_dump(mode="json", include={"status", "message", "refusal"}) == {
+        key: expected[key] for key in ("status", "message", "refusal")
+    }
+
+
+@pytest.mark.parametrize(
+    ("arguments", "form"),
+    [
+        ("", ""),
+        ("True", "bool"),
+        ("None", "none"),
+        ('"2"', "str"),
+        ("(2, 2, 2)", "tuple"),
+        ("cq.Vector(2, 2, 2)", "call"),
+        ("factor=2", "factor=num"),
+        ("2, (0, 0, 0)", "num, tuple"),
+    ],
+)
+def test_scale_refuses_other_argument_forms(arguments: str, form: str) -> None:
+    result = run(
+        f'{_PREFIX}result = cq.Workplane("XY").box(2, 4, 6).val().scale({arguments})', dialect="cq"
+    )
+    assert (result.status, result.message) == (Status.UNSUPPORTED_API, f"Solid.scale({form})")
+
+
+@settings(max_examples=30, deadline=None)
+@given(_DIMENSIONS, _PLACEMENT, _FACTOR)
+def test_scale_copies_placed_boxes_with_scaled_bounds_and_measures(
+    dimensions: tuple[float, float, float], origin: tuple[float, float, float], factor: float
+) -> None:
+    width, length, height = dimensions
+    setup = f'{_PREFIX}source = cq.Workplane("XY", origin={origin}).box{dimensions}.val()\n'
+    baseline = run(setup + "result = source\n", dialect="cq")
+    assert baseline.status is Status.OK, baseline.message
+    assert baseline.body is not None
+    for scale in (1, factor):
+        lower = tuple((at - size / 2) * scale for at, size in zip(origin, dimensions, strict=True))
+        upper = tuple((at + size / 2) * scale for at, size in zip(origin, dimensions, strict=True))
+        centroid = tuple(at * scale for at in origin)
+        transform = (
+            setup
+            + f"""scaled = source.scale({scale})
+assert scaled is not source
+bounds = scaled.BoundingBox()
+actual = (bounds.xmin, bounds.ymin, bounds.zmin, bounds.xmax, bounds.ymax, bounds.zmax)
+assert all(abs(a - b) <= {BOUNDS_ABS!r} for a, b in zip(actual, {lower + upper!r}, strict=True))
+"""
+        )
+        scaled = run(transform + "result = scaled\n", dialect="cq")
+        assert (
+            fixture_cases.check(
+                scaled,
+                {
+                    "dialect": "cq",
+                    "status": "ok",
+                    "measures": {
+                        "volume": math.prod(dimensions) * scale**3,
+                        "area": 2 * (width * length + width * height + length * height) * scale**2,
+                        "centroid": centroid,
+                        "bounds": (lower, upper),
+                        "solids": 1,
+                        "shells": 1,
+                        "genus": 0,
+                    },
+                },
+            )
+            == []
+        )
+        reused = run(transform + "result = source\n", dialect="cq")
+        assert reused.status is Status.OK, reused.message
+        assert reused.body is not None
+        assert reused.body.sha256 == baseline.body.sha256
+        assert reused.measures == baseline.measures
+
+
+def test_scaled_factory_cylinder_keeps_tight_measures_and_source_result() -> None:
+    setup = (
+        _PREFIX
+        + """source = cq.Solid.makeCylinder(1, 6, cq.Vector(1, 1, 3))
+scaled = source.scale(2)
+"""
+    )
+    result = run(setup + "r = source\nresult = scaled\n", dialect="cq")
+    assert (
+        fixture_cases.check(
+            result,
+            {
+                "dialect": "cq",
+                "status": "ok",
+                "measures": {
+                    "volume": 48 * math.pi,
+                    "area": 56 * math.pi,
+                    "centroid": (2, 2, 12),
+                    "bounds": ((0, 0, 6), (4, 4, 18)),
+                    "genus": 0,
+                    "shells": 1,
+                },
+            },
+        )
+        == []
+    )
+    source = run(setup + "result = scaled\nshow_object(source)\n", dialect="cq")
+    assert (
+        fixture_cases.check(
+            source,
+            {
+                "dialect": "cq",
+                "status": "ok",
+                "measures": {
+                    "volume": 6 * math.pi,
+                    "area": 14 * math.pi,
+                    "centroid": (1, 1, 6),
+                    "bounds": ((0, 0, 3), (2, 2, 9)),
+                    "genus": 0,
+                    "shells": 1,
+                },
+            },
+        )
+        == []
     )

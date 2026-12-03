@@ -148,11 +148,18 @@ def test_each_frozen_val_blocker_advances_to_the_measured_outcome(
         timeout=fixture_cases.FIXTURE_DEADLINE,
     )
     assert result.program_sha256 == row["program_sha256"]
-    if row["next"] is None:
+    next_call = row["next"]
+    if next_call == "Solid.scale":
+        next_call = (
+            "cq.Workplane(obj=Solid)"
+            if row["record_id"] == "phone_stand_010522_s20260505"
+            else "Solid.translate"
+        )
+    if next_call is None:
         assert result.status is Status.OK, result.message
         assert result.body is not None
     else:
-        assert (result.status, result.message) == (Status.UNSUPPORTED_API, row["next"])
+        assert (result.status, result.message) == (Status.UNSUPPORTED_API, next_call)
 
 
 @pytest.mark.parametrize(
@@ -213,7 +220,6 @@ def test_val_refuses_non_solid_stacks_even_with_ancestor_stock(receiver: str) ->
         (_STOCK + ".val().BoundingBox().add", "BoundBox.add"),
         ("cq.BoundBox.add", "BoundBox.add"),
         ("cq.BoundBox()", "cq.BoundBox"),
-        (_STOCK + ".val().scale(1)", "Solid.scale"),
         (_STOCK + ".val().translate(cq.Vector(1, 2, 3))", "Solid.translate"),
         (_STOCK + f".union({_STOCK}.val())", "Workplane.union(Workplane) with Solid"),
     ],

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import NoReturn, cast
 
 import arris.build
@@ -107,6 +108,32 @@ class Solid(metaclass=_SolidType):
         if bounds is None:
             raise ValueError("the kernel reports no bounds for the body")
         return BoundBox._from_corners(*bounds)
+
+    @census_form("Solid.scale", [("num",)])
+    def scale(self, factor: float, /) -> Solid:
+        """Copy this solid or compound by scaling about the world origin.
+
+        The kernel validates the factor. The source remains usable, including
+        when the positive finite factor is one.
+
+        >>> import arris_gym.cq as cq
+        >>> source = cq.Workplane("XY", origin=(5, -3, 2)).box(2, 4, 6).val()
+        >>> source.scale(2).BoundingBox().center
+        Vector: (10.0, -6.0, 4.0)
+        """
+        source = self._solid
+        scaled = source.apply(source.model.scale_body(source.body, factor))
+        seams = None
+        if self._seams is not None:
+            seams = tuple(
+                replace(
+                    seam,
+                    point=(seam.point[0] * factor, seam.point[1] * factor, seam.point[2] * factor),
+                    radius=seam.radius * factor,
+                )
+                for seam in self._seams
+            )
+        return Solid._from_solid(scaled, seams, standalone_cylinder=self._standalone_cylinder)
 
     def __copy__(self) -> Solid:
         return self

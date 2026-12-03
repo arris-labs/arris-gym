@@ -425,6 +425,13 @@ lengths `xlen`, `ylen` and `zlen`, and the interval midpoint as a
 `center` vector. Arguments, direct construction and other public
 members end `unsupported_api` (ADR-0041).
 
+`Solid.scale(factor)` returns a copy of the solid or compound, including
+at factor one. It multiplies world coordinates and cylindrical seam
+radii by a positive finite factor. The kernel validates numeric values
+and preserves provenance through the operation. The copy keeps its
+source's result measures policy and can be used as a cut tool
+(ADR-0042).
+
 `cq.Solid.makeCylinder(radius, height, pnt[, dir])` places a full cylinder
 at the world-space vector `pnt`. Its height extends along the unit
 direction of `dir`, which defaults to +Z. Calling the factory on a cylinder

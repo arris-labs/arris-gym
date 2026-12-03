@@ -1,7 +1,6 @@
 {
   "dialect": "cq",
   "status": "ok",
-  "xfail": "ADR-0042: Solid.scale is outside the subset",
   "measures": {
     "volume": 3.5342917352885173,
     "area": 18.84955592153876,

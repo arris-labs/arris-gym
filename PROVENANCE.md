@@ -70,6 +70,10 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   by `tests/fixtures/cq/ok-cylinder-*` whose programs call `cylinder`: on each
   named plane, with `origin=`, after `transformed` and `workplane(offset=…)`,
   on a `moveTo` point and with a solid in the chain.
+- `Shape.scale` in CadQuery 2.3.0 (`cadquery/occ_impl/shapes.py`) uses a
+  uniform transform about the world origin to return a copy. The native
+  scale operation supplies the geometry on the Gym path. ADR-0042
+  records the oracle comparisons and the wheel's numeric boundaries.
 - `Solid.makeCylinder` (`cadquery/occ_impl/shapes.py`) uses
   `BRepPrimAPI_MakeCylinder` with a `gp_Ax2` at the supplied base and a
   direction of +Z by default. The oracle controls in ADR-0039 establish

@@ -80,7 +80,7 @@ design. **[3]** unproven semantics or algorithm. Grades select tiers in
   and placement stages in workers. Save oracle reports and controls in
   `tests/fixtures/solid-scale/`, shrink failures into strict regression
   fixtures, inspect discrepancies and index the ADR.
-- [ ] Step 2 **[2]** Land `Solid.scale` with its declaration, fixtures and
+- [x] Step 2 **[2]** Land `Solid.scale` with its declaration, fixtures and
   public example. Lift scale regressions and migrate live val expectations.
   Use sandboxed Hypothesis programs to check scaled box measures, bounds
   and source reuse across placements and factors, including identity.
@@ -152,5 +152,9 @@ design. **[3]** unproven semantics or algorithm. Grades select tiers in
   records the controls and the independent arris provenance lookup
   regression. The isolated placement probe reaches `ok` on all 14
   predictions. Step 5 measures their scores through the live API.
+- **Settled in Step 2.** The val replay tests compare the 14 blocker
+  outcomes with the historical rows and artifact roots. The live val test
+  asserts the next outcome for each prediction. Offline scoring still
+  reproduces both paired val scores. Step 5 replays all 720 records.
 - ⚠ OPEN: How many of the 14 records reach paired scoring and which are
   useful pairs? Step 5 measures both counts and deadline margins.

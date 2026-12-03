@@ -147,9 +147,16 @@ def test_val_replays_the_frozen_inputs(arm: str, pilot: dict[str, bytes]) -> Non
         assert {name for name in inputs if old_rows[name] != new_rows[name]} == changed.keys()
 
 
-@pytest.mark.parametrize("arm", [arm for arm, evidence in _RECORD.items() if evidence["changed"]])
-def test_val_scores_each_changed_program_offline(arm: str, pilot: dict[str, bytes]) -> None:
-    changed = _RECORD[arm]["changed"]
+_VAL_SCORED = {
+    arm: {name: row for name, row in evidence["changed"].items() if row["paired"]}
+    for arm, evidence in _RECORD.items()
+    if any(row["paired"] for row in evidence["changed"].values())
+}
+
+
+@pytest.mark.parametrize("arm", _VAL_SCORED)
+def test_val_reproduces_its_two_paired_scores_offline(arm: str, pilot: dict[str, bytes]) -> None:
+    changed = _VAL_SCORED[arm]
     inputs, predictions = frozen_inputs(arm, pilot)
     table = rescore(
         [

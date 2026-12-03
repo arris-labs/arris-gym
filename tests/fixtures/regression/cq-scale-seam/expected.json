@@ -1,6 +1,5 @@
 {
   "dialect": "cq",
   "status": "runtime",
-  "xfail": "ADR-0042: Solid.scale is outside the subset",
   "message": "ValueError: Standard_Failure: There are no suitable edges for chamfer or fillet"
 }

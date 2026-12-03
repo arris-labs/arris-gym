@@ -3,10 +3,11 @@
 [ADR-0042](../../../docs/adr/0042-cq-solid-scale-copies-about-the-world-origin.md)
 records the decision and measured controls. The nine constructed
 programs are under [regression](../regression/). Their `expected.json`
-files hold closed-form measures and strict expected failures until the
-corresponding subset form lands. `oracle.jsonl` binds each exact
-program's SHA-256 to a locked CadQuery 2.3.0 and cadquery-ocp 7.9.3.0
-report. Only wall-clock seconds have been removed from the command's
+files hold closed-form measures. The scale-only controls exercise the
+live subset. The translation and wrapper controls retain strict
+expected failures while their forms are outside the subset.
+`oracle.jsonl` binds each exact program's SHA-256 to a locked
+CadQuery 2.3.0 and cadquery-ocp 7.9.3.0 report. Only wall-clock seconds have been removed from the command's
 JSONL. `factors.json` holds the exact pair of programs and observations
 for each native and oracle boundary case. The oracle's oversized-int
 diagnostic embeds process-specific addresses.

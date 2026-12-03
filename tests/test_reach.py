@@ -227,7 +227,7 @@ def test_solid_factory_reach_covers_inline_calls_names_and_aliases(text: str, fo
     [
         (".BoundingBox()", "Solid.BoundingBox()", True),
         (".BoundingBox(tolerance=0.1)", "Solid.BoundingBox(tolerance=num)", False),
-        (".scale(2)", "Solid.scale(num)", False),
+        (".scale(2)", "Solid.scale(num)", True),
         (".translate((1, 2, 3))", "Solid.translate(tuple)", False),
         (".BoundingBox().add(1)", "BoundBox.add(num)", False),
     ],
@@ -476,3 +476,26 @@ def test_decorators_copy_the_same_declaration_the_subset_reads() -> None:
         else:
             with pytest.raises(cq.UnsupportedApi):
                 cq.Vector(value, 0, 0)  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("arg", "kind"), [("factor", "name"), ("factor / 2", "expr"), ("float(2)", "call")]
+)
+def test_scale_retains_solid_receiver_through_an_imported_factory_alias(
+    arg: str, kind: str
+) -> None:
+    source = program(
+        "from cadquery import Solid as Shape, Vector as Vec\n"
+        "part = Shape.makeCylinder(1, 6, Vec(1, 1, 3))\n"
+        "factor = 2\n"
+        f"scaled = part.scale({arg})\n"
+        "bounds = scaled.BoundingBox()\n"
+        "result = scaled\n"
+    )
+    saved = census_program(source)
+    assert isinstance(saved, ProgramCensus)
+    assert (f"Solid.scale({kind})", 1) in saved.forms
+    assert ("Solid.BoundingBox()", 1) in saved.forms
+    assert reach([saved], SUBSET).stems == ("p",)
+    result = run(source.text, dialect="cq")
+    assert result.status is Status.OK, result.message
