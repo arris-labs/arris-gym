@@ -225,9 +225,16 @@ zero timeouts.
 With `Solid.scale`, `Solid.translate` and `Workplane(obj=solid)` (ADR-0042),
 all 14 affected records reach useful paired scoring. The 720 Vision2Code
 arm records reproduce with 264 paired scores, 246 useful pairs and zero
-Gym timeouts on both CI architectures. C1 and C2 also reproduce. Evaluate
-`Workplane.rotate` next, the first blocker on ten upstream-scored records.
+Gym timeouts on both CI architectures. C1 and C2 also reproduce.
 [Scale replay report](reports/benchcad-vision2code-solid-scale.md)
+
+With `Workplane.rotate(start, end, angle)` (ADR-0043), all ten affected
+records reach useful paired scoring. The 720 arm records reproduce with
+274 paired scores, 256 useful pairs and zero Gym timeouts on both CI
+architectures. C1 and C2 reproduce, including all 156 `twisted_drill` rows.
+Evaluate list displacements for `Workplane.translate` next, the first
+blocker on nine upstream-scored arm records.
+[Rotation replay report](reports/benchcad-vision2code-workplane-rotate.md)
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
 Text2CAD-Bench if its data is released and the licence permits use. Decide

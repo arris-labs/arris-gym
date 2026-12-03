@@ -1474,6 +1474,14 @@ and comparison digests on both CI architectures with zero Gym timeouts
 at four workers and a 60 s score deadline.
 [Scale replay report](reports/benchcad-vision2code-solid-scale.md)
 
+The rotation replay uses the same 720 frozen inputs and reward version 1.
+`Workplane.rotate(start, end, angle)` brings all ten affected records to
+useful paired scoring (ADR-0043), for 274 paired scores and 256 useful
+pairs. The other 710 Gym rows match the scale control. Both CI
+architectures reproduce all 11 Gym and comparison digest pairs with zero
+Gym timeouts at four workers and a 60 s score deadline.
+[Rotation replay report](reports/benchcad-vision2code-workplane-rotate.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a

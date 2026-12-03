@@ -94,6 +94,24 @@ A defect a run measured, one block each:
 - State: raw | measured | regression/<slug> | fixed
 ```
 
+### arris-rotated-cylinder-cap-bounds
+
+- What — a rotation about a circular cylinder's own axis can make the reported bounds too wide.
+- Where — arris 0.13.0, bounds of planar circular caps after rigid motion.
+- Seen — [ADR-0043](adr/0043-cq-workplane-rotate-turns-the-current-solid-about-a-world-line.md) world-axis rotation controls.
+- Reproduce — `uv run --locked pytest tests/test_regression.py -k arris-rotated-cylinder-cap-bounds`.
+- Measured — a radius-2 cylinder turned 45° about its own axis reports radial limits of approximately ±2.828427. The closed-form limits are ±2.
+- State — [regression/arris-rotated-cylinder-cap-bounds](../tests/fixtures/regression/arris-rotated-cylinder-cap-bounds/), draft in the arris repository at `docs/ideas/rotated-circular-cap-bounds.md`.
+
+### arris-rotate-axis-norm-range
+
+- What — the native rotation axis normalization can overflow or underflow on finite nonzero directions.
+- Where — arris 0.13.0, `Solid.moved` with an extreme finite direction.
+- Seen — [ADR-0043](adr/0043-cq-workplane-rotate-turns-the-current-solid-about-a-world-line.md) world-axis rotation controls and retirement review.
+- Reproduce — `uv run --locked pytest tests/test_regression.py -k arris-rotate-axis-norm`.
+- Measured — a direction of length `1e300` yields identity. Lengths `1e-160` and `1e-162` give an invalid body and a zero-axis refusal respectively. The CadQuery adapter rescales these directions.
+- State — [overflow](../tests/fixtures/regression/arris-rotate-axis-norm-overflow/), [subnormal square](../tests/fixtures/regression/arris-rotate-axis-norm-subnormal/) and [square rounded to zero](../tests/fixtures/regression/arris-rotate-axis-norm-underflow/), draft in the arris repository at `docs/ideas/rigid-motion-axis-norm-overflow.md`.
+
 ### arris-scale-provenance-lookup
 
 - What — `Provenance.modified_from` can miss a bulk mapping when called with an equal edge or vertex handle enumerated from the source body.

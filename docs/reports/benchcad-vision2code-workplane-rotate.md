@@ -160,3 +160,17 @@ match the control, including all 156 `twisted_drill` rows.
 | C1 rescore | `51725f9290e773ea691a977f590ee48dae4fe0dbf6dec046ce1489bca02f177e` |
 | C2 BenchCAD | `c305ae84738b819ca4c69c17d9cc18de50fdd8216253fede8027c83f40928782` |
 | C2 CAD-Recode | `deb1789fa4e1bfddbc108c3bb58bfb247ee3673221caa9f4637a62e8aa66153d` |
+
+## Retirement verification
+
+The numeric repair at `c47bd7d` passes the full gate (4,590 tests passed) and
+adds regressions for tiny axis directions and distant axis points.
+A fresh four-worker, 60 s Vision2Code replay matches all 22 Gym and
+comparison JSON files from both CI architectures byte for byte.
+
+The pinned BenchCAD inputs contain 156 `rotate` calls, all in
+`twisted_drill` with a unit direction through the origin. Each
+program reaches the existing `Workplane.placeSketch` refusal first. A fresh
+replay matches all 156 fidelity rows. The C1 slice excludes these
+programs and CAD-Recode contains no `rotate` calls. The C1 and C2
+cross-architecture evidence is from `72660f8`.

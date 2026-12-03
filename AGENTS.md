@@ -35,9 +35,9 @@ unclassified rows and timeouts, and matching fidelity digests on x86-64
 and aarch64 against committed oracle reports (ADR-0030).
 **0.2.0 published** (2026-11-28). **0.3.0 release prepared** (2026-11-28).
 **C3 open.** C1, C2 and the 720 Vision2Code arm records reproduce on
-both CI architectures on arris 0.13.0. Scale and placement bring Vision2Code
-to 264 paired scores and 246 useful pairs. [Scale replay](docs/reports/benchcad-vision2code-solid-scale.md)
-**Next:** evaluate `Workplane.rotate`, a first blocker on ten upstream-scored arm records.
+both CI architectures on arris 0.13.0. World-axis rotation brings Vision2Code
+to 274 paired scores and 256 useful pairs. [Rotation replay](docs/reports/benchcad-vision2code-workplane-rotate.md)
+**Next:** evaluate list displacements for `Workplane.translate`, the first blocker on nine upstream-scored arm records.
 
 ## Rules that are not derivable from the code
 
