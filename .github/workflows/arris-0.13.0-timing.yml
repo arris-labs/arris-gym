@@ -37,7 +37,11 @@ jobs:
             getconf GNU_LIBC_VERSION
             uv run --locked --extra corpus python --version
             uv run --locked --extra corpus python -c 'from importlib.metadata import version; print("arris=" + version("arris"))'
-            cat /sys/fs/cgroup/cpu.max
+            if [[ -r /sys/fs/cgroup/cpu.max ]]; then
+              sed 's/^/cpu.max=/' /sys/fs/cgroup/cpu.max
+            else
+              echo 'cpu.max=unavailable'
+            fi
           } | tee "$out/machine.txt"
       - name: Replay the four selected BenchCAD programs with the full C2 inputs
         run: |
