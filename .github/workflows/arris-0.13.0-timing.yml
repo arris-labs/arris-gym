@@ -67,9 +67,15 @@ jobs:
           gzip -dc "$OUT/c2/fidelity.json.gz" | jq -e '
             .programs == 4 and (.timed_out | length) == 0
           '
-          jq -se --rawfile stems "$OUT/slice.txt" '
+          revision=$(uv run --locked --extra corpus python -c \
+            'from arris_gym.census.benchcad import REVISION; print(REVISION)')
+          jq -se --rawfile stems "$OUT/slice.txt" --arg revision "$revision" '
             map(.stem) == ($stems | split("\n") | map(select(length > 0)))
-            and all(.[]; .workers == 4 and .status != "timeout")
+            and all(.[];
+              .workers == 4 and .status != "timeout" and .dialect == "cq"
+              and .revision == $revision and .licence == "CC-BY-4.0"
+              and .source == "BenchCAD/BenchCAD@\($revision)/code_gen"
+            )
           ' "$OUT/c2-times.jsonl"
       - name: Compare one and four workers on the frozen C1 score case
         if: ${{ !cancelled() && steps.machine.outcome == 'success' }}
@@ -89,10 +95,15 @@ jobs:
             --workers 4 --score-timeout 60
           uv run --locked --offline python tools/benchcad/timing.py \
             "$bundle" --record-id "$record_id" | tee "$OUT/terra-times.json"
-          jq -e --arg id "$record_id" --slurpfile timing "$OUT/terra-times.json" '
+          jq -e --arg id "$record_id" --slurpfile timing "$OUT/terra-times.json" \
+            --slurpfile manifest "$bundle/manifest.json" '
             ($timing[0].rows[0]) as $sample
             | .programs == 1 and (.rows | length) == 1
               and $sample.record_id == $id
+              and $sample.dialect == "cq"
+              and any($manifest[0].tasks[];
+                .record_id == $id and .source == $sample.source and .licence == $sample.licence
+              )
               and .rows[0].name == $id and .rows[0].stage == "none"
               and (.rows[0] | {program_sha256, candidate_sha256, target_sha256, step_sha256, score})
                 == ($sample | {program_sha256, candidate_sha256, target_sha256, step_sha256, score})
