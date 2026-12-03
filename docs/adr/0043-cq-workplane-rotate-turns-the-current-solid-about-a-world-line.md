@@ -146,3 +146,8 @@ real radial displacement of the same size. World-axis turns use the
 direct cross product.
 [Distant points on a line through the origin](../../tests/fixtures/regression/cq-rotate-distant-axis-through-origin/) ·
 [Distant points on an offset line](../../tests/fixtures/regression/cq-rotate-distant-offset-axis/)
+
+Direct native turns with the unscaled small directions remain strict
+regressions on arris 0.13.0.
+[Native subnormal square](../../tests/fixtures/regression/arris-rotate-axis-norm-subnormal/) ·
+[Native square rounded to zero](../../tests/fixtures/regression/arris-rotate-axis-norm-underflow/)

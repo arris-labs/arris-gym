@@ -1,0 +1,14 @@
+# arris-rotate-axis-norm-subnormal
+
+A quarter turn about +Z maps `(x, y, z)` to `(-y, x, z)` for any
+positive axis magnitude. The box preserves volume 48 and area 88 and
+has centre `(-5, 3, 7)` and bounds `(-7, 2, 4)` to `(-3, 4, 10)`.
+
+The native turn produces those measures with a unit direction on arris
+0.13.0. With `(0, 0, 1e-160)`, it fails on x86-64.
+The body checker's first violation is
+`V2 v0: e3's curve ends 2.2266068428192613e-5 away`.
+
+The Gym adapter regression exercises the rescaled direction.
+[CadQuery regression](../cq-rotate-subnormal-squared-axis/) ·
+[Consumer report](../../../../../arris/docs/ideas/rigid-motion-axis-norm-overflow.md)

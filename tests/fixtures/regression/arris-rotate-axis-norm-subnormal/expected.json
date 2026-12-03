@@ -1,0 +1,36 @@
+{
+  "dialect": "arris",
+  "status": "ok",
+  "measures": {
+    "volume": 48,
+    "area": 88,
+    "centroid": [
+      -5,
+      3,
+      7
+    ],
+    "bounds": [
+      [
+        -7,
+        2,
+        4
+      ],
+      [
+        -3,
+        4,
+        10
+      ]
+    ],
+    "faces": 6,
+    "solids": 1,
+    "shells": 1,
+    "genus": 0,
+    "face_kinds": [
+      [
+        "plane",
+        6
+      ]
+    ]
+  },
+  "xfail": "Native motion with a subnormal squared axis length produces an invalid body."
+}
