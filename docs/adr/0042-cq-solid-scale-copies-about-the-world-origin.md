@@ -22,7 +22,7 @@ in `Workplane.__init__` in `cadquery/cq.py` is world XY, and
 ## Decision
 
 `Solid.scale(self, factor: float, /) -> Solid` takes one positional
-number in the existing `num` runtime kind. Booleans and other runtime
+`int` or `float` in the existing `num` runtime kind. Booleans and other runtime
 kinds, keywords and extra arguments raise `UnsupportedApi`.
 For a positive finite factor `s`, scale maps each world point `p`
 to `s × p`. A successful call returns a new solid or compound, even
@@ -37,8 +37,10 @@ nonfinite floats raise the wheel's `OpDegenerateError`. A finite positive
 factor can also exceed the model's precision or tolerance cap. Keep the
 kernel's kind, message and entities verbatim for each refusal. A Python
 integer whose conversion to the wheel's float overflows ends `runtime`
-with `OverflowError`. Pass the provided value through the binding so
-that its numeric conversion determines that outcome.
+with `OverflowError`. Convert once using the wheel's rules and pass
+that float to both the kernel and the seam transform. The conversion
+reads the stored value of a float subclass and uses Python's float
+conversion for an integer subclass.
 
 `Solid.translate(self, vec: tuple[float, float, float] | Vector, /)
 -> Solid` takes a three-number tuple or a `cq.Vector` and uses

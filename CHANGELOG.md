@@ -18,7 +18,8 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 - In the CadQuery dialect, use `Solid.scale(factor)` to copy a solid or
   compound at a new uniform size about the world origin. The copy can be
   selected as the result, queried for bounds or used as a cut tool. The
-  kernel reports refusals for unsupported numeric values. Newly supported
+  body and its cylindrical seams use the same factor for numeric subclasses.
+  The kernel reports refusals for unsupported numeric values. Newly supported
   programs receive geometry-based scores under reward version 1.
 
 - Upgrade the geometry kernel to arris 0.13.0. Native arris programs can

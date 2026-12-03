@@ -121,15 +121,20 @@ class Solid(metaclass=_SolidType):
         >>> source.scale(2).BoundingBox().center
         Vector: (10.0, -6.0, 4.0)
         """
+        factor_type = type(factor)
+        if not issubclass(factor_type, int | float):
+            raise UnsupportedApi("Solid.scale requires a number")
+        # Match the binding's conversion and use the same float for the seam.
+        scalar = float.__float__(factor) if issubclass(factor_type, float) else float(factor)
         source = self._solid
-        scaled = source.apply(source.model.scale_body(source.body, factor))
+        scaled = source.apply(source.model.scale_body(source.body, scalar))
         seams = None
         if self._seams is not None:
             seams = tuple(
                 replace(
                     seam,
-                    point=(seam.point[0] * factor, seam.point[1] * factor, seam.point[2] * factor),
-                    radius=seam.radius * factor,
+                    point=(seam.point[0] * scalar, seam.point[1] * scalar, seam.point[2] * scalar),
+                    radius=seam.radius * scalar,
                 )
                 for seam in self._seams
             )

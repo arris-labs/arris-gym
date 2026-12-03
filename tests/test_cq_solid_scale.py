@@ -149,6 +149,40 @@ def test_scale_refuses_other_argument_forms(arguments: str, form: str) -> None:
     assert (result.status, result.message) == (Status.UNSUPPORTED_API, f"Solid.scale({form})")
 
 
+def test_scale_refuses_an_object_with_the_numeric_kind_as_its_class_name() -> None:
+    result = run(
+        _PREFIX
+        + """class num:
+    def __float__(self):
+        return 2.0
+
+result = cq.Workplane("XY").box(2, 4, 6).val().scale(num())
+""",
+        dialect="cq",
+    )
+    assert (result.status, result.message) == (
+        Status.UNSUPPORTED_API,
+        "Solid.scale requires a number",
+    )
+
+
+@pytest.mark.parametrize(("base", "factor"), [("float", 2), ("int", 3)])
+def test_scale_converts_numeric_subclasses_like_the_wheel(base: str, factor: int) -> None:
+    result = run(
+        _PREFIX
+        + f"""class Scale({base}):
+    def __float__(self):
+        return 3.0
+
+result = cq.Workplane("XY").box(2, 4, 6).val().scale(Scale(2))
+""",
+        dialect="cq",
+    )
+    assert result.status is Status.OK, result.message
+    assert result.measures is not None
+    assert fixture_cases.close(result.measures.volume, 48 * factor**3)
+
+
 @settings(max_examples=30, deadline=None)
 @given(_DIMENSIONS, _PLACEMENT, _FACTOR)
 def test_scale_copies_placed_boxes_with_scaled_bounds_and_measures(
