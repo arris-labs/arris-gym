@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import functools
 import math
+import sys
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from fractions import Fraction
@@ -2791,7 +2792,8 @@ class Workplane:
         >>> import arris_gym.cq as cq
         >>> stock = cq.Workplane("XY", origin=(3, 5, 7)).box(2, 4, 6)
         >>> turned = stock.rotate((1, 2, 0), (1, 2, 1), -90)
-        >>> tuple(round(value, 9) for value in turned._solids()[0].measure().centroid)
+        >>> center = turned.val().BoundingBox().center
+        >>> (round(center.x, 9), round(center.y, 9), round(center.z, 9))
         (4.0, 0.0, 7.0)
         """
         start = numbers_of(axisStartPoint, (3,))
@@ -2807,18 +2809,25 @@ class Workplane:
         (solid,) = solids
 
         direction = sub(end, start)
+        direction_scale = Fraction(1)
+        coincident = (0.0, 0.0, 0.0)
         if all(map(math.isfinite, (*start, *end))):
             # Scale by a positive factor to preserve the direction (ADR-0043).
             if not all(map(math.isfinite, direction)):
                 direction = sub([value / 2 for value in end], [value / 2 for value in start])
-            if not math.isfinite(dot(direction, direction)):
+                direction_scale *= 2
+            squared = dot(direction, direction)
+            if direction != coincident and (
+                squared < sys.float_info.min or not math.isfinite(squared)
+            ):
                 dx, dy, dz = direction
                 largest = max(abs(dx), abs(dy), abs(dz))
                 direction = (dx / largest, dy / largest, dz / largest)
+                direction_scale *= Fraction(largest)
         angle = math.radians(angleDegrees)
         if (
             not all(map(math.isfinite, direction))
-            or dot(direction, direction) == 0.0
+            or direction == coincident
             or not math.isfinite(angle)
         ):
             # Native validation owns the order and words of these refusals.
@@ -2830,9 +2839,8 @@ class Workplane:
         half_sine = math.sin(angle / 2)
         versine = 2 * half_sine * half_sine
 
-        def turn_delta(vector: Sequence[float]) -> _XYZ:
+        def turn_delta(once: _XYZ) -> _XYZ:
             # Rodrigues' formula gives R(vector) minus vector directly.
-            once = cross(unit, vector)
             twice = cross(unit, once)
             return (
                 sine * once[0] + versine * twice[0],
@@ -2840,17 +2848,30 @@ class Workplane:
                 sine * once[2] + versine * twice[2],
             )
 
-        # Scale the axis point before the cross products. A large offset
-        # and a small angle can have a finite shift even when their
-        # unscaled cross products overflow.
+        # A large offset and a small angle can have a finite shift even
+        # when the unscaled cross products overflow.
         scale = max(1.0, *map(abs, start))
-        dx, dy, dz = turn_delta([value / scale for value in start])
+        if any(start) and sum(component != 0.0 for component in direction) > 1:
+            # cross(end - start, start) = cross(end, start). Form the determinant
+            # from the endpoints before rounding can create a false offset
+            # from a large component parallel to the line.
+            ax, ay, az = map(Fraction, start)
+            ex, ey, ez = map(Fraction, end)
+            divisor = direction_scale * Fraction(length) * Fraction(scale)
+            axis_cross = (
+                float((ey * az - ez * ay) / divisor),
+                float((ez * ax - ex * az) / divisor),
+                float((ex * ay - ey * ax) / divisor),
+            )
+        else:
+            axis_cross = cross(unit, [value / scale for value in start])
+        dx, dy, dz = turn_delta(axis_cross)
         sx, sy, sz = dx * scale, dy * scale, dz * scale
         moved = solid.moved((-sx, -sy, -sz), axis=direction, angle=angle)
         child = self._derive(moved)
 
         def turn_vector(vector: _XYZ) -> _XYZ:
-            dx, dy, dz = turn_delta(vector)
+            dx, dy, dz = turn_delta(cross(unit, vector))
             return (vector[0] + dx, vector[1] + dy, vector[2] + dz)
 
         def turn_point(point: _XYZ) -> _XYZ:

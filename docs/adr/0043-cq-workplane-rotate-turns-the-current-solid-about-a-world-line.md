@@ -127,3 +127,22 @@ and gives the existing split-boundary refusal.
 - Estimate a meridian projection about any axis. The current projection
   rule requires a world-axis index. An oblique axis needs a different
   proof of the edge centre.
+
+## Amendment of 2026-12-04
+
+Scale a finite nonzero direction by its largest absolute component when
+the squared length is below the smallest positive normal float. This
+covers both a subnormal squared length and one rounded to zero. A truly
+zero direction and nonfinite inputs still go through native validation.
+[Subnormal square](../../tests/fixtures/regression/cq-rotate-subnormal-squared-axis/) ·
+[Square rounded to zero](../../tests/fixtures/regression/cq-rotate-underflowing-squared-axis/)
+
+For an oblique axis, the first cross product in the translation uses
+`(end − start) × start = end × start`. Form the endpoint determinant in
+exact rational arithmetic and divide by the direction norm and the axis
+point scale before rounding. This keeps roundoff from turning a large
+component along the axis into a radial displacement, while retaining a
+real radial displacement of the same size. World-axis turns use the
+direct cross product.
+[Distant points on a line through the origin](../../tests/fixtures/regression/cq-rotate-distant-axis-through-origin/) ·
+[Distant points on an offset line](../../tests/fixtures/regression/cq-rotate-distant-offset-axis/)

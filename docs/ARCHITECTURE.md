@@ -408,7 +408,10 @@ edge selection follow the copy. A verified full-revolve meridian keeps
 its placement when its axis aligns with a world axis within the model's
 angular tolerance. An oblique axis uses the selector interval. Other
 argument forms and stacks without a solid end `unsupported_api`. The
-kernel validates the axis and angle, and the body worker checks the
+adapter scales nonzero directions if squaring their length would overflow
+or lose precision in the subnormal range. Oblique placement preserves the
+radial displacement when an endpoint has a large component along the axis.
+The kernel validates the axis and angle, and the body worker checks the
 result (ADR-0043).
 
 For verified full revolves of a cylinder or rivet profile on a plane
