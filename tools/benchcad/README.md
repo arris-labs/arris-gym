@@ -612,3 +612,20 @@ BENCHCAD_SOLID_SCALE_BEFORE="$same_pin_control" \
 ```
 
 [Scale replay and CI artifacts](../../docs/reports/benchcad-vision2code-solid-scale.md#cross-architecture-verification)
+
+### Workplane rotation replay
+
+Run the 11-arm [replay sequence](#translation-replay) with support for
+`Workplane.rotate`. Use the verified scale replay artifacts as the
+control. The offline test verifies every arm's Gym and comparison digests,
+pinned versions and frozen inputs. Supply both roots to compare all 720
+Gym rows by arm, official record ID and program hash.
+[Scale replay artifacts](../../docs/reports/benchcad-vision2code-solid-scale.md#cross-architecture-verification)
+
+```sh
+BENCHCAD_WORKPLANE_ROTATE_BEFORE="$control" \
+  BENCHCAD_WORKPLANE_ROTATE_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_workplane_rotate_replay.py
+```
+
+[Rotation replay report](../../docs/reports/benchcad-vision2code-workplane-rotate.md)

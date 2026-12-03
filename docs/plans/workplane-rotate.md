@@ -82,7 +82,7 @@ Grades select tiers in `.agents/tiers.md`.
   quarter-turns about offset world axes. Check measures against closed
   forms and body digests across repeat executions. Update the dialect
   docs, glossary, provenance and Unreleased changelog in this commit.
-- [ ] Step 3 **[2] [conductor-run]** Run `vision2code.py replay` across the
+- [x] Step 3 **[2] [conductor-run]** Run `vision2code.py replay` across the
   eleven frozen arms using the sequence in Acceptance. Join to the
   scale control by arm, official record ID and program hash. Commit
   per-arm digests and changed rows under
@@ -148,5 +148,8 @@ Grades select tiers in `.agents/tiers.md`.
   axis by 45° are too wide. The strict
   [native regression](../../tests/fixtures/regression/arris-rotated-cylinder-cap-bounds/)
   keeps the closed-form bounds until arris corrects them.
-- ⚠ OPEN: Which of the ten records reach paired and useful scoring?
-  The agent measures this and selects any timing cases in step 3.
+- **Settled in step 3.** All ten former rotation blockers become paired
+  and useful. The local four-worker probes give minimum margins of 4.819 s
+  for program execution, 4.900 s for target loading and 58.485 s for
+  scoring, rounded to milliseconds. The full matrices can run directly.
+  [Rotation replay](../reports/benchcad-vision2code-workplane-rotate.md)
