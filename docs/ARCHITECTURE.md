@@ -1483,6 +1483,16 @@ architectures reproduce all 11 Gym and comparison digest pairs with zero
 Gym timeouts at four workers and a 60 s score deadline.
 [Rotation replay report](reports/benchcad-vision2code-workplane-rotate.md)
 
+With `Workplane.translate(list)` (ADR-0037), two Matched Bonsai
+programs reach useful paired scoring. The 720 frozen arm records
+have 276 paired scores and 258 useful pairs under reward version 1.
+Seven upstream-scored programs reach the translation stack refusal,
+and the three upstream export errors reach either that refusal or an
+unsupported rotation form. The other 708 Gym rows match the rotation
+control. Both CI architectures reproduce all 11 Gym and comparison
+digest pairs with zero Gym timeouts.
+[List translation replay report](reports/benchcad-vision2code-workplane-translate-list.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a

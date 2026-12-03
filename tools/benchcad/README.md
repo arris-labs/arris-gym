@@ -629,3 +629,20 @@ BENCHCAD_WORKPLANE_ROTATE_BEFORE="$control" \
 ```
 
 [Rotation replay report](../../docs/reports/benchcad-vision2code-workplane-rotate.md)
+
+### Workplane list translation replay
+
+Run the 11-arm [replay sequence](#translation-replay) with support for
+`Workplane.translate(list)` on a solid or compound. Use the rotation
+replay artifacts as the control. Supply both roots to verify the Gym
+and comparison digests and compare all 720 Gym rows by arm, official
+record ID and program hash.
+[Rotation replay artifacts](../../docs/reports/benchcad-vision2code-workplane-rotate.md#cross-architecture-verification)
+
+```sh
+BENCHCAD_WORKPLANE_TRANSLATE_LIST_BEFORE="$control" \
+  BENCHCAD_WORKPLANE_TRANSLATE_LIST_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_workplane_translate_list_replay.py
+```
+
+[List translation replay and CI artifacts](../../docs/reports/benchcad-vision2code-workplane-translate-list.md#cross-architecture-verification)

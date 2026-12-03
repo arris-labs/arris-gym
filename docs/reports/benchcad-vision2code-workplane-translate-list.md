@@ -10,10 +10,11 @@ timeouts.
 
 ## Frozen inputs and results
 
-The local replay used commit `869bb0f`, an x86-64 AMD Ryzen 9 7950X with
-32 logical CPUs, Python 3.12.3, glibc 2.39, arris 0.13.0, NumPy 2.3.4
-and reward version 1. It used the frozen programs, STEP targets and
-upstream grades from the 11-arm replay sequence at a 60 s score deadline.
+The local replay used the implementation captured in `869bb0f` on an
+x86-64 AMD Ryzen 9 7950X with 32 logical CPUs, Python 3.12.3, glibc 2.39,
+arris 0.13.0, NumPy 2.3.4 and reward version 1. It used the frozen programs,
+STEP targets and upstream grades from the 11-arm replay sequence at a 60 s
+score deadline.
 The verifier joins the rotation artifacts by arm, official record ID and
 program hash. It checks canonical input hashes, both Gym and comparison
 digests per arm, full before and after rows for all 12 changes and

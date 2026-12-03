@@ -249,6 +249,13 @@ rectangle control, the cut stays where it was drawn while its stock moves.
 · [ADR-0005](0005-the-agreement-tolerance-is-set-from-a-calibration-set.md)
 · [ADR-0012](0012-reach-is-decided-statically-from-the-subsets-declarations.md)
 
+In the frozen Vision2Code replay, two upstream export errors reach the
+translation stack refusal and one reaches `Workplane.rotate(call, num)`.
+The local four-worker probes leave at least 4.807 s of program margin,
+4.894 s of target margin and 58.676 s of score margin. Both CI architectures
+reproduce the full replay with the established deadlines.
+[List translation replay](../reports/benchcad-vision2code-workplane-translate-list.md)
+
 ```sh
 mkdir -p .scratch/inspect/workplane-translate-list
 uv run --locked python tools/oracle_run.py --workers 2 \

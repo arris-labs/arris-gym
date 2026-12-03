@@ -232,9 +232,16 @@ With `Workplane.rotate(start, end, angle)` (ADR-0043), all ten affected
 records reach useful paired scoring. The 720 arm records reproduce with
 274 paired scores, 256 useful pairs and zero Gym timeouts on both CI
 architectures. C1 and C2 reproduce, including all 156 `twisted_drill` rows.
-Evaluate list displacements for `Workplane.translate` next, the first
-blocker on nine upstream-scored arm records.
 [Rotation replay report](reports/benchcad-vision2code-workplane-rotate.md)
+
+With `Workplane.translate(list)` (ADR-0037), two Matched Bonsai programs
+reach useful paired scoring. The 720 arm records reproduce across both
+CI architectures with 276 paired scores, 258 useful pairs and zero Gym
+timeouts. C1 and C2 also reproduce. Evaluate translation of pending
+rectangle wires next, the first blocker on seven upstream-scored
+arm records.
+[List translation replay report](reports/benchcad-vision2code-workplane-translate-list.md) ·
+[Backlog](BACKLOG.md)
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
 Text2CAD-Bench if its data is released and the licence permits use. Decide
