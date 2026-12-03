@@ -63,7 +63,7 @@ design. **[3]** unproven semantics or algorithm. Grades select tiers in
   wheel. Inspect changed failures and lift verified strict xfails. Commit
   the pin, API reference, fixture updates and Unreleased bullet with a green
   `tools/gate.sh`.
-- [ ] Step 2 **[2] [CI] [conductor-run]** Probe the named slow BenchCAD
+- [x] Step 2 **[2] [CI] [conductor-run]** Probe the named slow BenchCAD
   slice and score cases on both architectures at four workers before the
   full matrices. Run only the probe workload and gate on the diagnostic ref.
   Use the full C2 oracle and verdict inputs with `--slice`, including a verdict
@@ -132,8 +132,11 @@ design. **[3]** unproven semantics or algorithm. Grades select tiers in
 
 ## Open questions
 
-- ⚠ OPEN: Which verdicts and timing margins change? The agent measures
-  them in steps 2–3 and records diagnostic slices and supporting fixtures.
+- *Settled (step 2):* The named probes completed with margin at the existing
+  BenchCAD execution and scoring deadlines on both architectures. The
+  [pin report](../reports/arris-0.13.0.md#deadline-probes) records the margins.
+- ⚠ OPEN: Which verdicts change? The agent reviews them in step 3 and records
+  diagnostic slices and supporting fixtures.
 - ⚠ OPEN: Which Vision2Code programs, targets or scores change under the
   wheel? The agent accounts for the changed rows and blocker counts in step 4.
 - ⚠ OPEN: The human authorizes the diagnostic and verification refs and their

@@ -27,6 +27,8 @@ draw them again.
 oracle. It requires one answered report per selected stem, from the same
 program SHA-256, family, licence and revision. A replay with `--slice`
 accepts the full corpus's verdict files and applies verdicts to selected stems.
+`--timings FILE` appends one JSON line per new candidate execution, including
+timeout retries, outside the canonical outputs.
 """
 
 from __future__ import annotations
@@ -222,6 +224,21 @@ def run_programs(
     texts = [p.text for p in part]
     with ag.Sandbox() as sandbox:
         results = sandbox.run_many(texts, dialect="cq", timeout=args.timeout, workers=args.workers)
+    if args.timings is not None:
+        with args.timings.open("a", encoding="utf-8") as stream:
+            for program, result in zip(part, results, strict=True):
+                timing = {
+                    "stem": program.stem,
+                    "program_sha256": result.program_sha256,
+                    "status": result.status.value,
+                    "message": result.message,
+                    "versions": result.versions.model_dump(mode="json"),
+                    "workers": args.workers,
+                    "deadline_seconds": args.timeout,
+                    "seconds": result.seconds,
+                    "wall_margin_seconds": args.timeout - result.seconds,
+                }
+                print(json.dumps(timing), file=stream)
     if replay is None:
         reports = merge_reports(
             texts,
@@ -285,6 +302,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--budget", type=float, help="stop starting chunks after this many seconds")
     parser.add_argument("--work-dir", type=pathlib.Path, help="saved chunks; default OUT/.work")
     parser.add_argument("--workers", type=int, default=oracle_run.DEFAULT_WORKERS)
+    parser.add_argument("--timings", type=pathlib.Path, help="append candidate timings as JSONL")
     oracle_input = parser.add_mutually_exclusive_group()
     oracle_input.add_argument(
         "--oracle-rows", type=pathlib.Path, help="a committed oracle.jsonl.gz whose rows to reuse"

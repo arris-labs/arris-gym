@@ -47,15 +47,21 @@ def _contended(data: _Input, sandbox: Sandbox, pool: ThreadPoolExecutor) -> list
         )
         return {
             "status": pair.status.value,
+            "message": pair.message,
             "seconds": seconds,
+            "wall_margin_seconds": _SCORE_DEADLINE - seconds,
             "digest": pair.digest(),
         }
 
     return list(pool.map(repeat, range(_WORKERS)))
 
 
-def _measure(bundle: Path) -> dict[str, JsonValue]:
+def _measure(bundle: Path, record_id: str | None = None) -> dict[str, JsonValue]:
     _, inputs = _load(bundle)
+    if record_id is not None:
+        if record_id not in inputs:
+            raise ValueError(f"unknown manifest ID {record_id}")
+        inputs = {record_id: inputs[record_id]}
     with Sandbox() as sandbox, ThreadPoolExecutor(max_workers=_WORKERS) as pool:
 
         def run(row: _Input) -> dict[str, JsonValue]:
@@ -64,13 +70,23 @@ def _measure(bundle: Path) -> dict[str, JsonValue]:
             body = target.body
             evidence: dict[str, JsonValue] = {
                 "record_id": row.task.record_id,
+                "program_sha256": program.program_sha256,
+                "candidate_sha256": None if program.body is None else program.body.sha256,
+                "target_sha256": None if body is None else body.sha256,
+                "step_sha256": target.step_sha256,
                 "program_status": program.status.value,
+                "program_message": program.message,
                 "program_seconds": program_seconds,
+                "program_wall_margin_seconds": DEFAULT_TIMEOUT - program_seconds,
                 "target_status": target.status.value,
+                "target_message": target.message,
                 "target_seconds": target_seconds,
+                "target_wall_margin_seconds": DEFAULT_TIMEOUT - target_seconds,
                 "score_status": None,
                 "scoring_seconds": None,
+                "scoring_wall_margin_seconds": None,
                 "score_digest": None,
+                "score": None,
                 "four_concurrent_scores": [],
             }
             if program.status is Status.OK and target.status is Status.OK and body is not None:
@@ -80,7 +96,9 @@ def _measure(bundle: Path) -> dict[str, JsonValue]:
                 evidence.update(
                     score_status=pair.status.value,
                     scoring_seconds=seconds,
+                    scoring_wall_margin_seconds=_SCORE_DEADLINE - seconds,
                     score_digest=pair.digest(),
+                    score=pair.model_dump(mode="json"),
                 )
             return evidence
 
@@ -103,8 +121,9 @@ def _measure(bundle: Path) -> dict[str, JsonValue]:
 def _main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bundle", type=Path)
+    parser.add_argument("--record-id", help="time one ID after validating the bundle")
     args = parser.parse_args()
-    print(json.dumps(_measure(args.bundle), indent=2))
+    print(json.dumps(_measure(args.bundle, args.record_id), indent=2))
 
 
 if __name__ == "__main__":

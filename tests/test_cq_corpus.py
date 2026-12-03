@@ -189,7 +189,16 @@ def test_replay_slice_uses_the_corpus_verdicts(
         "evidence": {"kind": "doc", "anchor": "docs/ARCHITECTURE.md#outcomes"},
     }
     verdicts.write_text(json.dumps({"a": verdict, "b": verdict}), encoding="utf-8")
-    command = [*argv, "--slice", str(selection), "--verdicts", str(verdicts)]
+    timings = path.parent / "timings.jsonl"
+    command = [
+        *argv,
+        "--slice",
+        str(selection),
+        "--verdicts",
+        str(verdicts),
+        "--timings",
+        str(timings),
+    ]
     assert cq_corpus.main(command) == 0
     table_path = path.parent / "out" / "fidelity.json.gz"
     table = FidelityTable.from_json(gzip.decompress(table_path.read_bytes()).decode("utf-8"))
@@ -197,6 +206,15 @@ def test_replay_slice_uses_the_corpus_verdicts(
     assert entry.name == "a"
     assert entry.row.verdict is not None
     assert entry.row.verdict.model_dump(mode="json") == verdict
+    timing_text = timings.read_text(encoding="utf-8")
+    (timing,) = map(json.loads, timing_text.splitlines())
+    assert timing["stem"] == entry.name
+    assert timing["status"] == "syntax"
+    assert timing["workers"] == 1
+    assert timing["deadline_seconds"] == cq_corpus.TIMEOUT
+    assert timing["wall_margin_seconds"] == cq_corpus.TIMEOUT - timing["seconds"]
+    assert cq_corpus.main(command) == 0
+    assert timings.read_text(encoding="utf-8") == timing_text
 
     verdicts.write_text(json.dumps({"a": verdict, "unknown": verdict}), encoding="utf-8")
     with pytest.raises(ValueError, match=r"verdicts for stems outside the run: .*unknown"):
