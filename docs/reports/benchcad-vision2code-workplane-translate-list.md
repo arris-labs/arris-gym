@@ -105,3 +105,64 @@ four concurrent scores for each record reproduce the serial digest.
 The smallest measured margins were 4.807 s for program execution,
 4.894 s for target loading and 58.676 s for concurrent scoring. The
 local probes found no changed record close to a deadline.
+
+## Cross-architecture verification
+
+The three matrices ran on `plan/workplane-translate-list` at
+`93b2394c197955216ac830b5576c51caae44b892`, with arris 0.13.0,
+NumPy 2.3.4 and reward version 1. Both gate jobs passed in 12m 16s
+on x86-64 and 12m 34s on aarch64. The local timing margins supported
+running the full matrices directly.
+[Vision2Code workflow](https://github.com/arris-labs/arris-gym/blob/93b2394c197955216ac830b5576c51caae44b892/.github/workflows/vision2code-workplane-translate-list-replay.yml) ·
+[Vision2Code run](https://github.com/arris-labs/arris-gym/actions/runs/47219701889) ·
+[C1 and gate run](https://github.com/arris-labs/arris-gym/actions/runs/47219701771) ·
+[C2 fidelity run](https://github.com/arris-labs/arris-gym/actions/runs/47219701634) ·
+[x86-64 gate log](https://github.com/arris-labs/arris-gym/actions/runs/47219701771/job/144658391046) ·
+[aarch64 gate log](https://github.com/arris-labs/arris-gym/actions/runs/47219701771/job/144658391164)
+
+Every replay used four logical CPUs and four workers. The x86-64
+`ubuntu-latest` jobs used Python 3.12.16 and glibc 2.43. The aarch64
+`ubuntu-24.04-arm` jobs used Neoverse-N2, Python 3.12.3 and glibc 2.39.
+C1 fidelity and CAD-Recode used 30 s program deadlines, and BenchCAD
+used 240 s. C1 rescore and Vision2Code used 60 s scoring deadlines.
+The wall times come from the artifact logs. The Vision2Code wall times
+sum the eleven replay commands.
+
+| Replay | x86-64 CPU | x86-64 wall (s) | aarch64 wall (s) | Artifacts |
+|---|---|---:|---:|---|
+| C1 fidelity | AMD EPYC 9V74 | 66.57 | 37.84 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47219701771/artifacts/15782340105) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47219701771/artifacts/15782600406) |
+| C1 rescore | AMD EPYC 7763 | 590.10 | 329.44 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47219701771/artifacts/15782610987) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47219701771/artifacts/15781641558) |
+| C2 BenchCAD | AMD EPYC 9V45 | 2569.83 | 2236.29 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47219701634/artifacts/15784102206) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47219701634/artifacts/15783552180) |
+| C2 CAD-Recode | AMD EPYC 9V74 | 154.26 | 66.74 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47219701634/artifacts/15782026541) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47219701634/artifacts/15781391449) |
+| Vision2Code | AMD EPYC 9V74 | 362.61 | 228.90 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47219701889/artifacts/15781995992) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47219701889/artifacts/15782190480) |
+
+All 22 Vision2Code Gym and comparison JSON files match byte for byte
+across both architectures and the local replay. On each architecture
+the verifier matches the 12 changed rows to the committed fixture
+and the other 708 Gym rows to the corresponding rotation artifacts.
+The totals are 276 paired scores, 258 useful pairs and zero Gym
+timeouts across 720 records.
+[Per-arm digests and changed rows](../../tests/fixtures/benchcad-vision2code/workplane-translate-list/replay.json) ·
+[Offline verifier](../../tests/test_benchcad_workplane_translate_list_replay.py)
+
+C1 fidelity reproduces its 300 agreements. C1 rescore reproduces
+300 `ok` rows and exact IoUs of 1.0. The compared C1 artifacts match
+the committed files byte for byte on both architectures.
+[C1 fixture](../../tests/fixtures/c1/README.md)
+
+C2's reach stems match the rotation control. BenchCAD reaches 15,656
+of 17,900 with 12,824 agreements, and CAD-Recode reaches all 968 with
+916 agreements. Both architectures reproduce the rotation fidelity rows,
+reach reports, arris reports and decompressed oracle data for both
+corpora. The C2 tables have zero timeouts, unclassified rows and
+in-subset `cq_bug` rows.
+[BenchCAD fixture](../../tests/fixtures/c2/benchcad/README.md#the-table) ·
+[CAD-Recode fixture](../../tests/fixtures/c2/cadrecode/README.md#the-table) ·
+[Rotation CI evidence](benchcad-vision2code-workplane-rotate.md#cross-architecture-verification)
+
+| Replay | Matching canonical table digest |
+|---|---|
+| C1 fidelity | `1d4c45df5c6fe1d78ed31d589a53cbfb79140f00bca0e963310715de4cd27295` |
+| C1 rescore | `51725f9290e773ea691a977f590ee48dae4fe0dbf6dec046ce1489bca02f177e` |
+| C2 BenchCAD | `c305ae84738b819ca4c69c17d9cc18de50fdd8216253fede8027c83f40928782` |
+| C2 CAD-Recode | `deb1789fa4e1bfddbc108c3bb58bfb247ee3673221caa9f4637a62e8aa66153d` |

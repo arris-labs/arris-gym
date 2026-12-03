@@ -82,7 +82,7 @@ Grades select tiers in `.agents/tiers.md`.
   Add an offline verification test using `tests/benchcad_replay_cases.py` and
   record the replay and timing evidence in
   `docs/reports/benchcad-vision2code-workplane-translate-list.md`.
-- [ ] Step 3 **[2] [CI] [conductor-run]** Verify the Vision2Code, C1 and
+- [x] Step 3 **[2] [CI] [conductor-run]** Verify the Vision2Code, C1 and
   C2 matrices on the plan ref using the rotation workflows as references.
   For any near-deadline row found in step 2, run the targeted timing
   probe against its full frozen bundle on both CI architectures at intended
