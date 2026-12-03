@@ -88,3 +88,116 @@ on both architectures.
 |---|---:|---:|---:|---:|---:|
 | x86-64 | 0.81 / 4.19 | 0.13 / 4.87 | 11.31 / 48.69 | 17.19–17.23 | 42.77 |
 | aarch64 | 1.04 / 3.96 | 0.11 / 4.89 | 15.43 / 44.57 | 15.89–16.26 | 43.74 |
+
+## Fidelity replay
+
+### C1 slice
+
+All 300 programs agree with the committed oracle reports. The full row
+diff found 300 version-only changes and zero semantic changes. The fidelity
+digest is `1d4c45df5c6fe1d78ed31d589a53cbfb79140f00bca0e963310715de4cd27295`.
+[C1 fixture](../../tests/fixtures/c1/README.md#the-slice-under-cq)
+
+### BenchCAD
+
+Reach is 15,656/17,900 on both pins, with unchanged stems, program hashes
+and oracle bytes. The 0.13.0 digest is
+`c305ae84738b819ca4c69c17d9cc18de50fdd8216253fede8027c83f40928782`.
+Agreement rose from 12,791 to 12,824. The 5,076 disagreements are 352
+`arris_bug`, 881 `arris_refusal`, 2 `by_design`, 2,243 `cq_bug` and
+1,598 `occt_wrong`. There are zero timeouts, unclassified rows or
+in-subset `cq_bug` rows.
+[BenchCAD fixture](../../tests/fixtures/c2/benchcad/README.md#the-table)
+
+The local baseline replays all 36 chunks. After resolving eight
+unclassified rows, two fresh 500-stem replays changed only the intended
+verdicts. The final corpus command reads those two chunks and the unchanged
+chunks and checks the pinned oracle rows.
+
+The full row diff found 17,068 version-only rows and 832 semantic changes.
+Of the 832, 790 changed only their recorded measure deltas, led by double
+sprockets (184), threaded adapters (112), single sprockets (102) and hex
+nuts (76). The other 42 are formerly failing programs that now build.
+There are 33 new agreements, five new `occt_wrong` verdicts and four new
+`arris_bug` verdicts.
+[Kernel release series](https://github.com/arris-labs/arris/blob/v0.13.0/CHANGELOG.md)
+
+The 24 previously checker-failing `bearing_retainer_cap` programs now
+agree. The retired verdicts all referenced the same near-tangent arc
+union fixture. The checker repair preserves the circular trim at the
+cusp. All 24 references are still checked against the pinned oracle.
+[Retainer fixture](../../tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection/README.md) ·
+[Kernel replay](https://github.com/arris-labs/arris/blob/v0.13.0/tests/fixtures/boolean/retainer-plate-arc-union/README.md#retainer-plate-arc-union-replay)
+
+Six formerly refused buckets now agree after 0.12.2's exterior trim
+touch repair. The `cable_routing_panel_010569` and
+`dovetail_slide_019418` programs now agree after the 0.13.0 repair that
+reuses a bounded section already present on both faces.
+[Bucket replay](https://github.com/arris-labs/arris/blob/v0.13.0/tests/fixtures/regression/benchcad-buckets.md#final-39-row-replay) ·
+[Dovetail and routing panel replay](https://github.com/arris-labs/arris/blob/v0.13.0/tests/fixtures/boolean/benchcad-dovetail-duplicate-curve/README.md#pinned-41-row-replay)
+
+The repaired chamfer on `double_simplex_sprocket_006913_s20260505`
+produces one solid. The independent section integration gives volume
+48864.34385134689 and area 15467.47575808866. The candidate measures
+48864.34385134507 and 15467.475758087028, respectively. The pinned
+oracle misses both limits, so the row
+moves from `arris_refusal` to `occt_wrong`. The closed form in the
+verdict checks both sources under ADR-0005.
+[Sprocket reduction and independent integration](https://github.com/arris-labs/arris/blob/v0.13.0/tests/fixtures/blend/benchcad-sprocket-point-contact/README.md#independent-integration-of-the-full-program)
+
+The 0.12.2 I-beam cut repairs bring `i_beam_008928` into agreement
+and build a solid on `i_beam_010860`. The latter's frozen Open CASCADE default volume 4206101.181531956 differs from
+the source-geometry integral 4206101.175169931 by more than the existing
+1e-9 relative limit. The arris volume agrees with the integral, as do
+all other judged measures, and the verdict is `occt_wrong`.
+[Beam reduction and independent integration](https://github.com/arris-labs/arris/blob/v0.13.0/tests/fixtures/regression/benchcad-i-beams.md#independent-integration-of-the-source-geometry)
+
+Seven previously refused shaft collars now build after the transverse
+cut repairs. All seven agree with the source integrals using native
+`Model.tight_bounds` as a diagnostic. In the committed comparison
+`001810`, `013346`, `016133` and `017799` keep the raw conservative
+bounds. Their outward gaps exceed the bounds limit, so their verdicts
+cite the cross-hole bounds fixture as `arris_bug`. The other three
+(`003754`, `017017` and `018706`) meet every independent limit with
+raw measures and their frozen oracle measures miss at least one, so
+they are `occt_wrong`.
+[Collar reductions and independent integration](https://github.com/arris-labs/arris/blob/v0.13.0/tests/fixtures/regression/benchcad-shaft-collars.md#independent-integration-of-the-source-geometry) ·
+[Cross-hole bounds fixture](../../tests/fixtures/regression/cq-cross-hole-bounds/README.md)
+
+### CAD-Recode
+
+Reach is 968/968 on both pins, with unchanged stems, program hashes and
+oracle bytes. The 0.13.0 digest is
+`deb1789fa4e1bfddbc108c3bb58bfb247ee3673221caa9f4637a62e8aa66153d`.
+The table has 916 agreements, 30 `arris_refusal` and 22 `occt_wrong`,
+with zero timeouts, unclassified rows or in-subset `cq_bug` rows.
+[CAD-Recode fixture](../../tests/fixtures/c2/cadrecode/README.md#the-table)
+
+The full row diff found 938 version-only changes and 30 semantic changes.
+Of 26 previously refused programs that now build, 23 agree and three
+have `occt_wrong` verdicts supported by boundary integrals. Four
+agreements changed diagnostic deltas only. Stems `351`, `606` and
+`829` changed by roundoff at most 2.5e-16, and the face delta for
+`461` moved from one to zero.
+
+Stem `380` builds after the release series corrected sketch validation
+to check the actual arcs. The deciding union of `453` builds in the
+0.12.1 series, and `614` builds with the tangent rim arrangement
+repair. Fresh CadQuery runs
+reproduce the three pinned reports' measures and STEP digests. The
+boundary integral computes planar and cylindrical face area and flux
+along their trims, independently of the default GProp integration.
+Stem `614` has an internal cap imprint. The probe now excludes such
+edges from the integral, with a centered box as its closed-form control.
+[Arc validation evidence](https://github.com/arris-labs/arris/blob/v0.13.0/tests/fixtures/sweep/assemble-notched-arc/README.md#notched-arc-release-wheel-replay) ·
+[Tangent rim reductions](https://github.com/arris-labs/arris/blob/v0.13.0/tests/fixtures/boolean/cad-recode-dangling-section-unions/README.md) ·
+[Box control](../../tests/fixtures/regression/oracle-sketch-internal-trim-edge/README.md)
+
+| Stem | arris relative volume / area error | Frozen oracle relative volume / area error |
+| --- | --- | --- |
+| `380` | 2.43e-11 / 2.23e-10 | 2.23e-7 / 1.29e-7 |
+| `453` | 1.25e-11 / 1.04e-10 | 1.34e-8 / 1.00e-8 |
+| `614` | 1.70e-11 / 3.19e-11 | 2.58e-8 / 1.33e-8 |
+
+The relative errors compare each side with the independent measures.
+The three verdicts apply the existing ADR-0005 limits.

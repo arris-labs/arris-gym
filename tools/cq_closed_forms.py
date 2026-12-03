@@ -4936,12 +4936,117 @@ FORM_FAMILIES = (
 )
 
 
+# Independent section integration of the source geometry, keyed by program SHA-256.
+# The seven collar references give radius, half height, axial index, world centroid
+# on that axis, volume and area. The other centroid coordinates vanish by symmetry.
+_RELEASED_COLLARS: dict[str, tuple[float, float, int, float, float, float]] = {
+    "7be5b128e447fc1b9331e4e180d7fb0c6523727b7729b976c7d758e67f252020": (
+        20.84,
+        7.41,
+        2,
+        -0.016979817362417653,
+        12351.796059596294,
+        4766.452840915783,
+    ),
+    "dd57a49e3917dcef165b5e923e81d709d1033e1af329c3db0f6370bc01fd5a82": (
+        15.8,
+        6.915,
+        0,
+        -0.018500409945629955,
+        7297.403058226967,
+        3070.3469292764707,
+    ),
+    "84cccb23a634161d0e2662a50449104aadf3fdf5171a25d1f1a85b9430c3a373": (
+        21.765,
+        7.74,
+        1,
+        0.015453013488860357,
+        13985.116297780622,
+        5071.837337379009,
+    ),
+    "f4d137e0e4b46b7060fda5292f4104d868b6b7813862a95d12fb8a72fd624a8f": (
+        12.885,
+        5.52,
+        0,
+        -0.01874379946119095,
+        3843.003704982203,
+        2044.8872907060497,
+    ),
+    "5affee766f592c39c8d84f1a7e7ccc335ce83bcb18a42c4c36a69cfb96904235": (
+        60.83,
+        10.86,
+        0,
+        -0.02358819540123586,
+        123392.61821096741,
+        25314.620593181466,
+    ),
+    "77b69c67bc9bb6ec6730f7e9e4c7d270ba89986b564c130be68a22833c013a51": (
+        47.905,
+        10.78,
+        2,
+        -0.036896616121362795,
+        94374.83184323396,
+        19221.243655241567,
+    ),
+    "baf6dab4078cc3dc11ddf37b19ecb753f406f3e63cf41fa8f8cb4c3150185469": (
+        19.225,
+        7.69,
+        1,
+        0.07175640390602685,
+        10777.87048801575,
+        4323.847987888296,
+    ),
+}
+_RELEASED_IBEAM = "43d8d2d196e153b092830e29ff34d359bc56b72036f535690114248b81f3b91d"
+_CROSS_HOLE_FIXTURE = "tests/fixtures/regression/cq-cross-hole-bounds"
+
+
+def _released_collar_form(sha256: str) -> dict[str, object]:
+    radius, height, axis, center, volume, area = _RELEASED_COLLARS[sha256]
+    high = [height if i == axis else radius for i in range(3)]
+    return {
+        "kind": "closed_form",
+        "volume": volume,
+        "area": area,
+        "centroid": [center if i == axis else 0.0 for i in range(3)],
+        "bounds": [[-value for value in high], high],
+        "note": (
+            "Independent integration of the drilled filleted annular stock in arris v0.13.0 "
+            "tests/fixtures/regression/benchcad-shaft-collars.md"
+            "#independent-integration-of-the-source-geometry."
+        ),
+    }
+
+
+def _released_ibeam_form() -> dict[str, object]:
+    return {
+        "kind": "closed_form",
+        "volume": 4206101.175169931,
+        "area": 1215417.940428481,
+        "centroid": [0.0, -830.620775579174, 91.557973000040],
+        "bounds": [[-46.93, -1659.74, 0.0], [46.93, 0.0, 183.14]],
+        "note": (
+            "Independent integration of the drilled, filleted and chamfered I-section in "
+            "arris v0.13.0 tests/fixtures/regression/benchcad-i-beams.md"
+            "#independent-integration-of-the-source-geometry."
+        ),
+    }
+
+
+# Full BenchCAD program checked against independent high-precision section integration.
+_SPROCKET_INDEPENDENT_SHA256 = "6bbf8daa9497bf7315cd776eecd76a8bb21c68d9101d97918acebda24dfe5d9f"
+
+
 def closed_form_for(stem: str, text: str, sha256: str) -> dict[str, object] | None:
     """The closed form of a program of a family (or a SHA-256) this tool knows, else None."""
     if sha256 in CROSSING:
         return crossing_closed_form(sha256)
     if sha256 in COLLARS:
         return collar_closed_form(sha256)
+    if sha256 in _RELEASED_COLLARS:
+        return _released_collar_form(sha256)
+    if sha256 == _RELEASED_IBEAM:
+        return _released_ibeam_form()
     if stem.startswith("t_pipe_fitting_"):
         return tee_closed_form(text)
     if stem.startswith(("u_bolt_", "j_hook_")):
@@ -4963,7 +5068,15 @@ def closed_form_for(stem: str, text: str, sha256: str) -> dict[str, object] | No
     if stem.startswith("spacer_ring_"):
         return slotted_ring_closed_form(text)
     if stem.startswith("double_simplex_sprocket_"):
-        return sprocket_closed_form(text)
+        form = sprocket_closed_form(text)
+        if sha256 == _SPROCKET_INDEPENDENT_SHA256:
+            form["note"] = (
+                f"{form['note']}; cross-checked against the 55-digit independent section "
+                f"integration for program SHA-256 {sha256} in arris v0.13.0 "
+                "tests/fixtures/blend/benchcad-sprocket-point-contact/README.md"
+                "#independent-integration-of-the-full-program."
+            )
+        return form
     if stem.startswith("sprocket_"):
         return plate_closed_form(text)
     if stem.startswith("pan_head_screw_"):
@@ -5007,7 +5120,7 @@ def verdicts_for(
     Each verdict is built as a `Verdict`, so ADR-0006's checks of the evidence run here.
     """
     from arris_gym import Status
-    from arris_gym.fidelity import FidelityTable
+    from arris_gym.fidelity import BOUNDS_ABS, FidelityTable
 
     bugs = arris_bugs or {}
     both = sorted(set(refusals) & set(bugs))
@@ -5026,8 +5139,17 @@ def verdicts_for(
         if entry.row.status is Status.UNSUPPORTED_API or entry.name in explicit:
             continue  # outside the subset (the kernel never saw it), or classed by stem below
         family = re.sub(r"_\d+_s\d+$", "", entry.name)
-        if entry.row.program_sha256 in COLLARS:  # its own closed form wins over a family's flag
-            jobs.append((entry.name, corpus_texts[entry.name], entry.row.program_sha256))
+        sha = entry.row.program_sha256
+        if sha in _RELEASED_COLLARS:
+            if entry.row.deltas is not None and entry.row.deltas.bounds > BOUNDS_ABS:
+                out[entry.name] = {
+                    "disagreement": "arris_bug",
+                    "evidence": {"kind": "fixture", "path": _CROSS_HOLE_FIXTURE},
+                }
+            else:
+                jobs.append((entry.name, corpus_texts[entry.name], sha))
+        elif sha in COLLARS or sha == _RELEASED_IBEAM:
+            jobs.append((entry.name, corpus_texts[entry.name], sha))
         elif entry.name in refusals or (entry.name not in bugs and family in refusals):
             fixture = refusals[entry.name if entry.name in refusals else family]
             out[entry.name] = {
@@ -5441,11 +5563,56 @@ def _check_propeller_bounds(result: ExecResult, report: OracleReport, text: str)
         raise ValueError("the candidate bounds lack an outward-only gap")
 
 
+def _check_released_collar_bounds(result: ExecResult, report: OracleReport) -> None:
+    """Verify that the raw bounds alone miss the independent section geometry."""
+    import arris
+
+    from arris_gym import Status
+    from arris_gym.fidelity import BOUNDS_ABS, ClosedForm, OracleStatus
+    from arris_gym.fidelity._agreement import figures_agree
+
+    measures = result.measures
+    oracle = report.measures
+    if (
+        result.status is not Status.OK
+        or report.status is not OracleStatus.OK
+        or result.body is None
+        or measures is None
+        or oracle is None
+        or measures.solids != 1
+        or oracle.solids != 1
+    ):
+        raise ValueError("the collar's bounds evidence requires one measured solid on each side")
+    form = ClosedForm.model_validate(_released_collar_form(result.program_sha256))
+    (lo, hi), (form_lo, form_hi) = measures.bounds, form.bounds
+    excess = [
+        gap for a, b, c, d in zip(lo, form_lo, hi, form_hi, strict=True) for gap in (b - a, c - d)
+    ]
+    if max(excess) <= BOUNDS_ABS or min(excess) < -BOUNDS_ABS:
+        raise ValueError("the collar's raw bounds lack the outward-only gap")
+    model = arris.Model()
+    body = model.read_body(result.body.data).body
+    bounds = model.tight_bounds(body)
+    if bounds is None or not figures_agree(measures.model_copy(update={"bounds": bounds}), form):
+        raise ValueError("the collar's geometry disagrees with the independent section integral")
+    oracle_bounds_gap = max(
+        abs(actual - expected)
+        for actual, expected in zip(
+            (*oracle.bounds[0], *oracle.bounds[1]), (*form_lo, *form_hi), strict=True
+        )
+    )
+    if oracle_bounds_gap > BOUNDS_ABS or figures_agree(oracle, form):
+        raise ValueError("the collar's oracle does not show the independent measure gap")
+
+
 def check_bug_cause(
     result: ExecResult, report: OracleReport, fixture: str, *, measure_program: str | None = None
 ) -> None:
     """Raise `ValueError` unless the row shows the cause of its `--arris-bug` `fixture`."""
     name = Path(fixture).name
+    if fixture == _CROSS_HOLE_FIXTURE and result.program_sha256 in _RELEASED_COLLARS:
+        _check_released_collar_bounds(result, report)
+        return
     if measure_program is not None:
         from arris_gym import Status
         from arris_gym.fidelity import OracleStatus

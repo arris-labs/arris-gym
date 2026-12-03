@@ -48,32 +48,38 @@ waits for its M3 row); each result is one solid.
 
 `fidelity.json` is the fidelity table of the 300 slice programs run under
 `dialect="cq"` against `oracle.jsonl` (ADR-0006), with `arris-report.json`
-and `arris-report.md` taken from it. Written by
-`uv run --extra corpus tools/cq_slice.py` (the corpus from the Hugging Face
-cache or the network; outside the gate; about 2 s on 32 cores, the sandbox's
-defaults of 30 s and 512 MiB). Digests for arris 0.12.0:
+and `arris-report.md` taken from it. From the repository root, replay the
+pinned reports at four workers with a fresh output directory:
 
-- Fidelity table `34c28fcc2fcef4ae2635fadd4d3975d06b3c0f14fe6ef46c7b2030bec3979a22`.
+```sh
+uv run --locked --extra corpus python tools/cq_slice.py --workers 4 --out-dir DIR
+```
+
+The corpus comes from the Hugging Face cache or the network. The sandbox
+uses the defaults of 30 s and 512 MiB. Digests for arris 0.13.0:
+
+- Fidelity table `1d4c45df5c6fe1d78ed31d589a53cbfb79140f00bca0e963310715de4cd27295`.
 - The 300 oracle reports' digests (`OracleReport.digest()`, one per line,
-  in stem order) `e8879b59d640b3948f0e69abbd4b228414587466cc2dac2c2e2425edfc5065bc`,
-  unchanged from 0.11.1.
+  in stem order) `e8879b59d640b3948f0e69abbd4b228414587466cc2dac2c2e2425edfc5065bc`.
 - `arris-report.json` SHA-256
-  `38c7f5ecaea2c4a6e405bed6f36451384491301c576fe0115c1a7efc6d885584`.
+  `6e9658b7654736f61daaba1f42a8efab82f823e20e29ca42ca01759bcab605a0`.
 - `arris-report.md` SHA-256
-  `e094ce9dcf8bb688b4589eafcb8e94d5a70437acd2c3b717b0c0692c95264dee`.
+  `5ce50986e2c6e40ce4b73a59943a8e6c3a53c48ba6b3fcffe9b18db0796b74ba`.
 
-All 300 programs build and agree with the oracle under ADR-0005. There are
-zero disagreements, unclassified rows and timeouts. The 100 `lobed_knob`
-programs now complete their chained cylinder fuses, previously
-`OpDegenerateError` in the second fuse for 98 and the fourth for two
-(`regression/cq-union-three-coplanar-cylinders`). All 100 agree under the
-comparison rule, so their `arris_bug` verdicts are retired. The largest
-relative errors are 7.90e-15 for volume and 1.03e-14 for area. Face counts
-differ by up to 128, a diagnostic under ADR-0005.
+All 300 programs build and agree with the oracle under ADR-0005 with
+zero timeouts. Every row differs from the 0.12.0 control only in the
+recorded arris version. The 0.12.0 fidelity digest was
+`34c28fcc2fcef4ae2635fadd4d3975d06b3c0f14fe6ef46c7b2030bec3979a22`.
 
-The 200 `phone_stand` and `venturi_tube` rows still agree. Besides the
-recorded arris version, 82 `phone_stand` rows change only their recorded
-bounds deltas, by at most 5.69e-14. The arris report has no refusals or bugs.
+On 0.12.0 the 100 `lobed_knob` programs first completed their chained
+cylinder fuses, previously `OpDegenerateError` in the second fuse for 98
+and the fourth for two (`regression/cq-union-three-coplanar-cylinders`).
+The 100 agreed under the comparison rule, so their `arris_bug` verdicts
+were retired. The largest relative errors are 7.90e-15 for volume and
+1.03e-14 for area. Face counts differ by up to 128, a diagnostic under
+ADR-0005. The 200 `phone_stand` and `venturi_tube` rows still agreed on
+0.12.0. Besides the recorded arris version, 82 `phone_stand` rows had
+bounds deltas change by at most 5.69e-14.
 
 The 0.11.1 table had digest
 `b282d691220e98af5c6478364b4e0b8319058f7affc54ab553ec47c89a9dc7f6` and

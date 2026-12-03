@@ -57,7 +57,7 @@ the library's code licence does not replace it.
 
 ## The table
 
-`fidelity.json.gz` compares all 968 programs under `cq` on arris 0.12.0
+`fidelity.json.gz` compares all 968 programs under `cq` on arris 0.13.0
 with the committed oracle rows from CadQuery 2.3.0 and Open CASCADE 7.9.3.0.
 `arris-report.json` and `.md` carry the refusals. `reach-report.json`
 checks this table against the census and `cq.subset()`.
@@ -74,6 +74,20 @@ uv run --locked --extra corpus python tools/cq_corpus.py --corpus cadrecode \
   --verdicts "$root/verdicts.json" --replay-oracle-rows "$root/oracle.jsonl.gz" \
   --out-dir "$work/out" --work-dir "$work/chunks" --workers 4 --timeout 30
 ```
+
+All counts are over the 968 programs. Reach is **968**. All 916
+agreements are two successful builds. The 52 disagreements are 30
+`arris_refusal` and 22 `occt_wrong`. There are zero `arris_bug`,
+`cq_bug`, `by_design`, unclassified or timed-out rows. The oracle ends
+`ok` on all 968. arris ends `ok` on 938 and `arris_refusal` on 30.
+
+The table digest is
+`deb1789fa4e1bfddbc108c3bb58bfb247ee3673221caa9f4637a62e8aa66153d`.
+The oracle reports reproduce byte-for-byte, with uncompressed SHA-256
+`8d28ce1199f0b98f0878bdd63789fcfed2ee2e2648178b9a7289b17f2c1f195f`.
+[arris 0.13.0 comparison](../../../../docs/reports/arris-0.13.0.md#cad-recode)
+
+### arris 0.12.0 control
 
 On 2026-11-27, [run 45990557026](https://github.com/arris-labs/arris-gym/actions/runs/45990557026)
 tested `1d577e97620336a122099bce4d01f66d7b4abe82` on Linux x86-64 and
@@ -114,8 +128,8 @@ at reach 104 had digest
 
 ## Verdicts
 
-Stem `550` still uses the closed form for two crossing cylinders. Another
-18 builds agree with the boundary integral of the oracle's planar and
+Stem `550` uses the closed form for two crossing cylinders. Another
+21 builds agree with the boundary integral of the oracle's planar and
 cylindrical faces. The integral evaluates area and flux through the trim
 curves at two resolutions (Green's theorem and the divergence theorem).
 It uses the oracle's B-Rep and tight bounds and computes the measures

@@ -1,9 +1,9 @@
 # arris report
 
-Over 17900 programs: 899 arris refusals, 372 arris bugs.
+Over 17900 programs: 881 arris refusals, 352 arris bugs.
 
 Licences: ` "CC-BY-4.0" `.
-arris ` "0.12.0" `; numpy ` "2.3.4" `; oracle cadquery ` "2.3.0" `, OCP ` "7.9.3.0" `, Python ` "3.12.3" `.
+arris ` "0.13.0" `; numpy ` "2.3.4" `; oracle cadquery ` "2.3.0" `, OCP ` "7.9.3.0" `, Python ` "3.12.3" `.
 
 ## Refusals
 
@@ -68,18 +68,6 @@ arris ` "0.12.0" `; numpy ` "2.3.4" `; oracle cadquery ` "2.3.0" `, OCP ` "7.9.3
 - 83x ` "degenerate result: the profile crosses the revolve axis" `
 - 38x ` "degenerate result: two faces of one lump of the result meet at a tangent contact (+f2, +f5)" `
 
-### ` "OpInternalError" ` (18)
-
-- 1x ` "kernel bug: one curve entered twice on a face was not found" `
-- 1x ` "kernel bug: the builder refused: e12 is used by 1 coedge(s); a solid's edge needs two, a degenerate edge one" `
-- 1x ` "kernel bug: the contacts on the shared face through one point was not found" `
-- 3x ` "kernel bug: the face arrangement is not a subdivision: a cycle of f16's arrangement does not turn once" `
-- 4x ` "kernel bug: the face arrangement is not a subdivision: a cycle of f21's arrangement does not turn once" `
-- 2x ` "kernel bug: the face arrangement is not a subdivision: a cycle of f36's arrangement does not turn once" `
-- 2x ` "kernel bug: the face arrangement is not a subdivision: a hole of f17 lies inside no region" `
-- 1x ` "kernel bug: the face arrangement is not a subdivision: a hole of f19 lies inside no region" `
-- 3x ` "kernel bug: the face arrangement is not a subdivision: a hole of f9 lies inside no region" `
-
 ### ` "OpUnsupportedError" ` (193)
 
 - 2x ` "no closed form for +f11 (cylinder surface) against +f14 (cylinder surface)" `
@@ -119,30 +107,6 @@ arris ` "0.12.0" `; numpy ` "2.3.4" `; oracle cadquery ` "2.3.0" `, OCP ` "7.9.3
 
 ## Bugs
 
-- ` "bearing_retainer_cap_000183_s20260505" ` (6f0954d8247786f30f3cbaf178bcc1c6700ab644d6c9203fdd3f77cafa23a1ee): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_001271_s20260505" ` (0c1e6f4e716dea869d2ea46b5c01de37adbe32c3882c887ecd47b8dac957fe07): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_002590_s20260505" ` (7fbb954b958ca7e3cfcdb12a169107ad6320f265157750adc217027910672988): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_002809_s20260505" ` (88cb03ec175d9a856c5cad75e82a526d4f64f77d6c4f7211c7b0a0b87a3eb765): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_003030_s20260505" ` (f2752001f8c7828b29a73168475efec777e6028f31c06fda1b0e9f84ba01962c): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_003250_s20260505" ` (22827d4d6210c503b81579727ee66ba4ac1bd5e9de14b9d6413ee4c2fa6a93a2): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_004154_s20260505" ` (557d1af757d0f7569e4edd55a20bc03f22b499e89d5ee3d40949a8edaba328c7): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_004169_s20260505" ` (ed8bbe9db3c685ff02025877235db46ef61482236c110cdd4891b9078793eacd): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_004656_s20260505" ` (4d363c44bfd97130abc882464a6f0384eb63182581dfcc73b50041b0a184d7c0): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_005195_s20260505" ` (dc4fe48aff6e883559153482600799342a19c3b6f852a2d45363970435d88fd9): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_006460_s20260505" ` (f943c03761ba6000b17d0168f35cbffea8605334d0b0c14377e98fa60a16407b): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_006593_s20260505" ` (0cba6737e9e6886b28d5b2b2b50831151beb21c2228320789564d0f40b72e670): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_006881_s20260505" ` (ab86cfd06856922215e58a914576df1f79562de097bdde8cd9608253e3696ef1): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_007380_s20260505" ` (7afedd356dc260d1dca56d595c003061f57c580fdc92ccd140ad36855f227d47): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_007918_s20260505" ` (dbb5496c0ac44bf3037a3bcf6992875edeff01b5c69e08a43c7e4592cd06fb9b): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_009827_s20260505" ` (b3d05c03774d68b81cce583098d91e766f86776587f5d4b2faaa26ecbc6fac94): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_012997_s20260505" ` (d34913b965aa031199cefedd1ebebdeb957677760785311484d45c4341cdf4ca): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_013103_s20260505" ` (414b0fdb8aaaaa78221e90d7a87abb348be3407e577133136ae0cc83cde6d992): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_013380_s20260505" ` (6461ca431d46038646f47615c2ef86a47a24d5578c34cd5b645b0a29fdb72969): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_013795_s20260505" ` (92d2d95fcbb8345b62e55e320c723ea2c6c630710cafba97dc80687e43009fbd): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_015340_s20260505" ` (702688b378fe226049010b4077bd2f75db9d0139e6536967e77bcd0c7a3f2157): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_015370_s20260505" ` (6a1304f92598067d4e7eb3ef9825bca4344f780cb1ead6ce460636e4d026d253): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_017480_s20260505" ` (25e08cea5f044ee6bab18f73be74cb56c8076d2a6c855d77b2eb7293d72fa05d): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
-- ` "bearing_retainer_cap_017991_s20260505" ` (a86a4072cb37c44078bddeb6c84b748d529cd5492cf5cfec3b6b38f5f8801a2c): arris checker_fail, oracle ok, fixture ` "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection" `
 - ` "bellows_000163_s20260507" ` (cde17627235632d9066ce5d476a987662dac8756c8dc79beb3e36f807ed11a1c): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-revolved-cone-notches-bounds" `
 - ` "bellows_000367_s20260505" ` (cda134e3ff6987dfa9161a9bb054a4ef6d11a8578e1e93a37b8a949c7211817d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-revolved-cone-notches-bounds" `
 - ` "bellows_001313_s20260505" ` (dacfd231292ea24e69611f7728fe7bf3fb27b6037cbab5dd7fa700d0b61e343d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-revolved-cone-notches-bounds" `
@@ -429,6 +393,7 @@ arris ` "0.12.0" `; numpy ` "2.3.4" `; oracle cadquery ` "2.3.0" `, OCP ` "7.9.3
 - ` "shaft_collar_001358_s20260505" ` (5f3b177aeac7cc772ef431a349d3dc7961653441101b11255a8540b2cd68d022): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_001545_s20260505" ` (d5f9deae6f61ef0597232f99c169cfd2465626ca41914c9b45f4b6cf0660c42e): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_001788_s20260505" ` (2979feeafb33b42a8067a61721e9170a92569803af84337492876423b343bd33): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
+- ` "shaft_collar_001810_s20260505" ` (7be5b128e447fc1b9331e4e180d7fb0c6523727b7729b976c7d758e67f252020): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_002066_s20260505" ` (4a72cf3cab5439f4f1b26a9190f9ec0b72f65db073c08661ea7e28abd5c4fef0): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_003177_s20260505" ` (5d98a020936fbcda78e79532c2ded5e7d5f7696c505bbff356a05a5cb675ff22): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_004211_s20260505" ` (e9bb5462cfde8560583ea701d365c9df2927e3ecc9b9a7449485ee8119d29500): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
@@ -468,6 +433,7 @@ arris ` "0.12.0" `; numpy ` "2.3.4" `; oracle cadquery ` "2.3.0" `, OCP ` "7.9.3
 - ` "shaft_collar_012293_s20260505" ` (6151aff49480fba5251830d43b40b8970837b9bc7eaf3bc89cc914a01277d67a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_012846_s20260505" ` (23254a075730fe7413b54a37fa4a8974d5fbb59d39a49e72e515286ea9c9a129): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_013246_s20260505" ` (7f2c1be6c1bedacb87688e8f792db4fd8f91b0ba8f81ce0cd4b811223aee7017): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
+- ` "shaft_collar_013346_s20260505" ` (84cccb23a634161d0e2662a50449104aadf3fdf5171a25d1f1a85b9430c3a373): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_013412_s20260505" ` (8c8ffafd68a312e1d5600f33f9d429144e4d7dcadc2ac61d19770c4f9f966b0d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_013475_s20260505" ` (d9a75c0052270faba75da7a2e761d0fe1b1a7d70e58a85b8147cccbc2ba6cf44): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_013634_s20260505" ` (a9bdc9e29c0424b6caf0afa0b0a0ef5465e50740c9b1f7ebcb0965fe73995bef): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
@@ -477,11 +443,13 @@ arris ` "0.12.0" `; numpy ` "2.3.4" `; oracle cadquery ` "2.3.0" `, OCP ` "7.9.3
 - ` "shaft_collar_014949_s20260505" ` (b01a4ab45699813d3068a74cc52d5983e403f14555ee6f7a51176e88e3fe1577): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_015251_s20260505" ` (43dc0e90cde636d870790a7e90556c9181c015382cb444c02ccd5fbc1d3c83c7): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_015684_s20260505" ` (61551f3ccb768b96f30205e648aa2dd095c3f1884b4344ad8d9843b9dc756b55): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
+- ` "shaft_collar_016133_s20260505" ` (f4d137e0e4b46b7060fda5292f4104d868b6b7813862a95d12fb8a72fd624a8f): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_017136_s20260505" ` (f59673b5232eae2679afc924f7b95f67d63385be185f84b1ff68713637fa5e9e): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_017295_s20260505" ` (1a7b9fc88de6a8ae15bc85f281dc8d5c6581d21874fe977f9dcc1bdef71f659a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_017310_s20260505" ` (846c82692ecfa40ae6b6bfba75a60d8cf9f5246ee27ae8f09e67531d07145bb2): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_017335_s20260505" ` (1be979cbcdd097953f3fba37a9764f6d202a15dceab56ffe6f5ae7f62cff4c15): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_017642_s20260505" ` (095d2d81df605c28530b30fa43a252b584874a68ffaebe6552f8bf14b36abfa0): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
+- ` "shaft_collar_017799_s20260505" ` (77b69c67bc9bb6ec6730f7e9e4c7d270ba89986b564c130be68a22833c013a51): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_017997_s20260505" ` (8d490a591ea6f317ae58b5b3fdc1f41c271ea7de045a70ea11ac751a4a017f6e): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_018360_s20260505" ` (9d15be405c400c56907ff739b627fd9e189c157e159ca4a99311a125395bf35d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
 - ` "shaft_collar_018630_s20260505" ` (0a50ff25e5c8667b613c2beeeef835d066f88a37314b30f51e8af9af6b7130af): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `

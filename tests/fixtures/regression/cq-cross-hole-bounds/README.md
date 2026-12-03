@@ -12,3 +12,14 @@ Since both sides miss the closed form, no closed-form verdict passes `compare` (
 Desired: `ok`, the closed form, bounds included. Marked strict `xfail` until an arris release boxes a body to its extent where a NURBS edge reaches it. Reported to arris in `../arris/docs/ideas/tight-body-bounds.md`.
 
 Still failing as above on arris 0.11.1, the same words and numbers (plans/bump-arris-0-11 step 3, 2026-11-16).
+
+On arris 0.13.0, four additional previously refused, end-drilled
+collars build and show the same loose bounds. Their exact program
+hashes and the independent section integrals are checked by
+`tools/cq_closed_forms.py`. The published bounds miss the construction
+only outward past ADR-0005's limit. Reading back the native bodies and
+checking with `Model.tight_bounds` brings every judged measure inside
+the independent limits. The pinned Open CASCADE bounds agree with the
+construction and its default integrated measures differ. The fidelity
+rows keep the published bounds and cite this regression.
+[Source-geometry integrals](https://github.com/arris-labs/arris/blob/v0.13.0/tests/fixtures/regression/benchcad-shaft-collars.md#independent-integration-of-the-source-geometry)

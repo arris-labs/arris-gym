@@ -120,7 +120,12 @@ def _integrate(
         edges = TopExp_Explorer(oriented, TopAbs_EDGE)
         while edges.More():
             edge = TopoDS.Edge_s(edges.Current())
-            direction = -1 if edge.Orientation() == TopAbs_REVERSED else 1
+            edges.Next()
+            edge_orientation = edge.Orientation()
+            # Internal and external edges mark topology outside the trim loops.
+            if edge_orientation not in (TopAbs_FORWARD, TopAbs_REVERSED):
+                continue
+            direction = -1 if edge_orientation == TopAbs_REVERSED else 1
             terms = _boundary_terms(
                 BRepAdaptor_Curve2d(edge, oriented),
                 surface,
@@ -130,7 +135,6 @@ def _integrate(
                 orientation,
             )
             edge_integrals.append(tuple(map(math.fsum, zip(*terms, strict=True))))
-            edges.Next()
     area, volume, mx, my, mz = map(math.fsum, zip(*edge_integrals, strict=True))
     return volume, area, mx / volume, my / volume, mz / volume
 

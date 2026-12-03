@@ -824,6 +824,23 @@ def test_boundary_integrals_match_closed_forms_on_sketches_and_crossing_cylinder
         assert figures_agree(ClosedForm.model_validate(got), want), (got, want)
 
 
+@pytest.mark.oracle
+def test_boundary_integral_ignores_internal_edges() -> None:
+    from arris_gym.fidelity._agreement import figures_agree
+
+    fixture = REGRESSION / "oracle-sketch-internal-trim-edge"
+    text = (fixture / "oracle.py").read_text(encoding="utf-8")
+    (measured,) = cf.sketch_boundary_forms([text], subdivisions=(4, 8), workers=1)
+    expected = ClosedForm(
+        volume=192,
+        area=208,
+        centroid=(0, 0, 0),
+        bounds=((-2, -3, -4), (2, 3, 4)),
+        note="Centered 4 by 6 by 8 box with an imprint inside one cap.",
+    )
+    assert figures_agree(ClosedForm.model_validate(measured), expected)
+
+
 def test_a_part_of_boxes_and_cylinders_meets_its_textbook_figures() -> None:
     # A 4 x 6 x 8 box less a through bore of radius 1 off its axis: V = 192 - 8 pi, the
     # bore's side added and its two discs taken from the faces, the centroid opposite it.
@@ -1231,19 +1248,18 @@ def test_a_family_fixture_classes_only_its_in_subset_rows(tmp_path: Path) -> Non
     # Rows outside the subset, of a family flagged below: no fixture classes them.
     outside = [e for e in table.entries if e.row.status is ag.Status.UNSUPPORTED_API][:3]
     channels = [e for e in table.entries if e.name.startswith("u_channel_") and e.row.verdict][:3]
-    cap = next(
-        e for e in table.entries if e.name.startswith("bearing_retainer_cap_") and e.row.verdict
-    )
+    cotter = next(e for e in table.entries if e.name == "cotter_pin_000042_s20260507")
     assert outside
     assert len(channels) == 3
     assert any(e.row.outcome.value == "agree" for e in collars)  # rows no verdict touches
-    picked = [*collars, *channels, cap, *outside]
+    picked = [*collars, *channels, cotter, *outside]
     path = tmp_path / "fidelity.json.gz"
     path.write_bytes(gzip.compress(fidelity_table(picked).to_json().encode()))
     texts = {e.name: "" for e in picked}
     chamfer = "tests/fixtures/regression/cq-rim-chamfer-after-crosswise-fillet"
     refusals = {
         "u_channel": chamfer,
+        "cotter_pin": "tests/fixtures/regression/cq-cotter-pin-self-contact",
         **{re.sub(r"_\d+_s\d+$", "", e.name): chamfer for e in outside},
     }
     bugs = {"shaft_collar": "tests/fixtures/regression/cq-cross-hole-bounds"}
@@ -1263,12 +1279,19 @@ def test_a_family_fixture_classes_only_its_in_subset_rows(tmp_path: Path) -> Non
     got = cf.verdicts_for(path, texts, refusals, bugs, explicit)
     want = {k: v for k, v in committed.items() if k in texts and k not in explicit}
     assert got == want
-    assert len([k for k in got if k.startswith("shaft_collar_")]) == 62
-    assert cap.name not in got
+    assert len([k for k in got if k.startswith("shaft_collar_")]) == 69
+    assert cotter.name in explicit
+    assert cotter.name not in got
     assert not {e.name for e in outside} & set(got)
-    own = {e.name for e in collars if e.row.program_sha256 in cf.COLLARS}  # its closed form
-    assert len(own) == 1
-    assert set(cf.verdicts_for(path, texts, refusals)) == {e.name for e in channels} | own
+    own = {
+        e.name
+        for e in collars
+        if e.row.program_sha256 in cf.COLLARS or e.row.program_sha256 in cf._RELEASED_COLLARS
+    }
+    assert len(own) == 8
+    assert (
+        set(cf.verdicts_for(path, texts, refusals)) == {e.name for e in [*channels, cotter]} | own
+    )
     with pytest.raises(ValueError, match="both"):
         cf.verdicts_for(path, texts, refusals, {"u_channel": bugs["shaft_collar"]})
 
@@ -1288,7 +1311,8 @@ def test_a_row_stem_classes_that_row_alone(tmp_path: Path) -> None:
         for e in table.entries
         if e.name.startswith("shaft_collar_")
         and e.row.verdict
-        and e.row.program_sha256 not in cf.COLLARS  # its own closed form, not a fixture's row
+        and e.row.program_sha256 not in cf.COLLARS
+        and e.row.program_sha256 not in cf._RELEASED_COLLARS
     ]
     assert len(collars) == 79
     path = tmp_path / "fidelity.json.gz"

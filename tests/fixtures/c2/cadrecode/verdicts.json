@@ -103,6 +103,32 @@
    "volume": 77667.92837
   }
  },
+ "380": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 19670.05692,
+   "bounds": [
+    [
+     -21.0000001,
+     -50.0,
+     -36.0000001
+    ],
+    [
+     21.0,
+     50.0,
+     36.0000001
+    ]
+   ],
+   "centroid": [
+    2.57927776,
+    -10.61691145,
+    -3.64362556
+   ],
+   "kind": "closed_form",
+   "note": "Exact v antiderivatives of the area and flux on planar and cylindrical faces, integrated along the trims (Green's theorem); both quadratures agree. Tight bounds from AddOptimal. tools/cq_closed_forms.py --sketch-boundary",
+   "volume": 76583.00599
+  }
+ },
  "431": {
   "disagreement": "occt_wrong",
   "evidence": {
@@ -127,6 +153,32 @@
    "kind": "closed_form",
    "note": "Exact v antiderivatives of the area and flux on planar and cylindrical faces, integrated along the trims (Green's theorem); both quadratures agree. Tight bounds from AddOptimal. tools/cq_closed_forms.py --sketch-boundary",
    "volume": 257345.8566
+  }
+ },
+ "453": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 38556.11022,
+   "bounds": [
+    [
+     -49.84090777,
+     -49.0,
+     -45.67776471
+    ],
+    [
+     50.0000001,
+     49.09090777,
+     45.0
+    ]
+   ],
+   "centroid": [
+    18.31867601,
+    -5.77743546,
+    6.63391586
+   ],
+   "kind": "closed_form",
+   "note": "Exact v antiderivatives of the area and flux on planar and cylindrical faces, integrated along the trims (Green's theorem); both quadratures agree. Tight bounds from AddOptimal. tools/cq_closed_forms.py --sketch-boundary",
+   "volume": 303960.3465
   }
  },
  "483": {
@@ -257,6 +309,32 @@
    "kind": "closed_form",
    "note": "two cylinders crossing: A (r 8, along y from -37 to 38 at x = -42) and B (r 5, along x from -35 to 50 at y = -31) overlap only where B's first end sits inside A's width; volume, moments and the surface patches inside the other cylinder are one-dimensional integrals (tools/cq_closed_forms.py, crossing_measures): {'a': 8.0, 'xa': -42.0, 'ya0': -37.0, 'ya1': 38.0, 'b': 5.0, 'yb': -31.0, 'xb0': -35.0, 'xb1': 50.0}",
    "volume": 21706.648133247596
+  }
+ },
+ "614": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 31490.98262,
+   "bounds": [
+    [
+     -46.07297066,
+     -50.41573242,
+     -40.35372775
+    ],
+    [
+     46.0,
+     50.0,
+     41.0000001
+    ]
+   ],
+   "centroid": [
+    -3.27387709,
+    -9.64548258,
+    0.59332146
+   ],
+   "kind": "closed_form",
+   "note": "Exact v antiderivatives of the area and flux on planar and cylindrical faces, integrated along the trims (Green's theorem); both quadratures agree. Tight bounds from AddOptimal. tools/cq_closed_forms.py --sketch-boundary",
+   "volume": 239756.9088
   }
  },
  "616": {

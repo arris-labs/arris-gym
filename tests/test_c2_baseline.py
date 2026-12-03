@@ -25,6 +25,7 @@ import fixture_cases
 from arris_gym import Status, cq
 from arris_gym.census import ProgramCensus, Unparsable, reach
 from arris_gym.fidelity import (
+    BOUNDS_ABS,
     DisagreementClass,
     DocAnchor,
     FidelityOutcome,
@@ -52,32 +53,32 @@ VERDICT_FILES = {
 FIGURES = {
     "benchcad": {
         "in_subset": 15_656,
-        "agree": 12_791,
+        "agree": 12_824,
         "in_subset_cq_bug": 0,
         "in_subset_by_design": 2,  # ADR-0025's corner patches
         "timed_out": 0,
         "classes": {
-            "arris_bug": 372,
-            "arris_refusal": 899,
+            "arris_bug": 352,
+            "arris_refusal": 881,
             "by_design": 2,
             "cq_bug": 2_243,
-            "occt_wrong": 1_593,
+            "occt_wrong": 1_598,
         },
         "unclassified": 0,
         "oracle_ok": 17_568,
     },
     "cadrecode": {
         "in_subset": 968,
-        "agree": 893,
+        "agree": 916,
         "in_subset_cq_bug": 0,
         "in_subset_by_design": 0,
         "timed_out": 0,
         "classes": {
             "arris_bug": 0,
-            "arris_refusal": 56,
+            "arris_refusal": 30,
             "by_design": 0,
             "cq_bug": 0,
-            "occt_wrong": 19,
+            "occt_wrong": 22,
         },
         "unclassified": 0,
         "oracle_ok": 968,
@@ -209,7 +210,7 @@ def test_the_baseline_table_has_a_row_per_program_and_its_digest_is_stated(corpu
     assert sum(table.outcomes.values()) == count
     assert sum(table.statuses.values()) == count
     assert table.digest in (C2 / corpus / "README.md").read_text("utf-8")
-    assert {entry.row.versions.arris for entry in table.entries} == {"0.12.0"}
+    assert {entry.row.versions.arris for entry in table.entries} == {"0.13.0"}
 
 
 @pytest.mark.parametrize("corpus", sorted(CORPORA))
@@ -272,13 +273,12 @@ def test_benchcad_by_design_rows_use_only_the_vertex_blend_exception() -> None:
     assert names == ["locator_block_001595_s20260505", "locator_block_008469_s20260505"]
 
 
-def test_benchcads_arris_bugs_are_verdict_families_and_checker_fail_caps() -> None:
+def test_benchcads_arris_bugs_are_verdict_families() -> None:
     entries = table_of("benchcad").entries
     bugs = [e for e in entries if e.row.disagreement is DisagreementClass.ARRIS_BUG]
     want = {
         "bellows": 40,
-        "shaft_collar": 72,
-        "bearing_retainer_cap": 24,
+        "shaft_collar": 76,
         "clevis_pin": 126,
         "piston": 56,
         "propeller": 41,
@@ -289,14 +289,48 @@ def test_benchcads_arris_bugs_are_verdict_families_and_checker_fail_caps() -> No
         "spacer_ring": 2,
     }
     assert Counter(e.name.rsplit("_", 2)[0] for e in bugs) == want
-    for e in bugs:
-        assert e.row.verdict is not None
-        if e.name.startswith("bearing_retainer_cap"):
-            assert e.row.status is Status.CHECKER_FAIL
-            assert e.row.verdict.evidence.kind == "fixture"
-            assert e.row.verdict.evidence.path == (
-                "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-            )
+    assert all(e.row.verdict is not None for e in bugs)
+
+
+def test_benchcads_retainer_caps_now_agree_without_failure_verdicts() -> None:
+    repaired = (C2 / "benchcad" / "retainer-repaired.txt").read_text().splitlines()
+    assert len(set(repaired)) == 24
+    rows = {e.name: e.row for e in table_of("benchcad").entries}
+    for name in repaired:
+        row = rows[name]
+        assert row.status is Status.OK
+        assert row.oracle_status is OracleStatus.OK
+        assert row.outcome is FidelityOutcome.AGREE
+        assert row.verdict is None
+
+
+def test_benchcads_rebuilt_closed_forms_and_loose_collars_have_verified_verdicts() -> None:
+    rows = {e.name: e.row for e in table_of("benchcad").entries}
+    occt = (
+        "double_simplex_sprocket_006913",
+        "i_beam_010860",
+        "shaft_collar_003754",
+        "shaft_collar_017017",
+        "shaft_collar_018706",
+    )
+    for stem in occt:
+        row = rows[f"{stem}_s20260505"]
+        assert row.status is Status.OK
+        assert row.oracle_status is OracleStatus.OK
+        assert row.disagreement is DisagreementClass.OCCT_WRONG
+        assert row.verdict is not None
+        assert row.verdict.evidence.kind == "closed_form"
+
+    for number in ("001810", "013346", "016133", "017799"):
+        row = rows[f"shaft_collar_{number}_s20260505"]
+        assert row.status is Status.OK
+        assert row.oracle_status is OracleStatus.OK
+        assert row.disagreement is DisagreementClass.ARRIS_BUG
+        assert row.deltas is not None
+        assert row.deltas.bounds > BOUNDS_ABS
+        assert row.verdict is not None
+        assert row.verdict.evidence.kind == "fixture"
+        assert row.verdict.evidence.path == "tests/fixtures/regression/cq-cross-hole-bounds"
 
 
 def test_benchcads_rivet_seams_and_torus_solids_resolve_replay_disagreements() -> None:
@@ -351,7 +385,7 @@ def test_cadrecodes_agreements_are_not_two_failures() -> None:
     table = table_of("cadrecode")
     assert table.oracle_statuses["no_result"] == 0
     agree = [e for e in table.entries if e.row.outcome is FidelityOutcome.AGREE]
-    assert len(agree) == 893
+    assert len(agree) == FIGURES["cadrecode"]["agree"]
     assert all(e.row.status is Status.OK and e.row.oracle_status is OracleStatus.OK for e in agree)
 
 

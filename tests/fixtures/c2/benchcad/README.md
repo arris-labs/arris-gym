@@ -27,7 +27,7 @@ and shared under its [CC-BY-4.0 licence](https://creativecommons.org/licenses/by
 
 ## The table
 
-`fidelity.json.gz` compares all 17,900 programs under `cq` on arris 0.12.0
+`fidelity.json.gz` compares all 17,900 programs under `cq` on arris 0.13.0
 with the committed oracle rows from CadQuery 2.3.0 and Open CASCADE 7.9.3.0.
 `arris-report.json` and `.md` describe the refusals and arris bugs.
 `reach-report.json` checks the table against the census and `cq.subset()`.
@@ -46,6 +46,21 @@ uv run --locked --extra corpus python tools/cq_corpus.py --corpus benchcad \
   --replay-oracle-rows "$root/oracle.jsonl.gz" \
   --out-dir "$work/out" --work-dir "$work/chunks" --workers 4 --timeout 240
 ```
+
+Reach is 15,656/17,900 (87.5%) and has the same stems as the 0.12.0
+control. Of all 17,900 programs, 12,824 agree and 5,076 disagree. The
+disagreement classes are 352 `arris_bug`, 881 `arris_refusal`, 2
+`by_design`, 2,243 `cq_bug` and 1,598 `occt_wrong`. There are zero
+unclassified rows, timeouts and in-subset `cq_bug` rows.
+
+Candidate statuses are 14,767 `ok`, 2,243 `unsupported_api`, 882
+`arris_refusal` and 8 `checker_fail`. The table digest is
+`c305ae84738b819ca4c69c17d9cc18de50fdd8216253fede8027c83f40928782`.
+The oracle reports reproduce byte-for-byte, with uncompressed SHA-256
+`db298f073af368bc5a73f6856134cd0c8bcafa4bb3a9f6a7911de668fd49136b`.
+[arris 0.13.0 comparison](../../../../docs/reports/arris-0.13.0.md#benchcad)
+
+### arris 0.12.0 control
 
 On 2026-11-27, [run 45990557026](https://github.com/arris-labs/arris-gym/actions/runs/45990557026)
 tested `1d577e97620336a122099bce4d01f66d7b4abe82` on Linux x86-64 and
@@ -269,11 +284,13 @@ same BenchCAD CC-BY-4.0 attribution linked above.
 
 ## Verdicts
 
-`verdicts.json` records 1,934 checked verdicts (ADR-0006). The
+`verdicts.json` records 1,919 checked verdicts (ADR-0006). The
 [loft replay](loft-replay/README.md) supplies 227 additional verdicts and
-their evidence. `verdicts.args` includes the measured gaps and verified
-failures from the 0.12.0 replay. Stems in the failure checks take precedence
-over earlier family or stem flags. Regenerate from the repository root:
+their evidence. The checks in `verdicts.args` use the recorded measure
+and failure stems. Stems in the failure checks take precedence over
+earlier family or stem flags. The repaired retainer caps are listed in
+`retainer-repaired.txt` and agree without verdicts. Regenerate from the
+repository root:
 
 ```sh
 uv run --locked --extra corpus tools/cq_closed_forms.py \

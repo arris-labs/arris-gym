@@ -71,7 +71,7 @@ design. **[3]** unproven semantics or algorithm. Grades select tiers in
   a same-pin one-worker reference, and use the frozen matched Terra
   bundle to check Vision2Code `--record-id` and four-way score contention.
   Record timings, statuses and deadline margins with the pin report.
-- [ ] Step 3 **[2] [conductor-run]** Replay C1 fidelity with `tools/cq_slice.py`
+- [x] Step 3 **[2] [conductor-run]** Replay C1 fidelity with `tools/cq_slice.py`
   and C2 with `tools/cq_corpus.py --replay-oracle-rows`. Start with the
   existing C2 verdict files from `fidelity.yml`. Review changed rows, resolve
   stale verdicts and reduce new disagreements with `inspect`. Commit the
@@ -135,8 +135,12 @@ design. **[3]** unproven semantics or algorithm. Grades select tiers in
 - *Settled (step 2):* The named probes completed with margin at the existing
   BenchCAD execution and scoring deadlines on both architectures. The
   [pin report](../reports/arris-0.13.0.md#deadline-probes) records the margins.
-- ⚠ OPEN: Which verdicts change? The agent reviews them in step 3 and records
-  diagnostic slices and supporting fixtures.
+- *Settled (step 3):* The 24 repaired retainer caps agree without verdicts.
+  Independent measures support five new BenchCAD `occt_wrong` verdicts and
+  four `arris_bug` verdicts for loose collar bounds. Three CAD-Recode builds
+  need `occt_wrong` verdicts supported by boundary integration. The
+  [pin report](../reports/arris-0.13.0.md#fidelity-replay) records the cases
+  and evidence against the frozen oracle rows.
 - ⚠ OPEN: Which Vision2Code programs, targets or scores change under the
   wheel? The agent accounts for the changed rows and blocker counts in step 4.
 - ⚠ OPEN: The human authorizes the diagnostic and verification refs and their

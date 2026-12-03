@@ -1,172 +1,4 @@
 {
- "bearing_retainer_cap_000183_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_001271_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_002590_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_002809_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_003030_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_003250_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_004154_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_004169_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_004656_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_005195_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_006460_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_006593_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_006881_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_007380_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_007918_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_009827_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_012997_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_013103_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_013380_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_013795_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_015340_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_015370_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_017480_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
- "bearing_retainer_cap_017991_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-retainer-plate-arc-loop-intersection"
-  }
- },
  "bellows_000163_s20260507": {
   "disagreement": "arris_bug",
   "evidence": {
@@ -7055,6 +6887,32 @@
    "volume": 16197.10496682602
   }
  },
+ "double_simplex_sprocket_006913_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 15467.475758088663,
+   "bounds": [
+    [
+     -32.2046,
+     -34.69,
+     -32.7539
+    ],
+    [
+     32.2046,
+     0.0,
+     32.7539
+    ]
+   ],
+   "centroid": [
+    1.301040349727291e-16,
+    -17.345,
+    -1.7857892313807338e-16
+   ],
+   "kind": "closed_form",
+   "note": "a hub and two tooth plates (one polygon, a mitred chamfer c at both ends of each), united, bored through along the axis: the plate's volume, flat faces and slanted faces from the polygon's area, perimeter and the sum of tan(turn / 2) over its vertices, the hub's cylinders and bore by Pappus-free elementary formulas (tools/cq_closed_forms.py, sprocket_measures): hub 14.59 x 34.68, plates 252 vertices, thickness 7.7, chamfer 1.155, second at 26.99, bore radius 5.2; cross-checked against the 55-digit independent section integration for program SHA-256 6bbf8daa9497bf7315cd776eecd76a8bb21c68d9101d97918acebda24dfe5d9f in arris v0.13.0 tests/fixtures/blend/benchcad-sprocket-point-contact/README.md#independent-integration-of-the-full-program.",
+   "volume": 48864.3438513469
+  }
+ },
  "double_simplex_sprocket_006936_s20260505": {
   "disagreement": "occt_wrong",
   "evidence": {
@@ -11567,6 +11425,32 @@
    "kind": "closed_form",
    "note": "boxes and cylinders on the axes, united (+) and cut (-) in order; volume and moments are the flux of x/3 and x_j^2/2 through the boundary (divergence theorem), each face's boundary patch exact interval arithmetic along lines on it and one integral across them (tools/cq_closed_forms.py, part_measures): + box Cuboid(lo=(-66.9, -23.725, -23.725), hi=(66.9, 23.725, 23.725)); - box Cuboid(lo=(-216.5844848339333, -20.875, -20.875), hi=(216.5844848339333, 20.875, 20.875))",
    "volume": 68029.27200000016
+  }
+ },
+ "i_beam_010860_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 1215417.940428481,
+   "bounds": [
+    [
+     -46.93,
+     -1659.74,
+     0.0
+    ],
+    [
+     46.93,
+     0.0,
+     183.14
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -830.620775579174,
+    91.55797300004
+   ],
+   "kind": "closed_form",
+   "note": "Independent integration of the drilled, filleted and chamfered I-section in arris v0.13.0 tests/fixtures/regression/benchcad-i-beams.md#independent-integration-of-the-source-geometry.",
+   "volume": 4206101.175169931
   }
  },
  "j_hook_000002_s20260506": {
@@ -26581,6 +26465,13 @@
    "path": "tests/fixtures/regression/cq-cross-hole-bounds"
   }
  },
+ "shaft_collar_001810_s20260505": {
+  "disagreement": "arris_bug",
+  "evidence": {
+   "kind": "fixture",
+   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+  }
+ },
  "shaft_collar_002066_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
@@ -26619,6 +26510,32 @@
    "kind": "closed_form",
    "note": "Green's theorem along planar, cylindrical, conical and toroidal trim curves. The flux primitives on cones and tori use Gauss-Legendre quadrature. Both trim resolutions agree. Tight bounds from AddOptimal. tools/cq_closed_forms.py",
    "volume": 8618.461824
+  }
+ },
+ "shaft_collar_003754_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 3070.3469292764707,
+   "bounds": [
+    [
+     -6.915,
+     -15.8,
+     -15.8
+    ],
+    [
+     6.915,
+     15.8,
+     15.8
+    ]
+   ],
+   "centroid": [
+    -0.018500409945629955,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Independent integration of the drilled filleted annular stock in arris v0.13.0 tests/fixtures/regression/benchcad-shaft-collars.md#independent-integration-of-the-source-geometry.",
+   "volume": 7297.403058226967
   }
  },
  "shaft_collar_004211_s20260505": {
@@ -26939,6 +26856,13 @@
    "path": "tests/fixtures/regression/cq-cross-hole-bounds"
   }
  },
+ "shaft_collar_013346_s20260505": {
+  "disagreement": "arris_bug",
+  "evidence": {
+   "kind": "fixture",
+   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+  }
+ },
  "shaft_collar_013412_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
@@ -27028,11 +26952,44 @@
    "volume": 13418.45218
   }
  },
+ "shaft_collar_016133_s20260505": {
+  "disagreement": "arris_bug",
+  "evidence": {
+   "kind": "fixture",
+   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+  }
+ },
  "shaft_collar_016155_s20260505": {
   "disagreement": "arris_refusal",
   "evidence": {
    "kind": "fixture",
    "path": "tests/fixtures/regression/cq-chamfers-overlap-on-a-face"
+  }
+ },
+ "shaft_collar_017017_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 25314.620593181466,
+   "bounds": [
+    [
+     -10.86,
+     -60.83,
+     -60.83
+    ],
+    [
+     10.86,
+     60.83,
+     60.83
+    ]
+   ],
+   "centroid": [
+    -0.02358819540123586,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Independent integration of the drilled filleted annular stock in arris v0.13.0 tests/fixtures/regression/benchcad-shaft-collars.md#independent-integration-of-the-source-geometry.",
+   "volume": 123392.61821096741
   }
  },
  "shaft_collar_017136_s20260505": {
@@ -27077,6 +27034,13 @@
    "path": "tests/fixtures/regression/cq-cross-hole-bounds"
   }
  },
+ "shaft_collar_017799_s20260505": {
+  "disagreement": "arris_bug",
+  "evidence": {
+   "kind": "fixture",
+   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+  }
+ },
  "shaft_collar_017997_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
@@ -27096,6 +27060,32 @@
   "evidence": {
    "kind": "fixture",
    "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+  }
+ },
+ "shaft_collar_018706_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 4323.847987888296,
+   "bounds": [
+    [
+     -19.225,
+     -7.69,
+     -19.225
+    ],
+    [
+     19.225,
+     7.69,
+     19.225
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.07175640390602685,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Independent integration of the drilled filleted annular stock in arris v0.13.0 tests/fixtures/regression/benchcad-shaft-collars.md#independent-integration-of-the-source-geometry.",
+   "volume": 10777.87048801575
   }
  },
  "shaft_collar_018712_s20260505": {

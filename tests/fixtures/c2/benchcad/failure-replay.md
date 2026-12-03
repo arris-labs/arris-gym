@@ -1,6 +1,6 @@
-# BenchCAD failure verdicts on arris 0.12.0
+# BenchCAD failure verdicts
 
-`failure-replay.txt` lists 197 programs at BenchCAD revision
+On arris 0.13.0, `failure-replay.txt` lists 173 programs at BenchCAD revision
 `5919f578ab09ec283603a082fab07c7639ab56eb` and the reduced fixture for each.
 The generator reruns arris, checks the program hash against the pinned oracle
 report, and verifies the status pair and the fixture's failure signature before
@@ -13,11 +13,14 @@ uv run --locked --extra corpus tools/cq_closed_forms.py \
   --oracle-rows "$root/oracle.jsonl.gz" --out "$root/failure-verdicts.json"
 ```
 
-Two runs give the same file, SHA-256
-`4172ef8bc090b8f93cf649d52618dd8483686e6ab8882236f0b83765dee2cfd3`.
-The full 0.12.0 baseline uses the same checks through `--failure-replay`
-in `verdicts.args`. These verdicts replace historical entries for the same
-stems. The pinned oracle rows remain the source of oracle outcomes.
+The 0.13.0 file SHA-256 is
+`b7c1ff42259aad11ea056566360a7a6f803d45e2ff8fed0b9f3e7eb0f4698edb`.
+All 173 surviving entries match the 197-entry 0.12.0 file from
+`bdb8a5c4` (SHA-256
+`4172ef8bc090b8f93cf649d52618dd8483686e6ab8882236f0b83765dee2cfd3`).
+The remaining 24 stems are in `retainer-repaired.txt`. The full corpus
+uses the current checks through `--failure-replay` in `verdicts.args`.
+The pinned oracle rows remain the source of oracle outcomes.
 
 ## Overlapping blends
 
@@ -62,10 +65,13 @@ along the arms' common line. The 121 self-contact refusals cite
 `regression/cq-cotter-pin-tangent-faces`. Both reduced programs reproduce
 the typed refusal and an invalid oracle shape.
 
-All 24 `bearing_retainer_cap` checker failures reproduce at the first
-union of the curved plate and central cylinder. The union alone reports one,
-two or four self-intersecting loops. Seven of the 24 programs reproduce four
-loops with both opposing plate arcs present. Reducing to one near-tangent
-arc preserves the failure in `regression/cq-retainer-plate-arc-loop-intersection`.
-Its strict xfail expects a valid solid. The full rows already class as
-`arris_bug` under ADR-0006. The verdicts attach the verified fixture.
+On 0.12.0, all 24 `bearing_retainer_cap` checker failures reproduce at the
+first union of the curved plate and central cylinder. The union alone
+reports one, two or four self-intersecting loops. Seven of the 24 programs
+reproduce four loops with both opposing plate arcs present. Reducing to
+one near-tangent arc preserves the failure in
+`regression/cq-retainer-plate-arc-loop-intersection`. On 0.13.0 the fixture
+builds a valid solid and all 24 full programs agree with the frozen oracle
+at the original fidelity tolerance. The retired stems remain listed in
+`retainer-repaired.txt`.
+[Kernel replay](https://github.com/arris-labs/arris/blob/v0.13.0/tests/fixtures/boolean/retainer-plate-arc-union/README.md#retainer-plate-arc-union-replay)
