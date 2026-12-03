@@ -488,6 +488,20 @@ def _run_replay(bundle: Path, out: Path, *args: str) -> subprocess.CompletedProc
     )
 
 
+def test_timing_export_preserves_frozen_task_attribution(bundle: Path) -> None:
+    command = [sys.executable, str(_DRIVER.with_name("timing.py")), str(bundle)]
+    result = subprocess.run(
+        [*command, "--record-id", "broken"], text=True, capture_output=True, check=False
+    )
+    assert result.returncode == 0, result.stderr
+    (row,) = json.loads(result.stdout)["rows"]
+    assert row["record_id"] == "broken"
+    assert row["source"] == "test"
+    assert row["licence"] == "CC0-1.0"
+    assert row["dialect"] == "cq"
+    assert row["program_status"] == "syntax"
+
+
 def _report(out: Path) -> dict[str, Any]:
     report: dict[str, Any] = json.loads((out / "comparison.json").read_bytes())
     claimed = report.pop("digest")

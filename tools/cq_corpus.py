@@ -28,7 +28,8 @@ oracle. It requires one answered report per selected stem, from the same
 program SHA-256, family, licence and revision. A replay with `--slice`
 accepts the full corpus's verdict files and applies verdicts to selected stems.
 `--timings FILE` appends one JSON line per new candidate execution, including
-timeout retries, outside the canonical outputs.
+timeout retries, outside the canonical outputs. Each row records the corpus
+source, licence and revision, and the candidate dialect.
 """
 
 from __future__ import annotations
@@ -229,7 +230,11 @@ def run_programs(
             for program, result in zip(part, results, strict=True):
                 timing = {
                     "stem": program.stem,
+                    "source": source,
+                    "licence": licence,
+                    "revision": revision,
                     "program_sha256": result.program_sha256,
+                    "dialect": result.dialect.value,
                     "status": result.status.value,
                     "message": result.message,
                     "versions": result.versions.model_dump(mode="json"),

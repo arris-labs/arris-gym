@@ -14,7 +14,7 @@ import pytest
 
 import cq_corpus
 import oracle_run
-from arris_gym.census import CorpusProgram
+from arris_gym.census import CorpusProgram, cadrecode
 from arris_gym.fidelity import (
     FidelityTable,
     OracleMeasures,
@@ -116,7 +116,7 @@ def replay_input(
         )
         for p in programs
     ]
-    monkeypatch.setattr(cq_corpus, "load", lambda _: (programs, "source", "L", "R"))
+    monkeypatch.setattr(cadrecode, "read", lambda: programs)
     monkeypatch.setattr(oracle_run, "PYTHON", tmp_path / "missing-oracle-python")
     path = tmp_path / "oracle.jsonl.gz"
     argv = [
@@ -129,7 +129,7 @@ def replay_input(
         "--workers",
         "1",
     ]
-    return cq_corpus.rows(programs, reports, "L", "R"), argv, path
+    return cq_corpus.rows(programs, reports, cadrecode.LICENCE, cadrecode.REVISION), argv, path
 
 
 def test_replay_preserves_reports_by_stem_without_an_oracle_environment(
@@ -209,6 +209,10 @@ def test_replay_slice_uses_the_corpus_verdicts(
     timing_text = timings.read_text(encoding="utf-8")
     (timing,) = map(json.loads, timing_text.splitlines())
     assert timing["stem"] == entry.name
+    assert timing["source"] == f"filapro/cad-recode@{cadrecode.REVISION}/val"
+    assert timing["licence"] == "CC-BY-NC-4.0"
+    assert timing["revision"] == cadrecode.REVISION
+    assert timing["dialect"] == "cq"
     assert timing["status"] == "syntax"
     assert timing["workers"] == 1
     assert timing["deadline_seconds"] == cq_corpus.TIMEOUT

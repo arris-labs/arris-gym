@@ -1,4 +1,7 @@
-"""Measure a frozen Vision2Code bundle with four workers and a 60 s score deadline."""
+"""Time a frozen Vision2Code bundle with four workers and a 60 s score deadline.
+
+Each timing row carries the frozen task's source and licence.
+"""
 
 from __future__ import annotations
 
@@ -70,7 +73,10 @@ def _measure(bundle: Path, record_id: str | None = None) -> dict[str, JsonValue]
             body = target.body
             evidence: dict[str, JsonValue] = {
                 "record_id": row.task.record_id,
+                "source": row.task.source,
+                "licence": row.task.licence,
                 "program_sha256": program.program_sha256,
+                "dialect": program.dialect.value,
                 "candidate_sha256": None if program.body is None else program.body.sha256,
                 "target_sha256": None if body is None else body.sha256,
                 "step_sha256": target.step_sha256,
