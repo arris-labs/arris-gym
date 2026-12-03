@@ -23,7 +23,6 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
 - A crash on both sides is `agree` under ADR-0006, so it never reaches the arris report; decide whether `arris_rows` lists every arris `crash` regardless of outcome (gym.md: an arris crash goes to arris as a fixture candidate)
 - `tools/check_layers.py` sees `import`, `from` and literal `importlib.import_module`; a computed name evades it, as it would evade any static check
 - Evaluate `Solid.makeCone`, `Solid.fuse` and `Solid.makeLoft` if their later blockers warrant widening the standalone solid subset. The cylinder replay records three, three and one upstream-scored records respectively.
-- Evaluate `Workplane.rotate`. It is the first blocker on ten upstream-scored records in the [scale replay](reports/benchcad-vision2code-solid-scale.md#changed-records).
 - Evaluate list displacements for `Workplane.translate`. The scale replay records nine upstream-scored list blockers and one call-shaped displacement.
 - Evaluate `cq.Plane`. It is the first blocker on six upstream-scored records in the scale replay.
 - Decide whether to admit bare `cq.Workplane()`. C2 deferred this form.
