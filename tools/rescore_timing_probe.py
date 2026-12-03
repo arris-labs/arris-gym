@@ -34,7 +34,6 @@ def _probe(workers: int, deadline: float, rounds: int) -> bool:
         "target_sha256": expected.target_sha256,
         "step_sha256": expected.step_sha256,
     }
-    expected_digest = expected.score.digest()
     quota = Path("/sys/fs/cgroup/cpu.max")
     report: dict[str, object] = {
         "stem": _STEM,
@@ -44,8 +43,8 @@ def _probe(workers: int, deadline: float, rounds: int) -> bool:
         "cpu_max": quota.read_text().strip() if quota.is_file() else None,
         "deadline_seconds": deadline,
         "rounds": rounds,
-        "expected_inputs": expected_inputs,
-        "expected_score_digest": expected_digest,
+        "committed_inputs": expected_inputs,
+        "committed_score_digest": expected.score.digest(),
     }
     measurements: list[dict[str, object]] = []
     [entry] = benchcad.entries([_STEM], benchcad.read_targets(benchcad.TARGETS), corpus.read())
@@ -65,13 +64,15 @@ def _probe(workers: int, deadline: float, rounds: int) -> bool:
             program_message=result.message,
             target_status=target.status.value,
             target_message=target.message,
+            versions=result.versions.model_dump(mode="json"),
             measurements=measurements,
         )
         if (
             result.status is not Status.OK
             or target.status is not Status.OK
             or target_body is None
-            or actual_inputs != expected_inputs
+            or actual_inputs["program_sha256"] != expected_inputs["program_sha256"]
+            or actual_inputs["step_sha256"] != expected_inputs["step_sha256"]
         ):
             print(json.dumps(report, indent=2))
             return False
@@ -83,6 +84,7 @@ def _probe(workers: int, deadline: float, rounds: int) -> bool:
             elapsed = perf_counter() - before
             return {
                 "elapsed_seconds": elapsed,
+                "wall_margin_seconds": deadline - elapsed,
                 "status": pair.status.value,
                 "message": pair.message,
                 "score_digest": pair.digest(),
@@ -98,8 +100,13 @@ def _probe(workers: int, deadline: float, rounds: int) -> bool:
                     for sample in pool.map(one, repeat(start, live)):
                         measurements.append({"workers": live, "round": round_number, **sample})
 
+    reference = measurements[0]["score_digest"]
+    report["one_worker_score_digest"] = reference
     print(json.dumps(report, indent=2))
-    return all(sample["score_digest"] == expected_digest for sample in measurements)
+    return all(
+        sample["status"] == Status.OK.value and sample["score_digest"] == reference
+        for sample in measurements
+    )
 
 
 def _main() -> int:

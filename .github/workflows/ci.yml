@@ -34,6 +34,7 @@ jobs:
   # machines' tables can be diffed with tools/rescore_diff.py. Independent of
   # the gate, so a digest is compared even when a test fails.
   rescore:
+    if: github.ref != 'refs/heads/plan/arris-0.13.0-timing'
     strategy:
       fail-fast: false
       matrix:

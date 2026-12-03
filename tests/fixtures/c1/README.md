@@ -166,14 +166,16 @@ aarch64 digest match.
 [Baseline run 46123722284](https://github.com/arris-labs/arris-gym/actions/runs/46123722284).
 
 The [timing probe](../../../tools/rescore_timing_probe.py) builds the pinned
-candidate and reads the committed STEP before timing. It checks all four
-input digests, then times three rounds each at one and four workers with a
-60 s score deadline. Each round starts one score call per worker. The JSON
-records CPU affinity, settings, elapsed times, statuses, score digests
-and the expected digest. A changed score (including a timeout) gives a
-nonzero exit after the measurements are written. All calls reproduced
-the committed score digest. ADR-0031 records the score timings and
-full replay evidence.
+candidate and reads the committed STEP before timing. It checks the program
+and STEP digests and records the candidate and target body digests. It
+times three rounds each at one and four workers with a 60 s score deadline.
+Each round starts one score call per worker. The JSON records CPU affinity,
+settings, elapsed times, wall margins, statuses, the same-pin one-worker
+reference score digest and the committed digest. A failed score or a
+digest that differs from the one-worker reference gives a nonzero exit
+after the measurements are written. In the 0.12.0 calibration, all calls
+reproduced the committed score digest. ADR-0031 records the score timings
+and full replay evidence.
 [Calibration run 46123722320](https://github.com/arris-labs/arris-gym/actions/runs/46123722320).
 
 To repeat the original 30 s contention case, set `CPU` to one logical CPU
