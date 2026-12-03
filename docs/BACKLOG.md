@@ -22,7 +22,6 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
 - `fidelity/_oracle.py` imports the private `sandbox._run.ended` and `sandbox._zygote.Outcome`, so the public `parse_outcome` takes a private type: give `sandbox` a public outcome type or move the parse
 - A crash on both sides is `agree` under ADR-0006, so it never reaches the arris report; decide whether `arris_rows` lists every arris `crash` regardless of outcome (gym.md: an arris crash goes to arris as a fixture candidate)
 - `tools/check_layers.py` sees `import`, `from` and literal `importlib.import_module`; a computed name evades it, as it would evade any static check
-- Evaluate standalone `Solid.translate` after measuring the scale follow-ons. It is the first blocker on four upstream-scored records in the [val replay](reports/benchcad-vision2code-workplane-val.md).
 - Evaluate `Solid.makeCone`, `Solid.fuse` and `Solid.makeLoft` if their later blockers warrant widening the standalone solid subset. The cylinder replay records three, three and one upstream-scored records respectively.
 - Decide whether to admit bare `cq.Workplane()`. C2 deferred this form.
   It is the first `unsupported_api` on 15 calibration programs in
@@ -92,6 +91,15 @@ A defect a run measured, one block each:
 - Measured: the numbers
 - State: raw | measured | regression/<slug> | fixed
 ```
+
+### arris-scale-provenance-lookup
+
+- What — `Provenance.modified_from` can miss a bulk mapping when called with an equal edge or vertex handle enumerated from the source body.
+- Where — arris 0.13.0, after native uniform scale or rigid translation.
+- Seen — [ADR-0042](adr/0042-cq-solid-scale-copies-about-the-world-origin.md) placed box control, 2026-12-03.
+- Reproduce — `uv run --locked pytest tests/test_regression.py -k arris-scale-provenance-lookup`.
+- Measured — 9 of 12 edges and 8 of 8 vertices miss in the placed box. The bulk map and face tags are intact.
+- State — [regression/arris-scale-provenance-lookup](../tests/fixtures/regression/arris-scale-provenance-lookup/), filed with arris.
 
 ### cq-split-cylinder-cap-chamfer
 

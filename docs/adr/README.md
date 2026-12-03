@@ -58,3 +58,4 @@ training cycle starts from.
 | [0039](0039-cq-solid-cylinders-are-placed-in-world-coordinates.md) | `cq.Solid` cylinders are placed in world coordinates | accepted |
 | [0040](0040-cq-workplane-clean-unifies-selection-on-the-current-solid.md) | `cq.Workplane.clean` unifies selection on the current solid | accepted |
 | [0041](0041-cq-val-reads-the-current-solid-and-bounds-are-in-world-coordinates.md) | `cq` val reads the current solid and bounds are in world coordinates | accepted |
+| [0042](0042-cq-solid-scale-copies-about-the-world-origin.md) | `cq` solid scale copies about the world origin | accepted |

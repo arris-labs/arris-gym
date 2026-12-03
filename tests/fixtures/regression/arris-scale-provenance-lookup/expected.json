@@ -1,0 +1,28 @@
+{
+  "dialect": "arris",
+  "status": "ok",
+  "measures": {
+    "volume": 8,
+    "area": 24,
+    "centroid": [
+      1,
+      1,
+      1
+    ],
+    "bounds": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    "shells": 1,
+    "genus": 0
+  },
+  "xfail": "arris 0.13.0 provenance point lookups miss edge and vertex records exposed by the bulk mapping"
+}

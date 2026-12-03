@@ -1,0 +1,374 @@
+[
+  {
+    "factor": "1",
+    "name": "identity",
+    "native": {
+      "message": "",
+      "program_sha256": "e8ab3ba754a5541ceeea79ae55bac7a672a50d9065da94ddc72a737c14186ddf",
+      "refusal": null,
+      "status": "ok"
+    },
+    "native_program": "import arris.build as b\n\nsource = b.Solid.box((4, -5, -1), (6, -1, 5))\nresult = source.apply(source.model.scale_body(source.body, 1))\n",
+    "oracle": {
+      "measures": {
+        "area": 88.0,
+        "bounds": [
+          [
+            4.0,
+            -5.0,
+            -1.0
+          ],
+          [
+            6.0,
+            -1.0,
+            5.0
+          ]
+        ],
+        "centroid": [
+          5.0,
+          -3.0,
+          2.0
+        ],
+        "faces": 6,
+        "solids": 1,
+        "volume": 48.0
+      },
+      "message": "",
+      "program_sha256": "4e89a8933c186f5a1cb513fe391aa7190c63985cf9420ee652010814674cf49c",
+      "status": "ok",
+      "step_sha256": "71bc1b854cd2ed6703383c7912fd7ed8bcc86585e90f09ce5bfc0edc0178aed1",
+      "versions": {
+        "cadquery": "2.3.0",
+        "ocp": "7.9.3.0",
+        "python": "3.12.3"
+      }
+    },
+    "oracle_program": "import cadquery as cq\n\nsource = cq.Workplane(\"XY\", origin=(5, -3, 2)).box(2, 4, 6).val()\nresult = source.scale(1)\nresult.Volume()\n"
+  },
+  {
+    "factor": "float(\"nan\")",
+    "name": "nan",
+    "native": {
+      "message": "degenerate result: scale factor is not finite (+b0)",
+      "program_sha256": "c5d89b1ccd0897f2211247e543f3ef634609be4100b44a8cd45b66e11f12f0c4",
+      "refusal": {
+        "entities": [
+          "Body(model=0, index=0, generation=0)"
+        ],
+        "kind": "OpDegenerateError",
+        "message": "degenerate result: scale factor is not finite (+b0)"
+      },
+      "status": "arris_refusal"
+    },
+    "native_program": "import arris.build as b\n\nsource = b.Solid.box((4, -5, -1), (6, -1, 5))\nresult = source.apply(source.model.scale_body(source.body, float(\"nan\")))\n",
+    "oracle": {
+      "measures": null,
+      "message": "the oracle worker ran past the 30.0 s deadline",
+      "program_sha256": "7c09c3ba5e2d176dc4487e349d1268918e557a2fd9e4fd0412b00e3d57507d27",
+      "status": "timeout",
+      "step_sha256": null,
+      "versions": null
+    },
+    "oracle_program": "import cadquery as cq\n\nsource = cq.Workplane(\"XY\", origin=(5, -3, 2)).box(2, 4, 6).val()\nresult = source.scale(float(\"nan\"))\nresult.Volume()\n"
+  },
+  {
+    "factor": "float(\"-inf\")",
+    "name": "negative-infinity",
+    "native": {
+      "message": "degenerate result: scale factor is not finite (+b0)",
+      "program_sha256": "b03eb3be012ac907fe3e6c08a2f4b0f09ed962e584a36d30b5d5aad63bccd0ff",
+      "refusal": {
+        "entities": [
+          "Body(model=0, index=0, generation=0)"
+        ],
+        "kind": "OpDegenerateError",
+        "message": "degenerate result: scale factor is not finite (+b0)"
+      },
+      "status": "arris_refusal"
+    },
+    "native_program": "import arris.build as b\n\nsource = b.Solid.box((4, -5, -1), (6, -1, 5))\nresult = source.apply(source.model.scale_body(source.body, float(\"-inf\")))\n",
+    "oracle": {
+      "measures": null,
+      "message": "OCP.OCP.Standard.Standard_DomainError: BRep_Builder::Infinite parameter",
+      "program_sha256": "54410c33c1e5af15ed71d38798a70d9680cafb6a5bb2a61f4e4aa15828d0b311",
+      "status": "runtime",
+      "step_sha256": null,
+      "versions": {
+        "cadquery": "2.3.0",
+        "ocp": "7.9.3.0",
+        "python": "3.12.3"
+      }
+    },
+    "oracle_program": "import cadquery as cq\n\nsource = cq.Workplane(\"XY\", origin=(5, -3, 2)).box(2, 4, 6).val()\nresult = source.scale(float(\"-inf\"))\nresult.Volume()\n"
+  },
+  {
+    "factor": "-2",
+    "name": "negative",
+    "native": {
+      "message": "degenerate result: scale factor must be positive, not -2 (+b0)",
+      "program_sha256": "94918615af3ff61d8497ed5fe38574bedecbb16e6ae02a7e72498c78a5511aa9",
+      "refusal": {
+        "entities": [
+          "Body(model=0, index=0, generation=0)"
+        ],
+        "kind": "OpDegenerateError",
+        "message": "degenerate result: scale factor must be positive, not -2 (+b0)"
+      },
+      "status": "arris_refusal"
+    },
+    "native_program": "import arris.build as b\n\nsource = b.Solid.box((4, -5, -1), (6, -1, 5))\nresult = source.apply(source.model.scale_body(source.body, -2))\n",
+    "oracle": {
+      "measures": {
+        "area": 352.0,
+        "bounds": [
+          [
+            -12.0,
+            2.0,
+            -10.0
+          ],
+          [
+            -8.0,
+            10.0,
+            2.0
+          ]
+        ],
+        "centroid": [
+          -10.0,
+          6.0,
+          -4.0
+        ],
+        "faces": 6,
+        "solids": 1,
+        "volume": 384.0
+      },
+      "message": "",
+      "program_sha256": "ca63c5095d87a38fe8118b485785cc3b26f476096b8c2c66239c049f7a97df96",
+      "status": "ok",
+      "step_sha256": "54af73c3e67a4b7f9968ae0fdebb52c9429366f51921c3221636fea6b4489e75",
+      "versions": {
+        "cadquery": "2.3.0",
+        "ocp": "7.9.3.0",
+        "python": "3.12.3"
+      }
+    },
+    "oracle_program": "import cadquery as cq\n\nsource = cq.Workplane(\"XY\", origin=(5, -3, 2)).box(2, 4, 6).val()\nresult = source.scale(-2)\nresult.Volume()\n"
+  },
+  {
+    "factor": "10**400",
+    "name": "oversized-int",
+    "native": {
+      "message": "OverflowError: int too large to convert to float",
+      "program_sha256": "9918a345aeac89ae669a13eb79d0fed019de30bde326d73b874d567b214e9e19",
+      "refusal": null,
+      "status": "runtime"
+    },
+    "native_program": "import arris.build as b\n\nsource = b.Solid.box((4, -5, -1), (6, -1, 5))\nresult = source.apply(source.model.scale_body(source.body, 10**400))\n",
+    "oracle": {
+      "measures": null,
+      "message": "TypeError: SetScale(): incompatible function arguments. The following argument types are supported:\n    1. (self: OCP.OCP.gp.gp_Trsf, theP: OCP.OCP.gp.gp_Pnt, theS: float) -> None\n\nInvoked with: <OCP.OCP.gp.gp_Trsf object at 0x7fbc311d7f70>, <OCP.OCP.gp.gp_Pnt object at 0x7fbc1e4e2c70>, 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "program_sha256": "c74c24d7d0270aad67a7d8da3ffd30f6a66a2a7d52b2f798307568e049d57226",
+      "status": "runtime",
+      "step_sha256": null,
+      "versions": {
+        "cadquery": "2.3.0",
+        "ocp": "7.9.3.0",
+        "python": "3.12.3"
+      }
+    },
+    "oracle_program": "import cadquery as cq\n\nsource = cq.Workplane(\"XY\", origin=(5, -3, 2)).box(2, 4, 6).val()\nresult = source.scale(10**400)\nresult.Volume()\n"
+  },
+  {
+    "factor": "float(\"inf\")",
+    "name": "positive-infinity",
+    "native": {
+      "message": "degenerate result: scale factor is not finite (+b0)",
+      "program_sha256": "a20ccfa566e65c616357ccbc3dfb60e163dfb42190200f134d2dc5aaa7f3a34f",
+      "refusal": {
+        "entities": [
+          "Body(model=0, index=0, generation=0)"
+        ],
+        "kind": "OpDegenerateError",
+        "message": "degenerate result: scale factor is not finite (+b0)"
+      },
+      "status": "arris_refusal"
+    },
+    "native_program": "import arris.build as b\n\nsource = b.Solid.box((4, -5, -1), (6, -1, 5))\nresult = source.apply(source.model.scale_body(source.body, float(\"inf\")))\n",
+    "oracle": {
+      "measures": null,
+      "message": "OCP.OCP.Standard.Standard_DomainError: BRep_Builder::Infinite parameter",
+      "program_sha256": "8c752ab786a81ce364c2d7d0fbd8178796c654c0fdb71c280d2adc716c5cbc2b",
+      "status": "runtime",
+      "step_sha256": null,
+      "versions": {
+        "cadquery": "2.3.0",
+        "ocp": "7.9.3.0",
+        "python": "3.12.3"
+      }
+    },
+    "oracle_program": "import cadquery as cq\n\nsource = cq.Workplane(\"XY\", origin=(5, -3, 2)).box(2, 4, 6).val()\nresult = source.scale(float(\"inf\"))\nresult.Volume()\n"
+  },
+  {
+    "factor": "1e6",
+    "name": "tolerance-cap",
+    "native": {
+      "message": "+e0 would need tolerance 0.10000001065814103, above the model's maximum",
+      "program_sha256": "ed6328bced399329598a52054cb90d8f2c9f5ec2f8609977c0a1c87769a2b690",
+      "refusal": {
+        "entities": [
+          "+e0"
+        ],
+        "kind": "OpToleranceError",
+        "message": "+e0 would need tolerance 0.10000001065814103, above the model's maximum"
+      },
+      "status": "arris_refusal"
+    },
+    "native_program": "import arris.build as b\n\nsource = b.Solid.box((4, -5, -1), (6, -1, 5))\nresult = source.apply(source.model.scale_body(source.body, 1e6))\n",
+    "oracle": {
+      "measures": {
+        "area": 88000000000000.0,
+        "bounds": [
+          [
+            4000000.0,
+            -5000000.0,
+            -1000000.0
+          ],
+          [
+            6000000.0,
+            -1000000.0,
+            5000000.0
+          ]
+        ],
+        "centroid": [
+          5000000.000000001,
+          -3000000.0,
+          1999999.9999999998
+        ],
+        "faces": 6,
+        "solids": 1,
+        "volume": 4.8e+19
+      },
+      "message": "",
+      "program_sha256": "45be8ea8d90112d87419f617f44a6b7f0cec69041108f75267f2d664fcf881df",
+      "status": "ok",
+      "step_sha256": "915189041f7637d2b673c327907d78788750d0e01ec97c765ceeecc7af3c500b",
+      "versions": {
+        "cadquery": "2.3.0",
+        "ocp": "7.9.3.0",
+        "python": "3.12.3"
+      }
+    },
+    "oracle_program": "import cadquery as cq\n\nsource = cq.Workplane(\"XY\", origin=(5, -3, 2)).box(2, 4, 6).val()\nresult = source.scale(1e6)\nresult.Volume()\n"
+  },
+  {
+    "factor": "1e308",
+    "name": "too-large",
+    "native": {
+      "message": "degenerate result: the scaled image cannot be represented at the model's precision (+v0)",
+      "program_sha256": "40216317bed311e5a6780b615b3b7bd2f6b15b2d167bcca4dbeb0e739940370a",
+      "refusal": {
+        "entities": [
+          "+v0"
+        ],
+        "kind": "OpDegenerateError",
+        "message": "degenerate result: the scaled image cannot be represented at the model's precision (+v0)"
+      },
+      "status": "arris_refusal"
+    },
+    "native_program": "import arris.build as b\n\nsource = b.Solid.box((4, -5, -1), (6, -1, 5))\nresult = source.apply(source.model.scale_body(source.body, 1e308))\n",
+    "oracle": {
+      "measures": null,
+      "message": "OCP.OCP.Standard.Standard_DomainError: BRep_Builder::Infinite parameter",
+      "program_sha256": "e661ca129af55a796d2cf2424fcf5d5d54357943cc3344ccd93138250485da3c",
+      "status": "runtime",
+      "step_sha256": null,
+      "versions": {
+        "cadquery": "2.3.0",
+        "ocp": "7.9.3.0",
+        "python": "3.12.3"
+      }
+    },
+    "oracle_program": "import cadquery as cq\n\nsource = cq.Workplane(\"XY\", origin=(5, -3, 2)).box(2, 4, 6).val()\nresult = source.scale(1e308)\nresult.Volume()\n"
+  },
+  {
+    "factor": "1e-300",
+    "name": "too-small",
+    "native": {
+      "message": "degenerate result: the scaled image cannot be represented at the model's precision (+e0)",
+      "program_sha256": "eee36aea47524c16d552e0886dc37b097c89abdf61950a3c61e9f30060fdcf40",
+      "refusal": {
+        "entities": [
+          "+e0"
+        ],
+        "kind": "OpDegenerateError",
+        "message": "degenerate result: the scaled image cannot be represented at the model's precision (+e0)"
+      },
+      "status": "arris_refusal"
+    },
+    "native_program": "import arris.build as b\n\nsource = b.Solid.box((4, -5, -1), (6, -1, 5))\nresult = source.apply(source.model.scale_body(source.body, 1e-300))\n",
+    "oracle": {
+      "measures": {
+        "area": 0.0,
+        "bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2e-300,
+            4e-300,
+            6e-300
+          ]
+        ],
+        "centroid": [
+          5.0,
+          -3.0,
+          2.0
+        ],
+        "faces": 6,
+        "solids": 1,
+        "volume": 0.0
+      },
+      "message": "BRepCheck_Analyzer: shape is not valid",
+      "program_sha256": "e3a660efcaffea17e6888ae0b7ae26ca640668605ce5bea28ff085b6cb28be32",
+      "status": "invalid",
+      "step_sha256": null,
+      "versions": {
+        "cadquery": "2.3.0",
+        "ocp": "7.9.3.0",
+        "python": "3.12.3"
+      }
+    },
+    "oracle_program": "import cadquery as cq\n\nsource = cq.Workplane(\"XY\", origin=(5, -3, 2)).box(2, 4, 6).val()\nresult = source.scale(1e-300)\nresult.Volume()\n"
+  },
+  {
+    "factor": "0",
+    "name": "zero",
+    "native": {
+      "message": "degenerate result: scale factor must be positive, not 0 (+b0)",
+      "program_sha256": "4a279240d93af1e6e177d86cf654fc78caf46c9d7a332898a3e3023ca9d9187e",
+      "refusal": {
+        "entities": [
+          "Body(model=0, index=0, generation=0)"
+        ],
+        "kind": "OpDegenerateError",
+        "message": "degenerate result: scale factor must be positive, not 0 (+b0)"
+      },
+      "status": "arris_refusal"
+    },
+    "native_program": "import arris.build as b\n\nsource = b.Solid.box((4, -5, -1), (6, -1, 5))\nresult = source.apply(source.model.scale_body(source.body, 0))\n",
+    "oracle": {
+      "measures": null,
+      "message": "OCP.OCP.Standard.Standard_ConstructionError: gp_Trsf::SetScaleFactor",
+      "program_sha256": "99ea1a008996f9d8a3f6d0d5a16123defd5c03c8bbab7bbe4efc2414fc037eba",
+      "status": "runtime",
+      "step_sha256": null,
+      "versions": {
+        "cadquery": "2.3.0",
+        "ocp": "7.9.3.0",
+        "python": "3.12.3"
+      }
+    },
+    "oracle_program": "import cadquery as cq\n\nsource = cq.Workplane(\"XY\", origin=(5, -3, 2)).box(2, 4, 6).val()\nresult = source.scale(0)\nresult.Volume()\n"
+  }
+]

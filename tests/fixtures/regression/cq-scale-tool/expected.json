@@ -1,0 +1,30 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "xfail": "ADR-0042: Solid.scale is outside the subset",
+  "measures": {
+    "volume": 243.4336293856408,
+    "area": 274.84955592153875,
+    "centroid": [
+      0,
+      0,
+      0
+    ],
+    "bounds": [
+      [
+        -4,
+        -4,
+        -2
+      ],
+      [
+        4,
+        4,
+        2
+      ]
+    ],
+    "faces": 7,
+    "shells": 1,
+    "solids": 1,
+    "genus": 1
+  }
+}

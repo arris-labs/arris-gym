@@ -246,6 +246,14 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   the default arc join and the sealed cavity for an empty face list.
   ADR-0029 and `tests/fixtures/shells/` record the pinned behaviour.
 
+- `Shape.scale` and `Shape.translate` (`cadquery/occ_impl/shapes.py`)
+  establish world-origin uniform scaling and world-space displacement
+  on a copy. `Vector.__neg__` (`cadquery/occ_impl/geom.py`) negates
+  the component values. `Workplane.__init__` (`cadquery/cq.py`) uses
+  world XY by default and puts the supplied object on the new stack.
+  The scale and placement controls are recorded in ADR-0042 and
+  `tests/fixtures/solid-scale/`.
+
 ## Benchmark scorers read
 
 Read to reproduce the field's metrics in `src/arris_gym/reward/_field.py`;
