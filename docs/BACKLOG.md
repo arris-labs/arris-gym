@@ -22,7 +22,7 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
 - `fidelity/_oracle.py` imports the private `sandbox._run.ended` and `sandbox._zygote.Outcome`, so the public `parse_outcome` takes a private type: give `sandbox` a public outcome type or move the parse
 - A crash on both sides is `agree` under ADR-0006, so it never reaches the arris report; decide whether `arris_rows` lists every arris `crash` regardless of outcome (gym.md: an arris crash goes to arris as a fixture candidate)
 - `tools/check_layers.py` sees `import`, `from` and literal `importlib.import_module`; a computed name evades it, as it would evade any static check
-- Evaluate `Solid.fuse`, `Solid.makeCone` and `Solid.makeLoft` for the standalone solid subset. They are the first blockers on three, three and one upstream-scored records respectively in the [explicit plane replay](reports/benchcad-vision2code-cq-plane.md#changed-records-and-first-blockers).
+- Evaluate `Solid.makeCone` and `Solid.makeLoft` for the standalone solid subset. They are the first blockers on three and one upstream-scored records respectively in the [explicit plane replay](reports/benchcad-vision2code-cq-plane.md#changed-records-and-first-blockers).
 - Revisit positional `cq.Plane` with `cq.Vector` arguments if a future cohort needs the form. It is the first blocker on three upstream export errors in the [explicit plane replay](reports/benchcad-vision2code-cq-plane.md#changed-records-and-first-blockers).
 - Evaluate the positional `cq.Vector` form of `Workplane.translate`. The matched Bonsai program `phone_stand_007980_s20260505` reached a useful pair when its three vector arguments were expressed as tuples in the probe recorded at `045e25f`.
 - Decide whether to admit bare `cq.Workplane()`. C2 deferred this form.
@@ -146,6 +146,7 @@ A defect a run measured, one block each:
 - Seen: Luna prediction `lobed_knob_001098_s20260505` in the [matched grading run](../tests/fixtures/benchcad-vision2code/matched/README.md#grading-evidence) at `62c4277`.
 - Reproduce: run the [oracle regression](../tests/fixtures/regression/benchcad-voxelization-lobed-cap/README.md) with the pinned upstream checkout.
 - Measured: the captured candidate returns 0.0000 against the frozen target. The reduced two-lobe solid also returns 0.0000 against itself, where its expected IoU is 1.
+- Also seen in the `Solid.fuse` evaluation on 2026-12-04. Luna's frozen `lobed_knob_002911_s20260505`, `lobed_knob_008476_s20260505` and `lobed_knob_008970_s20260505` each reproduce the upstream zero after a caught `MemoryError` on candidate voxelization under the same limit. [Frozen grades](../tests/fixtures/benchcad-vision2code/matched/gpt-6-luna/upstream.jsonl).
 - State: strict oracle regression `benchcad-voxelization-lobed-cap`.
 
 ### oracle-shell-measures
@@ -241,6 +242,15 @@ A defect a run measured, one block each:
   -k "tangent-end-disc or cone-box-rim-point-far-side"`.
 - Measured: `cotter_pin` 159 of 159 (tangent cylinders, the first union; their oracle report is `invalid`), `hinge` 61 of 61, `pull_handle` 176 of 176 (`OpInternalError`), `bucket` 3 at +x (`OpDegenerateError`, "shells would touch along an edge or at a vertex") and 3 at -x (`OpInternalError`, "a hole of f9 lies inside no region"); the oracle's volume and area equal each shrunk fixture's closed form to 1e-9 or better
 - State: on arris 0.12.0, `cq-tangent-cylinders`, `cq-tangent-cylinder-and-box` and `cq-cone-box-rim-point` pass. On arris 0.13.0, `cq-cone-box-rim-point-far-side` passes and `cq-tangent-end-disc` remains a strict `xfail`. The six bucket rows agree with the frozen oracle. The 159 `cotter_pin` rows refuse at the head union and cite `cq-cotter-pin-self-contact` or `cq-cotter-pin-tangent-faces`. The 176 `pull_handle` rows still refuse at a plane against a circle. The C2 consumer report links the pinned rows.
+
+### fuse-cylinder-bridge-over-tangent-pair
+
+- What — arris 0.13.0 fuses two tangent cylinders into a compound, then refuses to fuse a third cylinder that overlaps both pieces.
+- Where — `arris.build.Solid.fuse`, also reached through `Workplane.union`.
+- Seen — Matched GPT-6 Luna `lobed_knob_008476_s20260505`, BenchCAD revision `5919f578ab09ec283603a082fab07c7639ab56eb`, explicit-plane control at `6830438`, probed 2026-12-04. [Frozen prediction](../tests/fixtures/benchcad-vision2code/matched/gpt-6-luna/predictions.jsonl).
+- Reproduce — run `a.fuse(b).fuse(c)` in the arris dialect. Each operand is an `arris.build.Solid.cylinder` of radius 0.25 and height 0.74 along +Z. Their base centers are `(0.25, 0, 0)`, `(-0.25, 0, 0)` and `(0, 0.25, 0)` respectively.
+- Measured — `a.fuse(b)` returns two solids. The second fuse raises `OpInternalError` with “kernel bug: one curve entered twice on a face was not found”. The locked CadQuery oracle returns one solid of volume 0.3830973204570559, in agreement with the closed form 0.74 × 0.25² × (2π + 2).
+- State — measured.
 
 ### spindle-torus-revolve
 - What: arris refuses a revolve of an arc that stays on one side of the axis while its circle crosses it (the outer part of a spindle torus), `OpDegenerateError` "an arc's circle crosses the revolve axis: a spindle torus"; Open CASCADE builds it, V = pi (236 + 225 pi - 225 asin(4/5)) / 3 on the fixtures; the horn-torus finding (a circle that touches the axis) is its neighbour
