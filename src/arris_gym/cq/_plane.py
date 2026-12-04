@@ -5,7 +5,7 @@ from typing import NoReturn
 
 import arris.build
 
-from arris_gym.cq._forms import census_form, numbers_of, shape_of
+from arris_gym.cq._forms import census_form, kind_of
 from arris_gym.cq._unsupported import UnsupportedApi, is_python_name
 from arris_gym.cq._vector import dot
 
@@ -17,14 +17,22 @@ _PERPENDICULAR_COSINE = 2**-49
 
 def _finite_point(value: _Point, name: str) -> _Point:
     """Validate the members of one of the three declared tuple arguments."""
+    expected = f"cq.Plane {name} requires three numbers"
+    if not issubclass(type(value), tuple):
+        raise UnsupportedApi(f"{expected}, got {kind_of(value)}")
+    # Inspect the stored members of tuple subclasses, even if they override iteration.
+    members = tuple(tuple.__iter__(value))
+    if not all(
+        issubclass(type(member), int | float) and type(member) is not bool for member in members
+    ):
+        raise UnsupportedApi(f"{expected}, got tuple of non-numbers")
+    if len(members) != 3:
+        raise UnsupportedApi(f"{expected}, got {len(members)} numbers")
     try:
-        numbers = numbers_of(value, (3,))
+        a, b, c = map(float, members)
     except OverflowError as error:
         raise ValueError(f"cq.Plane {name} requires finite components") from error
-    if numbers is None:
-        raise UnsupportedApi(f"cq.Plane {name} requires three numbers, got {shape_of(value)}")
-    a, b, c = numbers
-    if not all(map(math.isfinite, numbers)):
+    if not all(map(math.isfinite, (a, b, c))):
         raise ValueError(f"cq.Plane {name} requires finite components")
     return a, b, c
 

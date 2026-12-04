@@ -221,6 +221,39 @@ def test_plane_unsupported_argument_forms_name_the_refusal(arguments: str, messa
     assert result.message == message
 
 
+def test_plane_rejects_a_nonnumeric_member_named_num_without_conversion() -> None:
+    program = """\
+import cadquery as cq
+
+class num:
+    pass
+
+plane = cq.Plane(origin=(num(), 0, 0), xDir=(1, 0, 0), normal=(0, 0, 1))
+"""
+    result = ag.run(program, dialect="cq")
+    assert result.status is ag.Status.UNSUPPORTED_API
+    assert result.message == "cq.Plane origin requires three numbers, got tuple of non-numbers"
+
+
+def test_plane_accepts_tuple_and_numeric_subclasses() -> None:
+    subclasses = """\
+class Point(tuple):
+    pass
+
+class Integer(int):
+    pass
+
+class FloatingPoint(float):
+    pass
+"""
+    program = subclasses + _PRISM.replace("(2, 3, 5)", "Point((Integer(2), FloatingPoint(3), 5))")
+    expected = next(
+        c.expected for c in fixture_cases.load("regression") if c.slug == "cq-explicit-plane"
+    )
+    result = ag.run(program, dialect="cq")
+    assert fixture_cases.check(result, expected) == [], ag.dump_text(result)
+
+
 @pytest.mark.parametrize(
     ("arguments", "message"),
     [

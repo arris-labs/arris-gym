@@ -94,9 +94,11 @@ value error.
 | Origin = `(sys.float_info.max, 3, 5)` | `runtime`, `Cannot build face(s): wires not planar` | `OpProfileError` from the extrusion, after the drawing plane is built |
 
 Zero directions, nonfinite components and skew beyond the cutoff are
-constructor value errors with status `runtime`. Wrong tuple lengths or
-nonnumeric members are unsupported API forms. An origin can be finite
-while its translated geometry exceeds the kernel's numeric range.
+constructor value errors with status `runtime`. Wrong tuple lengths,
+objects that [imitate a tuple](../cq-plane-class-named-tuple/) and
+[nonnumeric members](../cq-plane-class-named-num/) are unsupported API
+forms. An origin can be finite while its translated geometry exceeds
+the kernel's numeric range.
 Refusals from the native drawing plane or a subsequent operation keep
 the kernel's original type and words.
 
