@@ -81,7 +81,7 @@ Grades select tiers in `.agents/tiers.md`.
   ADR-0044 and its index entry, the dialect and census docs, glossary,
   provenance for any CadQuery behavior read from source, and the
   Unreleased changelog with the lift.
-- [ ] Step 3 **[2] [conductor-run]** Run the 11-arm offline sequence.
+- [x] Step 3 **[2] [conductor-run]** Run the 11-arm offline sequence.
   Verify the pending rectangle control digests and compare by arm,
   official record ID and program hash. Measure changed rows with
   `tools/benchcad/timing.py <bundle> --record-id <id>` using full bundles.
