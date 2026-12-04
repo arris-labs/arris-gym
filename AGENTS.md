@@ -35,9 +35,9 @@ unclassified rows and timeouts, and matching fidelity digests on x86-64
 and aarch64 against committed oracle reports (ADR-0030).
 **0.2.0 published** (2026-11-28). **0.3.0 release prepared** (2026-11-28).
 **C3 open.** C1, C2 and the 720 Vision2Code arm records reproduce on
-both CI architectures on arris 0.13.0. Pending rectangle translation brings
-Vision2Code to 283 paired scores and 265 useful pairs. [Translation replay](docs/reports/benchcad-vision2code-workplane-translate-pending-rectangles.md)
-**Next:** evaluate `cq.Plane`, the first blocker on six upstream-scored arm records.
+both CI architectures on arris 0.13.0. Explicit drawing planes bring
+Vision2Code to 289 paired scores and 271 useful pairs. [Plane replay](docs/reports/benchcad-vision2code-cq-plane.md)
+**Next:** evaluate `Solid.fuse`, the first blocker on three upstream-scored arm records.
 
 ## Rules that are not derivable from the code
 

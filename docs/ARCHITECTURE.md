@@ -1527,6 +1527,16 @@ Of the 310 upstream-scored records, 27 remain unpaired, with `cq.Plane`
 the most frequent first blocker on six records.
 [Pending rectangle replay report](reports/benchcad-vision2code-workplane-translate-pending-rectangles.md)
 
+With explicit drawing planes (ADR-0044), six phone-stand predictions
+reach useful paired scoring. Three upstream export errors reach an
+unsupported positional plane constructor. The other 711 Gym rows
+match the pending rectangle control field for field. Both architectures
+reproduce all 11 Gym and comparison digest pairs with 289 paired
+scores, 271 useful pairs and zero Gym timeouts under reward version 1.
+Of the 310 upstream-scored records, 21 remain unpaired. `Solid.fuse`
+and `Solid.makeCone` each block three.
+[Explicit plane replay report](reports/benchcad-vision2code-cq-plane.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a

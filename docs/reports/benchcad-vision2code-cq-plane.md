@@ -129,10 +129,11 @@ The replays used four logical CPUs and four workers. The x86-64
 `ubuntu-latest` jobs used Python 3.12.16 and glibc 2.43. The aarch64
 `ubuntu-24.04-arm` jobs used Python 3.12.3 and glibc 2.39. C1 fidelity
 and CAD-Recode used 30 s program deadlines, and C2 BenchCAD used 240 s.
-C1 rescore and Vision2Code used 60 s scoring deadlines.
+C1 rescore and Vision2Code used 5 s program and target deadlines
+and 60 s scoring deadlines.
 
 All 22 Vision2Code Gym and comparison JSON files match byte for byte
-with the local replay on each architecture. The verifier checks the
+with the local replay on each architecture. The replay test checks the
 nine changed rows and compares the other 711 Gym rows with the pending
 rectangle control on each architecture. Both runs reproduce 289
 paired scores, 271 useful pairs and zero Gym timeouts.
@@ -171,3 +172,10 @@ The Vision2Code wall times sum the eleven replay commands.
 | C2 BenchCAD | AMD EPYC 7763 | Neoverse-N2 | 4262.63 | 2245.68 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47361743712/artifacts/15860724722) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47361743712/artifacts/15859137011) |
 | C2 CAD-Recode | AMD EPYC 7763 | Neoverse-N2 | 144.60 | 74.58 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47361743712/artifacts/15854852268) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47361743712/artifacts/15855023631) |
 | Vision2Code | AMD EPYC 7763 | Neoverse-N2 | 405.59 | 237.96 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47361744066/artifacts/15856236368) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47361744066/artifacts/15854742479) |
+
+The local replay at `32c79a0` after the constructor validation repair
+reproduces the same 22 Gym and comparison JSON files byte for byte.
+The repair covers objects whose class names or reported classes resemble
+the supported tuple or number types. The frozen Vision2Code programs
+that call `cq.Plane` declare no custom classes, and the pinned C1 and C2
+programs contain no explicit plane constructors.

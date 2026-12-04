@@ -243,9 +243,16 @@ timeouts. C1 and C2 also reproduce.
 Translation of pending rectangle wires (ADR-0037) brings seven more
 Matched Bonsai programs to useful paired scoring. The 720 arm records
 reproduce across both CI architectures with 283 paired scores, 265 useful
-pairs and zero Gym timeouts. C1 and C2 also reproduce. Evaluate `cq.Plane`
-next, the first blocker on six upstream-scored arm records.
-[Pending rectangle replay report](reports/benchcad-vision2code-workplane-translate-pending-rectangles.md) ·
+pairs and zero Gym timeouts. C1 and C2 also reproduce.
+[Pending rectangle replay report](reports/benchcad-vision2code-workplane-translate-pending-rectangles.md)
+
+Explicit `cq.Plane` construction (ADR-0044) brings six phone-stand
+predictions to useful paired scoring. The 720 arm records reproduce
+on both CI architectures with 289 paired scores, 271 useful pairs and
+zero Gym timeouts. C1 and C2 reproduce. Evaluate `Solid.fuse` next.
+It blocks three upstream-scored predictions, and the pinned wheel
+provides a standalone solid fuse.
+[Explicit plane replay report](reports/benchcad-vision2code-cq-plane.md) ·
 [Backlog](BACKLOG.md)
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include

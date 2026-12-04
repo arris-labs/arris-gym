@@ -663,3 +663,20 @@ BENCHCAD_WORKPLANE_TRANSLATE_PENDING_RECTANGLES_BEFORE="$control" \
 ```
 
 [Pending rectangle replay and CI artifacts](../../docs/reports/benchcad-vision2code-workplane-translate-pending-rectangles.md#cross-architecture-verification)
+
+### Explicit plane replay
+
+Run the 11-arm [replay sequence](#translation-replay) with support for
+explicit `cq.Plane` construction. Use the pending rectangle artifacts
+as the control. Supply both roots to verify the Gym and comparison
+digests and compare all 720 Gym rows by arm, official record ID and
+program hash.
+[Pending rectangle artifacts](../../docs/reports/benchcad-vision2code-workplane-translate-pending-rectangles.md#cross-architecture-verification)
+
+```sh
+BENCHCAD_CQ_PLANE_BEFORE="$control" \
+  BENCHCAD_CQ_PLANE_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_cq_plane_replay.py
+```
+
+[Explicit plane replay and CI artifacts](../../docs/reports/benchcad-vision2code-cq-plane.md#cross-architecture-verification)

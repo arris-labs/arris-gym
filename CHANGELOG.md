@@ -5,15 +5,6 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
-- In the CadQuery dialect, construct `cq.Plane(origin=…, xDir=…, normal=…)`
-  with three tuples of finite integers or floats and two perpendicular
-  directions. Each tuple has three components.
-  Pass the plane as the sole argument to `cq.Workplane` to sketch and
-  extrude in its local coordinates. Each workplane has its own drawing
-  context. Unsupported argument forms return `unsupported_api`, and
-  invalid numeric values return `runtime`. Newly supported programs
-  receive geometry-based scores under reward version 1.
-
 - In the CadQuery dialect, `Workplane.translate` also accepts one plain
   pending rectangle. A three-number tuple or list moves the visible wire.
   Use `extrude(distance)` to build from the rectangle's drawing placement.
@@ -69,6 +60,16 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
   receive geometry-based scores under reward version 1.
 
 ### Breaking
+
+- In the CadQuery dialect, construct `cq.Plane(origin=…, xDir=…, normal=…)`
+  with three tuples of finite integers or floats and two perpendicular
+  directions. Each tuple has three components.
+  Pass the plane as the sole argument to `cq.Workplane` to sketch and
+  extrude in its local coordinates. Each workplane has its own drawing
+  context. Update custom stubs or constructor overrides to accept
+  the positional-only `Plane` form. Unsupported argument forms return
+  `unsupported_api`, and invalid numeric values return `runtime`. Newly supported programs
+  receive geometry-based scores under reward version 1.
 
 - In the CadQuery dialect, use `Workplane.translate` with a positional
   three-number tuple or list to move the current solid or compound in
