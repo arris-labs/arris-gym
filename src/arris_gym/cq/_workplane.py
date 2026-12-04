@@ -13,13 +13,14 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from fractions import Fraction
 from itertools import combinations
-from typing import Concatenate, NoReturn, overload
+from typing import Concatenate, NoReturn, cast, overload
 
 import arris
 import arris.build
 
 from arris_gym.cq._draft import disc_draft, rect_draft
 from arris_gym.cq._forms import census_form, kind_of, numbers_of, shape_of
+from arris_gym.cq._plane import Plane
 from arris_gym.cq._profile_limits import CLOSE_GAP, MAX_CURVED_SIDES
 from arris_gym.cq._selector import (
     AXIS_SELECTORS,
@@ -595,8 +596,9 @@ class Workplane:
     numbers in world coordinates, moves the plane's origin there and keeps
     its axes, as CadQuery's `Plane.named` does; any other `origin` is
     outside the subset. `Workplane(obj=solid)` starts with that solid or
-    compound on the world XY plane and a fresh drawing context. The
-    constructor requires a named plane or a solid under `obj`.
+    compound on the world XY plane and a fresh drawing context.
+    `Workplane(plane)` takes an explicit `cq.Plane` as its sole argument
+    and starts an empty stack and a fresh drawing context on its axes.
 
     >>> import arris_gym.cq as cq
     >>> wp = cq.Workplane("XY")
@@ -609,6 +611,10 @@ class Workplane:
     >>> solid = cq.Workplane("YZ", origin=(1, 2, 3)).box(2, 4, 6).val()
     >>> cq.Workplane(obj=solid).translate((-1, -2, -3)).val().BoundingBox().center
     Vector: (0.0, 0.0, 0.0)
+
+    >>> explicit = cq.Plane(origin=(2, 3, 5), xDir=(0, 1, 0), normal=(1, 0, 0))
+    >>> cq.Workplane(explicit).box(2, 4, 6).val().BoundingBox().center
+    Vector: (2.0, 3.0, 5.0)
     """
 
     __slots__ = (
@@ -639,6 +645,9 @@ class Workplane:
     def __init__(self, inPlane: str, /, *, origin: tuple[float, float, float] = ...) -> None: ...
 
     @overload
+    def __init__(self, inPlane: Plane, /) -> None: ...
+
+    @overload
     def __init__(self, /, *, obj: Solid) -> None: ...
 
     @census_form(
@@ -646,11 +655,12 @@ class Workplane:
         [("str",)],
         keywords={"origin": ("tuple",)},
         keyword_only={"obj": ("Solid",)},
-        runtime_alias=(Solid, "Solid"),
+        positional_only=[("Plane",)],
+        runtime_aliases=((Solid, "Solid"), (Plane, "Plane")),
     )
     def __init__(
         self,
-        inPlane: str = _XY,
+        inPlane: str | Plane = _XY,
         /,
         *,
         origin: tuple[float, float, float] = (0, 0, 0),
@@ -658,16 +668,21 @@ class Workplane:
     ) -> None:
         if obj is not None and not issubclass(type(obj), Solid):
             raise UnsupportedApi("cq.Workplane requires a solid for obj")
-        if type(inPlane) is not str or inPlane not in _NAMED_PLANES:
-            raise UnsupportedApi(f"cq.Workplane({inPlane!r})")
-        at = numbers_of(origin, (3,))
-        if at is None:
-            # CadQuery also takes two numbers (z = 0); the corpora write three.
-            shape = shape_of(origin)
-            of = f"tuple of {shape}" if shape.endswith(" numbers") else shape
-            raise UnsupportedApi(f"cq.Workplane(str; origin={of})")
-        named = _NAMED_PLANES[inPlane]()
-        plane = arris.build.Workplane((at[0], at[1], at[2]), named.x, named.y, named.z)
+        if issubclass(type(inPlane), Plane):
+            plane = cast(Plane, inPlane)._plane
+        else:
+            if type(inPlane) is not str or inPlane not in _NAMED_PLANES:
+                # Another class can have the same kind name as Plane.
+                refused = repr(inPlane) if issubclass(type(inPlane), str) else kind_of(inPlane)
+                raise UnsupportedApi(f"cq.Workplane({refused})")
+            at = numbers_of(origin, (3,))
+            if at is None:
+                # CadQuery also takes two numbers (z = 0); the corpora write three.
+                shape = shape_of(origin)
+                of = f"tuple of {shape}" if shape.endswith(" numbers") else shape
+                raise UnsupportedApi(f"cq.Workplane(str; origin={of})")
+            named = _NAMED_PLANES[inPlane]()
+            plane = arris.build.Workplane((at[0], at[1], at[2]), named.x, named.y, named.z)
         object.__setattr__(self, "_plane", plane)
         object.__setattr__(self, "_stack", () if obj is None else (obj._solid,))
         object.__setattr__(self, "_parent", None)

@@ -1,6 +1,6 @@
 # Explicit drawing plane controls
 
-`program.py` stops at `cq.Plane` before the lift. The supplied
+`program.py` builds an offset prism on an explicit drawing plane. The supplied
 directions give local X = `(0, 1, 0)`, Z = `(3/5, 0, 4/5)` and
 Y = `(-4/5, 0, 3/5)`. For local coordinates `(u, v, w)`, the world
 point is `(2 - 4v/5 + 3w/5, 3 + u, 5 + 3v/5 + 4w/5)`.
@@ -99,3 +99,8 @@ nonnumeric members are unsupported API forms. An origin can be finite
 while its translated geometry exceeds the kernel's numeric range.
 Refusals from the native drawing plane or a subsequent operation keep
 the kernel's original type and words.
+
+`tests/test_cq_explicit_plane.py` checks the prism and two-sided extrusion
+against the recorded oracle reports and closed forms, exercises the
+validation boundary, and generates independent branches on one frozen
+plane. [ADR-0044](../../../../docs/adr/0044-cq-plane-sets-an-explicit-drawing-plane.md)

@@ -30,6 +30,7 @@ _RECORD = json.loads((FIXTURES / "box-centered/replay.json").read_bytes())
 _TRANSLATE = json.loads((FIXTURES / "translate/replay.json").read_bytes())
 _BOX_BLOCKER = "Workplane.box(num, num, num; centered=tuple)"
 _VAL = "Workplane.val"
+_PLANE = "cq.Plane"
 
 
 def _changed_row(gym: dict[str, Any], grade: dict[str, Any]) -> dict[str, Any]:
@@ -152,17 +153,25 @@ def test_box_centering_scores_each_changed_program_offline(
     }
     assert actual.keys() == changed.keys()
     for name, old in changed.items():
-        if old["score"]["message"] == "Workplane.rotate":
+        message = old["score"]["message"]
+        if message == _PLANE:
+            # Keep the box-centering result from before ADR-0044.
+            assert (arm, name) in (
+                ("expansion/gpt-6.1-terra", "phone_stand_002633_s20260505"),
+                ("expansion/gpt-6.1-terra", "phone_stand_004002_s20260505"),
+            )
+        elif message == "Workplane.rotate":
             # The frozen row records the box-centering result before ADR-0043.
             assert name == "phone_stand_004478_s20260505"
-            row = actual[name]
-            assert row["program_sha256"] == old["program_sha256"]
-            assert row["program_status"] == row["score"]["status"] == "ok"
-            assert row["paired"]
-            assert row["useful"]
             _check_rotated_phone_stand(predictions[name]["program"])
         else:
             assert actual[name] == old
+            continue
+        row = actual[name]
+        assert row["program_sha256"] == old["program_sha256"]
+        assert row["program_status"] == row["score"]["status"] == "ok"
+        assert row["paired"]
+        assert row["useful"]
 
 
 def _check_rotated_phone_stand(program: str) -> None:

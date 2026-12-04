@@ -81,6 +81,13 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
 - `Workplane.__init__` in CadQuery 2.3.0 (`cadquery/cq.py`) defaults to
   the world XY plane and seeds its stack from `obj`. ADR-0042 records the
   control for that constructor form with a solid.
+- `Plane.__init__`, `_setPlaneDir` and `_calcTransforms`
+  (`cadquery/occ_impl/geom.py`) place the origin in world coordinates
+  and derive the right-handed drawing frame from the normal and x direction.
+  `Workplane.__init__` (`cadquery/cq.py`) takes the supplied `Plane` directly
+  and starts with an empty stack, no parent and a fresh drawing context
+  when no object is supplied. ADR-0044 records the measured placement
+  and the subset's input validation.
 - `Solid.makeCylinder` (`cadquery/occ_impl/shapes.py`) uses
   `BRepPrimAPI_MakeCylinder` with a `gp_Ax2` at the supplied base and a
   direction of +Z by default. The oracle controls in ADR-0039 establish

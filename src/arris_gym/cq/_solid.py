@@ -140,7 +140,7 @@ class Solid(metaclass=_SolidType):
             )
         return Solid._from_solid(scaled, seams, standalone_cylinder=self._standalone_cylinder)
 
-    @census_form("Solid.translate", [("tuple", "call")], runtime_alias=(Vector, "call"))
+    @census_form("Solid.translate", [("tuple", "call")], runtime_aliases=((Vector, "call"),))
     def translate(self, vec: tuple[float, float, float] | Vector, /) -> Solid:
         """Copy the solid or compound with a world-space displacement.
 

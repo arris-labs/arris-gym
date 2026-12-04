@@ -166,8 +166,9 @@ def subset() -> Subset:
 
     >>> from arris_gym.cq import subset
     >>> len(subset().forms), subset().selectors
-    (61, ('<X', '<Y', '<Z', '>X', '>Y', '>Z', '>Z or <Z', '|X', '|Y', '|Z'))
+    (63, ('<X', '<Y', '<Z', '>X', '>Y', '>Z', '>Z or <Z', '|X', '|Y', '|Z'))
     """
+    from arris_gym.cq._plane import Plane
     from arris_gym.cq._selector import SELECTORS
     from arris_gym.cq._sketch import Sketch
     from arris_gym.cq._solid import Solid
@@ -176,7 +177,7 @@ def subset() -> Subset:
 
     forms = []
     # Solid's class-only factory is declared on its metaclass.
-    for cls in (Vector, Workplane, Sketch, Solid, type(Solid)):
+    for cls in (Vector, Plane, Workplane, Sketch, Solid, type(Solid)):
         for method in vars(cls).values():
             declared = getattr(method, "__census_form__", None)
             if isinstance(declared, CensusForm):

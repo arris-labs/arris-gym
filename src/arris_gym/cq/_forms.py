@@ -23,7 +23,7 @@ _CALL = "call"
 _CALL_CLASSES = ("Vector", "Workplane", "Sketch")
 
 
-def kind_of(value: object, *, alias: tuple[type[object], str] | None = None) -> str:
+def kind_of(value: object, *, aliases: Sequence[tuple[type[object], str]] = ()) -> str:
     """The census's kind of a runtime value: `num`, `bool`, `str`, `none`, `tuple`,
     `list` or `call` (a `Vector`, `Workplane` or `Sketch`); any other value is its type's name.
     An alias can give a class and its subclasses a kind for a particular form.
@@ -31,8 +31,9 @@ def kind_of(value: object, *, alias: tuple[type[object], str] | None = None) -> 
     >>> kind_of(1.5), kind_of(True), kind_of((1, 2)), kind_of({})
     ('num', 'bool', 'tuple', 'dict')
     """
-    if alias is not None and issubclass(type(value), alias[0]):
-        return alias[1]
+    for cls, kind in aliases:
+        if issubclass(type(value), cls):
+            return kind
     if isinstance(value, bool):
         return "bool"
     if isinstance(value, int | float):
@@ -60,13 +61,14 @@ def _form_text(name: str, args: Sequence[object], kwargs: Mapping[str, object]) 
 
 def census_form[**P, R, S](
     name: str,
-    positional: Sequence[Sequence[str] | None] = (),
+    positional: Sequence[Sequence[str] | None] | None = None,
     keywords: Mapping[str, Sequence[str]] | None = None,
     *,
     alternatives: Sequence[Sequence[Sequence[str] | None]] = (),
     keyword_alternatives: Sequence[Mapping[str, Sequence[str]]] = (),
     keyword_only: Mapping[str, Sequence[str]] | None = None,
-    runtime_alias: tuple[type[object], str] | None = None,
+    positional_only: Sequence[Sequence[str] | None] | None = None,
+    runtime_aliases: Sequence[tuple[type[object], str]] = (),
 ) -> Callable[[Callable[Concatenate[S, P], R]], Callable[Concatenate[S, P], R]]:
     """Decorate a method so that only the census's form of it runs.
 
@@ -77,20 +79,31 @@ def census_form[**P, R, S](
     shapes of the same call (`edges()` beside `edges(str)`).
     `keyword_alternatives` gives further independent sets of keywords.
     Each positional shape and keyword set produces its own declaration for
-    `subset()`. `keyword_only` adds a separate declaration with no positional
-    arguments and all its named arguments required. `runtime_alias` lets a
-    class and its subclasses match a declared kind. Any other form raises
-    `UnsupportedApi` before the method runs.
+    `subset()`. `keyword_only` declares a form with all its keywords required.
+    `positional_only` declares a form without keywords. With neither ordinary
+    arguments nor separate forms specified, the decorator declares a call
+    without arguments. `runtime_aliases` lets classes and their subclasses
+    match declared kinds. Any other form raises `UnsupportedApi` before the
+    method runs.
     """
+    separate = keyword_only is not None or positional_only is not None
+    ordinary = (
+        positional is not None or keywords is not None or alternatives or keyword_alternatives
+    )
+    shapes = (positional or (), *alternatives) if ordinary or not separate else ()
     forms = tuple(
         CensusForm(
             name,
             tuple(None if kinds is None else tuple(kinds) for kinds in slots),
             tuple((key, tuple(kinds)) for key, kinds in named.items()),
         )
-        for slots in (positional, *alternatives)
+        for slots in shapes
         for named in (keywords or {}, *keyword_alternatives)
     )
+    if positional_only is not None:
+        forms += (
+            CensusForm(name, tuple(None if k is None else tuple(k) for k in positional_only)),
+        )
     if keyword_only is not None:
         forms += (
             CensusForm(
@@ -109,12 +122,12 @@ def census_form[**P, R, S](
             fits = any(
                 len(args) == len(slots)
                 and all(
-                    kinds is None or kind_of(arg, alias=runtime_alias) in kinds
+                    kinds is None or kind_of(arg, aliases=runtime_aliases) in kinds
                     for arg, kinds in zip(args, slots, strict=True)
                 )
                 and all(key in kwargs for key in required)
                 and all(
-                    key in allowed and kind_of(value, alias=runtime_alias) in allowed[key]
+                    key in allowed and kind_of(value, aliases=runtime_aliases) in allowed[key]
                     for key, value in kwargs.items()
                 )
                 for slots, allowed, required in checks

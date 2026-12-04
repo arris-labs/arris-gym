@@ -242,7 +242,8 @@ keyword-only form `cq.Workplane(obj=call)` requires `obj` (ADR-0042).
 **Drawing plane**:
 A `cq.Workplane`'s world-space origin and right-handed local axes.
 Sketch coordinates use local X and Y, and positive extrusion follows
-local Z (ADR-0007).
+local Z (ADR-0007). A frozen `cq.Plane` supplies the origin, x direction
+and normal for a fresh `cq.Workplane` (ADR-0044).
 
 **Stack**:
 A `cq` `Workplane`'s objects, the ones its call made, newest last. Its

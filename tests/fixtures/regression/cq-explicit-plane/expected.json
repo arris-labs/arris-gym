@@ -11,6 +11,5 @@
     "shells": 1,
     "solids": 1,
     "genus": 0
-  },
-  "xfail": "cq.Plane is outside the subset."
+  }
 }

@@ -18,6 +18,7 @@ cq.Sketch
 from typing import NoReturn as _NoReturn
 
 from arris_gym.cq._bound_box import BoundBox
+from arris_gym.cq._plane import Plane
 from arris_gym.cq._solid import Solid
 from arris_gym.cq._subset import CensusForm, Subset, subset
 from arris_gym.cq._unsupported import UnsupportedApi
@@ -28,6 +29,7 @@ from arris_gym.cq._workplane import Workplane
 __all__ = [
     "BoundBox",
     "CensusForm",
+    "Plane",
     "Solid",
     "Subset",
     "UnsupportedApi",

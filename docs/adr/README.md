@@ -60,3 +60,4 @@ training cycle starts from.
 | [0041](0041-cq-val-reads-the-current-solid-and-bounds-are-in-world-coordinates.md) | `cq` val reads the current solid and bounds are in world coordinates | accepted |
 | [0042](0042-cq-solid-scale-copies-about-the-world-origin.md) | `cq` solid scale copies about the world origin | accepted |
 | [0043](0043-cq-workplane-rotate-turns-the-current-solid-about-a-world-line.md) | `cq.Workplane.rotate` turns the current solid about a world line | accepted |
+| [0044](0044-cq-plane-sets-an-explicit-drawing-plane.md) | `cq.Plane` sets an explicit drawing plane | accepted |

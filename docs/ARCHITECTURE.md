@@ -166,10 +166,16 @@ none of them (ADR-0003).
   frozen `Reach`: the count of all programs, the in-subset count and its
   sorted stems. It accepts source records or saved per-program census
   outcomes. A program must parse, match every non-foreign API form, use only
-  admitted selectors and end forms, and have no unknown receiver. Foreign
-  calls must belong to the fixed Python builtins or standard-library roots
-  in `census/_foreign.py`. The current subset defers literal polygon
-  lofts beyond the limits in ADR-0026. The static proof counts edges
+  admitted selectors and end forms, and have no unknown receiver.
+  Arguments to `cq.Plane` follow the same kind rules as other calls:
+  `origin`, `xDir` and `normal` are required keywords that take tuples.
+  `cq.Workplane` declares separate positional forms for a name string and a
+  `Plane` value, plus a keyword-only form requiring `obj`. A `Plane` value
+  reaches the positional form through a name, expression or call. These
+  dynamic kinds may also represent a string, so runtime decides which form
+  applies (ADR-0044). Foreign calls must belong to the fixed Python builtins
+  or standard-library roots in `census/_foreign.py`. The current subset
+  defers literal polygon lofts beyond the limits in ADR-0026. The static proof counts edges
   after applying `close()`'s endpoint tolerance.
   `ProgramCensus.deferred_polygon_loft` records the recognized chain,
   and `Subset.defer_polygon_lofts` applies the flag. Unparsable and
@@ -346,8 +352,15 @@ The constructor accepts a named plane, `Workplane("XY")`,
 `Workplane("YZ")`, `Workplane("XZ")` or `Workplane("ZX")`, each with an
 optional `origin=`. `Workplane(obj=solid)` starts at the world origin on
 XY, with the supplied solid or compound and its seam records on the
-stack. It starts with a fresh drawing context (ADR-0042). Other forms
-include `Vector`,
+stack. It starts with a fresh drawing context (ADR-0042).
+`cq.Plane(origin=…, xDir=…, normal=…)` takes three finite three-number
+tuples to specify a world-space origin and two perpendicular directions.
+The normal gives local +Z, the x direction gives local +X to within
+roundoff and Z × X gives local +Y. Pass the frozen plane as the only
+argument to `cq.Workplane` to start an empty stack and fresh drawing context
+on its axes. The same plane can start multiple independent workplanes.
+Invalid numeric values end `runtime`, and unsupported API forms end
+`unsupported_api` (ADR-0044). Other forms include `Vector`,
 `transformed`, `workplane` (with an optional `offset=`), `faces` with the six
 axis selectors `>X <X >Y <Y >Z <Z` (a second `faces(sel)` ranks only the faces
 the first kept), `edges` and `edges(sel)`, `fillet`, `chamfer`, `shell`, `pushPoints`,

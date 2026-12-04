@@ -4,6 +4,7 @@ from types import ModuleType
 from typing import NoReturn
 
 from arris_gym.cq._bound_box import BoundBox
+from arris_gym.cq._plane import Plane
 from arris_gym.cq._solid import Solid
 from arris_gym.cq._unsupported import UnsupportedApi, is_python_name
 from arris_gym.cq._vector import Vector
@@ -28,6 +29,7 @@ def program_module() -> ModuleType:
     # so `import cadquery.occ_impl` keeps its typed refusal.
     module.__path__ = []
     module.BoundBox = BoundBox  # type: ignore[attr-defined]
+    module.Plane = Plane  # type: ignore[attr-defined]
     module.Solid = Solid  # type: ignore[attr-defined]
     module.UnsupportedApi = UnsupportedApi  # type: ignore[attr-defined]
     module.Vector = Vector  # type: ignore[attr-defined]

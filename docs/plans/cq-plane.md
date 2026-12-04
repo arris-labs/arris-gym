@@ -75,7 +75,7 @@ Grades select tiers in `.agents/tiers.md`.
   Record useful numeric ranges, diagnostics and the known-good prism
   as a strict xfail in `tests/fixtures/regression/cq-explicit-plane/`
   using the inspect skill.
-- [ ] Step 2 **[2]** Implement both constructor forms, lift the xfail,
+- [x] Step 2 **[2]** Implement both constructor forms, lift the xfail,
   and add the numeric, Hypothesis and reach checks in Acceptance.
   Migrate the live missing-module-name check. Land runnable docstrings,
   ADR-0044 and its index entry, the dialect and census docs, glossary,

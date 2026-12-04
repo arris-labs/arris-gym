@@ -183,6 +183,7 @@ def test_the_caller_module_shows_cadquery_names_and_subset_metadata() -> None:
     assert public == [
         "BoundBox",
         "CensusForm",
+        "Plane",
         "Solid",
         "Subset",
         "UnsupportedApi",

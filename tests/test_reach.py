@@ -147,6 +147,17 @@ def test_literal_loft_reach_counts_the_edges_after_close_snaps_the_endpoint() ->
         ("Workplane.extrude(num", False),
         ("Workplane.extrude", False),
         ("cq.subset()", False),
+        ("cq.Plane(normal=tuple, origin=tuple, xDir=tuple)", True),
+        ("cq.Plane(normal=name, origin=expr, xDir=call)", True),
+        ("cq.Plane()", False),
+        ("cq.Plane(normal=tuple, origin=tuple)", False),
+        ("cq.Plane(normal=list, origin=tuple, xDir=tuple)", False),
+        ("cq.Plane(normal=tuple, origin=none, xDir=tuple)", False),
+        ("cq.Plane(normal=tuple, origin=tuple, xDir=num)", False),
+        ("cq.Plane(tuple, tuple, tuple)", False),
+        ("cq.Workplane(call)", True),
+        ("cq.Workplane(name)", True),
+        ("cq.Workplane(tuple)", False),
         ("cq.Solid.makeCylinder(num, num, call)", True),
         ("cq.Solid.makeCylinder(num, num, name, call)", True),
         ("cq.Solid.makeCylinder(num, num)", False),
@@ -346,8 +357,11 @@ VALUES = {
 
 @st.composite
 def declared_programs(draw: st.DrawFn) -> tuple[CorpusProgram, cq.CensusForm]:
-    chosen = draw(st.lists(st.sampled_from(SUBSET.forms), min_size=1, max_size=12))
-    removed = draw(st.sampled_from(chosen))
+    # A Plane argument only has dynamic census kinds, which the named form
+    # also admits. Its separate declaration is tested below.
+    removable = [form for form in SUBSET.forms if form.positional != (("Plane",),)]
+    removed = draw(st.sampled_from(removable))
+    chosen = [removed, *draw(st.lists(st.sampled_from(SUBSET.forms), max_size=11))]
     shared_default = any(
         other != removed and (other.name, other.positional) == (removed.name, removed.positional)
         for other in SUBSET.forms
@@ -355,14 +369,15 @@ def declared_programs(draw: st.DrawFn) -> tuple[CorpusProgram, cq.CensusForm]:
     lines = ["import cadquery as cq", "dimension = 2", "wp = cq.Workplane('XY')"]
     if any(form.name.startswith("Sketch.") for form in chosen):
         lines.append("sk = wp.sketch()")
-    keyword_values = {**VALUES, "Solid": "wp.box(2, 4, 6).val()"}
+    values = {**VALUES, "Plane": "plane"}
+    keyword_values = {**values, "Solid": "wp.box(2, 4, 6).val()"}
     for declaration in chosen:
         # A selector is a literal for the census; a name or expression is no selector.
         dynamic = (
             () if declaration.name in ("Workplane.faces", "Workplane.edges") else ("name", "expr")
         )
         args = [
-            VALUES[draw(st.sampled_from((*kinds, *dynamic)))]
+            values[draw(st.sampled_from((*kinds, *dynamic)))]
             for kinds in (slot or tuple(VALUES) for slot in declaration.positional)
         ]
         args += [
@@ -398,6 +413,31 @@ def test_plain_extrude_reaches_through_either_keyword_declaration() -> None:
     assert len(forms) == 2
     for form in forms:
         assert replace(SUBSET, forms=(form,)).admits("Workplane.extrude(num)")
+
+
+def test_explicit_workplane_declaration_admits_dynamic_plane_without_keywords() -> None:
+    declaration = cq.CensusForm("cq.Workplane", (("Plane",),))
+    assert declaration in SUBSET.forms
+    explicit = cq.Subset((declaration,))
+    for kind in ("name", "expr", "call"):
+        assert explicit.admits(f"cq.Workplane({kind})")
+    assert not explicit.admits("cq.Workplane(str)")
+    assert not explicit.admits("cq.Workplane(name; origin=tuple)")
+    assert not explicit.admits("cq.Workplane(name; obj=name)")
+
+
+@pytest.mark.parametrize("bound", [False, True])
+def test_explicit_plane_program_reaches_with_direct_or_bound_argument(bound: bool) -> None:
+    text = "from cadquery import Plane, Workplane\n"
+    plane = "Plane(origin=(2, 3, 5), xDir=(0, 2, 0), normal=(3, 0, 4))"
+    if bound:
+        text += f"plane = {plane}\n"
+        plane = "plane"
+    text += f"result = Workplane({plane}).center(2, -1).rect(4, 6).extrude(5)\n"
+    assert reach([program(text)], SUBSET).in_subset == 1
+    assert reach([program(text)], fixture_cases.c1_subset()).in_subset == 0
+    result = run(text, dialect="cq")
+    assert result.status is Status.OK, result.message
 
 
 @given(st.lists(st.tuples(st.booleans(), st.text(max_size=40)), max_size=10))
@@ -448,7 +488,7 @@ def test_programs_see_the_public_cadquery_names() -> None:
     text = """
 import cadquery as cq
 assert sorted(name for name in vars(cq) if not name.startswith('_')) == [
-    'BoundBox', 'Solid', 'UnsupportedApi', 'Vector', 'Workplane'
+    'BoundBox', 'Plane', 'Solid', 'UnsupportedApi', 'Vector', 'Workplane'
 ]
 assert cq.__name__ == 'arris_gym.cq'
 try:
@@ -474,10 +514,11 @@ def test_decorators_copy_the_same_declaration_the_subset_reads() -> None:
     # must agree, including bool's distinction from num.
     by_name = {form.name: form for form in cq.subset().forms}
     assert by_name["cq.Vector"] is vars(cq.Vector.__init__)["__census_form__"]
+    assert by_name["cq.Plane"] is vars(cq.Plane.__init__)["__census_form__"]
     workplane_forms = [form for form in SUBSET.forms if form.name == "cq.Workplane"]
     workplane_init = vars(cq.Workplane.__init__)
     expected = (workplane_init["__census_form__"], *workplane_init["__census_alternatives__"])
-    assert len(workplane_forms) == len(expected) == 2
+    assert len(workplane_forms) == len(expected) == 3
     for form in expected:
         assert any(form is declared for declared in workplane_forms)
     for value, kind in ((True, "bool"), (1, "num"), ("XY", "str"), (None, "none")):
@@ -549,6 +590,13 @@ def test_translation_retains_solid_receiver_with_dynamic_displacements(arg: str,
         ("obj=unset", "obj=name", True, Status.UNSUPPORTED_API),
         ("obj=cq.Vector(1, 2, 3)", "obj=call", True, Status.UNSUPPORTED_API),
         ("obj=Solid()", "obj=call", True, Status.UNSUPPORTED_API),
+        (
+            "ExplicitPlane(origin=(0, 0, 0), xDir=(1, 0, 0), normal=(0, 0, 1))",
+            "call",
+            True,
+            Status.OK,
+        ),
+        ("FakePlane()", "call", True, Status.UNSUPPORTED_API),
         ("source", "name", True, Status.UNSUPPORTED_API),
         ('"XY", obj=source', "str; obj=name", False, Status.UNSUPPORTED_API),
         ("obj=source, origin=(1, 2, 3)", "obj=name, origin=tuple", False, Status.UNSUPPORTED_API),
@@ -561,6 +609,8 @@ def test_workplane_constructor_alternatives_share_static_and_runtime_forms(
         "import cadquery as cq\n"
         "from cadquery import Workplane as Plane\n"
         "class Solid: pass\n"
+        "class ExplicitPlane(cq.Plane): pass\n"
+        "FakePlane = type('Plane', (), {})\n"
         "source = cq.Workplane('YZ').box(2, 4, 6).val()\n"
         "unset = None\n"
         f"wrapped = Plane({arguments})\n"

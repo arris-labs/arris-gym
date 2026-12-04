@@ -5,6 +5,14 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- In the CadQuery dialect, construct `cq.Plane(origin=…, xDir=…, normal=…)`
+  with three finite three-number tuples and two perpendicular directions.
+  Pass the plane as the sole argument to `cq.Workplane` to sketch and
+  extrude in its local coordinates. Each workplane has its own drawing
+  context. Unsupported argument forms return `unsupported_api`, and
+  invalid numeric values return `runtime`. Newly supported programs
+  receive geometry-based scores under reward version 1.
+
 - In the CadQuery dialect, `Workplane.translate` also accepts one plain
   pending rectangle. A three-number tuple or list moves the visible wire.
   Use `extrude(distance)` to build from the rectangle's drawing placement.
