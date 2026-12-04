@@ -2,7 +2,7 @@ name: C2 fidelity replay
 
 on:
   push:
-    branches: [plan/c2-cross-architecture-digest]
+    branches: [plan/c2-cross-architecture-digest, plan/workplane-translate-pending-rectangles]
   workflow_dispatch:
 
 permissions:
@@ -45,7 +45,7 @@ jobs:
             lscpu
             getconf GNU_LIBC_VERSION
             uv run --locked --extra corpus python --version
-            echo "corpus=$CORPUS workers=$WORKERS deadline=${DEADLINE}s"
+            echo "corpus=$CORPUS cpus=$(nproc) workers=$WORKERS deadline=${DEADLINE}s"
           } | tee "$replay_dir/out/machine.txt"
       - name: Replay the corpus against the committed oracle
         id: replay
@@ -56,10 +56,11 @@ jobs:
             verdicts+=("$root/loft-replay/verdicts.json" "$root/loft-replay/trim-verdict.json"
                        "$root/shell-replay/verdicts.json")
           fi
-          uv run --locked --extra corpus python tools/cq_corpus.py --corpus "$CORPUS" \
-            --verdicts "${verdicts[@]}" --replay-oracle-rows "$root/oracle.jsonl.gz" \
-            --out-dir "$REPLAY_DIR/out" --work-dir "$REPLAY_DIR/chunks" \
-            --workers "$WORKERS" --timeout "$DEADLINE"
+          /usr/bin/time -a -o "$REPLAY_DIR/out/machine.txt" -f 'wall_seconds=%e' \
+            uv run --locked --extra corpus python tools/cq_corpus.py --corpus "$CORPUS" \
+              --verdicts "${verdicts[@]}" --replay-oracle-rows "$root/oracle.jsonl.gz" \
+              --out-dir "$REPLAY_DIR/out" --work-dir "$REPLAY_DIR/chunks" \
+              --workers "$WORKERS" --timeout "$DEADLINE"
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() && (steps.replay.outcome == 'success' || steps.replay.outcome == 'failure') }}
         with:

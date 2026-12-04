@@ -1,0 +1,84 @@
+name: Vision2Code pending rectangle translation replay
+
+on:
+  push:
+    branches: [plan/workplane-translate-pending-rectangles]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Prepare frozen bundles
+        shell: bash
+        run: |
+          root="$RUNNER_TEMP/workplane-translate-pending-rectangles"
+          fixture=tests/fixtures/benchcad-vision2code
+          vision2code=(uv run --locked --offline python tools/benchcad/vision2code.py)
+          mkdir -p "$root/pilot" "$root/inputs"
+          tar -xzf "$fixture/baseline/bundle.tar.gz" -C "$root/pilot"
+          "${vision2code[@]}" prepare-matched --include-api-arms --out "$root/inputs/matched"
+          "${vision2code[@]}" prepare-matched --cohort expansion --include-api-arms --out "$root/inputs/expansion"
+          "${vision2code[@]}" prepare-qwen --cohort probe --out "$root/inputs/qwen-input"
+          for arm in default compact; do
+            frozen="$fixture/qwen-prompt/probe/$arm"
+            "${vision2code[@]}" grade-qwen --bundle "$root/inputs/qwen-input" \
+              --capture "$frozen" --frozen "$frozen" --out "$root/inputs/qwen-$arm"
+          done
+      - name: Replay the 720 frozen records
+        shell: bash
+        run: |
+          root="$RUNNER_TEMP/workplane-translate-pending-rectangles"
+          out="$RUNNER_TEMP/workplane-translate-pending-rectangles-replay"
+          workers=4
+          score_timeout=60
+          mkdir -p "$out"
+          {
+            git rev-parse HEAD
+            uname -m
+            lscpu
+            getconf GNU_LIBC_VERSION
+            uv run --locked --offline python --version
+            printf 'cpus=%s\nworkers=%s\nscore_timeout_seconds=%s\n' \
+              "$(nproc)" "$workers" "$score_timeout"
+          } | tee "$out/machine.txt"
+          for bundle in "$root/pilot" \
+            "$root"/inputs/matched/{qwen,bonsai,gpt-6-luna,gpt-6.1-terra,gpt-6.2-sol,gpt-6.2-astra} \
+            "$root"/inputs/expansion/{gpt-6.1-terra,gpt-6.2-astra} "$root"/inputs/qwen-{default,compact}; do
+            arm=${bundle##*/}
+            case "$bundle" in
+              */inputs/matched/*) arm=matched/$arm ;;
+              */inputs/expansion/*) arm=expansion/$arm ;;
+            esac
+            mkdir -p "$out/$(dirname "$arm")"
+            /usr/bin/time -a -o "$out/machine.txt" -f "$arm wall_seconds=%e" \
+              uv run --locked --offline python tools/benchcad/vision2code.py replay \
+                --bundle "$bundle" --out "$out/$arm" --workers "$workers" --score-timeout "$score_timeout"
+            jq -r --arg arm "$arm" \
+              '"\($arm) gym_digest=\(.gym_digest) comparison_digest=\(.digest)"' "$out/$arm/comparison.json" \
+              | tee -a "$out/machine.txt"
+          done
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: workplane-translate-pending-rectangles-replay-${{ matrix.os }}
+          path: ${{ runner.temp }}/workplane-translate-pending-rectangles-replay/
+          if-no-files-found: error
+      - name: Verify the replay against the committed pending rectangle record
+        env:
+          BENCHCAD_WORKPLANE_TRANSLATE_PENDING_RECTANGLES_REPLAY: ${{ runner.temp }}/workplane-translate-pending-rectangles-replay
+        run: |
+          uv run --locked --offline pytest tests/test_benchcad_workplane_translate_pending_rectangles_replay.py
