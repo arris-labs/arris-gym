@@ -114,3 +114,60 @@ fixture stores the wall-time margins for each probe.
 The smallest measured deadline margins were 4.839 s for program
 execution, 4.912 s for target loading and 59.630 s for concurrent
 scoring. These margins support running the full CI matrices directly.
+
+## Cross-architecture verification
+
+The three matrices ran at `4e4de386130fd896c1a8bbcb65c60fc00c1ec001`
+with arris 0.13.0, NumPy 2.3.4 and reward version 1. Both gate jobs
+passed. The local timing margins supported running the full matrices
+directly.
+[Vision2Code run](https://github.com/arris-labs/arris-gym/actions/runs/47361744066) ·
+[C1 and gate run](https://github.com/arris-labs/arris-gym/actions/runs/47361743718) ·
+[C2 fidelity run](https://github.com/arris-labs/arris-gym/actions/runs/47361743712)
+
+The replays used four logical CPUs and four workers. The x86-64
+`ubuntu-latest` jobs used Python 3.12.16 and glibc 2.43. The aarch64
+`ubuntu-24.04-arm` jobs used Python 3.12.3 and glibc 2.39. C1 fidelity
+and CAD-Recode used 30 s program deadlines, and C2 BenchCAD used 240 s.
+C1 rescore and Vision2Code used 60 s scoring deadlines.
+
+All 22 Vision2Code Gym and comparison JSON files match byte for byte
+with the local replay on each architecture. The verifier checks the
+nine changed rows and compares the other 711 Gym rows with the pending
+rectangle control on each architecture. Both runs reproduce 289
+paired scores, 271 useful pairs and zero Gym timeouts.
+[Per-arm Gym and comparison digests](../../tests/fixtures/benchcad-vision2code/cq-plane/replay.json)
+
+C1 reproduces all 300 fidelity agreements and 300 `ok` rescores with
+exact IoUs of 1.0. On both architectures the final artifacts match the
+committed tables byte for byte. The first x86-64 rescore attempt had
+one program-stage timeout on `lobed_knob_006797_s20260505` and 299
+`ok` rows. The rerun used the same revision, worker count and deadlines,
+and reproduced the committed table.
+[C1 fixture](../../tests/fixtures/c1/README.md) ·
+[First x86-64 rescore artifact](https://github.com/arris-labs/arris-gym/actions/runs/47361743718/artifacts/15854458178)
+
+C2 reproduces the pending rectangle control's reach stems, fidelity
+rows, arris reports and decompressed oracle data. BenchCAD reaches
+15,656 of 17,900 with 12,824 fidelity agreements. CAD-Recode reaches all
+968 with 916 agreements. Both tables have zero timeouts, unclassified
+rows and in-subset `cq_bug` rows.
+[BenchCAD fixture](../../tests/fixtures/c2/benchcad/README.md#the-table) ·
+[CAD-Recode fixture](../../tests/fixtures/c2/cadrecode/README.md#the-table)
+
+| Replay | Matching canonical table digest |
+|---|---|
+| C1 fidelity | `1d4c45df5c6fe1d78ed31d589a53cbfb79140f00bca0e963310715de4cd27295` |
+| C1 rescore | `51725f9290e773ea691a977f590ee48dae4fe0dbf6dec046ce1489bca02f177e` |
+| C2 BenchCAD | `c305ae84738b819ca4c69c17d9cc18de50fdd8216253fede8027c83f40928782` |
+| C2 CAD-Recode | `deb1789fa4e1bfddbc108c3bb58bfb247ee3673221caa9f4637a62e8aa66153d` |
+
+The Vision2Code wall times sum the eleven replay commands.
+
+| Replay | x86-64 CPU | aarch64 CPU | x86-64 wall (s) | aarch64 wall (s) | Artifacts |
+|---|---|---|---:|---:|---|
+| C1 fidelity | AMD EPYC 9V74 | Neoverse-N2 | 68.62 | 43.53 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47361743718/artifacts/15855463221) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47361743718/artifacts/15856125186) |
+| C1 rescore | AMD EPYC 7763 | Neoverse-V3 | 581.80 | 266.36 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47361743718/artifacts/15858645610) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47361743718/artifacts/15854762442) |
+| C2 BenchCAD | AMD EPYC 7763 | Neoverse-N2 | 4262.63 | 2245.68 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47361743712/artifacts/15860724722) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47361743712/artifacts/15859137011) |
+| C2 CAD-Recode | AMD EPYC 7763 | Neoverse-N2 | 144.60 | 74.58 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47361743712/artifacts/15854852268) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47361743712/artifacts/15855023631) |
+| Vision2Code | AMD EPYC 7763 | Neoverse-N2 | 405.59 | 237.96 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47361744066/artifacts/15856236368) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47361744066/artifacts/15854742479) |

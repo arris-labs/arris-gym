@@ -89,7 +89,7 @@ Grades select tiers in `.agents/tiers.md`.
   `tests/fixtures/benchcad-vision2code/cq-plane/replay.json`, with an
   offline verification test using `tests/benchcad_replay_cases.py` and the report
   `docs/reports/benchcad-vision2code-cq-plane.md`.
-- [ ] Step 4 **[2] [CI] [conductor-run]** Reproduce the matrices in
+- [x] Step 4 **[2] [CI] [conductor-run]** Reproduce the matrices in
   Acceptance. For any row step 3 finds near a deadline, run a targeted
   timing probe on both architectures at the intended concurrency before
   starting the full matrices. Verify the artifacts and record machine
