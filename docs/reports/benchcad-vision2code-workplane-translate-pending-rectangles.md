@@ -104,3 +104,57 @@ reproduced its replay score digest.
 
 The smallest measured deadline margins were 4.791 s for program
 execution, 4.978 s for target loading and 59.566 s for concurrent scoring.
+
+## Cross-architecture verification
+
+The three matrices ran at `96bfc318bb72630e3d690b242b240adb515a2021`
+with arris 0.13.0, NumPy 2.3.4 and reward version 1. Both gate jobs
+passed. The local timing margins supported running the full matrices
+directly.
+[Vision2Code run](https://github.com/arris-labs/arris-gym/actions/runs/47296398103) ·
+[C1 and gate run](https://github.com/arris-labs/arris-gym/actions/runs/47296397847) ·
+[C2 fidelity run](https://github.com/arris-labs/arris-gym/actions/runs/47296397944)
+
+Each replay used four logical CPUs and four workers. The x86-64
+`ubuntu-latest` jobs used Python 3.12.16 and glibc 2.43. The aarch64
+`ubuntu-24.04-arm` jobs used Neoverse-N2, Python 3.12.3 and glibc 2.39.
+C1 fidelity and CAD-Recode used 30 s program deadlines, and BenchCAD
+used 240 s. C1 rescore and Vision2Code used 60 s scoring deadlines.
+
+All 22 Vision2Code Gym and comparison JSON files match byte for byte
+across both architectures and the local replay. The verifier checks
+the eight changed rows and matches the other 712 Gym rows to the
+list-translation artifacts on each architecture. Both runs reproduce
+283 paired scores, 265 useful pairs and zero Gym timeouts.
+[x86-64 artifact](https://github.com/arris-labs/arris-gym/actions/runs/47296398103/artifacts/15822966682) ·
+[aarch64 artifact](https://github.com/arris-labs/arris-gym/actions/runs/47296398103/artifacts/15821474002)
+
+C1 reproduces all 300 fidelity agreements and 300 `ok` rescores with
+exact IoUs of 1.0. On both architectures the compared artifacts match
+the committed files byte for byte.
+[C1 fixture](../../tests/fixtures/c1/README.md)
+
+C2 reproduces the list-translation reach stems, fidelity rows, arris
+reports and decompressed oracle data. BenchCAD reaches 15,656 of 17,900
+with 12,824 agreements, and CAD-Recode reaches all 968 with 916
+agreements. Both tables have zero timeouts, unclassified rows and
+in-subset `cq_bug` rows.
+[BenchCAD fixture](../../tests/fixtures/c2/benchcad/README.md#the-table) ·
+[CAD-Recode fixture](../../tests/fixtures/c2/cadrecode/README.md#the-table)
+
+| Replay | Matching canonical table digest |
+|---|---|
+| C1 fidelity | `1d4c45df5c6fe1d78ed31d589a53cbfb79140f00bca0e963310715de4cd27295` |
+| C1 rescore | `51725f9290e773ea691a977f590ee48dae4fe0dbf6dec046ce1489bca02f177e` |
+| C2 BenchCAD | `c305ae84738b819ca4c69c17d9cc18de50fdd8216253fede8027c83f40928782` |
+| C2 CAD-Recode | `deb1789fa4e1bfddbc108c3bb58bfb247ee3673221caa9f4637a62e8aa66153d` |
+
+The Vision2Code wall times sum the eleven replay commands.
+
+| Replay | x86-64 CPU | x86-64 wall (s) | aarch64 wall (s) | Artifacts |
+|---|---|---:|---:|---|
+| C1 fidelity | Intel Xeon Platinum 8370C | 83.32 | 45.00 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47296397847/artifacts/15822500680) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47296397847/artifacts/15821543365) |
+| C1 rescore | AMD EPYC 9V74 | 474.83 | 328.96 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47296397847/artifacts/15822341991) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47296397847/artifacts/15823315086) |
+| C2 BenchCAD | AMD EPYC 7763 | 4273.27 | 2263.94 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47296397944/artifacts/15827460413) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47296397944/artifacts/15825241322) |
+| C2 CAD-Recode | AMD EPYC 7763 | 140.45 | 68.81 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47296397944/artifacts/15822216222) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47296397944/artifacts/15822360705) |
+| Vision2Code | AMD EPYC 9V45 | 295.86 | 235.40 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47296398103/artifacts/15822966682) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47296398103/artifacts/15821474002) |

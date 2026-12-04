@@ -91,7 +91,7 @@ Grades select tiers in `.agents/tiers.md`.
   Add an offline test using `tests/benchcad_replay_cases.py` and
   write `docs/reports/benchcad-vision2code-workplane-translate-pending-rectangles.md`.
   Measure deadline margins for affected rows against the full frozen bundle.
-- [ ] Step 4 **[2] [CI] [conductor-run]** Reproduce the matrices in
+- [x] Step 4 **[2] [CI] [conductor-run]** Reproduce the matrices in
   Acceptance using the list replay's workflows as references. If step 3
   finds a row near a deadline, run a targeted timing probe on both
   architectures at the intended concurrency before the full matrix.
