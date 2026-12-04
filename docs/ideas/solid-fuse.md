@@ -1,6 +1,6 @@
 # Idea: solid-fuse
 
-- Status: Open
+- Status: Parked
 - Raised: 2026-12-04
 - Prompt (verbatim from the human): "$idea Solid.fuse"
 
@@ -136,3 +136,7 @@ knob forms now (B), or evaluate a joint lift with `Solid.makeCone` (C)?
 use evidence from the cone programs.
 
 ## Decision
+
+- 2026-12-04, Q1 — “yes” selects A. Defer the standalone lift. Revisit
+  the forms needed by the venturi predictions if an end-to-end cone
+  probe reaches scoring on an upstream-positive record.
