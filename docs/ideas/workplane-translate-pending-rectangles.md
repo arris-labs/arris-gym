@@ -1,6 +1,6 @@
 # Idea: workplane-translate-pending-rectangles
 
-- Status: Open
+- Status: Accepted (A), awaiting plan
 - Raised: 2026-12-04
 - Prompt (verbatim from the human): "$idea Workplane.translate on pending rectangle wires"
 
@@ -121,3 +121,9 @@ broaden profile and consumer support (B), or keep the current subset (C)?
 preserves the oracle's extrusion placement.
 
 ## Decision
+
+- **Q1** — "yes" (A). Admit the existing three-number list and tuple
+  forms on a single plain pending rectangle for plain `extrude(distance)`.
+  The child carries the moved visible wire and the original pending wire.
+  Extrusion consumes the original pending wire on the result. Record the
+  receiver contract in an amendment to ADR-0037 when the behavior lands.
