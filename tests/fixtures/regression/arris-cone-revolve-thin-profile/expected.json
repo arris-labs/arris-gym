@@ -1,0 +1,27 @@
+{
+  "dialect": "arris",
+  "status": "ok",
+  "measures": {
+    "volume": 2.0943951023931955e-07,
+    "area": 6.283185307179649,
+    "centroid": [
+      0,
+      5e-08,
+      0
+    ],
+    "bounds": [
+      [
+        -1,
+        0,
+        -1
+      ],
+      [
+        1,
+        2e-07,
+        1
+      ]
+    ],
+    "solids": 1
+  },
+  "xfail": "arris 0.13.0 refuses this cone profile because the profile reports no enclosed area"
+}

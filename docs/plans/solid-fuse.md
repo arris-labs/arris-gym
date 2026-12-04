@@ -75,7 +75,7 @@ upstream regrading. A cone-only result belongs to its own backlog item.
 **[3]** unproven with semantics or an algorithm to establish.
 Grades select tiers in `.agents/tiers.md`.
 
-- [ ] Step 1 **[3]** Verify the three program and target hashes from the
+- [x] Step 1 **[3]** Verify the three program and target hashes from the
   frozen arm bundles. Replay each original with `vision2code.py replay
   --record-id` for its baseline, then run transient native substitutions
   through the Gym sandbox. Compare each construction, fused tool or
@@ -142,8 +142,20 @@ Grades select tiers in `.agents/tiers.md`.
   tools README, C3 roadmap and `AGENTS.md`. Update the cone backlog item
   with whichever forms the probes leave open.
 
-## Open questions
+## Settled
 
-- ⚠ OPEN: Which fuse paths reach paired scoring, and which input,
-  seam and bounds rules agree with the oracle? The agent records
-  the measured scope in step 1 before writing the API.
+- Both fuse predictions reach paired scoring. Admit the binary and
+  four-tool `Solid.fuse`, two-tool `Solid.cut`, the five-argument cone
+  and the two Vector operators. Terra's cone-only control also scores.
+  All 24 frozen geometry stages agree under ADR-0005.
+- Normalize the finite world direction before setting the axial profile.
+  A single zero radius gives a tip. The locked oracle refuses a nonzero
+  radius, height or radius difference below `1e-7` and a direction with
+  an unrepresentable or zero norm. Keep those domain failures as `runtime`
+  and preserve arris refusals for profiles the wheel cannot represent.
+- Keep the checked tight bounds for selected standalone values and the
+  existing padded bounds for Workplane values. Carry cylindrical seam
+  records in operand order, with unknown placement preserved. Apply the
+  existing bounded selection rule for conical seams. The probe checks the
+  axial and oblique cone meridians and a later selection of a fused tool's
+  cylindrical seam. [Probe evidence](../../tests/fixtures/solid-fuse/README.md)

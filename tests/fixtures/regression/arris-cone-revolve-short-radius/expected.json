@@ -1,0 +1,27 @@
+{
+  "dialect": "arris",
+  "status": "ok",
+  "measures": {
+    "volume": 3.1415929677490904,
+    "area": 13.076181813498865,
+    "centroid": [
+      0,
+      0.7500000750000073,
+      0
+    ],
+    "bounds": [
+      [
+        -1,
+        0,
+        -1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ],
+    "solids": 1
+  },
+  "xfail": "arris 0.13.0 refuses this cone profile because one radial segment is shorter than the tolerance"
+}

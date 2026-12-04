@@ -94,6 +94,20 @@ A defect a run measured, one block each:
 - State: raw | measured | regression/<slug> | fixed
 ```
 
+### arris-cone-revolve-short-profiles
+
+- What — a full cone revolve refuses short axial or radial profile segments
+  that the locked oracle accepts.
+- Where — arris 0.13.0, `Sketch.revolve` profile validation.
+- Seen — the constructed controls in the [solid fuse probe](../tests/fixtures/solid-fuse/).
+- Reproduce — `uv run --locked pytest tests/test_regression.py -k arris-cone-revolve`.
+- Measured — a radius or height of `1e-7` refuses on segment length. A cone
+  of height `2e-7` refuses on profile area and one of height `2.1e-7` agrees
+  with the oracle under ADR-0005.
+- State — strict regressions `arris-cone-revolve-short-radius`,
+  `arris-cone-revolve-short-height` and `arris-cone-revolve-thin-profile`.
+  Evaluate the profile length and area tests on these closed forms in arris.
+
 ### arris-rotated-cylinder-cap-bounds
 
 - What — a rotation about a circular cylinder's own axis can make the reported bounds too wide.
