@@ -95,7 +95,7 @@ Grades select tiers in `.agents/tiers.md`.
   operand reuse controls, Hypothesis and reach checks. Move superseded
   live replay assertions with the lift. Record the measured Boolean
   contract in the ADR, and update the API docs and Unreleased changelog.
-- [ ] Step 4 **[2] [conductor-run]** Run the 11-arm offline sequence.
+- [x] Step 4 **[2] [conductor-run]** Run the 11-arm offline sequence.
   Time changed rows with `tools/benchcad/timing.py <bundle> --record-id
   <id>`. Record all deltas from the explicit-plane control, remaining
   first blockers and deadlines in a replay fixture, offline replay test

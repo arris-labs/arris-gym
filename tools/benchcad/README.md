@@ -680,3 +680,19 @@ BENCHCAD_CQ_PLANE_BEFORE="$control" \
 ```
 
 [Explicit plane replay and CI artifacts](../../docs/reports/benchcad-vision2code-cq-plane.md#cross-architecture-verification)
+
+### Solid cone and Boolean replay
+
+Run the 11-arm [replay sequence](#translation-replay) with support for
+the five-argument `Solid.makeCone`, binary and four-tool `Solid.fuse`
+and two-tool `Solid.cut`. Supply the explicit-plane control and the
+new replay to verify their digests, frozen inputs and changed Gym rows.
+
+```sh
+BENCHCAD_SOLID_FUSE_BEFORE="$control" \
+  BENCHCAD_SOLID_FUSE_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_solid_fuse_replay.py
+```
+
+Time each changed row with `tools/benchcad/timing.py <bundle> --record-id <id>`.
+[Solid cone and Boolean replay report](../../docs/reports/benchcad-vision2code-solid-fuse.md)
