@@ -397,6 +397,164 @@ def test_cone_domain_checks_return_runtime(expression: str) -> None:
 
 
 @pytest.mark.parametrize(
+    ("stage", "solids", "volume_in_pi"),
+    [
+        ("binary-x", 1, 9),
+        ("binary-negative-x", 1, 9),
+        ("binary-y", 1, 9),
+        ("binary-negative-y", 1, 9),
+        ("binary-disjoint", 2, 9),
+        ("multi-disjoint", 2, 15),
+    ],
+)
+def test_fuse_constructed_geometry_matches_oracle(
+    stage: str, solids: int, volume_in_pi: int
+) -> None:
+    control = CONTROLS[stage]
+    outcome = run(control.program, dialect="cq")
+    assert outcome.status is Status.OK, outcome.message
+    assert outcome.program_sha256 == control.oracle.program_sha256
+    assert outcome.measures is not None
+    assert control.oracle.measures is not None
+    assert outcome.measures.solids == control.oracle.measures.solids == solids
+    assert fixture_cases.close(outcome.measures.volume, volume_in_pi * math.pi)
+    assert within_tolerance(measure_deltas(outcome.measures, control.oracle.measures))
+
+
+def test_fused_tool_carries_the_placed_cylinder_seam() -> None:
+    control = CONTROLS["fused-cylinder-seam"]
+    outcome = run(control.program, dialect="cq")
+    assert outcome.program_sha256 == control.oracle.program_sha256
+    assert outcome.status is Status.RUNTIME
+    assert compare(outcome, control.oracle).outcome is FidelityOutcome.AGREE
+    assert outcome.message.endswith("There are no suitable edges for chamfer or fillet")
+
+    program = control.program.replace(
+        "result = ",
+        "far = cq.Solid.makeCylinder(1, 2, cq.Vector(20, 20, 20), cq.Vector(1, 2, 3))\nresult = ",
+    ).replace("cylinder.fuse(cone)", "cylinder.fuse(cone).fuse(far)")
+    bounded = run(program, dialect="cq")
+    assert bounded.status is Status.UNSUPPORTED_API
+    assert bounded.message.startswith(
+        "Workplane.edges('<X'): the selection depends on an edge's place"
+    )
+
+
+def test_compound_and_operands_can_be_reused_through_the_worker() -> None:
+    fixture_path = fixture_cases.ROOT / "cq/ok-solid-compound-cut/program.py"
+    program = (
+        fixture_path.read_text()
+        + """
+assert base.BoundingBox().xlen == 2
+assert other.BoundingBox().xmin == 5
+assert compound.BoundingBox().xlen == 8
+assert tool.BoundingBox().zlen == 4
+base_again = base.fuse(other)
+assert base_again.BoundingBox().xlen == 8
+result = cq.Workplane(obj=result.scale(2).translate((1, 2, 3))).val()
+"""
+    )
+    outcome = run(program, dialect="cq")
+    assert outcome.status is Status.OK, outcome.message
+    assert outcome.measures is not None
+    assert outcome.measures.solids == 2
+    assert fixture_cases.close(outcome.measures.volume, 8 * (16 - math.pi))
+    for actual, expected in zip(outcome.measures.centroid, (7, 2, 3), strict=True):
+        assert fixture_cases.close(actual, expected)
+
+
+@given(radius=st.floats(0.25, 0.75))
+@settings(max_examples=20, deadline=None)
+def test_two_tool_cut_matches_closed_form(radius: float) -> None:
+    outcome = run(
+        f"""{PREFIX}
+stock = cq.Workplane("XY").box(6, 4, 2).val()
+left = {CYLINDER}({radius!r}, 4, cq.Vector(-1.5, 0, -2))
+right = left.translate((3, 0, 0))
+result = stock.cut(left, right)
+""",
+        dialect="cq",
+    )
+    assert outcome.status is Status.OK, outcome.message
+    assert outcome.measures is not None
+    assert outcome.measures.solids == 1
+    assert outcome.measures.genus == 2
+    assert fixture_cases.close(outcome.measures.volume, 48 - 4 * math.pi * radius**2)
+
+
+@given(width=st.floats(1, 3), arity=st.sampled_from((1, 4)))
+@settings(max_examples=20, deadline=None)
+def test_fuse_keeps_all_generated_disjoint_pieces(width: float, arity: int) -> None:
+    tools = ", ".join(f"box.translate(({8 * (i + 1)}, 0, 0))" for i in range(arity))
+    outcome = run(
+        f"""{PREFIX}
+box = cq.Workplane("XY").box({width!r}, 2, 2).val()
+result = box.fuse({tools})
+""",
+        dialect="cq",
+    )
+    assert outcome.status is Status.OK, outcome.message
+    assert outcome.measures is not None
+    assert outcome.measures.solids == arity + 1
+    assert fixture_cases.close(outcome.measures.volume, (arity + 1) * width * 4)
+
+
+@given(
+    expression=st.sampled_from(
+        (
+            "a.fuse()",
+            "a.fuse(b, b)",
+            "a.fuse(b, b, b)",
+            "a.fuse(b, b, b, b, b)",
+            "a.fuse(b, glue=False)",
+            "a.fuse(b, tol=0.1)",
+            "a.fuse(cq.Workplane(obj=b))",
+            "a.fuse(Solid())",
+            "a.cut()",
+            "a.cut(b)",
+            "a.cut(b, b, b)",
+            "a.cut(b, second=b)",
+            "a.cut(b, b, tol=0.1)",
+            "a.cut(b, True)",
+            "a.cut(b, Solid())",
+            "a.clean()",
+        )
+    ),
+)
+@settings(deadline=None)
+def test_standalone_boolean_forms_refuse_unadmitted_arguments(expression: str) -> None:
+    result = run(
+        f"""{PREFIX}
+a = cq.Workplane("XY").box(2, 2, 2).val()
+b = a.translate((4, 0, 0))
+class Solid:
+    pass
+result = {expression}
+""",
+        dialect="cq",
+    )
+    assert result.status is Status.UNSUPPORTED_API
+    assert result.message.startswith("Solid.")
+
+
+def test_boolean_accepts_a_solid_subclass_as_a_tool() -> None:
+    outcome = run(
+        f"""{PREFIX}
+class Tool(cq.Solid):
+    pass
+a = cq.Workplane("XY").box(2, 2, 2).val()
+b = Tool.makeCylinder(1, 2, cq.Vector(4, 0, 0))
+result = a.fuse(b)
+""",
+        dialect="cq",
+    )
+    assert outcome.status is Status.OK, outcome.message
+    assert outcome.measures is not None
+    assert outcome.measures.solids == 2
+    assert fixture_cases.close(outcome.measures.volume, 8 + 2 * math.pi)
+
+
+@pytest.mark.parametrize(
     ("change", "message"),
     [("tool.radius = 2", "setting Solid.radius"), ("del tool._solid", "deleting Solid._solid")],
 )

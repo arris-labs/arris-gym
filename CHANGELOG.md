@@ -5,6 +5,11 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- In the CadQuery dialect, use `Solid.fuse` with one or four positional
+  solid tools and `Solid.cut` with two. A result can contain several
+  pieces. The original operands remain usable. Newly supported programs
+  receive geometry-based scores under reward version 1.
+
 - In the CadQuery dialect, use
   `cq.Solid.makeCone(radius1, radius2, height, point, direction)` with
   explicit world-space vectors to build a full cone or frustum. Use

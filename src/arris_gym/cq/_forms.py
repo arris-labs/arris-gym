@@ -21,9 +21,10 @@ __all__ = ["census_form", "kind_of", "numbers_of", "shape_of"]
 # Use class names since these classes decorate methods with this module.
 _CALL = "call"
 _CALL_CLASSES = ("Vector", "Workplane", "Sketch")
+type _RuntimeAlias = tuple[type[object] | Callable[[], type[object]], str]
 
 
-def kind_of(value: object, *, aliases: Sequence[tuple[type[object], str]] = ()) -> str:
+def kind_of(value: object, *, aliases: Sequence[_RuntimeAlias] = ()) -> str:
     """The census's kind of a runtime value: `num`, `bool`, `str`, `none`, `tuple`,
     `list` or `call` (a `Vector`, `Workplane` or `Sketch`); any other value is its type's name.
     An alias can give a class and its subclasses a kind for a particular form.
@@ -31,7 +32,8 @@ def kind_of(value: object, *, aliases: Sequence[tuple[type[object], str]] = ()) 
     >>> kind_of(1.5), kind_of(True), kind_of((1, 2)), kind_of({})
     ('num', 'bool', 'tuple', 'dict')
     """
-    for cls, kind in aliases:
+    for resolve, kind in aliases:
+        cls = resolve if isinstance(resolve, type) else resolve()
         if issubclass(type(value), cls):
             return kind
     if isinstance(value, bool):
@@ -68,7 +70,7 @@ def census_form[**P, R, S](
     keyword_alternatives: Sequence[Mapping[str, Sequence[str]]] = (),
     keyword_only: Mapping[str, Sequence[str]] | None = None,
     positional_only: Sequence[Sequence[str] | None] | None = None,
-    runtime_aliases: Sequence[tuple[type[object], str]] = (),
+    runtime_aliases: Sequence[_RuntimeAlias] = (),
 ) -> Callable[[Callable[Concatenate[S, P], R]], Callable[Concatenate[S, P], R]]:
     """Decorate a method so that only the census's form of it runs.
 
@@ -83,8 +85,9 @@ def census_form[**P, R, S](
     `positional_only` declares a form without keywords. With neither ordinary
     arguments nor separate forms specified, the decorator declares a call
     without arguments. `runtime_aliases` lets classes and their subclasses
-    match declared kinds. Any other form raises `UnsupportedApi` before the
-    method runs.
+    match declared kinds. A callable can resolve the class at validation
+    time, for methods declared within the aliased class. Any other form
+    raises `UnsupportedApi` before the method runs.
     """
     separate = keyword_only is not None or positional_only is not None
     ordinary = (

@@ -27,11 +27,8 @@ from benchcad_replay_cases import pilot as pilot
 _RECORD = json.loads((FIXTURES / "cq-solid/replay.json").read_bytes())
 _CONTROL = json.loads((FIXTURES / "box-centered/replay.json").read_bytes())
 _SOLID_BLOCKER = "cq.Solid"
-_CONE_ONLY = "venturi_tube_001778_s20260505"
-_LIVE_CONE_BLOCKERS = {
-    "venturi_tube_005998_s20260505": "Solid.fuse",
-    "venturi_tube_009069_s20260505": "Solid.fuse",
-}
+_BRIDGE = "lobed_knob_008476_s20260505"
+_BRIDGE_REFUSAL = "kernel bug: one curve entered twice on a face was not found"
 _CONE_PROBE = {
     row["record_id"]: row
     for row in map(
@@ -39,14 +36,14 @@ _CONE_PROBE = {
         (FIXTURES.parent / "solid-fuse/scores.jsonl").read_text().splitlines(),
     )
 }
-_CONE_ONLY_BODY = next(
-    row["gym"]["body_sha256"]
+_CONE_FINAL_BODIES = {
+    row["record_id"]: row["gym"]["body_sha256"]
     for row in map(
         json.loads,
         (FIXTURES.parent / "solid-fuse/stages.jsonl").read_text().splitlines(),
     )
-    if row["record_id"] == _CONE_ONLY and row["stage"] == "final"
-)
+    if row["record_id"] in _CONE_PROBE and row["stage"] == "final"
+}
 
 
 def _changed_row(gym: dict[str, Any], grade: dict[str, Any]) -> dict[str, Any]:
@@ -188,27 +185,41 @@ def test_cq_solid_scores_each_changed_program_offline(arm: str, pilot: dict[str,
         for row in table.rows
     }
     expected = dict(changed)
-    for name in actual:
-        archived = changed[name]
-        if archived["score"]["message"] != "Solid.makeCone":
-            continue
-        probe = _CONE_PROBE[name]
-        assert probe["arm"] == arm
-        assert archived["program_sha256"] == probe["original"]["program_sha256"]
-        if name in _LIVE_CONE_BLOCKERS:
+    for name, archived in changed.items():
+        if archived["score"]["message"] == "Solid.makeCone":
+            probe = _CONE_PROBE[name]
+            assert probe["arm"] == arm
+            assert archived["program_sha256"] == probe["original"]["program_sha256"]
+            assert archived["target_sha256"] == probe["target"]["body_sha256"]
             expected[name] = {
                 **archived,
-                "score": {**archived["score"], "message": _LIVE_CONE_BLOCKERS[name]},
-            }
-        else:
-            assert name == _CONE_ONLY
-            expected[name] = {
-                **archived,
-                "candidate_sha256": _CONE_ONLY_BODY,
+                "candidate_sha256": _CONE_FINAL_BODIES[name],
                 "stage": "none",
                 "program_status": "ok",
                 "score": {key: value for key, value in probe["score"].items() if key != "versions"},
                 "paired": True,
                 "useful": True,
             }
+        elif archived["score"]["message"] == "Solid.fuse":
+            if name == _BRIDGE:
+                expected[name] = {
+                    **archived,
+                    "program_status": "arris_refusal",
+                    "program_refusal": {
+                        "kind": "OpInternalError",
+                        "message": _BRIDGE_REFUSAL,
+                        "entities": [],
+                    },
+                    "score": {
+                        **archived["score"],
+                        "status": "arris_refusal",
+                        "message": _BRIDGE_REFUSAL,
+                        "reward": -0.5,
+                    },
+                }
+            else:
+                expected[name] = {
+                    **archived,
+                    "score": {**archived["score"], "message": "Solid.cut(Solid)"},
+                }
     assert actual == expected

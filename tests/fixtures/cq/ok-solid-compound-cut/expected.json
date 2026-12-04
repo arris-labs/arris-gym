@@ -1,0 +1,15 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "measures": {
+    "volume": 12.858407346410207,
+    "area": 57.42477796076938,
+    "centroid": [3, 0, 0],
+    "bounds": [[-1, -1, -1], [7, 1, 1]],
+    "faces": 14,
+    "face_kinds": [["cylinder", 2], ["plane", 12]],
+    "solids": 2,
+    "shells": 2,
+    "genus": 2
+  }
+}

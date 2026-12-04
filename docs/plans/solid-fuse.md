@@ -91,7 +91,7 @@ Grades select tiers in `.agents/tiers.md`.
   check migrations, census tests and runnable public docstrings.
   Record the cone contract in a new ADR, its index, the API docs and
   Unreleased changelog. Check the normal worker entry points.
-- [ ] Step 3 **[2]** Add the measured Boolean forms, compound and
+- [x] Step 3 **[2]** Add the measured Boolean forms, compound and
   operand reuse controls, Hypothesis and reach checks. Move superseded
   live replay assertions with the lift. Record the measured Boolean
   contract in the ADR, and update the API docs and Unreleased changelog.

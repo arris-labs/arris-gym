@@ -53,3 +53,43 @@ and the computed vector placement. The two tip placements have volume
 oracle. Three oracle-valid profiles at the construction boundary remain
 strict native revolve regressions.
 [Constructed controls and regressions](../../tests/fixtures/solid-fuse/#constructed-controls)
+
+## Amendment (2026-12-05) — standalone Booleans
+
+`Solid.fuse(self, /, *others: Solid) -> Solid` takes one or four positional
+tools. The one-tool form uses `Model.fuse`. The four-tool form uses
+`Model.fuse_many` with the receiver first and the tools in argument order.
+`Solid.cut(self, first: Solid, second: Solid, /) -> Solid` uses
+`Model.cut_many` with the tools in argument order. The pinned
+`arris.build.Solid` methods provide both dispatches and carry provenance.
+The subset accepts solid or compound operands, including subclasses.
+Other arities, argument kinds and keywords raise `UnsupportedApi`.
+[Pinned wheel API](../ARRIS_API.md#solid)
+
+The result is a frozen solid or compound with reusable operands. A result
+selected directly reports tight world bounds. Wrapping it with
+`Workplane(obj=solid)` keeps the Workplane bounds policy. Known cylindrical
+seam records follow the receiver and tools in argument order. Unknown
+cylindrical seam placement leaves selection to the bounded rule, as with
+conical seams. Kernel refusals retain their kind, message and entities.
+[Compound representation](0016-a-cq-compound-is-one-solid-whose-body-holds-a-shell-per-piece.md) ·
+[Seam selection](0020-a-cq-edge-selection-ranks-edges-by-their-centre-of-mass-and-a-blend-passes-over-seams-in-one-call.md)
+
+The four axial frustum and cylinder controls each fuse to one solid of
+volume 9π. Both disjoint forms produce two solids, at volumes 9π for one
+tool and 15π for four. A two-tool cut through a compound of two cubes
+yields two solids with combined volume 16 − π. The cone and cylinder
+tool in the Matched Sol program cuts with a Workplane. The Expansion
+Terra program uses the four-tool fuse and a two-tool standalone cut.
+Each frozen stage agrees under ADR-0005. The placed cylindrical seam in
+the constructed fused tool reaches the seam-only chamfer refusal on both
+workers.
+[Measured geometry](../../tests/fixtures/solid-fuse/) ·
+[Compound cut](../../tests/fixtures/cq/ok-solid-compound-cut/)
+
+Of the earlier blocked knob predictions, two reach the unsupported
+one-tool standalone cut form. The third reaches an arris refusal when
+fusing a cylinder across two tangent cylinders. The strict regression
+keeps the oracle's one-solid outcome and the closed-form volume as the
+desired result.
+[Cylinder bridge](../../tests/fixtures/regression/cq-fuse-cylinder-bridge/)

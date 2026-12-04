@@ -1,0 +1,15 @@
+# cq-fuse-cylinder-bridge
+
+The second fuse in frozen Matched Luna prediction
+`lobed_knob_008476_s20260505` joins a compound of two tangent cylinders with
+a third cylinder that overlaps both. This program retains the three
+cylinders and both fuses. arris 0.13.0 refuses the second fuse with
+`OpInternalError`, “kernel bug: one curve entered twice on a face was not
+found”. The locked CadQuery 2.3.0 oracle builds one solid and records its
+measures in `oracle.json`.
+[Frozen prediction](../../benchcad-vision2code/matched/gpt-6-luna/predictions.jsonl)
+
+The two positive-area lens overlaps each have area
+`r² × (π/2 − 1)`, where `r = 0.25`. There is no triple overlap of positive
+area. The union has volume `0.74 × r² × (2π + 2)`. Its bounds come from the
+extrema of the three cylinders.

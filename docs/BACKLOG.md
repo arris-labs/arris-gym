@@ -264,7 +264,7 @@ A defect a run measured, one block each:
 - Seen — Matched GPT-6 Luna `lobed_knob_008476_s20260505`, BenchCAD revision `5919f578ab09ec283603a082fab07c7639ab56eb`, explicit-plane control at `6830438`, probed 2026-12-04. [Frozen prediction](../tests/fixtures/benchcad-vision2code/matched/gpt-6-luna/predictions.jsonl).
 - Reproduce — run `a.fuse(b).fuse(c)` in the arris dialect. Each operand is an `arris.build.Solid.cylinder` of radius 0.25 and height 0.74 along +Z. Their base centers are `(0.25, 0, 0)`, `(-0.25, 0, 0)` and `(0, 0.25, 0)` respectively.
 - Measured — `a.fuse(b)` returns two solids. The second fuse raises `OpInternalError` with “kernel bug: one curve entered twice on a face was not found”. The locked CadQuery oracle returns one solid of volume 0.3830973204570559, in agreement with the closed form 0.74 × 0.25² × (2π + 2).
-- State — measured.
+- State — strict `xfail` for the one-solid result. [Fixture and oracle report](../tests/fixtures/regression/cq-fuse-cylinder-bridge/).
 
 ### spindle-torus-revolve
 - What: arris refuses a revolve of an arc that stays on one side of the axis while its circle crosses it (the outer part of a spindle torus), `OpDegenerateError` "an arc's circle crosses the revolve axis: a spindle torus"; Open CASCADE builds it, V = pi (236 + 225 pi - 225 asin(4/5)) / 3 on the fixtures; the horn-torus finding (a circle that touches the axis) is its neighbour

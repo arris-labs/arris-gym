@@ -97,6 +97,10 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   `Vector.__add__` and `Vector.__mul__` (`cadquery/occ_impl/geom.py`)
   compose placements with component-wise addition and scalar multiplication.
   ADR-0045 records the subset and the numeric and placement controls.
+- `Shape.fuse`, `Shape.cut`, `Compound.fuse` and `Compound.cut` in CadQuery
+  2.3.0 (`cadquery/occ_impl/shapes.py`) use Open CASCADE Boolean operations
+  with the supplied tools. ADR-0045 records the positional forms and the
+  locked oracle measurements for their solid and compound results.
 - `Workplane.faces`, `_selectObjects`, `StringSyntaxSelector` and
   `DirectionMinMaxSelector` (`cadquery/cq.py`, `cadquery/selectors.py`),
   `Workplane.workplane` with `centerOption="ProjectedOrigin"`, `_computeXdir`

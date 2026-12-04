@@ -216,8 +216,8 @@ What the census says a call is made on: `cq`, a root constructor
 `builtin`, an imported module, or `?` when it cannot place it. The chain
 returns to its root receiver after `finalize()` (ADR-0003). A call on
 the value from `Workplane.val()`, `cq.Solid.makeCylinder()` or
-`cq.Solid.makeCone()` has
-receiver `Solid`, and a call on the value from `Solid.BoundingBox()`
+`cq.Solid.makeCone()` has receiver `Solid`. Standalone `fuse` and `cut`
+continue with that receiver (ADR-0045). A call on the value from `Solid.BoundingBox()`
 has receiver `BoundBox` (ADR-0041).
 
 **API form**:

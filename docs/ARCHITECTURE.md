@@ -142,7 +142,8 @@ none of them (ADR-0003).
   the program's end form. A chain carries its root constructor's receiver,
   switches to `Sketch` after `sketch()`, and returns to the root receiver
   after `finalize()`. The cylinder and cone factories return the `Solid`
-  receiver. An assigned name carries its receiver when all its bindings agree.
+  receiver, which continues through standalone `fuse` and `cut` chains.
+  An assigned name carries its receiver when all its bindings agree.
 - **The ranking.** Per family: distinct calls, then distinct selector
   strings, then distinct API forms, ascending, ties by name. `select_slice`
   takes the first 3 families with at least 100 programs and the first 100
@@ -494,6 +495,11 @@ along the supplied world direction and reports tight bounds when selected
 as a standalone result. One radius may be zero to give a tip.
 `Vector + Vector` and `Vector * number` produce frozen component-wise
 copies, including the placement expression `pnt + dir * height` (ADR-0045).
+`Solid.fuse` joins one or four positional solid tools, and `Solid.cut`
+subtracts two. Each returns a frozen solid or compound with tight bounds
+when selected directly. The receiver and tools remain reusable. Their
+cylindrical seam records carry through the Boolean for later Workplane
+selection (ADR-0045).
 A `union` of disjoint solids, or a `cut` that splits its base,
 leaves a compound: the one solid `fuse` or `cut` returns, with an outer shell
 per piece. Later calls act on it as on any solid (ADR-0016). A `union` on a chain

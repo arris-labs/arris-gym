@@ -124,7 +124,7 @@ class _SolidType(type):
 
 
 class Solid(metaclass=_SolidType):
-    """A frozen solid from `Workplane.val`, `Solid.makeCylinder` or `Solid.makeCone`.
+    """A frozen solid or compound from a factory, `Workplane.val` or a Boolean.
 
     It can be a `cq` program's selected result or a tool for `Workplane.cut`,
     and `BoundingBox()` gives its world-space bounds. Direct construction,
@@ -230,6 +230,58 @@ class Solid(metaclass=_SolidType):
         if self._seams is not None:
             seams = tuple(seam.translated(displacement) for seam in self._seams)
         return Solid._from_solid(moved, seams, standalone_cylinder=self._standalone_cylinder)
+
+    @census_form(
+        "Solid.fuse",
+        [("Solid",)],
+        alternatives=([("Solid",)] * 4,),
+        runtime_aliases=((lambda: Solid, "Solid"),),
+    )
+    def fuse(self, /, *others: Solid) -> Solid:
+        """Join this solid or compound with one or four positional tools.
+
+        A disjoint union returns a compound. All operands remain usable.
+        Other argument forms raise `UnsupportedApi`.
+
+        >>> import arris_gym.cq as cq
+        >>> box = cq.Workplane("XY").box(2, 2, 2).val()
+        >>> box.fuse(box.translate((4, 0, 0))).BoundingBox().xlen
+        6.0
+        """
+        if not all(issubclass(type(other), Solid) for other in others):
+            raise UnsupportedApi("Solid.fuse requires Solid operands")
+        return self._boolean_result(self._solid.fuse(*(other._solid for other in others)), others)
+
+    @census_form(
+        "Solid.cut",
+        [("Solid",)] * 2,
+        runtime_aliases=((lambda: Solid, "Solid"),),
+    )
+    def cut(self, first: Solid, second: Solid, /) -> Solid:
+        """Remove two positional solid or compound tools from this value.
+
+        All operands remain usable. Other argument forms raise `UnsupportedApi`.
+
+        >>> import arris_gym as ag
+        >>> program = (
+        ...     'import cadquery as cq\\n'
+        ...     'box = cq.Workplane("XY").box(4, 2, 2).val()\\n'
+        ...     'hole = cq.Solid.makeCylinder(0.5, 4, cq.Vector(-1, 0, -2))\\n'
+        ...     'result = box.cut(hole, hole.translate((2, 0, 0)))'
+        ... )
+        >>> cut = ag.run(program, dialect="cq")
+        >>> round(cut.measures.volume, 6)
+        12.858407
+        """
+        if not all(issubclass(type(tool), Solid) for tool in (first, second)):
+            raise UnsupportedApi("Solid.cut requires Solid operands")
+        return self._boolean_result(self._solid.cut(first._solid, second._solid), (first, second))
+
+    def _boolean_result(self, result: arris.build.Solid, tools: tuple[Solid, ...]) -> Solid:
+        seams = self._seams
+        for tool in tools:
+            seams = None if seams is None or tool._seams is None else seams + tool._seams
+        return Solid._from_solid(result, seams, standalone_cylinder=True)
 
     def __copy__(self) -> Solid:
         return self

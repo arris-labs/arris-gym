@@ -172,6 +172,18 @@ def test_literal_loft_reach_counts_the_edges_after_close_snaps_the_endpoint() ->
         ("cq.Solid.makeCone(num, num, num, tuple, call)", False),
         ("cq.Solid.makeCone(num, num, num, call; dir=call)", False),
         ("cq.Solid.makeCone(num, num, num, call, call, num)", False),
+        ("Solid.fuse(call)", True),
+        ("Solid.fuse(name, call, expr, call)", True),
+        ("Solid.fuse()", False),
+        ("Solid.fuse(call, call)", False),
+        ("Solid.fuse(call, call, call)", False),
+        ("Solid.fuse(call, call, call, call, call)", False),
+        ("Solid.fuse(call; glue=bool)", False),
+        ("Solid.fuse(tuple)", False),
+        ("Solid.cut(name, call)", True),
+        ("Solid.cut(call)", False),
+        ("Solid.cut(call, call, call)", False),
+        ("Solid.cut(call, call; tol=num)", False),
         ("Workplane.val()", True),
         ("Workplane.val(index=num)", False),
         ("Solid.BoundingBox()", True),
@@ -256,6 +268,9 @@ def test_solid_factory_reach_covers_inline_calls_names_and_aliases(text: str, fo
         (".translate((1, 2, 3))", "Solid.translate(tuple)", True),
         (".translate(cq.Vector(1, 2, 3))", "Solid.translate(call)", True),
         (".translate([1, 2, 3])", "Solid.translate(list)", False),
+        (".fuse(s).cut(s, s).BoundingBox()", "Solid.BoundingBox()", True),
+        (".fuse(s, s, s, s).scale(2)", "Solid.scale(num)", True),
+        (".fuse(s).cut(s)", "Solid.cut(name)", False),
         (".BoundingBox().add(1)", "BoundBox.add(num)", False),
     ],
 )
@@ -383,8 +398,12 @@ def declared_programs(draw: st.DrawFn) -> tuple[CorpusProgram, cq.CensusForm]:
     lines = ["import cadquery as cq", "dimension = 2", "wp = cq.Workplane('XY')"]
     if any(form.name.startswith("Sketch.") for form in chosen):
         lines.append("sk = wp.sketch()")
-    values = {**VALUES, "Plane": "plane", "Vector": "cq.Vector(0, 0, 1)"}
-    keyword_values = {**values, "Solid": "wp.box(2, 4, 6).val()"}
+    values = {
+        **VALUES,
+        "Plane": "plane",
+        "Vector": "cq.Vector(0, 0, 1)",
+        "Solid": "wp.box(2, 4, 6).val()",
+    }
     for declaration in chosen:
         # A selector is a literal for the census; a name or expression is no selector.
         dynamic = (
@@ -395,7 +414,7 @@ def declared_programs(draw: st.DrawFn) -> tuple[CorpusProgram, cq.CensusForm]:
             for kinds in (slot or tuple(VALUES) for slot in declaration.positional)
         ]
         args += [
-            f"{key}={keyword_values[draw(st.sampled_from((*kinds, 'name', 'expr')))]}"
+            f"{key}={values[draw(st.sampled_from((*kinds, 'name', 'expr')))]}"
             for key, kinds in declaration.keywords
             if (
                 key in declaration.required_keywords

@@ -175,9 +175,9 @@ def test_translate_replay_retains_frozen_records(arm: str, pilot: dict[str, byte
                     else:
                         message = "Workplane.translate on a stack without a solid"
                 elif record_id == "venturi_tube_009069_s20260505":
-                    # The frozen row predates ADR-0039. The live subset reaches fuse.
+                    # The frozen row predates ADR-0039. The live subset scores the venturi.
                     assert message == "cq.Solid"
-                    message = "Solid.fuse"
+                    status, message = "ok", ""
                 assert result.status.value == status
                 assert result.message == message
 
