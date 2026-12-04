@@ -84,7 +84,7 @@ Grades select tiers in `.agents/tiers.md`.
   controls and Hypothesis property in Acceptance. Update the live
   replay expectation and land the ADR, dialect docs, provenance and
   Unreleased changelog with the behavior.
-- [ ] Step 3 **[2] [conductor-run]** Run the offline sequence in Acceptance.
+- [x] Step 3 **[2] [conductor-run]** Run the offline sequence in Acceptance.
   Join to the list replay by arm, official record ID and program hash.
   Commit digests, changed rows and remaining first blockers in
   `tests/fixtures/benchcad-vision2code/workplane-translate-pending-rectangles/replay.json`.
