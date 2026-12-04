@@ -165,6 +165,13 @@ def test_literal_loft_reach_counts_the_edges_after_close_snaps_the_endpoint() ->
         ("cq.Solid.makeCylinder(num, num, call, tuple)", False),
         ("cq.Solid.makeCylinder(num, num; pnt=call)", False),
         ("cq.Solid.makeCylinder(num, num, call, call, num)", False),
+        ("cq.Solid.makeCone(num, num, num, call, call)", True),
+        ("cq.Solid.makeCone(num, num, num, name, expr)", True),
+        ("cq.Solid.makeCone(num, num, num)", False),
+        ("cq.Solid.makeCone(num, bool, num, call, call)", False),
+        ("cq.Solid.makeCone(num, num, num, tuple, call)", False),
+        ("cq.Solid.makeCone(num, num, num, call; dir=call)", False),
+        ("cq.Solid.makeCone(num, num, num, call, call, num)", False),
         ("Workplane.val()", True),
         ("Workplane.val(index=num)", False),
         ("Solid.BoundingBox()", True),
@@ -212,6 +219,12 @@ def test_box_centering_reach_keeps_the_historical_form_frozen(
             "base = Vec(1, 1, 3)\naxis = Vec(0, 0, -1)\nr = Shape.makeCylinder(1, 6, base, axis)",
             "cq.Solid.makeCylinder(num, num, name, name)",
         ),
+        (
+            "from cadquery import Solid as Shape, Vector as Vec\n"
+            "base = Vec(1, 1, 3)\naxis = Vec(0, 0, -1)\n"
+            "result = Shape.makeCone(2, 1, 3, base + axis * 2, axis).scale(2)",
+            "cq.Solid.makeCone(num, num, num, expr, name)",
+        ),
     ],
 )
 def test_solid_factory_reach_covers_inline_calls_names_and_aliases(text: str, form: str) -> None:
@@ -230,6 +243,7 @@ def test_solid_factory_reach_covers_inline_calls_names_and_aliases(text: str, fo
     [
         "cq.Workplane('XY').box(2, 4, 6).val()",
         "cq.Solid.makeCylinder(1, 6, cq.Vector(1, 1, 3))",
+        "cq.Solid.makeCone(2, 1, 3, cq.Vector(1, 1, 3), cq.Vector(0, 1, 0))",
     ],
 )
 @pytest.mark.parametrize("assign", [False, True])
@@ -369,7 +383,7 @@ def declared_programs(draw: st.DrawFn) -> tuple[CorpusProgram, cq.CensusForm]:
     lines = ["import cadquery as cq", "dimension = 2", "wp = cq.Workplane('XY')"]
     if any(form.name.startswith("Sketch.") for form in chosen):
         lines.append("sk = wp.sketch()")
-    values = {**VALUES, "Plane": "plane"}
+    values = {**VALUES, "Plane": "plane", "Vector": "cq.Vector(0, 0, 1)"}
     keyword_values = {**values, "Solid": "wp.box(2, 4, 6).val()"}
     for declaration in chosen:
         # A selector is a literal for the census; a name or expression is no selector.
@@ -392,6 +406,8 @@ def declared_programs(draw: st.DrawFn) -> tuple[CorpusProgram, cq.CensusForm]:
         callee = declaration.name.replace("Workplane.", "wp.").replace("Sketch.", "sk.")
         if declaration.name.startswith("Solid."):
             callee = declaration.name.replace("Solid.", "wp.val().")
+        if declaration.name.startswith("Vector."):
+            callee = declaration.name.replace("Vector.", "cq.Vector(0, 0, 1).")
         lines.append(f"{callee}({', '.join(args)})")
     lines.append("result = wp")
     return program("\n".join(lines)), removed

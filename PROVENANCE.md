@@ -92,6 +92,11 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   `BRepPrimAPI_MakeCylinder` with a `gp_Ax2` at the supplied base and a
   direction of +Z by default. The oracle controls in ADR-0039 establish
   the axial seam sides and the placement for an oblique direction.
+- `Solid.makeCone` in CadQuery 2.3.0 (`cadquery/occ_impl/shapes.py`) passes
+  the two radii, height and world placement to `BRepPrimAPI_MakeCone`.
+  `Vector.__add__` and `Vector.__mul__` (`cadquery/occ_impl/geom.py`)
+  compose placements with component-wise addition and scalar multiplication.
+  ADR-0045 records the subset and the numeric and placement controls.
 - `Workplane.faces`, `_selectObjects`, `StringSyntaxSelector` and
   `DirectionMinMaxSelector` (`cadquery/cq.py`, `cadquery/selectors.py`),
   `Workplane.workplane` with `centerOption="ProjectedOrigin"`, `_computeXdir`

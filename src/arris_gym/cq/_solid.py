@@ -2,18 +2,36 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import replace
 from typing import NoReturn, cast
 
+import arris
 import arris.build
 
 from arris_gym.cq._bound_box import BoundBox
 from arris_gym.cq._forms import census_form, numbers_of, shape_of
 from arris_gym.cq._selector import Seam, seams_of
 from arris_gym.cq._unsupported import UnsupportedApi, is_python_name
-from arris_gym.cq._vector import Vector
+from arris_gym.cq._vector import Vector, cross
 
 _UP = Vector(0, 0, 1)
+# CadQuery's cone builder treats smaller nonzero radii, heights and
+# changes of radius as degenerate.
+_CONE_RESOLUTION = 1e-7
+
+
+def _cone_side(axis: tuple[float, float, float]) -> tuple[float, float, float]:
+    """The measured radial direction of the cone meridian."""
+    x, y, z = axis
+    if sum(component != 0 for component in axis) == 1:
+        sign = 1.0 if (x or y or z) > 0 else -1.0
+        return (sign, 0.0, 0.0) if z else (0.0, 0.0, sign)
+
+    reference = (1.0, 0.0, 0.0) if abs(x) <= abs(y) else (0.0, 1.0, 0.0)
+    a, b, c = cross(axis, reference)
+    length = math.hypot(a, b, c)
+    return a / length, b / length, c / length
 
 
 class _SolidType(type):
@@ -52,6 +70,53 @@ class _SolidType(type):
             seams = seams_of(built, side)
         return cast("type[Solid]", cls)._from_solid(built, seams, standalone_cylinder=True)
 
+    @census_form(
+        "cq.Solid.makeCone",
+        [("num",), ("num",), ("num",), ("Vector",), ("Vector",)],
+        runtime_aliases=((Vector, "Vector"),),
+    )
+    def makeCone(
+        cls, radius1: float, radius2: float, height: float, pnt: Vector, dir: Vector, /
+    ) -> Solid:
+        """Build a full cone along the supplied world direction.
+
+        Height is measured along the unit direction. One radius may be zero
+        to give a tip. Invalid dimensions and directions raise `ValueError`.
+        Unsupported argument forms raise `UnsupportedApi`.
+
+        >>> import arris_gym.cq as cq
+        >>> pnt, axis = cq.Vector(5, -2, 1), cq.Vector(-2, 0, 0)
+        >>> cone = cq.Solid.makeCone(2, 1, 3, pnt, axis)
+        >>> cone.BoundingBox().xmin, cone.BoundingBox().xmax
+        (2.0, 5.0)
+        """
+        radius1, radius2, height = float(radius1), float(radius2), float(height)
+        x, y, z = dir._xyz
+        length = math.sqrt(sum(component * component for component in dir._xyz))
+        if not (math.isfinite(length) and length > 0):
+            raise ValueError("cone direction must have a finite nonzero length")
+        if not all(math.isfinite(value) for value in (*pnt._xyz, radius1, radius2, height)):
+            raise ValueError("cone placement and dimensions must be finite")
+        if height < _CONE_RESOLUTION:
+            raise ValueError("cone height is below the construction resolution")
+        if abs(radius1 - radius2) < _CONE_RESOLUTION:
+            raise ValueError("cone radii coincide within the construction resolution")
+        if any(radius != 0 and radius < _CONE_RESOLUTION for radius in (radius1, radius2)):
+            raise ValueError("nonzero cone radius is below the construction resolution")
+
+        axis = (x / length, y / length, z / length)
+        side = _cone_side(axis)
+        plane = arris.build.Workplane.of(pnt._xyz, cross(side, axis), side)
+        profile = [(0.0, 0.0)]
+        if radius1:
+            profile.append((radius1, 0.0))
+        if radius2:
+            profile.append((radius2, height))
+        profile.append((0.0, height))
+        built = arris.build.Sketch(plane, arris.Loop.polygon(profile)).revolve("y", math.tau)
+        # Conical seams use the selector's bounded rule.
+        return cast("type[Solid]", cls)._from_solid(built, (), standalone_cylinder=True)
+
     def __getattr__(cls, name: str) -> NoReturn:
         if is_python_name(name):
             raise AttributeError(name)
@@ -59,7 +124,7 @@ class _SolidType(type):
 
 
 class Solid(metaclass=_SolidType):
-    """A frozen solid from `Workplane.val` or `Solid.makeCylinder`.
+    """A frozen solid from `Workplane.val`, `Solid.makeCylinder` or `Solid.makeCone`.
 
     It can be a `cq` program's selected result or a tool for `Workplane.cut`,
     and `BoundingBox()` gives its world-space bounds. Direct construction,

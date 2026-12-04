@@ -215,7 +215,8 @@ What the census says a call is made on: `cq`, a root constructor
 (`Workplane`), `Sketch` for calls after `sketch()` through `finalize()`,
 `builtin`, an imported module, or `?` when it cannot place it. The chain
 returns to its root receiver after `finalize()` (ADR-0003). A call on
-the value from `Workplane.val()` or `cq.Solid.makeCylinder()` has
+the value from `Workplane.val()`, `cq.Solid.makeCylinder()` or
+`cq.Solid.makeCone()` has
 receiver `Solid`, and a call on the value from `Solid.BoundingBox()`
 has receiver `BoundBox` (ADR-0041).
 
@@ -285,9 +286,14 @@ along its local axis, and each false flag starts it at the point along the
 positive axis. The result puts the solid on the stack, fused with stock
 further up the chain (ADR-0038).
 `val()` wraps the first solid or compound on the current stack as a
-`cq.Solid` value. A `cq.Solid` from `val()` or the cylinder factory can
+`cq.Solid` value. A `cq.Solid` from `val()` or a cylinder or cone factory can
 be a `cq` result or a tool for `Workplane.cut`, which puts the cut solid
 on the stack (ADR-0039, ADR-0041).
+
+**Vector**:
+A frozen `cq` value with three numeric components. Addition sums two
+vectors component by component. Multiplication by a scalar scales each
+component. Both produce a new vector (ADR-0045).
 
 **BoundBox**:
 A read-only box in world coordinates, returned by `cq.Solid.BoundingBox()`.

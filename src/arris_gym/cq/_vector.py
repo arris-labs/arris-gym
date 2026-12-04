@@ -84,6 +84,29 @@ class Vector:
         """
         return Vector(-self.x, -self.y, -self.z)
 
+    @census_form("Vector.__mul__", [("num",)])
+    def __mul__(self, scalar: float, /) -> Vector:
+        """Return a frozen vector with each component multiplied by a number.
+
+        >>> import arris_gym.cq as cq
+        >>> cq.Vector(2, -3, 1) * 2.5
+        Vector: (5.0, -7.5, 2.5)
+        """
+        factor = float(scalar)
+        return Vector(self.x * factor, self.y * factor, self.z * factor)
+
+    @census_form("Vector.__add__", [("call",)])
+    def __add__(self, other: Vector, /) -> Vector:
+        """Return a frozen vector with corresponding components added.
+
+        >>> import arris_gym.cq as cq
+        >>> cq.Vector(2, -3, 1) + cq.Vector(-1, 1, 2)
+        Vector: (1.0, -2.0, 3.0)
+        """
+        if not issubclass(type(other), Vector):
+            raise UnsupportedApi("Vector.__add__ requires a Vector")
+        return Vector(self.x + other.x, self.y + other.y, self.z + other.z)
+
     def __copy__(self) -> Vector:
         return self
 

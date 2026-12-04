@@ -5,6 +5,14 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- In the CadQuery dialect, use
+  `cq.Solid.makeCone(radius1, radius2, height, point, direction)` with
+  explicit world-space vectors to build a full cone or frustum. Use
+  `vector + other` and `vector * scalar` to compute placements. Invalid
+  cone dimensions or directions return `runtime`, and the kernel reports
+  its own refusals. Newly supported programs receive geometry-based scores
+  under reward version 1.
+
 - In the CadQuery dialect, `Workplane.translate` also accepts one plain
   pending rectangle. A three-number tuple or list moves the visible wire.
   Use `extrude(distance)` to build from the rectangle's drawing placement.

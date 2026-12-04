@@ -26,6 +26,8 @@ from arris_gym.fidelity import (
     Verdict,
     compare,
 )
+from arris_gym.fidelity._agreement import measure_deltas, within_tolerance
+from test_solid_fuse_probe import CONTROLS, KERNEL_REGRESSIONS
 
 ROOT = fixture_cases.ROOT / "cq-solid"
 ORACLE = {
@@ -37,6 +39,7 @@ OBLIQUE = (2, -3, 6)
 PREFIX = "import cadquery as cq\n"
 STOCK = 'cq.Workplane("XY").box(4, 6, 4)'
 CYLINDER = "cq.Solid.makeCylinder"
+CONE = "cq.Solid.makeCone"
 TOOL = f"{CYLINDER}(1, 6, cq.Vector(0.5, 1, 3), cq.Vector(0, 0, -1))"
 BORE_VOLUME = 96 - 4 * math.pi
 INVALID_CYLINDER = Verdict(
@@ -254,7 +257,7 @@ def test_kernel_refusals_are_verbatim(slug: str, reason: str, entities: tuple[st
             f'{CYLINDER}(1, 6, cq.Vector(0, 0, 0), cq.Workplane("XY"))',
             f"{CYLINDER} requires Vector base and direction",
         ),
-        ("cq.Solid.makeCone(2, 1, 4)", "Solid.makeCone"),
+        (f"{CONE}(2, 1, 4)", f"{CONE}(num, num, num)"),
         ("cq.Solid.makeTorus(5, 1)", "Solid.makeTorus"),
         (f"{STOCK}.union({TOOL})", "Workplane.union(Workplane) with Solid"),
         (f"{STOCK}.cut(({TOOL},))", "Workplane.cut(Workplane | Solid) with tuple"),
@@ -264,6 +267,133 @@ def test_kernel_refusals_are_verbatim(slug: str, reason: str, entities: tuple[st
 def test_unadmitted_solid_forms_end_unsupported(call: str, message: str) -> None:
     result = run(f"{PREFIX}result = {call}\n", dialect="cq")
     assert (result.status, result.message) == (Status.UNSUPPORTED_API, message)
+
+
+@pytest.mark.parametrize(
+    "stage",
+    sorted(
+        stage
+        for stage in CONTROLS
+        if not stage.startswith(("binary-", "multi-", "fused-", "seam-centre-"))
+    ),
+)
+def test_cone_and_vector_controls_through_the_worker(stage: str) -> None:
+    control = CONTROLS[stage]
+    outcome = run(control.program, dialect="cq")
+    assert outcome.program_sha256 == control.oracle.program_sha256
+    if stage in KERNEL_REGRESSIONS:
+        assert outcome.status is Status.ARRIS_REFUSAL
+        assert outcome.refusal is not None
+        assert outcome.message == outcome.refusal.message
+    elif control.oracle.status is OracleStatus.RUNTIME:
+        assert outcome.status is Status.RUNTIME
+    else:
+        assert control.oracle.status is OracleStatus.OK
+        assert outcome.status is Status.OK, outcome.message
+        assert outcome.measures is not None
+        assert control.oracle.measures is not None
+        assert outcome.measures.solids == control.oracle.measures.solids == 1
+        assert within_tolerance(measure_deltas(outcome.measures, control.oracle.measures))
+        if stage.startswith("frustum-"):
+            assert fixture_cases.close(outcome.measures.volume, 7 * math.pi)
+            assert fixture_cases.close(outcome.measures.area, (5 + 3 * math.sqrt(10)) * math.pi)
+        if stage.startswith("tip-"):
+            assert fixture_cases.close(outcome.measures.volume, 4 * math.pi)
+
+
+@pytest.mark.parametrize("axis", ["x", "negative-x", "y", "negative-y", "oblique"])
+def test_cone_meridian_uses_the_measured_side(axis: str) -> None:
+    probe = """
+from arris_gym.cq._selector import _exact_centre
+
+def _cone_seams(shape):
+    solid = shape._solid
+    model = solid.model
+    return [
+        _exact_centre(model, edge)
+        for edge in model.edges(solid.body)
+        if model.curve(edge).kind == "line"
+    ]
+"""
+    result = run(probe + CONTROLS[f"seam-centre-{axis}"].program, dialect="cq")
+    assert result.status is Status.OK, result.message
+
+
+def test_wrapped_cone_keeps_workplane_bounds() -> None:
+    program = CONTROLS["frustum-oblique"].program
+    standalone = run(program, dialect="cq")
+    wrapped = run(program + "\nresult = cq.Workplane(obj=result)", dialect="cq")
+    assert standalone.status is wrapped.status is Status.OK
+    assert standalone.body == wrapped.body
+    assert standalone.body is not None
+    assert standalone.measures is not None
+    assert wrapped.measures is not None
+    model = arris.Model()
+    body = model.read_body(standalone.body.data).body
+    assert standalone.measures.bounds == model.tight_bounds(body)
+    assert wrapped.measures.bounds == model.bounds(body)
+    assert standalone.measures.bounds != wrapped.measures.bounds
+
+
+@given(
+    small=st.floats(0.5, 2),
+    height=st.floats(1, 5),
+    offset=st.floats(-5, 5),
+    sign=st.sampled_from((-1, 1)),
+)
+@settings(max_examples=24, deadline=None)
+def test_cone_numeric_forms_and_vector_origin(
+    small: float, height: float, offset: float, sign: int
+) -> None:
+    outcome = run(
+        PREFIX
+        + f"""
+origin = cq.Vector(5, -2, 1)
+axis = cq.Vector(0, {sign}, 0)
+base = origin + axis * {offset!r}
+cone = {CONE}({small + 1!r}, {small!r}, {height!r}, base, axis)
+assert origin.y == -2 and axis.y == {sign}
+show_object(cone)
+""",
+        dialect="cq",
+    )
+    assert outcome.status is Status.OK, outcome.message
+    assert outcome.measures is not None
+    assert outcome.measures.solids == 1
+    expected = math.pi * height * (small**2 + small * (small + 1) + (small + 1) ** 2) / 3
+    assert fixture_cases.close(outcome.measures.volume, expected)
+    ends = (-2 + sign * offset, -2 + sign * (offset + height))
+    for measured, bound in zip(
+        (outcome.measures.bounds[0][1], outcome.measures.bounds[1][1]), sorted(ends), strict=True
+    ):
+        assert fixture_cases.close(measured, bound)
+
+
+@given(bad=st.sampled_from(("False", "None", "'1'", "(1, 2, 3)", "[1, 2, 3]")))
+@settings(deadline=None)
+def test_cone_and_vector_forms_refuse_invalid_kinds(bad: str) -> None:
+    v = "cq.Vector(0, 0, 1)"
+    for expression in (
+        f"{CONE}({bad}, 1, 3, {v}, {v})",
+        f"{CONE}(2, 1, 3, {bad}, {v})",
+        f"{v} * {bad}",
+        f"{v} + {bad}",
+    ):
+        result = run(f"{PREFIX}result = {expression}", dialect="cq")
+        assert result.status is Status.UNSUPPORTED_API
+
+
+@pytest.mark.parametrize(
+    "expression",
+    [
+        f"{CONE}(2, float('inf'), 3, cq.Vector(0, 0, 0), cq.Vector(1, 0, 0))",
+        f"{CONE}(2, 1, 3, cq.Vector(0, float('nan'), 0), cq.Vector(1, 0, 0))",
+        f"{CONE}(2, 1, 3, cq.Vector(0, 0, 0), cq.Vector(float('inf'), 0, 0))",
+        f"{CONE}(10**400, 1, 3, cq.Vector(0, 0, 0), cq.Vector(1, 0, 0))",
+    ],
+)
+def test_cone_domain_checks_return_runtime(expression: str) -> None:
+    assert run(f"{PREFIX}result = {expression}", dialect="cq").status is Status.RUNTIME
 
 
 @pytest.mark.parametrize(

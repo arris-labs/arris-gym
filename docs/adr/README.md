@@ -61,3 +61,4 @@ training cycle starts from.
 | [0042](0042-cq-solid-scale-copies-about-the-world-origin.md) | `cq` solid scale copies about the world origin | accepted |
 | [0043](0043-cq-workplane-rotate-turns-the-current-solid-about-a-world-line.md) | `cq.Workplane.rotate` turns the current solid about a world line | accepted |
 | [0044](0044-cq-plane-sets-an-explicit-drawing-plane.md) | `cq.Plane` sets an explicit drawing plane | accepted |
+| [0045](0045-cq-solid-cones-revolve-a-world-space-profile.md) | `cq.Solid` cones revolve a world-space profile | accepted |

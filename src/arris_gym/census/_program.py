@@ -317,7 +317,7 @@ class _Program:
                     if _is_cadquery(path) and "." in path:
                         root = (
                             "Solid"
-                            if path == "cadquery.Solid.makeCylinder"
+                            if path in ("cadquery.Solid.makeCylinder", "cadquery.Solid.makeCone")
                             else path.rsplit(".", 1)[-1]
                         )
                         receiver = _Receiver(root)

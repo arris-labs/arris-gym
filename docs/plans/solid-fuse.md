@@ -86,7 +86,7 @@ Grades select tiers in `.agents/tiers.md`.
   under `tests/fixtures/solid-fuse/` and shrink any new disagreement to
   a strict regression fixture. If neither fuse program scores, record the blockers,
   close the open questions and remove steps 2–5 in this commit.
-- [ ] Step 2 **[2]** Add the five-argument cone form and any needed
+- [x] Step 2 **[2]** Add the five-argument cone form and any needed
   vector operators. Land numeric and Hypothesis cases, the live cone
   check migrations, census tests and runnable public docstrings.
   Record the cone contract in a new ADR, its index, the API docs and

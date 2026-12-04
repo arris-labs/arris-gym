@@ -27,6 +27,26 @@ from benchcad_replay_cases import pilot as pilot
 _RECORD = json.loads((FIXTURES / "cq-solid/replay.json").read_bytes())
 _CONTROL = json.loads((FIXTURES / "box-centered/replay.json").read_bytes())
 _SOLID_BLOCKER = "cq.Solid"
+_CONE_ONLY = "venturi_tube_001778_s20260505"
+_LIVE_CONE_BLOCKERS = {
+    "venturi_tube_005998_s20260505": "Solid.fuse",
+    "venturi_tube_009069_s20260505": "Solid.fuse",
+}
+_CONE_PROBE = {
+    row["record_id"]: row
+    for row in map(
+        json.loads,
+        (FIXTURES.parent / "solid-fuse/scores.jsonl").read_text().splitlines(),
+    )
+}
+_CONE_ONLY_BODY = next(
+    row["gym"]["body_sha256"]
+    for row in map(
+        json.loads,
+        (FIXTURES.parent / "solid-fuse/stages.jsonl").read_text().splitlines(),
+    )
+    if row["record_id"] == _CONE_ONLY and row["stage"] == "final"
+)
 
 
 def _changed_row(gym: dict[str, Any], grade: dict[str, Any]) -> dict[str, Any]:
@@ -163,7 +183,32 @@ def test_cq_solid_scores_each_changed_program_offline(arm: str, pilot: dict[str,
         workers=4,
         score_timeout=60,
     )
-    assert {
+    actual = {
         row.name: _changed_row(row.model_dump(mode="json"), inputs[row.name][2])
         for row in table.rows
-    } == changed
+    }
+    expected = dict(changed)
+    for name in actual:
+        archived = changed[name]
+        if archived["score"]["message"] != "Solid.makeCone":
+            continue
+        probe = _CONE_PROBE[name]
+        assert probe["arm"] == arm
+        assert archived["program_sha256"] == probe["original"]["program_sha256"]
+        if name in _LIVE_CONE_BLOCKERS:
+            expected[name] = {
+                **archived,
+                "score": {**archived["score"], "message": _LIVE_CONE_BLOCKERS[name]},
+            }
+        else:
+            assert name == _CONE_ONLY
+            expected[name] = {
+                **archived,
+                "candidate_sha256": _CONE_ONLY_BODY,
+                "stage": "none",
+                "program_status": "ok",
+                "score": {key: value for key, value in probe["score"].items() if key != "versions"},
+                "paired": True,
+                "useful": True,
+            }
+    assert actual == expected
