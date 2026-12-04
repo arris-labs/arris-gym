@@ -1,0 +1,16 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "measures": {
+    "volume": 120,
+    "area": 148,
+    "centroid": [4.3, 5, 6.4],
+    "bounds": [[0.4, 3, 2.6], [8.2, 7, 10.2]],
+    "faces": 6,
+    "face_kinds": [["plane", 6]],
+    "shells": 1,
+    "solids": 1,
+    "genus": 0
+  },
+  "xfail": "cq.Plane is outside the subset."
+}
