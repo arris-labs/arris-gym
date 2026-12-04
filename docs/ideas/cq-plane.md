@@ -1,6 +1,6 @@
 # Idea: cq-plane
 
-- Status: Open
+- Status: Accepted (A)
 - Raised: 2026-12-04
 - Prompt (verbatim from the human): "$idea cq.Plane"
 
@@ -127,3 +127,6 @@ glossary entry? B widens the constructor. C keeps the current subset.
 ➡️ Yes selects A, the form shared by all six blocked records.
 
 ## Decision
+
+2026-12-04, Q1: “yes”. Admit the explicit tuple constructor and
+`cq.Workplane(plane)` for C3, and adopt **drawing plane** in the glossary.

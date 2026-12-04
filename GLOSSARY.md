@@ -239,6 +239,11 @@ supplies the runtime decorator and static form matching (ADR-0012).
 A required keyword must appear in that API form. For example, the
 keyword-only form `cq.Workplane(obj=call)` requires `obj` (ADR-0042).
 
+**Drawing plane**:
+A `cq.Workplane`'s world-space origin and right-handed local axes.
+Sketch coordinates use local X and Y, and positive extrusion follows
+local Z (ADR-0007).
+
 **Stack**:
 A `cq` `Workplane`'s objects, the ones its call made, newest last. Its
 result is the one solid on it (ADR-0007). `pushPoints` puts a **stack of
