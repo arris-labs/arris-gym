@@ -1505,6 +1505,15 @@ control. Both CI architectures reproduce all 11 Gym and comparison
 digest pairs with zero Gym timeouts.
 [List translation replay report](reports/benchcad-vision2code-workplane-translate-list.md)
 
+With translation of pending rectangle wires (ADR-0037), seven more
+Matched Bonsai programs reach useful paired scoring. An eighth reaches
+`Workplane.round`. The other 712 Gym rows match the list translation
+control field for field. Both CI architectures reproduce 283 paired
+scores, 265 useful pairs and zero Gym timeouts under reward version 1.
+Of the 310 upstream-scored records, 27 remain unpaired, with `cq.Plane`
+the most frequent first blocker on six records.
+[Pending rectangle replay report](reports/benchcad-vision2code-workplane-translate-pending-rectangles.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a

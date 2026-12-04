@@ -237,10 +237,15 @@ architectures. C1 and C2 reproduce, including all 156 `twisted_drill` rows.
 With `Workplane.translate(list)` (ADR-0037), two Matched Bonsai programs
 reach useful paired scoring. The 720 arm records reproduce across both
 CI architectures with 276 paired scores, 258 useful pairs and zero Gym
-timeouts. C1 and C2 also reproduce. Evaluate translation of pending
-rectangle wires next, the first blocker on seven upstream-scored
-arm records.
-[List translation replay report](reports/benchcad-vision2code-workplane-translate-list.md) ·
+timeouts. C1 and C2 also reproduce.
+[List translation replay report](reports/benchcad-vision2code-workplane-translate-list.md)
+
+Translation of pending rectangle wires (ADR-0037) brings seven more
+Matched Bonsai programs to useful paired scoring. The 720 arm records
+reproduce across both CI architectures with 283 paired scores, 265 useful
+pairs and zero Gym timeouts. C1 and C2 also reproduce. Evaluate `cq.Plane`
+next, the first blocker on six upstream-scored arm records.
+[Pending rectangle replay report](reports/benchcad-vision2code-workplane-translate-pending-rectangles.md) ·
 [Backlog](BACKLOG.md)
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include

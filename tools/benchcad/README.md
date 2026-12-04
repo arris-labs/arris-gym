@@ -646,3 +646,20 @@ BENCHCAD_WORKPLANE_TRANSLATE_LIST_BEFORE="$control" \
 ```
 
 [List translation replay and CI artifacts](../../docs/reports/benchcad-vision2code-workplane-translate-list.md#cross-architecture-verification)
+
+### Workplane pending rectangle translation replay
+
+Run the 11-arm [replay sequence](#translation-replay) with support for
+translating the visible wire of one pending rectangle. Use the list
+translation replay artifacts as the control. Supply both roots to
+verify the Gym and comparison digests and compare all 720 Gym rows
+by arm, official record ID and program hash.
+[List translation artifacts](../../docs/reports/benchcad-vision2code-workplane-translate-list.md#cross-architecture-verification)
+
+```sh
+BENCHCAD_WORKPLANE_TRANSLATE_PENDING_RECTANGLES_BEFORE="$control" \
+  BENCHCAD_WORKPLANE_TRANSLATE_PENDING_RECTANGLES_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_workplane_translate_pending_rectangles_replay.py
+```
+
+[Pending rectangle replay and CI artifacts](../../docs/reports/benchcad-vision2code-workplane-translate-pending-rectangles.md#cross-architecture-verification)

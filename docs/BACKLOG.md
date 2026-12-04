@@ -24,7 +24,7 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
 - `tools/check_layers.py` sees `import`, `from` and literal `importlib.import_module`; a computed name evades it, as it would evade any static check
 - Evaluate `Solid.makeCone`, `Solid.fuse` and `Solid.makeLoft` if their later blockers warrant widening the standalone solid subset. The cylinder replay records three, three and one upstream-scored records respectively.
 - Evaluate the positional `cq.Vector` form of `Workplane.translate`. The matched Bonsai program `phone_stand_007980_s20260505` reached a useful pair when its three vector arguments were expressed as tuples in the probe recorded at `045e25f`.
-- Evaluate `cq.Plane`. It is the first blocker on six upstream-scored records in the scale replay.
+- Evaluate `cq.Plane`. It is the first blocker on six upstream-scored records in the pending rectangle replay.
 - Decide whether to admit bare `cq.Workplane()`. C2 deferred this form.
   It is the first `unsupported_api` on 15 calibration programs in
   `tests/fixtures/fidelity/`, as checked by `tests/test_cq_calibration.py`.
