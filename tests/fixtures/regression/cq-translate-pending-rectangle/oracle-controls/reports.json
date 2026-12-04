@@ -1,0 +1,240 @@
+{
+  "nan.py": {
+    "measures": {
+      "area": 52.0,
+      "bounds": [
+        [
+          -1.0,
+          -3.0,
+          -2.0
+        ],
+        [
+          1.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "centroid": [
+        -1.61907524424502e-17,
+        -1.5,
+        -1.2721305490496588e-17
+      ],
+      "faces": 6,
+      "solids": 1,
+      "volume": 23.999999999999996
+    },
+    "message": "",
+    "program_sha256": "9b0c922b52efbf943278ecc2df57ba8366dfd22de6536cec46aad68b8bde6ca1",
+    "status": "ok",
+    "step_sha256": "39739ca7631a7bc03ee5e3828f14955a562887be66d196d614054341304d4f09",
+    "versions": {
+      "cadquery": "2.3.0",
+      "ocp": "7.9.3.0",
+      "python": "3.12.3"
+    }
+  },
+  "negative-infinity.py": {
+    "measures": {
+      "area": 52.0,
+      "bounds": [
+        [
+          -1.0,
+          -3.0,
+          -2.0
+        ],
+        [
+          1.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "centroid": [
+        -1.61907524424502e-17,
+        -1.5,
+        -1.2721305490496588e-17
+      ],
+      "faces": 6,
+      "solids": 1,
+      "volume": 23.999999999999996
+    },
+    "message": "",
+    "program_sha256": "18437cc16fabb16059de2c7f8a9f5049b7b8ceb8ef002ffb9cda3933df28f1d4",
+    "status": "ok",
+    "step_sha256": "39739ca7631a7bc03ee5e3828f14955a562887be66d196d614054341304d4f09",
+    "versions": {
+      "cadquery": "2.3.0",
+      "ocp": "7.9.3.0",
+      "python": "3.12.3"
+    }
+  },
+  "overflow.py": {
+    "measures": {
+      "area": 52.0,
+      "bounds": [
+        [
+          -1.0,
+          -3.0,
+          -2.0
+        ],
+        [
+          1.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "centroid": [
+        -1.61907524424502e-17,
+        -1.5,
+        -1.2721305490496588e-17
+      ],
+      "faces": 6,
+      "solids": 1,
+      "volume": 23.999999999999996
+    },
+    "message": "",
+    "program_sha256": "b2c283ff86dd054fd6ff752b93ab1d8bbd9330cda03f8e4a4ab929db6b7a29fc",
+    "status": "ok",
+    "step_sha256": "39739ca7631a7bc03ee5e3828f14955a562887be66d196d614054341304d4f09",
+    "versions": {
+      "cadquery": "2.3.0",
+      "ocp": "7.9.3.0",
+      "python": "3.12.3"
+    }
+  },
+  "placements.py": {
+    "measures": {
+      "area": 52.0,
+      "bounds": [
+        [
+          -1.0,
+          -3.0,
+          -2.0
+        ],
+        [
+          1.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "centroid": [
+        -1.61907524424502e-17,
+        -1.5,
+        -1.2721305490496588e-17
+      ],
+      "faces": 6,
+      "solids": 1,
+      "volume": 23.999999999999996
+    },
+    "message": "",
+    "program_sha256": "696017eb4eb1785004ab149c18525087da1fb3f5f1bdf008ad8dbbd9a738d55a",
+    "status": "ok",
+    "step_sha256": "39739ca7631a7bc03ee5e3828f14955a562887be66d196d614054341304d4f09",
+    "versions": {
+      "cadquery": "2.3.0",
+      "ocp": "7.9.3.0",
+      "python": "3.12.3"
+    }
+  },
+  "positive-infinity.py": {
+    "measures": {
+      "area": 52.0,
+      "bounds": [
+        [
+          -1.0,
+          -3.0,
+          -2.0
+        ],
+        [
+          1.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "centroid": [
+        -1.61907524424502e-17,
+        -1.5,
+        -1.2721305490496588e-17
+      ],
+      "faces": 6,
+      "solids": 1,
+      "volume": 23.999999999999996
+    },
+    "message": "",
+    "program_sha256": "171eae027db3c4fbf00b591ab42b8e4bc5811f781f9e31fcca790819e9036529",
+    "status": "ok",
+    "step_sha256": "39739ca7631a7bc03ee5e3828f14955a562887be66d196d614054341304d4f09",
+    "versions": {
+      "cadquery": "2.3.0",
+      "ocp": "7.9.3.0",
+      "python": "3.12.3"
+    }
+  },
+  "untranslated.py": {
+    "measures": {
+      "area": 52.0,
+      "bounds": [
+        [
+          -1.0,
+          -3.0,
+          -2.0
+        ],
+        [
+          1.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "centroid": [
+        -1.61907524424502e-17,
+        -1.5,
+        -1.2721305490496588e-17
+      ],
+      "faces": 6,
+      "solids": 1,
+      "volume": 23.999999999999996
+    },
+    "message": "",
+    "program_sha256": "78a6436056dce255e7fc3439e5581543aabcafe51cc9306039365028373314b9",
+    "status": "ok",
+    "step_sha256": "39739ca7631a7bc03ee5e3828f14955a562887be66d196d614054341304d4f09",
+    "versions": {
+      "cadquery": "2.3.0",
+      "ocp": "7.9.3.0",
+      "python": "3.12.3"
+    }
+  },
+  "zero.py": {
+    "measures": {
+      "area": 52.0,
+      "bounds": [
+        [
+          -1.0,
+          -3.0,
+          -2.0
+        ],
+        [
+          1.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "centroid": [
+        -1.61907524424502e-17,
+        -1.5,
+        -1.2721305490496588e-17
+      ],
+      "faces": 6,
+      "solids": 1,
+      "volume": 23.999999999999996
+    },
+    "message": "",
+    "program_sha256": "d9e69eaef963096fcfc7e3097d36782d6f4fb34122a957ca40f127f5b135b749",
+    "status": "ok",
+    "step_sha256": "39739ca7631a7bc03ee5e3828f14955a562887be66d196d614054341304d4f09",
+    "versions": {
+      "cadquery": "2.3.0",
+      "ocp": "7.9.3.0",
+      "python": "3.12.3"
+    }
+  }
+}

@@ -71,7 +71,7 @@ ADR-0037's placement and metadata rules.
 **[3]** unproven with semantics or an algorithm to establish.
 Grades select tiers in `.agents/tiers.md`.
 
-- [ ] Step 1 **[3]** Verify the two placements through the pinned
+- [x] Step 1 **[3]** Verify the two placements through the pinned
   oracle with `uv run --locked python tools/oracle_run.py`. Use the XZ
   control and untranslated prism. Check zero, NaN, both infinities and
   a finite displacement whose derived placement overflows. Set the
@@ -136,9 +136,13 @@ Grades select tiers in `.agents/tiers.md`.
 - The replay report, `tools/benchcad/README.md`, architecture §The re-scored
   table, C3 roadmap and `AGENTS.md` record the verified replay and next blocker.
 
-## Open questions
+## Settled in step 1
 
-- ⚠ OPEN: What status should the rectangle receiver return for nonfinite
-  displacement or an overflowing world placement? The agent decides in
-  step 1 from the oracle and pinned wheel. Preserve any native refusal
-  verbatim and keep the solid receiver's ADR-0037 behavior.
+- Admit zero displacement. A nonfinite displacement or a translated
+  sketch origin that overflows raises the native refusal from
+  `Sketch.profile()` at translation, `OpDegenerateError` with
+  `degenerate result: profile plane is not finite` (`arris_refusal`).
+  The oracle places nonfinite coordinates on the visible wire in those
+  cases. Its extrusion can still use the finite pending wire. The solid
+  receiver keeps ADR-0037's boundary.
+  [Oracle and pinned-wheel controls](../../tests/fixtures/regression/cq-translate-pending-rectangle/)
