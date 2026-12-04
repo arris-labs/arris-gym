@@ -396,9 +396,21 @@ the drawing plane and pending placement and links the caller as its parent.
 The source branch keeps its solid. Selectors and booleans use the moved
 solid, and cylindrical seam records and an applicable full-revolve
 meridian move with it. Cleaned solids and rounded drafts keep their
-unified edge selection. Other argument forms and stacks without a solid end
-`unsupported_api`, even if the chain holds stock. The kernel validates
-numeric displacements and the body worker checks the result (ADR-0037).
+unified edge selection. The kernel validates numeric displacements and
+the body worker checks the result (ADR-0037).
+
+On a stack holding one plain pending rectangle, the same forms move the
+visible wire in world coordinates, including along the plane's normal.
+The source branch keeps its wire. The translated child keeps the drawing
+plane, its reference plane and the pending wire at its original placement.
+Plain `extrude(distance)` on the child uses that pending wire and combines
+with stock in the chain. Its result has consumed the pending wire.
+Other operations on the translated rectangle end `unsupported_api`,
+including using it as a tool and supplying `both=` or `taper=` to
+extrusion. Other argument forms and stack contexts also end
+`unsupported_api`. A returned wire-only stack has the usual no-solid
+`runtime` status. A nonfinite translated sketch origin ends with the
+kernel's `OpDegenerateError` at translation (ADR-0037).
 
 `rotate(start, end, angle)` turns the current stack's solid or compound by
 a signed angle in degrees about the directed world line from `start` to

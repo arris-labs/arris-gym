@@ -27,6 +27,15 @@ _BEFORE = {
     "paired": False,
     "useful": False,
 }
+_LIVE_RECTANGLES = {
+    "phone_stand_003541_s20260505",
+    "phone_stand_004217_s20260505",
+    "phone_stand_004478_s20260505",
+    "phone_stand_004697_s20260505",
+    "phone_stand_005924_s20260505",
+    "phone_stand_009177_s20260505",
+    "phone_stand_010322_s20260505",
+}
 
 
 def _outcome(gym: dict[str, Any], grade: dict[str, Any]) -> dict[str, Any]:
@@ -149,12 +158,18 @@ def test_translate_replay_retains_frozen_records(arm: str, pilot: dict[str, byte
                 status = expected["program_status"]
                 message = expected["blocker"]
                 if message == "Workplane.translate(list)":
-                    # The 2026-12-04 amendment to ADR-0037 lifts the list API form.
-                    if record_id in {
-                        "phone_stand_007788_s20260505",
-                        "venturi_tube_006562_s20260505",
-                    }:
+                    # The amendments to ADR-0037 also admit lists and pending rectangles.
+                    if (
+                        record_id
+                        in {
+                            "phone_stand_007788_s20260505",
+                            "venturi_tube_006562_s20260505",
+                        }
+                        | _LIVE_RECTANGLES
+                    ):
                         status, message = "ok", ""
+                    elif record_id == "phone_stand_000985_s20260505":
+                        message = "Workplane.round"
                     elif record_id == "venturi_tube_002456_s20260505":
                         message = "Workplane.rotate(call, num)"
                     else:

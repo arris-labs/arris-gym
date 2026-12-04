@@ -262,3 +262,39 @@ uv run --locked python tools/oracle_run.py --workers 2 \
   --out .scratch/inspect/workplane-translate-list/oracle.jsonl \
   tests/fixtures/translate/{box-moved-list,box-list-zero-z,compound-list,pending-rectangle-list}/program.py
 ```
+
+## Amendment (2026-12-04). One pending rectangle
+
+A stack holding one plain pending rectangle accepts the same positional
+three-number tuple or list. The visible wire moves in world coordinates,
+including along the plane normal. The child links its caller and keeps the
+drawing plane, the reference plane and the original pending placement.
+Only plain `extrude(distance)` consumes the child's pending wire. The
+extrusion starts where the rectangle was drawn, combines with stock in
+the chain and consumes that wire on its result. Both the source and the
+translated branch keep their pending wire for reuse (ADR-0007, ADR-0026).
+Other operations on the translated rectangle and its use as a boolean
+operand end `unsupported_api`. Explicit `both=` and `taper=` end
+`unsupported_api` even when their values match the defaults. Returning
+the wire-only stack yields the usual no-solid `runtime` outcome. The
+existing solid and compound receivers keep their placement rules.
+
+On the pinned oracle, a 2 × 4 rectangle drawn on XZ has its visible
+centre moved to `(7, -5, 3)` while its pending centre remains
+`(0, 0, 0)`. CadQuery 2.3.0's `translate` moves the shape on the stack,
+`newObject` shares the pending-wire context and `extrude` uses that
+context. The translated and untranslated controls have the same STEP
+digest. Extrusion by 3 produces a prism with volume 24, area 52, centroid
+`(0, -1.5, 0)`, bounds `(-1, -3, -2)` to `(1, 0, 2)`, and six planar
+faces on one solid. The arris result agrees under ADR-0005 with no checker
+violations.
+[CadQuery 2.3.0 source](https://github.com/CadQuery/cadquery/blob/2.3.0/cadquery/cq.py)
+· [Oracle controls](../../tests/fixtures/regression/cq-translate-pending-rectangle/)
+
+Zero displacement preserves both placements. NaN, either infinity and a
+finite displacement that overflows the sketch origin yield the arris 0.13.0
+refusal `OpDegenerateError` with `degenerate result: profile plane is not
+finite` at translation. The oracle can place nonfinite coordinates on the
+visible wire and still extrude the finite pending wire in the nonfinite
+displacement controls. Newly supported programs are scored under reward
+version 1 (ADR-0021).

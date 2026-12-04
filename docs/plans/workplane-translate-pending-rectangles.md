@@ -79,7 +79,7 @@ Grades select tiers in `.agents/tiers.md`.
   evidence and a strict xfail in
   `tests/fixtures/regression/cq-translate-pending-rectangle/` for the
   expected prism, using the inspect skill.
-- [ ] Step 2 **[2]** Land the rectangle path, consumer guards and
+- [x] Step 2 **[2]** Land the rectangle path, consumer guards and
   runnable docstrings. Lift the regression xfail and add the numeric
   controls and Hypothesis property in Acceptance. Update the live
   replay expectation and land the ADR, dialect docs, provenance and

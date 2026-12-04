@@ -24,10 +24,39 @@ and raises `OpDegenerateError` with
 infinity, and the overflowing origin. The rectangle receiver uses this
 refusal at translation. [ADR-0037](../../../../docs/adr/0037-cq-translate-moves-the-current-solid-in-world-coordinates.md)
 
+`guarded-contexts.json` supplies other operations for both a standalone
+translated rectangle and one drawn on stock. The Gym refuses these
+operations with `unsupported_api` naming the translated rectangle,
+including as a boolean operand. Running the same 88 programs on the
+pinned oracle gives 47 `ok`, 16 `no_result` and 25 `runtime` reports.
+
 ```sh
 fixture=tests/fixtures/regression/cq-translate-pending-rectangle
 mkdir -p .scratch/inspect/workplane-translate-pending-rectangles
 uv run --locked python tools/oracle_run.py --workers 2 \
   --out .scratch/inspect/workplane-translate-pending-rectangles/oracle.jsonl \
   "$fixture/program.py" "$fixture"/oracle-controls/*.py
+```
+
+```sh
+uv run --locked python - <<'PY'
+import json
+from pathlib import Path
+
+fixture = Path("tests/fixtures/regression/cq-translate-pending-rectangle")
+out = Path(".scratch/inspect/workplane-translate-pending-rectangles/guarded-contexts")
+out.mkdir(parents=True, exist_ok=True)
+operations = json.loads((fixture / "guarded-contexts.json").read_text())
+for name, source in (
+    ("plain", 'cq.Workplane("XZ").rect(2, 4)'),
+    ("stock", 'cq.Workplane("XY").box(4, 4, 2).faces(">Z").workplane().rect(2, 2)'),
+):
+    for index, (expression, _) in enumerate(operations):
+        (out / f"{name}-{index:02}.py").write_text(
+            f"import cadquery as cq\nmoved = {source}.translate([7, -5, 3])\nresult = {expression}\n"
+        )
+PY
+uv run --locked python tools/oracle_run.py --workers 4 \
+  --out .scratch/inspect/workplane-translate-pending-rectangles/guarded-contexts.jsonl \
+  .scratch/inspect/workplane-translate-pending-rectangles/guarded-contexts/*.py
 ```

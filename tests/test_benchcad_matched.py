@@ -18,19 +18,18 @@ from benchcad._replay import _replay
 _EXPECTED = {
     "qwen": (
         {
-            "0.12.0": "87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe",
-            "0.13.0": "c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591",
+            "0.12.0": ("87ab1629714bbc3f7c8fbe2496103b9b7b406c3a04d972db291d78756cb7e4fe", 0),
+            "0.13.0": ("c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591", 0),
         },
-        0,
         0,
     ),
     "bonsai": (
         {
-            "0.12.0": "c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa",
-            "0.13.0": "bfb879bb720da1bfb7386fd484d85e0242b68a4a96b792c06fd15c9a7a5a8116",
+            "0.12.0": ("c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa", 2),
+            # The translated rectangles add seven pairs under ADR-0037.
+            "0.13.0": ("738ca6228e3de47095121b2346c35d07e10db45d5c7196a3fe2dbbef715e3dba", 9),
         },
         10,
-        2,
     ),
 }
 
@@ -58,8 +57,9 @@ def test_matched_local_arm_replays(matched: Path, tmp_path: Path, arm: str) -> N
         "venturi_tube": 10,
     }
     (arris_version,) = {row["gym"]["versions"]["arris"] for row in rows}
-    digests, scored, paired = _EXPECTED[arm]
-    assert report["digest"] == digests[arris_version]
+    expected, scored = _EXPECTED[arm]
+    digest, paired = expected[arris_version]
+    assert report["digest"] == digest
     assert report["aggregates"]["upstream_outcomes"]["scored"] == scored
     assert report["aggregates"]["paired_scored"]["records"] == paired
 

@@ -302,6 +302,14 @@ class _PendingWire:
 
 
 @dataclass(frozen=True)
+class _TranslatedRectangle:
+    """The visible rectangle and its separate wire pending at the drawing placement."""
+
+    visible: arris.build.Sketch
+    pending: _PendingWire
+
+
+@dataclass(frozen=True)
 class _Path:
     """A pending path in plane coordinates: its start and the segments drawn from it.
 
@@ -541,13 +549,30 @@ def _axis_point(point: object) -> _XYZ:
     return (numbers[0], numbers[1], numbers[2] if len(numbers) == 3 else 0.0)
 
 
-def _one_sided_sketch_extrusion[**P](
+def _refuse_on_translated_rectangle[**P, R](
+    method: Callable[Concatenate[Workplane, P], R],
+) -> Callable[Concatenate[Workplane, P], R]:
+    """Guard operations that do not consume a translated rectangle."""
+
+    form = f"Workplane.{method.__name__}"
+
+    @functools.wraps(method)
+    def checked(self: Workplane, /, *args: P.args, **kwargs: P.kwargs) -> R:
+        self._refuse_translated_rectangle(form)
+        return method(self, *args, **kwargs)
+
+    return checked
+
+
+def _check_extrusion_context[**P](
     method: Callable[Concatenate[Workplane, P], Workplane],
 ) -> Callable[Concatenate[Workplane, P], Workplane]:
-    """Keep the existing `both` keyword on pending wires only."""
+    """Check explicit extrusion keywords before their defaults are bound."""
 
     @functools.wraps(method)
     def checked(self: Workplane, /, *args: P.args, **kwargs: P.kwargs) -> Workplane:
+        if kwargs:
+            self._refuse_translated_rectangle("Workplane.extrude")
         if "both" in kwargs:
             self._refuse_sketch("Workplane.extrude(both=bool)")
         return method(self, *args, **kwargs)
@@ -744,7 +769,7 @@ class Workplane:
         return sketches[0]
 
     def _visible_wires(self) -> tuple[_PendingWire, ...]:
-        """The closed profiles on the visible stack in drawing order."""
+        """The pending wires held directly on the stack, in drawing order."""
         profile = self._stack[0] if len(self._stack) == 1 else None
         reference = self._through_plane
         origin = reference.origin if reference is not None else None
@@ -882,10 +907,15 @@ class Workplane:
         ):
             raise UnsupportedApi(f"{form} on a pending wire")
 
+    def _refuse_translated_rectangle(self, form: str) -> None:
+        if self._stack and isinstance(self._stack[0], _TranslatedRectangle):
+            raise UnsupportedApi(f"{form} on a translated rectangle")
+
     def _operand(self, other: object, form: str) -> tuple[arris.build.Solid, ...]:
         """The solids of the workplane given to `union` or `cut`; `form` names the call."""
         if not isinstance(other, Workplane):
             raise UnsupportedApi(f"{form} with {type(other).__name__}")
+        other._refuse_translated_rectangle(form)
         for o in other._stack:
             if isinstance(o, Faces | Edges):
                 raise UnsupportedApi(f"{form} with selected {_what(o)}")
@@ -895,6 +925,7 @@ class Workplane:
         return solids
 
     @census_form("Workplane.transformed", keywords={"rotate": ("call",), "offset": ("call",)})
+    @_refuse_on_translated_rectangle
     def transformed(self, rotate: Vector = _ZERO, offset: Vector = _ZERO) -> Workplane:
         """A workplane moved to `offset` and turned by `rotate`, its stack empty.
 
@@ -937,6 +968,7 @@ class Workplane:
         )._carry_section(section)
 
     @census_form("Workplane.workplane", keywords={"offset": ("num",)})
+    @_refuse_on_translated_rectangle
     def workplane(self, offset: float = 0.0) -> Workplane:
         """A new workplane `offset` along this one's normal, its axes kept, its stack empty.
 
@@ -1034,6 +1066,7 @@ class Workplane:
         )._carry_section(section)
 
     @census_form("Workplane.faces", [("str",)])
+    @_refuse_on_translated_rectangle
     def faces(self, selector: str) -> Workplane:
         """The faces of the solid on the stack that CadQuery's `selector` keeps.
 
@@ -1079,6 +1112,7 @@ class Workplane:
         return self._derive(Faces(solid, select_faces(solid, selector)))
 
     @census_form("Workplane.edges", [], alternatives=[[("str",)]])
+    @_refuse_on_translated_rectangle
     def edges(self, selector: str | None = None) -> Workplane:
         """The edges of the stack's solid or faces that CadQuery's `selector` keeps (ADR-0020).
 
@@ -1205,6 +1239,7 @@ class Workplane:
         return self._derive(blend(base, blendable, value))
 
     @census_form("Workplane.fillet", [("num",)])
+    @_refuse_on_translated_rectangle
     def fillet(self, radius: float) -> Workplane:
         """The chain's solid with the stack's edges rounded to `radius`, in one call (ADR-0020).
 
@@ -1233,6 +1268,7 @@ class Workplane:
         )
 
     @census_form("Workplane.chamfer", [("num",)])
+    @_refuse_on_translated_rectangle
     def chamfer(self, length: float) -> Workplane:
         """The chain's solid with the stack's edges bevelled by `length`, in one call (ADR-0020).
 
@@ -1258,6 +1294,7 @@ class Workplane:
         )
 
     @census_form("Workplane.shell", [("num",)])
+    @_refuse_on_translated_rectangle
     def shell(self, thickness: float) -> Workplane:
         """Offset the nearest solid inward, opening the faces on this stack (ADR-0029).
 
@@ -1300,6 +1337,7 @@ class Workplane:
         return self._derive(base.shell(openings, abs(thickness)))
 
     @census_form("Workplane.pushPoints", [("list",)])
+    @_refuse_on_translated_rectangle
     def pushPoints(self, pntList: Sequence[object]) -> Workplane:
         """A stack of the points of `pntList`, in this workplane's local coordinates.
 
@@ -1335,6 +1373,7 @@ class Workplane:
         return self._derive(_Points(tuple(points)))
 
     @census_form("Workplane.rarray", [("num",)] * 4)
+    @_refuse_on_translated_rectangle
     def rarray(self, xSpacing: float, ySpacing: float, xCount: int, yCount: int) -> Workplane:
         """A stack of the points of a grid, centred on this workplane's origin.
 
@@ -1369,6 +1408,7 @@ class Workplane:
         return self._derive(_Points(points))
 
     @census_form("Workplane.polarArray", [("num",)] * 4)
+    @_refuse_on_translated_rectangle
     def polarArray(self, radius: float, startAngle: float, angle: float, count: int) -> Workplane:
         """A stack of the points of a polar array on a circle about this workplane's origin.
 
@@ -1405,6 +1445,7 @@ class Workplane:
         return self._derive(_Points(points, angles))._with_seams(None)
 
     @census_form("Workplane.hole", [("num",)], keywords={"depth": ("num",)})
+    @_refuse_on_translated_rectangle
     def hole(self, diameter: float, depth: float | None = None) -> Workplane:
         """The chain's solid with a hole of `diameter` bored from the plane, as CadQuery bores it.
 
@@ -1460,6 +1501,7 @@ class Workplane:
         return self._cut_bores(base, centres, [(diameter / 2.0, depth)])
 
     @census_form("Workplane.cboreHole", [("num",)] * 3)
+    @_refuse_on_translated_rectangle
     def cboreHole(self, diameter: float, cboreDiameter: float, cboreDepth: float) -> Workplane:
         """The chain's solid with a counterbored hole bored from the plane, as CadQuery bores it.
 
@@ -1512,6 +1554,7 @@ class Workplane:
         return self._cut_bores(base, centres, pieces)
 
     @census_form("Workplane.cskHole", [("num",)] * 3)
+    @_refuse_on_translated_rectangle
     def cskHole(self, diameter: float, cskDiameter: float, cskAngle: float) -> Workplane:
         """The chain's solid with a countersunk hole bored from the plane, as CadQuery bores it.
 
@@ -1651,6 +1694,7 @@ class Workplane:
         return self._derive(base.cut(*tools))._with_seams(seams)
 
     @census_form("Workplane.box", [("num",)] * 3, {"centered": ("bool", "tuple")})
+    @_refuse_on_translated_rectangle
     def box(
         self,
         length: float,
@@ -1717,6 +1761,7 @@ class Workplane:
         return self._combined(sketch.extrude(height))
 
     @census_form("Workplane.cylinder", [("num",)] * 2)
+    @_refuse_on_translated_rectangle
     def cylinder(self, height: float, radius: float) -> Workplane:
         """A cylinder of `height` and `radius` centred on the origin or a `moveTo` point.
 
@@ -1769,6 +1814,7 @@ class Workplane:
         return self._combined(tool)._with_seams(seams_of(tool, sketch.plane.x))
 
     @census_form("Workplane.sphere", [("num",)])
+    @_refuse_on_translated_rectangle
     def sphere(self, radius: float) -> Workplane:
         """A sphere of `radius` centred on the origin or a `moveTo` point.
 
@@ -1827,6 +1873,7 @@ class Workplane:
         return self._combined(arris.build.Sketch(meridian, loop).revolve("y", _FULL_TURN))
 
     @census_form("Workplane.circle", [("num",)])
+    @_refuse_on_translated_rectangle
     def circle(self, radius: float) -> Workplane:
         """A pending circle of `radius`, centred on the workplane's origin or a `moveTo` point.
 
@@ -1913,6 +1960,7 @@ class Workplane:
         return arris.build.Sketch(outer.plane, outer.outer, (inner.outer,))
 
     @census_form("Workplane.rect", [("num",)] * 2)
+    @_refuse_on_translated_rectangle
     def rect(self, xLen: float, yLen: float) -> Workplane:
         """Draw a centred rectangle at the origin, pen point or each point of an array.
 
@@ -1955,6 +2003,7 @@ class Workplane:
         )
 
     @census_form("Workplane.slot2D", [("num",)] * 3)
+    @_refuse_on_translated_rectangle
     def slot2D(self, length: float, diameter: float, angle: float) -> Workplane:
         """Draw a centred slot, with its angle in degrees from the local x axis.
 
@@ -2018,6 +2067,7 @@ class Workplane:
         return tuple(frames)
 
     @census_form("Workplane.polygon", [("num",)] * 2)
+    @_refuse_on_translated_rectangle
     def polygon(self, nSides: int, diameter: float) -> Workplane:
         """A pending regular polygon of `nSides` inscribed in a circle of `diameter`.
 
@@ -2081,6 +2131,7 @@ class Workplane:
         return self._derive(_Polygon(sketch.plane, sketch.outer, vertices=tuple(vertices)))
 
     @census_form("Workplane.sketch")
+    @_refuse_on_translated_rectangle
     def sketch(self) -> Sketch:
         """Start a mutable sketch on this plane. A nonempty stack is outside the subset.
 
@@ -2102,7 +2153,7 @@ class Workplane:
         keywords={"both": ("bool",)},
         keyword_alternatives=({"taper": ("num",)},),
     )
-    @_one_sided_sketch_extrusion
+    @_check_extrusion_context
     def extrude(self, distance: float, both: bool = False, *, taper: float = 0.0) -> Workplane:
         """The pending sketch extruded `distance` along the plane's normal.
 
@@ -2122,6 +2173,8 @@ class Workplane:
         The `both` keyword on that stack raises `UnsupportedApi`.
         After a plane change, extrusion accepts one pending section with
         the same normal as the active plane (ADR-0026).
+        A translated rectangle extrudes at its original drawing placement.
+        For that stack, only one positional distance is supported (ADR-0037).
 
         A nonzero `taper` between -90 and 90 degrees drafts one circle or
         rectangle. The signed `distance` is the slant length. Positive
@@ -2148,8 +2201,12 @@ class Workplane:
             return self._tapered_extrusion(distance, taper)
         if len(self._stack) == 1 and isinstance(self._stack[0], Sketch):
             return self._combined(self._stack[0]._extrusion(distance))._with_seams(None)
-        form = "Workplane.extrude"
-        sketches = self._sweep_sketches(form)
+        stacked = self._stack[0] if self._stack else None
+        sketches = (
+            (stacked.pending.sketch,)
+            if isinstance(stacked, _TranslatedRectangle)
+            else self._sweep_sketches("Workplane.extrude")
+        )
         if distance == 0:
             raise ValueError(
                 f"Workplane.extrude({distance}, both={both}): a zero distance "
@@ -2204,6 +2261,7 @@ class Workplane:
         return result
 
     @census_form("Workplane.loft", keywords={"combine": ("bool",)})
+    @_refuse_on_translated_rectangle
     def loft(self, *, combine: bool = True) -> Workplane:
         """Smooth a solid through two closed sections in their drawing frames.
 
@@ -2247,6 +2305,7 @@ class Workplane:
         return result._with_seams(None)._consume_wires()
 
     @census_form("Workplane.cutBlind", [("num",)])
+    @_refuse_on_translated_rectangle
     def cutBlind(self, until: float) -> Workplane:
         """The pending profiles extruded `until` and cut from the solid.
 
@@ -2285,6 +2344,7 @@ class Workplane:
         return self._cut_sketches(base, [(s, until) for s in sketches])
 
     @census_form("Workplane.cutThruAll")
+    @_refuse_on_translated_rectangle
     def cutThruAll(self) -> Workplane:
         """Cut the chain's solid with the pending profiles through its full thickness.
 
@@ -2376,6 +2436,7 @@ class Workplane:
         return self._derive(base.cut(*tools))._with_seams(seams)._consume_wires()
 
     @census_form("Workplane.center", [("num",)] * 2)
+    @_refuse_on_translated_rectangle
     def center(self, x: float, y: float) -> Workplane:
         """Move the origin in the current axes and leave one point there.
 
@@ -2396,6 +2457,7 @@ class Workplane:
         return child
 
     @census_form("Workplane.moveTo", [("num",)] * 2)
+    @_refuse_on_translated_rectangle
     def moveTo(self, x: float = 0, y: float = 0) -> Workplane:
         """A pending path starting at `(x, y)` in the workplane's coordinates.
 
@@ -2412,6 +2474,7 @@ class Workplane:
         return self._derive(_Path((float(x), float(y))))
 
     @census_form("Workplane.lineTo", [("num",)] * 2)
+    @_refuse_on_translated_rectangle
     def lineTo(self, x: float, y: float) -> Workplane:
         """The pending path with a straight segment on to `(x, y)`.
 
@@ -2428,6 +2491,7 @@ class Workplane:
         return self._derive(self._pen().to(x, y))
 
     @census_form("Workplane.threePointArc", [("tuple",)] * 2)
+    @_refuse_on_translated_rectangle
     def threePointArc(self, point1: object, point2: object) -> Workplane:
         """The pending path with a circular arc through `point1` on to `point2`.
 
@@ -2453,6 +2517,7 @@ class Workplane:
         return self._derive(path.arc(_uv(point1, refusal), _uv(point2, refusal)))
 
     @census_form("Workplane.polyline", [("list",)])
+    @_refuse_on_translated_rectangle
     def polyline(self, listOfXYTuple: Sequence[object]) -> Workplane:
         """A pending path through the points of `listOfXYTuple`, in order.
 
@@ -2491,6 +2556,7 @@ class Workplane:
         return self._derive(_Path(points[0], tuple(_Segment(p) for p in points[1:])))
 
     @census_form("Workplane.close")
+    @_refuse_on_translated_rectangle
     def close(self) -> Workplane:
         """The pending path closed back to its start: a sketch on the stack.
 
@@ -2523,6 +2589,7 @@ class Workplane:
         return self._closed_path(last.start, segments)
 
     @census_form("Workplane.mirrorY")
+    @_refuse_on_translated_rectangle
     def mirrorY(self) -> Workplane:
         """Reflect one open path about the workplane's local y axis and join it.
 
@@ -2621,6 +2688,7 @@ class Workplane:
         )
 
     @census_form("Workplane.revolve", [("num",), ("tuple",), ("tuple",)])
+    @_refuse_on_translated_rectangle
     def revolve(
         self,
         angleDegrees: float,
@@ -2689,6 +2757,7 @@ class Workplane:
         return result
 
     @census_form("Workplane.val", [])
+    @_refuse_on_translated_rectangle
     def val(self) -> Solid:
         """Read the solid or compound at the first position on this stack.
 
@@ -2707,6 +2776,7 @@ class Workplane:
         return Solid._from_solid(self._stack[0], self._seams, standalone_cylinder=False)
 
     @census_form("Workplane.clean", [])
+    @_refuse_on_translated_rectangle
     def clean(self) -> Workplane:
         """Use unified face boundaries to select edges and apply blends on the current solid.
 
@@ -2734,35 +2804,53 @@ class Workplane:
 
     @census_form("Workplane.translate", [("tuple", "list")])
     def translate(self, vec: tuple[float, float, float] | list[int] | list[float], /) -> Workplane:
-        """Move the current solid by a three-number tuple or list in world coordinates.
+        """Move the current solid or visible rectangle by a world-space displacement.
 
         The result keeps the drawing plane and pending placement and has this
         workplane as its parent. A compound moves as one solid. The source
-        retains its original solid. The argument must contain three numbers
-        and excludes booleans. A malformed argument or a stack without a
-        solid raises `UnsupportedApi`, even if a parent holds stock. The
-        kernel validates the displacement.
+        keeps its geometry. A stack holding one plain pending rectangle
+        moves its visible wire. Only `extrude(distance)` can use that child,
+        and it consumes the wire where it was drawn.
+        The positional tuple or list must contain three numbers and excludes
+        booleans. Other forms and stack contexts raise `UnsupportedApi`,
+        even if a parent holds stock. The kernel validates the displacement.
 
         >>> import arris_gym.cq as cq
         >>> box = cq.Workplane("YZ", origin=(1, 2, 3)).box(4, 6, 2)
         >>> moved = box.translate([7, -5, 3])
         >>> moved.val().BoundingBox().center
         Vector: (8.0, -3.0, 6.0)
+        >>> rectangle = cq.Workplane("XZ").rect(2, 4)
+        >>> rectangle.translate([7, -5, 3]).extrude(3).val().BoundingBox().center
+        Vector: (0.0, -1.5, 0.0)
         """
         displacement = numbers_of(vec, (3,))
         if displacement is None:
             raise UnsupportedApi(f"Workplane.translate({kind_of(vec)} with {shape_of(vec)})")
-        solids = self._solids()
-        if not solids:
-            raise UnsupportedApi("Workplane.translate on a stack without a solid")
-        (solid,) = solids
-        moved = solid.moved(displacement)
-        child = self._derive(moved)
-
+        self._refuse_translated_rectangle("Workplane.translate")
         dx, dy, dz = displacement
 
         def move_point(point: _XYZ) -> _XYZ:
             return (point[0] + dx, point[1] + dy, point[2] + dz)
+
+        solids = self._solids()
+        if not solids:
+            if not self._carried and len(self._stack) == 1 and isinstance(self._stack[0], _Rect):
+                (pending,) = self._visible_wires()
+                plane = pending.sketch.plane
+                origin = move_point(plane.origin)
+                visible = pending.sketch.moved_to(
+                    arris.build.Workplane(origin, plane.x, plane.y, plane.z)
+                )
+                if not all(map(math.isfinite, origin)):
+                    # Preserve the native refusal at translation. The overflow
+                    # and nonfinite controls are in cq-translate-pending-rectangle.
+                    visible.profile()
+                return self._derive(_TranslatedRectangle(visible, pending))
+            raise UnsupportedApi("Workplane.translate on a stack without a solid")
+        (solid,) = solids
+        moved = solid.moved(displacement)
+        child = self._derive(moved)
 
         if self._seams is not None:
             seams = tuple(seam.translated(displacement) for seam in self._seams)
@@ -2776,6 +2864,7 @@ class Workplane:
         return child
 
     @census_form("Workplane.rotate", [("tuple",), ("tuple",), ("num",)])
+    @_refuse_on_translated_rectangle
     def rotate(
         self,
         axisStartPoint: tuple[float, float, float],
@@ -2907,6 +2996,7 @@ class Workplane:
         return child
 
     @census_form("Workplane.union", [None])
+    @_refuse_on_translated_rectangle
     def union(self, toUnion: Workplane) -> Workplane:
         """The chain's solid fused with the solid of `toUnion`, on this plane.
 
@@ -2933,6 +3023,7 @@ class Workplane:
         return result._with_seams(toUnion._seams)
 
     @census_form("Workplane.cut", [None])
+    @_refuse_on_translated_rectangle
     def cut(self, toCut: Workplane | Solid) -> Workplane:
         """The chain's solid less the tool, on a child on this plane.
 

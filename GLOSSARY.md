@@ -267,9 +267,9 @@ parent (ADR-0029).
 `clean` derives a child with the solid or compound on the current stack
 and uses unified face boundaries for its edge selections and blends
 (ADR-0040).
-`translate` moves the solid on the current stack by a world-space
-displacement. The result has the same drawing plane and the caller as
-its parent. A compound moves as one body (ADR-0037).
+`translate` moves a solid or a visible rectangle on the current stack by a
+world-space displacement. The result has the same drawing plane and the
+caller as its parent. A compound moves as one body (ADR-0037).
 `rotate` turns the solid or compound on the current stack by signed
 degrees about a directed world line. The result has the same drawing
 plane and pending placement, and the caller as its parent (ADR-0043).

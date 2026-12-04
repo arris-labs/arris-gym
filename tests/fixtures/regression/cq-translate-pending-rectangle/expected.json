@@ -12,6 +12,5 @@
     "solids": 1,
     "genus": 0,
     "face_kinds": [["plane", 6]]
-  },
-  "xfail": "Workplane.translate refuses a stack holding a pending rectangle"
+  }
 }
