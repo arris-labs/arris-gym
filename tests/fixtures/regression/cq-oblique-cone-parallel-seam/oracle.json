@@ -1,0 +1,12 @@
+{
+  "measures": null,
+  "message": "OCP.OCP.Standard.Standard_Failure: There are no suitable edges for chamfer or fillet",
+  "program_sha256": "23a847af09d0d44c03c8187931dbc5a96d4cd96087195c85ef5ec23767294c29",
+  "status": "runtime",
+  "step_sha256": null,
+  "versions": {
+    "cadquery": "2.3.0",
+    "ocp": "7.9.3.0",
+    "python": "3.12.3"
+  }
+}

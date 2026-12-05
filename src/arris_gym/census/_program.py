@@ -38,6 +38,11 @@ NON_LITERAL: Final = "<non-literal>"
 SELECTOR_METHODS: Final = ("faces", "edges", "vertices", "wires", "solids", "shells", "compounds")
 _CADQUERY: Final = "cadquery"
 _SHOW_OBJECT: Final = "show_object"
+_VECTOR_OPERATORS: Final[dict[type[ast.operator], str]] = {
+    ast.Add: "Vector.__add__",
+    ast.Mult: "Vector.__mul__",
+}
+_ASSIGNABLE_FACTORIES: Final = ("cadquery.Solid.makeCone", "cadquery.Vector")
 # The stack of the thread a program is parsed on. A thread's default stack
 # comes from the process's `ulimit -s`; a fixed one makes the parser's own
 # limits (`RecursionError`, `MemoryError`) the only ones a program meets. The
@@ -104,9 +109,10 @@ class CorpusProgram(_Frozen):
 class ProgramCensus(_Frozen):
     """What a parsed program writes, counted (ADR-0003).
 
-    `calls` counts each call as `receiver.name` (`Workplane.extrude`); `forms`
-    counts each call with its argument form (`Workplane.extrude(num;
-    both=bool)`); `selectors` counts each selector string as written;
+    `calls` counts each call as `receiver.name` (`Workplane.extrude`), including
+    addition and multiplication on a known Vector; `forms` counts each call
+    with its argument form (`Workplane.extrude(num; both=bool)`);
+    `selectors` counts each selector string as written;
     `unknown` counts the callee text of each call whose receiver is `?`;
     `foreign` counts the calls (keyed as in `calls`) on `builtin` and on another
     module, which the ranking leaves out;
@@ -227,6 +233,7 @@ _Chain = _Receiver | _Pending | None
 class _Program:
     def __init__(self, tree: ast.Module) -> None:
         self.bindings: dict[str, list[_Binding]] = {}
+        self.factory_paths: dict[str, str | None] = {}
         self._collect(tree)
         self.receivers = self._resolve_receivers()
         self.placed: dict[ast.expr, _Chain] = {}
@@ -298,6 +305,32 @@ class _Program:
             return None
         return ".".join([path, *reversed(attrs)])
 
+    def call_path(self, node: ast.expr) -> str | None:
+        """Resolve imports and direct names assigned to the cone or Vector factory."""
+        path = self.dotted(node)
+        if path is not None or not isinstance(node, ast.Name):
+            return path
+        aliases: set[str] = set()
+        while isinstance(node, ast.Name):
+            name = node.id
+            if name in self.factory_paths:
+                path = self.factory_paths[name]
+                break
+            if name in aliases:
+                break
+            aliases.add(name)
+            bindings = self.bindings.get(name, [])
+            if len(bindings) != 1 or not isinstance(bindings[0], ast.Name | ast.Attribute):
+                break
+            node = bindings[0]
+            path = self.dotted(node)
+            if path is not None:
+                break
+        if path not in _ASSIGNABLE_FACTORIES:
+            path = None
+        self.factory_paths.update(dict.fromkeys(aliases, path))
+        return path
+
     def chain_receiver(
         self,
         node: ast.expr,
@@ -305,14 +338,14 @@ class _Program:
         memo: dict[ast.expr, _Chain] | None = None,
     ) -> _Chain:
         """Walk to a known receiver, then apply transitions from the inside out."""
-        links: list[tuple[ast.Call, str]] = []
+        links: list[tuple[ast.expr, str | None]] = []
         receiver: _Chain = None
         while True:
             if memo is not None and node in memo:
                 receiver = memo[node]
                 break
             if isinstance(node, ast.Call):
-                path = self.dotted(node.func)
+                path = self.call_path(node.func)
                 if path is not None:
                     if _is_cadquery(path) and "." in path:
                         root = (
@@ -328,12 +361,29 @@ class _Program:
                     continue
             elif isinstance(node, ast.Name):
                 receiver = receivers.get(node.id)
+            elif isinstance(node, ast.BinOp) and type(node.op) in _VECTOR_OPERATORS:
+                links.append((node, None))
+                node = node.left
+                continue
+            elif isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+                links.append((node, None))
+                node = node.operand
+                continue
+            elif isinstance(node, ast.Attribute) and node.attr == "center":
+                links.append((node, None))
+                node = node.value
+                continue
             break
         if memo is not None:
             memo[node] = receiver
         for link, method in reversed(links):
             if isinstance(receiver, _Receiver):
-                receiver = receiver.after(method)
+                if method is not None:
+                    receiver = receiver.after(method)
+                elif isinstance(link, ast.Attribute):
+                    receiver = _Receiver("Vector") if receiver.name == "BoundBox" else None
+                elif receiver.name != "Vector":
+                    receiver = None
             if memo is not None:
                 memo[link] = receiver
         return receiver
@@ -377,7 +427,7 @@ def _callee(program: _Program, call: ast.Call) -> tuple[str, bool, bool]:
     Foreign is a call on `builtin` or on another module: not `cq`'s to provide.
     """
     func = call.func
-    path = program.dotted(func)
+    path = program.call_path(func)
     if path is not None and "." in path:
         if _is_cadquery(path):
             return CQ + path[len(_CADQUERY) :], False, False
@@ -428,9 +478,24 @@ def _is_number(value: object) -> bool:
     return isinstance(value, int | float | complex) and not isinstance(value, bool)
 
 
+def _vector_operand_kind(node: ast.expr) -> str:
+    """Keep unknown values dynamic and distinguish literal kinds the operators reject."""
+    operand = node
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub | ast.UAdd):
+        operand = node.operand
+    if isinstance(operand, ast.Constant) and (
+        isinstance(operand.value, complex) or _kind(operand) == "expr"
+    ):
+        return "literal"
+    if isinstance(node, ast.Dict | ast.Set):
+        return "literal"
+    return _kind(node)
+
+
 def _form(name: str, call: ast.Call) -> str:
     """`name(kind, …; keyword=kind, …)`, keywords sorted, `**kind` for a `**` argument."""
-    positional = ", ".join(_kind(arg) for arg in call.args)
+    kind_of = _vector_operand_kind if name in _VECTOR_OPERATORS.values() else _kind
+    positional = ", ".join(kind_of(arg) for arg in call.args)
     keywords = sorted((keyword.arg or "**", _kind(keyword.value)) for keyword in call.keywords)
     named = ", ".join(f"{k}={kind}" if k != "**" else f"**{kind}" for k, kind in keywords)
     inside = f"{positional}; {named}" if positional and named else positional or named
@@ -481,6 +546,11 @@ def _count(stem: str, text: str, tree: ast.Module) -> ProgramCensus:
     foreign: Counter[str] = Counter()
     deferred_loft = False
     for node in ast.walk(tree):
+        if isinstance(node, ast.BinOp) and (operator := _VECTOR_OPERATORS.get(type(node.op))):
+            receiver = program.chain_receiver(node.left, program.receivers, program.placed)
+            if isinstance(receiver, _Receiver) and receiver.name == "Vector":
+                calls[operator] += 1
+                forms[f"{operator}({_vector_operand_kind(node.right)})"] += 1
         if not isinstance(node, ast.Call):
             continue
         name, is_unknown, is_foreign = _callee(program, node)

@@ -174,7 +174,10 @@ none of them (ADR-0003).
   `Plane` value, plus a keyword-only form requiring `obj`. A `Plane` value
   reaches the positional form through a name, expression or call. These
   dynamic kinds may also represent a string, so runtime decides which form
-  applies (ADR-0044). Foreign calls must belong to the fixed Python builtins
+  applies (ADR-0044). Addition and multiplication on an established
+  `Vector` receiver use the declared operator forms. The cone and Vector
+  factories also resolve through direct callable assignments (ADR-0045).
+  Foreign calls must belong to the fixed Python builtins
   or standard-library roots in `census/_foreign.py`. The current subset
   defers literal polygon lofts beyond the limits in ADR-0026. The static proof counts edges
   after applying `close()`'s endpoint tolerance.
@@ -495,6 +498,8 @@ along the supplied world direction and reports tight bounds when selected
 as a standalone result. One radius may be zero to give a tip.
 `Vector + Vector` and `Vector * number` produce frozen component-wise
 copies, including the placement expression `pnt + dir * height` (ADR-0045).
+Parallel edge selectors end `unsupported_api` if the unknown meridian
+of a conical seam can change which edges the selector keeps (ADR-0020).
 `Solid.fuse` joins one or four positional solid tools, and `Solid.cut`
 subtracts two. Each returns a frozen solid or compound with tight bounds
 when selected directly. The receiver and tools remain reusable. Their

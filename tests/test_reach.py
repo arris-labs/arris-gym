@@ -683,3 +683,95 @@ def test_census_form_keeps_old_constructor_and_validates_required_keywords() -> 
         cq.CensusForm("a", required_keywords=("absent",))
     with pytest.raises(ValueError, match="required keyword"):
         cq.CensusForm("a", keywords=(("a", ("num",)),), required_keywords=("a", "a"))
+
+
+@pytest.mark.parametrize(
+    ("expression", "forms", "admitted", "status"),
+    [
+        ("base + 2", ("Vector.__add__(num)",), False, Status.UNSUPPORTED_API),
+        ("axis * 1j", ("Vector.__mul__(literal)",), False, Status.UNSUPPORTED_API),
+        ("axis * -1j", ("Vector.__mul__(literal)",), False, Status.UNSUPPORTED_API),
+        ("axis * b'2'", ("Vector.__mul__(literal)",), False, Status.UNSUPPORTED_API),
+        ("axis * {2}", ("Vector.__mul__(literal)",), False, Status.UNSUPPORTED_API),
+        ("axis * '2'", ("Vector.__mul__(str)",), False, Status.UNSUPPORTED_API),
+        ("axis * (1, 2)", ("Vector.__mul__(tuple)",), False, Status.UNSUPPORTED_API),
+        ("-axis * -2", ("Vector.__mul__(num)",), True, Status.OK),
+        (
+            "(base + axis) * factor",
+            ("Vector.__add__(name)", "Vector.__mul__(name)"),
+            True,
+            Status.OK,
+        ),
+        ("axis * (factor + 2)", ("Vector.__mul__(expr)",), True, Status.OK),
+        ("axis * float(factor)", ("Vector.__mul__(call)",), True, Status.OK),
+        ("axis * bad", ("Vector.__mul__(name)",), True, Status.UNSUPPORTED_API),
+    ],
+)
+def test_vector_operator_syntax_shares_literal_forms_with_the_worker(
+    expression: str, forms: tuple[str, ...], admitted: bool, status: Status
+) -> None:
+    source = program(
+        "from cadquery import Solid as Shape, Vector as Vec\n"
+        "base = Vec(5, -2, 1)\n"
+        "axis = Vec(1, 2, 3)\n"
+        "factor = 2 * False + 1\n"
+        "bad = False\n"
+        f"pnt = {expression}\n"
+        "result = Shape.makeCone(2, 1, 3, pnt, axis)\n"
+    )
+    saved = census_program(source)
+    assert isinstance(saved, ProgramCensus)
+    assert tuple(form for form, _ in saved.forms if form.startswith("Vector.__")) == forms
+    assert (reach([saved], SUBSET).stems == ("p",)) is admitted
+    result = run(source.text, dialect="cq")
+    assert result.status is status, result.message
+
+
+def test_reach_refuses_a_literal_boolean_in_a_nested_vector_expression() -> None:
+    source = program(
+        (
+            fixture_cases.ROOT / "regression" / "census-vector-bool-multiplication" / "program.py"
+        ).read_text(encoding="utf-8")
+    )
+    saved = census_program(source)
+    assert isinstance(saved, ProgramCensus)
+    assert ("Vector.__add__(expr)", 1) in saved.forms
+    assert ("Vector.__mul__(bool)", 1) in saved.forms
+    assert reach([saved], SUBSET).stems == ()
+
+
+def test_census_follows_assigned_cone_and_vector_factory_spellings() -> None:
+    source = program(
+        "import cadquery as cq\n"
+        "make_cone = cq.Solid.makeCone\n"
+        "cone = make_cone\n"
+        "vector = cq.Vector\n"
+        "base = vector(5, -2, 1)\n"
+        "axis = vector(1, 2, 3)\n"
+        "direction = axis * 2\n"
+        "part = cone(2, 1, 3, base + direction, direction)\n"
+        "result = part.translate(base)\n"
+    )
+    saved = census_program(source)
+    assert isinstance(saved, ProgramCensus)
+    assert ("Vector.__mul__(num)", 1) in saved.forms
+    assert ("Vector.__add__(name)", 1) in saved.forms
+    assert ("Solid.translate(name)", 1) in saved.forms
+    assert reach([saved], SUBSET).stems == ("p",)
+    result = run(source.text, dialect="cq")
+    assert result.status is Status.OK, result.message
+
+
+def test_census_tracks_the_bounds_centre_as_a_vector() -> None:
+    source = program(
+        "import cadquery as cq\n"
+        "part = cq.Workplane('XY').box(2, 4, 6).val()\n"
+        "centre = part.BoundingBox().center\n"
+        "result = part.translate(centre * False)\n"
+    )
+    saved = census_program(source)
+    assert isinstance(saved, ProgramCensus)
+    assert ("Vector.__mul__(bool)", 1) in saved.forms
+    assert reach([saved], SUBSET).stems == ()
+    result = run(source.text, dialect="cq")
+    assert result.status is Status.UNSUPPORTED_API

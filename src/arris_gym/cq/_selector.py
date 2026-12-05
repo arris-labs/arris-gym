@@ -614,14 +614,42 @@ def _edge_keys(
     return keys, widths
 
 
-def _parallel(model: arris.Model, edges: Sequence[arris.Edge], axis: int) -> tuple[arris.Edge, ...]:
+def _parallel_cone_seam(
+    direction: Sequence[float], axis: Sequence[float], cone_axis: Sequence[float], selector: str
+) -> bool:
+    """Bound the cross product over all azimuths of a conical seam (ADR-0020)."""
+    axial = abs(_dot(direction, cone_axis))
+    radial = _length(_cross(direction, cone_axis))
+    axis_axial = abs(_dot(axis, cone_axis))
+    axis_radial = _length(_cross(axis, cone_axis))
+    # Fold both directions to the hemisphere of the cone axis. The least
+    # cross product is the sine of the difference of the two inclinations.
+    # The largest is the sine of their sum, or one if a right angle is possible.
+    least = abs(axial * axis_radial - radial * axis_axial)
+    if least > CQ_TOLERANCE + _FLOAT_SLACK:
+        return False
+    if axial * axis_axial > radial * axis_radial:
+        greatest = axial * axis_radial + radial * axis_axial
+        if greatest < CQ_TOLERANCE - _FLOAT_SLACK:
+            return True
+    raise UnsupportedApi(
+        f"Workplane.edges({selector!r}): the selection depends on a conical seam's direction"
+    )
+
+
+def _parallel(
+    solid: arris.build.Solid, edges: Sequence[arris.Edge], selector: str
+) -> tuple[arris.Edge, ...]:
     """The line edges whose direction crosses `axis` within `CQ_TOLERANCE` (ADR-0020 rule 3).
 
     The direction is the line's ends' difference, normalised. A circle, an arc,
     an ellipse or a B-spline edge is never kept, as CadQuery's
     `ParallelDirSelector` keeps only `LINE` edges. A seam line is kept where it
     is parallel: a cylinder's seam is parallel to its axis wherever it lies.
+    A conical seam can be kept only if the match is independent of its azimuth.
     """
+    model = solid.model
+    axis = _AXIS[selector[1]]
     unit = tuple(1.0 if i == axis else 0.0 for i in range(3))
     kept = []
     for edge in edges:
@@ -632,7 +660,15 @@ def _parallel(model: arris.Model, edges: Sequence[arris.Edge], axis: int) -> tup
         length = _length(along)
         if length == 0.0:
             continue
-        if _length(_cross(unit, [a / length for a in along])) < CQ_TOLERANCE:
+        direction = tuple(a / length for a in along)
+        faces = model.faces_of(solid.body, edge)
+        if len(faces) == 1:
+            info = model.surface(faces[0])
+            if info.kind == "cone" and info.axis is not None:
+                if _parallel_cone_seam(direction, unit, info.axis, selector):
+                    kept.append(edge)
+                continue
+        if _length(_cross(unit, direction)) < CQ_TOLERANCE:
             kept.append(edge)
     return tuple(kept)
 
@@ -661,6 +697,7 @@ def select_edges(
     `seams`, the chain's records of where Open CASCADE puts its seams, do not
     place (`None`: no seam of the chain is placed), or an ellipse arc or
     B-spline edge in the kept cluster or able to reach it. Also refuses a
+    parallel selection that depends on a conical seam's azimuth or a
     selection that depends on joining fragments of a unified face's boundary.
 
     >>> import arris.build
@@ -681,7 +718,7 @@ def select_edges(
     if selector is None:
         selected = tuple(edges)
     elif selector in PARALLEL_SELECTORS:
-        selected = _parallel(solid.model, edges, _AXIS[selector[1]])
+        selected = _parallel(solid, edges, selector)
     else:
         maximum = selector[0] == ">"
         placement = revolve if revolve is not None and revolve.solid is solid else None

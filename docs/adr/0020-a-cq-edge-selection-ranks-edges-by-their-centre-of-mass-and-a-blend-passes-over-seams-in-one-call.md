@@ -294,3 +294,17 @@ A translated solid has its own full-revolve placement, shifted by the
 world-coordinate displacement. The source solid keeps its placement.
 [ADR-0037](0037-cq-translate-moves-the-current-solid-in-world-coordinates.md)
 defines the stack contract and records the translation controls.
+
+## Amendment (2026-12-05) — parallel selectors on conical seams
+
+Rule 3 bounds the direction of a conical seam over all meridians. Its
+inclination to the cone axis is fixed. The selector keeps or omits the
+seam when every meridian gives the same answer at the existing direction
+tolerance. If the answer depends on the meridian, it ends
+`unsupported_api`. A cylindrical seam still runs parallel to its axis.
+
+For a frustum with direction `(1, 1, 0)` and height equal to the difference
+of its radii, the locked oracle's meridian can be parallel to Y while the
+native revolve's is angled to Y. An empty selection and a seam-only
+selection can lead to different chamfer exceptions.
+[Regression and locked oracle report](../../tests/fixtures/regression/cq-oblique-cone-parallel-seam/)
