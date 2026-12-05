@@ -249,10 +249,15 @@ pairs and zero Gym timeouts. C1 and C2 also reproduce.
 Explicit `cq.Plane` construction (ADR-0044) brings six phone-stand
 predictions to useful paired scoring. The 720 arm records reproduce
 on both CI architectures with 289 paired scores, 271 useful pairs and
-zero Gym timeouts. C1 and C2 reproduce. Evaluate `Solid.fuse` next.
-It blocks three upstream-scored predictions, and the pinned wheel
-provides a standalone solid fuse.
-[Explicit plane replay report](reports/benchcad-vision2code-cq-plane.md) ·
+zero Gym timeouts. C1 and C2 reproduce.
+[Explicit plane replay report](reports/benchcad-vision2code-cq-plane.md)
+
+Placed cones and measured standalone Boolean forms (ADR-0045) bring three
+venturis to useful paired scoring. The 720 arm records reproduce on
+both CI architectures with 292 paired scores, 274 useful pairs and zero
+Gym timeouts. C1 and C2 reproduce. Evaluate the one-tool `Solid.cut` form
+reached by two upstream-scored knobs.
+[Solid cone and Boolean replay](reports/benchcad-vision2code-solid-fuse.md) ·
 [Backlog](BACKLOG.md)
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include

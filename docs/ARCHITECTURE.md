@@ -1553,6 +1553,15 @@ Of the 310 upstream-scored records, 21 remain unpaired. `Solid.fuse`
 and `Solid.makeCone` each block three.
 [Explicit plane replay report](reports/benchcad-vision2code-cq-plane.md)
 
+With placed cones and standalone Boolean forms (ADR-0045), three venturis
+reach useful paired scoring. Two upstream-scored knobs advance to the
+unsupported one-tool cut and a third reaches a kernel refusal at its second
+fuse. The other 714 Gym rows match the explicit-plane control field for
+field. Both architectures reproduce all 11 Gym and comparison digest pairs
+with 292 paired scores, 274 useful pairs and zero Gym timeouts under reward
+version 1. Of the 310 upstream-scored records, 18 remain unpaired.
+[Solid cone and Boolean replay](reports/benchcad-vision2code-solid-fuse.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a

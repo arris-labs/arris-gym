@@ -95,3 +95,32 @@ The Vision2Code wall times sum the eleven replay commands.
 | C2 BenchCAD | AMD EPYC 9V74 | Neoverse-N2 | 3542.11 | 2220.25 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47490832874/artifacts/15923005674) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47490832874/artifacts/15921473727) |
 | C2 CAD-Recode | Intel Xeon 6975P-C | Neoverse-N2 | 87.29 | 67.56 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47490832874/artifacts/15920198017) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47490832874/artifacts/15920835003) |
 | Vision2Code | AMD EPYC 9V74 | Neoverse-N2 | 342.21 | 236.20 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47490832853/artifacts/15920552853) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47490832853/artifacts/15920750777) |
+
+### Verification after retirement review
+
+The repair in `547416e` counts infix operations on known vectors in
+the census and refuses a parallel edge selection when the conical
+seam's meridian can change which edges it keeps. Cone construction
+keeps the same body bytes. The local replay reproduces all 22 Gym and
+comparison files byte for byte. The pinned C2 corpus census records and
+reachable stems also match before and after the repair.
+[Vector regression](../../tests/fixtures/regression/census-vector-bool-multiplication/) ·
+[Conical seam regression](../../tests/fixtures/regression/cq-oblique-cone-parallel-seam/)
+
+The rerun at `eafea0d` reproduces the same Vision2Code artifacts and
+C1 and C2 canonical table digests on both architectures. The C2 reach
+and agreement counts remain unchanged, with zero timeouts,
+unclassified rows and in-subset `cq_bug` rows.
+[Gate and C1 rerun](https://github.com/arris-labs/arris-gym/actions/runs/47498385963) ·
+[C2 rerun](https://github.com/arris-labs/arris-gym/actions/runs/47498385742) ·
+[Vision2Code rerun](https://github.com/arris-labs/arris-gym/actions/runs/47498385730)
+
+The Vision2Code wall times sum the eleven replay commands.
+
+| Replay | x86-64 CPU | aarch64 CPU | x86-64 wall (s) | aarch64 wall (s) | Artifacts |
+|---|---|---|---:|---:|---|
+| C1 fidelity | AMD EPYC 7763 | Neoverse-V3 | 72.86 | 38.91 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47498385963/artifacts/15924090749) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47498385963/artifacts/15924165069) |
+| C1 rescore | AMD EPYC 9V45 | Neoverse-N2 | 349.02 | 334.71 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47498385963/artifacts/15923877126) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47498385963/artifacts/15923508094) |
+| C2 BenchCAD | AMD EPYC 7763 | Neoverse-N2 | 4258.54 | 2260.82 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47498385742/artifacts/15925858994) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47498385742/artifacts/15924733075) |
+| C2 CAD-Recode | AMD EPYC 9V45 | Neoverse-N2 | 87.15 | 74.69 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47498385742/artifacts/15923761649) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47498385742/artifacts/15923876357) |
+| Vision2Code | AMD EPYC 9V74 | Neoverse-N2 | 337.91 | 228.88 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47498385730/artifacts/15923219472) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47498385730/artifacts/15924200414) |

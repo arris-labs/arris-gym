@@ -695,4 +695,7 @@ BENCHCAD_SOLID_FUSE_BEFORE="$control" \
 ```
 
 Time each changed row with `tools/benchcad/timing.py <bundle> --record-id <id>`.
-[Solid cone and Boolean replay report](../../docs/reports/benchcad-vision2code-solid-fuse.md)
+Both CI architectures reproduce 292 paired scores, 274 useful pairs and zero
+Gym timeouts. Two upstream-scored knobs reach the unsupported one-tool
+`Solid.cut` form.
+[Solid cone and Boolean replay report](../../docs/reports/benchcad-vision2code-solid-fuse.md#verification-after-retirement-review)
