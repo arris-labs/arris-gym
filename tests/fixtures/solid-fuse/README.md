@@ -56,7 +56,10 @@ and score hashes and retain the untouched baselines.
   a conical and cylindrical fused tool, keeping the cylinder record lets
   `edges("<X")` reach the same seam-only chamfer refusal on both workers.
   Clearing the records makes Gym refuse the selection. Conical seams
-  retain the bounded selection behavior of ADR-0020.
+  retain the bounded selection behavior of ADR-0020. The `(1, 1, 0)`
+  regression records a different oracle meridian and the corresponding
+  parallel selection refusal.
+  [Parallel seam regression](../regression/cq-oblique-cone-parallel-seam/)
   [Seam rules](../../../docs/adr/0020-a-cq-edge-selection-ranks-edges-by-their-centre-of-mass-and-a-blend-passes-over-seams-in-one-call.md)
 - Both placements of a single zero radius produce a tip. The locked
   oracle rejects equal radii and a positive radius, height or change of

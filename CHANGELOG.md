@@ -15,7 +15,9 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
   explicit world-space vectors to build a full cone or frustum. Use
   `vector + other` and `vector * scalar` to compute placements. Invalid
   cone dimensions or directions return `runtime`, and the kernel reports
-  its own refusals. Newly supported programs receive geometry-based scores
+  its own refusals. Parallel edge selection returns `unsupported_api`
+  when the direction of a conical seam can change which edges it keeps.
+  Newly supported programs receive geometry-based scores
   under reward version 1.
 
 - In the CadQuery dialect, `Workplane.translate` also accepts one plain

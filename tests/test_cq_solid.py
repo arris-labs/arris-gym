@@ -335,6 +335,30 @@ def test_wrapped_cone_keeps_workplane_bounds() -> None:
     assert standalone.measures.bounds != wrapped.measures.bounds
 
 
+@pytest.mark.parametrize(
+    ("small", "axis", "message"),
+    [
+        (1, (1, 1, 0), "ValueError: Chamfer requires that edges be selected"),
+        (
+            1.99995,
+            (0, 0, 1),
+            "ValueError: Standard_Failure: There are no suitable edges for chamfer or fillet",
+        ),
+    ],
+)
+def test_cone_parallel_selection_when_all_meridians_agree(
+    small: float, axis: tuple[int, int, int], message: str
+) -> None:
+    result = run(
+        PREFIX
+        + f"cone = {CONE}(2, {small}, 1, cq.Vector(5, -2, 1), cq.Vector{axis})\n"
+        + 'result = cq.Workplane(obj=cone).edges("|Z").chamfer(0.1)\n',
+        dialect="cq",
+    )
+    assert result.status is Status.RUNTIME
+    assert result.message == message
+
+
 @given(
     small=st.floats(0.5, 2),
     height=st.floats(1, 5),

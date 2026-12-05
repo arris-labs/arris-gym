@@ -1,0 +1,5 @@
+{
+  "dialect": "cq",
+  "status": "unsupported_api",
+  "message": "Workplane.edges('|Y'): the selection depends on a conical seam's direction"
+}

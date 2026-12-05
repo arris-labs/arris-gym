@@ -1148,8 +1148,10 @@ class Workplane:
         Raises `UnsupportedApi` for any other selector and where the
         selection depends on an edge's place arris does not decide as CadQuery's
         kernel does (a seam no record places on a face about another axis, an
-        ellipse arc or B-spline edge able to reach the kept cluster), or where
-        the selection depends on joining split boundary edges of a unified face.
+        ellipse arc or B-spline edge able to reach the kept cluster).
+        A parallel selection also raises if it depends on a conical seam's
+        direction. A selection that depends on joining split boundary edges
+        of a unified face raises as well.
         A selector on an empty stack raises CadQuery's `ValueError`
         (`runtime`), as `faces` does.
 

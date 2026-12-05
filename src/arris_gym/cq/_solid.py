@@ -22,7 +22,7 @@ _CONE_RESOLUTION = 1e-7
 
 
 def _cone_side(axis: tuple[float, float, float]) -> tuple[float, float, float]:
-    """The measured radial direction of the cone meridian."""
+    """The native meridian, measured on the axial and (1, 2, 3) controls."""
     x, y, z = axis
     if sum(component != 0 for component in axis) == 1:
         sign = 1.0 if (x or y or z) > 0 else -1.0

@@ -159,3 +159,8 @@ Grades select tiers in `.agents/tiers.md`.
   existing bounded selection rule for conical seams. The probe checks the
   axial and oblique cone meridians and a later selection of a fused tool's
   cylindrical seam. [Probe evidence](../../tests/fixtures/solid-fuse/README.md)
+- Parallel selectors also bound conical seam directions by their fixed
+  inclination to the cone axis. The `(1, 1, 0)` regression demonstrates
+  differing worker selections when the direction depends on the meridian.
+  Keep the native construction and refuse that selection under ADR-0020.
+  [Regression](../../tests/fixtures/regression/cq-oblique-cone-parallel-seam/)

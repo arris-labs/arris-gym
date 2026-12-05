@@ -93,3 +93,17 @@ fusing a cylinder across two tangent cylinders. The strict regression
 keeps the oracle's one-solid outcome and the closed-form volume as the
 desired result.
 [Cylinder bridge](../../tests/fixtures/regression/cq-fuse-cylinder-bridge/)
+
+## Amendment (2026-12-05) — operator syntax and parallel seam selection
+
+The census counts addition and multiplication on an established
+`Vector` receiver under the operators' declared forms. It follows
+named values and operator chains, including negation and bounds centres.
+Literal operand kinds must match the declarations. A name, call or
+expression keeps its dynamic kind. The census also follows a direct
+assignment of the cone or Vector factory to a callable name.
+
+The native cone meridian agrees on the measured axial and `(1, 2, 3)`
+controls. Other directions can have a different meridian in the locked
+oracle. Parallel selectors follow the conical seam bound in ADR-0020.
+[Seam selection](0020-a-cq-edge-selection-ranks-edges-by-their-centre-of-mass-and-a-blend-passes-over-seams-in-one-call.md#amendment-2026-12-05--parallel-selectors-on-conical-seams)
