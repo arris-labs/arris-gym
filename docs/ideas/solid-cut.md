@@ -1,6 +1,6 @@
 # Idea: solid-cut
 
-- Status: Open
+- Status: Parked
 - Raised: 2026-12-05
 - Prompt (verbatim from the human): "$idea solid-cut"
 
@@ -111,7 +111,9 @@ standalone cleanup together (C)?
 ➡️ Yes selects A. The frozen grades allow zero new useful pairs, and
 parking needs no ADR.
 
-*Later*, if C is chosen and the cut succeeds, settle the cleanup semantics
-from the locked oracle's terminal and downstream selection behavior.
-
 ## Decision
+
+- 2026-12-05, Q1 — “yes” selects A. Park the one-tool `Solid.cut` and
+  standalone `Solid.clean()` forms. Reopen if a frozen prediction with
+  positive upstream voxel IoU reaches the cut or if the C3 report needs
+  an exact replay of the two grader discrepancies.
