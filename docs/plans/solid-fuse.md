@@ -100,7 +100,7 @@ Grades select tiers in `.agents/tiers.md`.
   <id>`. Record all deltas from the explicit-plane control, remaining
   first blockers and deadlines in a replay fixture, offline replay test
   and `docs/reports/benchcad-vision2code-solid-fuse.md`.
-- [ ] Step 5 **[2] [CI] [conductor-run]** Reproduce the acceptance
+- [x] Step 5 **[2] [CI] [conductor-run]** Reproduce the acceptance
   matrices and verify artifact digests. Probe any close deadline on
   both architectures at four workers before the full matrix.
 
