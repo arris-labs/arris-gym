@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import replace
-from typing import NoReturn, cast
+from typing import NoReturn, cast, overload
 
 import arris
 import arris.build
@@ -291,6 +291,12 @@ class Solid(metaclass=_SolidType):
         if not all(issubclass(type(other), Solid) for other in others):
             raise UnsupportedApi("Solid.fuse requires Solid operands")
         return self._boolean_result(self._solid.fuse(*(other._solid for other in others)), others)
+
+    @overload
+    def cut(self, first: Solid, /) -> Solid: ...
+
+    @overload
+    def cut(self, first: Solid, second: Solid, /) -> Solid: ...
 
     @census_form(
         "Solid.cut",

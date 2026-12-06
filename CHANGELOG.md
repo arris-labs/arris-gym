@@ -82,6 +82,11 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ### Breaking
 
+- `Solid.cut` has two typed signatures, `cut(first)` and `cut(first, second)`,
+  with positional-only solid tools. Update custom stubs to declare both
+  overloads. To subtract three tools, use `stock.cut(a, b).cut(c)` when the
+  intermediate cut produces a valid solid or compound.
+
 - In the CadQuery dialect, construct `cq.Plane(origin=…, xDir=…, normal=…)`
   with three tuples of finite integers or floats and two perpendicular
   directions. Each tuple has three components.

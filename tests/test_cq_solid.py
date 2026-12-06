@@ -15,7 +15,7 @@ from hypothesis import strategies as st
 
 import fixture_cases
 from arris_gym import ExecResult, Measures, Status, read_target, run, score
-from arris_gym.cq import _solid
+from arris_gym.cq import UnsupportedApi, Workplane, _solid
 from arris_gym.fidelity import (
     BOUNDS_ABS,
     DisagreementClass,
@@ -601,6 +601,14 @@ result = {expression}
     )
     assert result.status is Status.UNSUPPORTED_API
     assert result.message.startswith("Solid.")
+
+
+def test_solid_cut_refuses_three_tools() -> None:
+    stock = Workplane("XY").box(2, 2, 2).val()
+    tool = stock.translate((4, 0, 0))
+    with pytest.raises(UnsupportedApi) as raised:
+        stock.cut(tool, tool, tool)  # type: ignore[call-overload]
+    assert str(raised.value) == "Solid.cut(Solid, Solid, Solid)"
 
 
 def test_boolean_accepts_a_solid_subclass_as_a_tool() -> None:
