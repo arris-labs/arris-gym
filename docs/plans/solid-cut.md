@@ -95,7 +95,7 @@ Grades select tiers in `.agents/tiers.md`.
   `tests/fixtures/benchcad-vision2code/solid-cut/replay.json`, its offline
   test and `docs/reports/benchcad-vision2code-solid-cut.md`. Prepare the
   branch-scoped Vision2Code and C1 fidelity jobs for step 5.
-- [ ] Step 5 **[2] [CI] [conductor-run]** Run and verify the matrices in
+- [x] Step 5 **[2] [CI] [conductor-run]** Run and verify the matrices in
   Acceptance. Time a close deadline on both architectures with four workers
   before the full matrix. Record run links and artifact digests in the report.
 
