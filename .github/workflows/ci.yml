@@ -1,9 +1,10 @@
 name: CI
 
 on:
+  workflow_call:
   push:
     # plan/** so a plan's [CI] step runs on its own branch (.agents/rules/git.md).
-    branches: [main, "plan/**"]
+    branches: [main, "plan/**", "!plan/solid-cut"]
     tags: ["v*"]
   pull_request:
 
@@ -44,18 +45,20 @@ jobs:
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked --extra corpus
-      - name: Machine
-        run: |
-          uname -m
-          lscpu
-          ldd --version | head -n 1
       - name: Re-score the slice
         run: |
           workers=4
           score_timeout=60
           mkdir -p rescore-out
-          printf 'arch=%s\ncpus=%s\nworkers=%s\nscore_timeout_seconds=%s\n' \
-            "$(uname -m)" "$(nproc)" "$workers" "$score_timeout" | tee rescore-out/run-evidence.txt
+          {
+            git rev-parse HEAD
+            uname -m
+            lscpu
+            getconf GNU_LIBC_VERSION
+            uv run --locked --extra corpus python --version
+            printf 'cpus=%s\nworkers=%s\nscore_timeout_seconds=%s\n' \
+              "$(nproc)" "$workers" "$score_timeout"
+          } | tee rescore-out/run-evidence.txt
           /usr/bin/time --append --output=rescore-out/run-evidence.txt --format='wall_seconds=%e' \
             uv run --locked --extra corpus arris-gym rescore benchcad \
               --workers "$workers" --score-timeout "$score_timeout" --out rescore-out
@@ -64,8 +67,67 @@ jobs:
           echo "committed digest: $(jq -r .digest tests/fixtures/c1/rescore.json)"
           echo "this machine:     $(jq -r .digest rescore-out/rescore.json)"
           python3 tools/rescore_diff.py tests/fixtures/c1/rescore.json rescore-out/rescore.json
+      - name: Verify the committed arris 0.13.0 artifacts
+        if: github.ref == 'refs/heads/plan/solid-cut'
+        run: |
+          jq -e '
+            .programs == 300 and .statuses.ok == 300 and .timed_out == []
+            and (.rows | length == 300 and all(.[];
+              .score.status == "ok" and .score.iou_route == "exact" and .score.iou == 1
+            ))
+          ' rescore-out/rescore.json
+          cmp tests/fixtures/c1/rescore.json rescore-out/rescore.json
+          cmp tests/fixtures/c1/rescore.md rescore-out/rescore.md
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: rescore-${{ matrix.os }}
           path: rescore-out/
+
+  c1-fidelity:
+    if: github.ref == 'refs/heads/plan/solid-cut'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --extra corpus
+      - name: Replay C1 fidelity against the committed oracle
+        shell: bash
+        run: |
+          workers=4
+          timeout=30
+          mkdir c1-fidelity-out
+          {
+            git rev-parse HEAD
+            uname -m
+            lscpu
+            getconf GNU_LIBC_VERSION
+            uv run --locked --extra corpus python --version
+            printf 'cpus=%s\nworkers=%s\nprogram_timeout_seconds=%s\n' "$(nproc)" "$workers" "$timeout"
+          } | tee c1-fidelity-out/run-evidence.txt
+          sha256sum tests/fixtures/c1/oracle.jsonl | tee -a c1-fidelity-out/run-evidence.txt
+          /usr/bin/time -a -o c1-fidelity-out/run-evidence.txt -f 'wall_seconds=%e' \
+            uv run --locked --extra corpus python tools/cq_slice.py \
+              --workers "$workers" --timeout "$timeout" --out-dir c1-fidelity-out
+      - name: Compare with the committed table and reports
+        run: |
+          root=tests/fixtures/c1
+          echo "committed digest: $(jq -r .digest "$root/fidelity.json")"
+          echo "this machine:     $(jq -r .digest c1-fidelity-out/fidelity.json)"
+          jq -e '.programs == 300 and .outcomes.agree == 300 and .timed_out == []' c1-fidelity-out/fidelity.json
+          for report in fidelity.json arris-report.json arris-report.md; do
+            cmp "$root/$report" "c1-fidelity-out/$report"
+          done
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: c1-fidelity-${{ matrix.os }}
+          path: c1-fidelity-out/
+          if-no-files-found: error
