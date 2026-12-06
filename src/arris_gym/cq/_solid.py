@@ -124,7 +124,7 @@ class _SolidType(type):
 
 
 class Solid(metaclass=_SolidType):
-    """A frozen solid or compound from a factory, `Workplane.val` or a Boolean.
+    """A frozen solid or compound from a factory, `Workplane.val` or a solid operation.
 
     It can be a `cq` program's selected result or a tool for `Workplane.cut`,
     and `BoundingBox()` gives its world-space bounds. Direct construction,
@@ -135,11 +135,12 @@ class Solid(metaclass=_SolidType):
     True
     """
 
-    __slots__ = ("_seams", "_solid", "_standalone_cylinder")
+    __slots__ = ("_seams", "_solid", "_standalone_cylinder", "_unified_edges")
 
     _seams: tuple[Seam, ...] | None
     _solid: arris.build.Solid
     _standalone_cylinder: bool
+    _unified_edges: bool
 
     def __new__(cls, *args: object, **kwargs: object) -> Solid:
         raise UnsupportedApi("cq.Solid")
@@ -151,11 +152,13 @@ class Solid(metaclass=_SolidType):
         seams: tuple[Seam, ...] | None,
         *,
         standalone_cylinder: bool,
+        unified_edges: bool = False,
     ) -> Solid:
         value = object.__new__(cls)
         object.__setattr__(value, "_solid", solid)
         object.__setattr__(value, "_seams", seams)
         object.__setattr__(value, "_standalone_cylinder", standalone_cylinder)
+        object.__setattr__(value, "_unified_edges", unified_edges)
         return value
 
     @census_form("Solid.BoundingBox", [])
@@ -203,7 +206,12 @@ class Solid(metaclass=_SolidType):
                 )
                 for seam in self._seams
             )
-        return Solid._from_solid(scaled, seams, standalone_cylinder=self._standalone_cylinder)
+        return Solid._from_solid(
+            scaled,
+            seams,
+            standalone_cylinder=self._standalone_cylinder,
+            unified_edges=self._unified_edges,
+        )
 
     @census_form("Solid.translate", [("tuple", "call")], runtime_aliases=((Vector, "call"),))
     def translate(self, vec: tuple[float, float, float] | Vector, /) -> Solid:
@@ -229,7 +237,39 @@ class Solid(metaclass=_SolidType):
         seams = None
         if self._seams is not None:
             seams = tuple(seam.translated(displacement) for seam in self._seams)
-        return Solid._from_solid(moved, seams, standalone_cylinder=self._standalone_cylinder)
+        return Solid._from_solid(
+            moved,
+            seams,
+            standalone_cylinder=self._standalone_cylinder,
+            unified_edges=self._unified_edges,
+        )
+
+    @census_form("Solid.clean", [])
+    def clean(self, /) -> Solid:
+        """Copy this solid or compound with unified edge selection.
+
+        The body, topology, bounds policy and seam records stay intact.
+        Wrapping the copy in `Workplane(obj=solid)` uses unified face
+        boundaries for edge selection and blends. Selectors and blends
+        that need joined boundary fragments raise `UnsupportedApi`.
+        Translating or scaling the copy carries this selection behavior.
+        A new Boolean result uses ordinary edge selection. The source
+        keeps its selection behavior. Arguments raise `UnsupportedApi`.
+
+        >>> import arris_gym.cq as cq
+        >>> stock = cq.Workplane("XY").box(2, 4, 6).val()
+        >>> cleaned = stock.clean()
+        >>> cleaned is stock
+        False
+        >>> cleaned.BoundingBox().xlen
+        2.0
+        """
+        return Solid._from_solid(
+            self._solid,
+            self._seams,
+            standalone_cylinder=self._standalone_cylinder,
+            unified_edges=True,
+        )
 
     @census_form(
         "Solid.fuse",

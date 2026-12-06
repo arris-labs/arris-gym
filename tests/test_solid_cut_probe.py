@@ -15,7 +15,13 @@ from arris_gym.fidelity import OracleReport, OracleStatus
 from arris_gym.fidelity._agreement import AREA_REL, VOLUME_REL, measure_deltas, within_tolerance
 
 ROOT = Path(__file__).parent / "fixtures" / "solid-cut"
-NATIVE = (ROOT / "native.py").read_text() + "\n_install_cleanup()\n"
+
+
+class RecordedOutcome(BaseModel):
+    """The recorded Gym status and message for a control."""
+
+    status: Status
+    message: str
 
 
 class Control(BaseModel):
@@ -24,6 +30,7 @@ class Control(BaseModel):
     stage: str
     program: str
     oracle: OracleReport
+    gym: RecordedOutcome
 
 
 CONTROLS = {
@@ -49,8 +56,7 @@ CONTROLS = {
 )
 def test_successful_controls_agree_with_the_oracle(stage: str) -> None:
     control = CONTROLS[stage]
-    program = NATIVE + control.program if stage.startswith("split-side-") else control.program
-    result = run(program, dialect="cq")
+    result = run(control.program, dialect="cq")
     assert control.oracle.program_sha256 == hashlib.sha256(control.program.encode()).hexdigest()
     assert result.status is Status.OK, result.message
     assert control.oracle.status is OracleStatus.OK
@@ -95,8 +101,8 @@ def test_cut_of_all_material_keeps_the_kernel_refusal() -> None:
 
 def test_cleanup_preserves_the_body_while_the_oracle_merges_split_faces() -> None:
     raw, cleaned = (CONTROLS[f"split-side-{stage}"] for stage in ("raw", "clean"))
-    before = run(NATIVE + raw.program, dialect="cq")
-    after = run(NATIVE + cleaned.program, dialect="cq")
+    before = run(raw.program, dialect="cq")
+    after = run(cleaned.program, dialect="cq")
     assert before.body is not None
     assert after.body is not None
     assert before.body.sha256 == after.body.sha256
@@ -107,12 +113,43 @@ def test_cleanup_preserves_the_body_while_the_oracle_merges_split_faces() -> Non
     assert cleaned.oracle.measures.faces == 4
 
 
+@pytest.mark.parametrize(
+    "stage",
+    ["split-side-original", "split-side-new-cut", "split-side-rim", "split-side-unfiltered"],
+)
+def test_cleanup_limits_selection_to_the_cleaned_body_and_resolvable_edges(stage: str) -> None:
+    control = CONTROLS[stage]
+    result = run(control.program, dialect="cq")
+    assert result.status is control.gym.status
+    assert result.message == control.gym.message
+    assert result.body is None
+
+
+def test_wrapped_cleanup_uses_workplane_clean_selection() -> None:
+    program = CONTROLS["split-side-parallel"].program
+    workplane_clean = program.replace(
+        "cq.Workplane(obj=base.clean())", "cq.Workplane(obj=base).clean()"
+    )
+    assert workplane_clean != program
+    wrapped = run(program, dialect="cq")
+    cleaned = run(workplane_clean, dialect="cq")
+    assert wrapped.status is cleaned.status is Status.OK
+    assert wrapped.body is not None
+    assert cleaned.body is not None
+    assert wrapped.body.sha256 == cleaned.body.sha256
+
+
 def test_cleanup_retains_the_placed_tool_seam() -> None:
     control = CONTROLS["placed-seam"]
-    result = run(NATIVE + control.program, dialect="cq")
-    without_records = NATIVE.replace("solid._solid, solid._seams,", "solid._solid, None,")
-    assert without_records != NATIVE
-    missing = run(without_records + control.program, dialect="cq")
+    result = run(control.program, dialect="cq")
+    without_records = control.program.replace(
+        "result = cq.Workplane(obj=stock.cut(tool).clean())",
+        "cleaned = stock.cut(tool).clean()\n"
+        'object.__setattr__(cleaned, "_seams", None)\n'
+        "result = cq.Workplane(obj=cleaned)",
+    )
+    assert without_records != control.program
+    missing = run(without_records, dialect="cq")
     assert result.status is Status.RUNTIME
     assert control.oracle.status is OracleStatus.RUNTIME
     assert result.message.endswith("There are no suitable edges for chamfer or fillet")

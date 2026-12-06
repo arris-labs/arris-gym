@@ -10,6 +10,12 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
   pieces. The original operands remain usable. Newly supported programs
   receive geometry-based scores under reward version 1.
 
+- In the CadQuery dialect, use `Solid.clean()` to prepare a frozen solid
+  or compound for unified edge selection through `Workplane(obj=solid)`.
+  Cleanup preserves the body's geometry, topology and seam placement.
+  Selectors and blends that require joining edge fragments return
+  `unsupported_api`.
+
 - In the CadQuery dialect, use
   `cq.Solid.makeCone(radius1, radius2, height, point, direction)` with
   explicit world-space vectors to build a full cone or frustum. Use

@@ -217,8 +217,9 @@ What the census says a call is made on: `cq`, a root constructor
 returns to its root receiver after `finalize()` (ADR-0003). A call on
 the value from `Workplane.val()`, `cq.Solid.makeCylinder()` or
 `cq.Solid.makeCone()` has receiver `Solid`. Standalone `fuse` and `cut`
-continue with that receiver (ADR-0045). A call on the value from `Solid.BoundingBox()`
-has receiver `BoundBox` (ADR-0041).
+continue with that receiver (ADR-0045), as does `Solid.clean` (ADR-0046).
+A call on the value from `Solid.BoundingBox()` has receiver `BoundBox`
+(ADR-0041).
 
 **API form**:
 A call with its argument form, the kinds of its arguments:

@@ -142,7 +142,8 @@ none of them (ADR-0003).
   the program's end form. A chain carries its root constructor's receiver,
   switches to `Sketch` after `sketch()`, and returns to the root receiver
   after `finalize()`. The cylinder and cone factories return the `Solid`
-  receiver, which continues through standalone `fuse` and `cut` chains.
+  receiver, which continues through standalone `fuse`, `cut` and zero-argument
+  `clean` chains.
   The declared standalone cut forms take one or two positional tools.
   An assigned name carries its receiver when all its bindings agree.
 - **The ranking.** Per family: distinct calls, then distinct selector
@@ -506,6 +507,13 @@ subtracts one or two. Each returns a frozen solid or compound with tight bounds
 when selected directly. The receiver and tools remain reusable. Their
 cylindrical seam records carry through the Boolean for later Workplane
 selection (ADR-0045).
+`Solid.clean()` returns a frozen copy of a solid or compound with unified
+edge selection on that body. The body bytes, topology, bounds policy and
+seam records carry through cleanup. `Workplane(obj=solid)` uses that
+selection for edges and blends on the supplied body. Translation and
+scaling preserve the selection behavior, and a new Boolean result uses
+ordinary edge selection. Selectors and blends that require joined edge
+fragments return `unsupported_api` (ADR-0046).
 A `union` of disjoint solids, or a `cut` that splits its base,
 leaves a compound: the one solid `fuse` or `cut` returns, with an outer shell
 per piece. Later calls act on it as on any solid (ADR-0016). A `union` on a chain

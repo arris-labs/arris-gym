@@ -29,15 +29,17 @@ _CONTROL = json.loads((FIXTURES / "box-centered/replay.json").read_bytes())
 _SOLID_BLOCKER = "cq.Solid"
 _BRIDGE = "lobed_knob_008476_s20260505"
 _BRIDGE_REFUSAL = "kernel bug: one curve entered twice on a face was not found"
-_TERMINAL_CUT = "lobed_knob_002911_s20260505"
-_CLEANUP = "lobed_knob_008970_s20260505"
+_CUT_TERMINALS = {
+    "lobed_knob_002911_s20260505": "cut",
+    "lobed_knob_008970_s20260505": "clean",
+}
 _CUT_PROBE = {
     row["record_id"]: row
     for row in map(
         json.loads,
         (FIXTURES.parent / "solid-cut/stages.jsonl").read_text().splitlines(),
     )
-    if row["stage"] == "cut"
+    if row["stage"] == _CUT_TERMINALS.get(row["record_id"])
 }
 _CONE_PROBE = {
     row["record_id"]: row
@@ -227,9 +229,10 @@ def test_cq_solid_scores_each_changed_program_offline(arm: str, pilot: dict[str,
                         "reward": -0.5,
                     },
                 }
-            elif name == _TERMINAL_CUT:
+            elif name in _CUT_PROBE:
                 probe = _CUT_PROBE[name]
                 assert archived["program_sha256"] == probe["oracle"]["program_sha256"]
+                assert archived["upstream_voxel_iou"] == 0
                 expected[name] = {
                     **archived,
                     "candidate_sha256": probe["gym"]["body_sha256"],
@@ -239,10 +242,6 @@ def test_cq_solid_scores_each_changed_program_offline(arm: str, pilot: dict[str,
                         key: value for key, value in probe["score"].items() if key != "versions"
                     },
                     "paired": True,
-                }
-            elif name == _CLEANUP:
-                expected[name] = {
-                    **archived,
-                    "score": {**archived["score"], "message": "Solid.clean"},
+                    "useful": False,
                 }
     assert actual == expected

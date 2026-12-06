@@ -528,6 +528,40 @@ result = box.fuse({tools})
     assert fixture_cases.close(outcome.measures.volume, (arity + 1) * width * 4)
 
 
+@pytest.mark.parametrize("compound", [False, True])
+@given(width=st.floats(1, 3), x=st.integers(-8, 8))
+@settings(max_examples=15, deadline=None)
+def test_standalone_cleanup_keeps_frozen_geometry_and_bounds(
+    compound: bool, width: float, x: int
+) -> None:
+    body = "stock.fuse(stock.translate((8, 0, 0)))" if compound else "stock"
+    prefix = f"""{PREFIX}
+stock = cq.Workplane("XY", origin=({x}, 0, 0)).box({width!r}, 2, 2).val()
+body = {body}
+"""
+    raw = run(prefix + "result = body\n", dialect="cq")
+    cleaned = run(
+        prefix
+        + """cleaned = body.clean()
+assert cleaned is not body
+before = body.BoundingBox()
+after = cleaned.BoundingBox()
+assert (after.xmin, after.ymin, after.zmin) == (before.xmin, before.ymin, before.zmin)
+assert (after.xmax, after.ymax, after.zmax) == (before.xmax, before.ymax, before.zmax)
+result = cleaned.clean()
+""",
+        dialect="cq",
+    )
+    assert raw.status is Status.OK, raw.message
+    assert cleaned.status is Status.OK, cleaned.message
+    assert raw.body is not None
+    assert cleaned.body is not None
+    assert cleaned.body.sha256 == raw.body.sha256
+    assert cleaned.measures == raw.measures
+    assert cleaned.measures is not None
+    assert cleaned.measures.solids == (2 if compound else 1)
+
+
 @given(
     expression=st.sampled_from(
         (
@@ -548,7 +582,8 @@ result = box.fuse({tools})
             "a.cut(b, b, tol=0.1)",
             "a.cut(b, True)",
             "a.cut(b, Solid())",
-            "a.clean()",
+            "a.clean(b)",
+            "a.clean(tol=0.1)",
         )
     ),
 )

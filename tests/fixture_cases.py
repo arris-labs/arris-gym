@@ -58,7 +58,8 @@ def c1_subset() -> cq.Subset:
     `Workplane.box`'s `centered=` (ADR-0038), `cq.Solid.makeCylinder` (ADR-0039)
     and `Workplane.clean` (ADR-0040), `Workplane.val` and `Solid.BoundingBox`
     (ADR-0041), `Workplane.rotate` (ADR-0043), `cq.Plane` (ADR-0044),
-    `cq.Solid.makeCone`, vector arithmetic and standalone Booleans (ADR-0045).
+    `cq.Solid.makeCone`, vector arithmetic and standalone Booleans (ADR-0045),
+    and `Solid.clean` (ADR-0046).
 
     A frozen record, never widened to admit a lifted form: `reach.json` is the
     C1 curve and `test_committed_benchcad_curve_repeats_offline` holds it.
@@ -83,6 +84,7 @@ def c1_subset() -> cq.Subset:
                     "Solid.BoundingBox",
                     "Solid.fuse",
                     "Solid.cut",
+                    "Solid.clean",
                     "Vector.__add__",
                     "Vector.__mul__",
                     "Workplane.box",

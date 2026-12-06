@@ -81,6 +81,13 @@ Four-view renders of each terminal candidate match the oracle STEP render.
 
 ## Reproduction
 
+The live tests run the constructed programs through the public
+`Solid.cut` and `Solid.clean` forms and compare them with the locked
+oracle reports in `stages.jsonl`. The live Luna replay also checks the
+terminal body hashes and score terms against the probe.
+[Constructed controls](../../test_solid_cut_probe.py) ·
+[Frozen replay tests](../../test_benchcad_cq_solid_replay.py)
+
 Run the recorder at the commit that introduces this directory to reproduce
 its unsupported baseline comparisons. The recorder writes the intermediate
 programs, raw oracle reports and inspection dumps to the scratch output.

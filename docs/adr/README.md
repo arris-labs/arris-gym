@@ -62,3 +62,4 @@ training cycle starts from.
 | [0043](0043-cq-workplane-rotate-turns-the-current-solid-about-a-world-line.md) | `cq.Workplane.rotate` turns the current solid about a world line | accepted |
 | [0044](0044-cq-plane-sets-an-explicit-drawing-plane.md) | `cq.Plane` sets an explicit drawing plane | accepted |
 | [0045](0045-cq-solid-cones-revolve-a-world-space-profile.md) | `cq.Solid` cones revolve a world-space profile | accepted |
+| [0046](0046-cq-solid-clean-unifies-edge-selection-when-wrapped.md) | `cq.Solid.clean` unifies edge selection when wrapped | accepted |

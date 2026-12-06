@@ -82,7 +82,7 @@ Grades select tiers in `.agents/tiers.md`.
   docstring, closed-form and oracle fixtures, Hypothesis and reach
   checks. Migrate the live binary refusal and replay expectations with the
   form, then update Architecture and the Unreleased changelog.
-- [ ] Step 3 **[2]** If step 1 establishes cleanup semantics, record the
+- [x] Step 3 **[2]** If step 1 establishes cleanup semantics, record the
   decision in an ADR, add the form with its public docstring, and land the
   measured selector controls, branch and wrapper fixtures, and Hypothesis
   checks. Migrate the live cleanup refusal and update the live Luna replay,

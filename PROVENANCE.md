@@ -190,8 +190,10 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   `Shape.clean` (`cadquery/occ_impl/shapes.py`): CadQuery cleans the
   shapes on the current stack and returns a child. In the subset the
   current solid or compound retains its arris body, and edge selection
-  and blends use the unified face boundaries. ADR-0040 records the
-  CadQuery 2.3.0 controls.
+  and blends use the unified face boundaries. Standalone `Solid.clean`
+  keeps the body and prepares the same edge selection when wrapped with
+  `Workplane(obj=solid)`. ADR-0040 and ADR-0046 record the CadQuery 2.3.0
+  controls.
 - `Workplane.val` (`cadquery/cq.py`) returns the current stack's first
   object. The subset admits a solid or a compound held as one object.
   `Shape.BoundingBox` (`cadquery/occ_impl/shapes.py`) delegates to

@@ -597,6 +597,7 @@ class Workplane:
     its axes, as CadQuery's `Plane.named` does; any other `origin` is
     outside the subset. `Workplane(obj=solid)` starts with that solid or
     compound on the world XY plane and a fresh drawing context.
+    A solid prepared with `Solid.clean()` supplies unified edge selection.
     `Workplane(plane)` takes an explicit `cq.Plane` as its sole argument
     and starts an empty stack and a fresh drawing context on its axes.
 
@@ -689,7 +690,8 @@ class Workplane:
         object.__setattr__(self, "_carried", ())
         object.__setattr__(self, "_seams", () if obj is None else obj._seams)
         object.__setattr__(self, "_revolve_seams", None)
-        object.__setattr__(self, "_unified_edge_solid", None)
+        unified = obj._solid if obj is not None and obj._unified_edges else None
+        object.__setattr__(self, "_unified_edge_solid", unified)
         object.__setattr__(self, "_through_plane", None)
 
     def _derive(self, *objects: object) -> Workplane:
