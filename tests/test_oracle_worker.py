@@ -23,7 +23,7 @@ import pytest
 
 import fixture_cases
 import oracle_run
-from arris_gym.fidelity import parse_outcome
+from arris_gym.fidelity import OracleStatus, parse_outcome
 from arris_gym.sandbox import _exec
 from arris_gym.sandbox._isolate import EndKind
 from arris_gym.sandbox._zygote import Outcome, Zygote
@@ -85,6 +85,24 @@ def test_a_boolean_runs_on_one_thread_under_the_limits(
     frame = report(run(zygote, oracle, BOOLEAN))
     assert frame["status"] == "ok", frame["message"]
     assert frame["measures"]["solids"] == 1
+
+
+def test_complete_subtraction_leaves_no_solids() -> None:
+    fixture = fixture_cases.ROOT / "regression" / "oracle-empty-cut" / "oracle.py"
+    text = fixture.read_text() + "assert not result.Solids()\nresult = box\n"
+    (measured,) = oracle_run.run_many([text], workers=1)
+    assert measured.status is OracleStatus.OK, measured.message
+
+
+@pytest.mark.xfail(
+    reason="Measuring the empty Boolean result raises Bnd_Box is void in the oracle worker",
+    raises=AssertionError,
+    strict=True,
+)
+def test_the_oracle_reports_an_empty_boolean_as_no_result() -> None:
+    fixture = fixture_cases.ROOT / "regression" / "oracle-empty-cut" / "oracle.py"
+    (measured,) = oracle_run.run_many([fixture.read_text()], workers=1)
+    assert measured.status is OracleStatus.NO_RESULT, measured.message
 
 
 @pytest.mark.parametrize(

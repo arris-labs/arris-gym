@@ -145,6 +145,24 @@ A defect a run measured, one block each:
 - Measured: the locked oracle bevels the two straight boundary edges and builds one solid of volume 117.10221651834222 and area 151.01116357904397. The Gym control with explicit cleanup agrees.
 - State: strict regression [cq-split-cylinder-cap-chamfer](../tests/fixtures/regression/cq-split-cylinder-cap-chamfer/). The arris roadmap already tracks same-domain face merging.
 
+### cq-solid-clean-split-boundaries
+
+- What — The pinned wheel retains a split cylindrical side. Cleanup can unify selection for the current body. Joined boundary blends and the oracle's retained merge through subsequent subtraction still differ.
+- Where — Standalone cleanup on a split cylinder in arris 0.13.0 and CadQuery 2.3.0.
+- Seen — The [standalone cut probe](../tests/fixtures/solid-cut/) on top of `abecaa2`.
+- Reproduce — `uv run --locked pytest --runxfail tests/test_regression.py -k cq-solid-clean`.
+- Measured — The oracle merges five faces to four. It bevels the joined rim, chamfers with no edge filter and retains the merged side through a second cut. Gym keeps the original faces, refuses the joined boundary and selects an interior tangent edge after the new cut. Cleaning that new solid recovers the parallel-edge chamfer.
+- State — Strict regressions [split topology](../tests/fixtures/regression/cq-solid-clean-split-topology/), [joined rim](../tests/fixtures/regression/cq-solid-clean-joined-rim/), [unfiltered blend](../tests/fixtures/regression/cq-solid-clean-unfiltered-blend/) and [new cut](../tests/fixtures/regression/cq-solid-clean-after-new-cut/).
+
+### oracle-empty-cut
+
+- What — The oracle worker crashes when it measures an empty compound.
+- Where — `Bnd_Box.Get` in `tools/oracle/worker.py` with cadquery-ocp 7.9.3.0.
+- Seen — Complete removal in the [standalone cut probe](../tests/fixtures/solid-cut/) on top of `abecaa2`.
+- Reproduce — `uv run --locked pytest -m oracle --runxfail tests/test_oracle_worker.py -k empty_boolean`.
+- Measured — Subtracting a box from itself leaves zero solids. The worker exits when `Bnd_Box.Get` raises `Bnd_Box is void`.
+- State — Strict regression [oracle-empty-cut](../tests/fixtures/regression/oracle-empty-cut/).
+
 ### cq-polygon-on-slab-fuse
 
 - What: arris refuses to fuse an offset hexagonal prism to the coplanar top of a slab.

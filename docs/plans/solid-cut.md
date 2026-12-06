@@ -67,7 +67,7 @@ rewriter, `Solid.makeLoft`, new captures, and upstream regrading.
 **[3]** unproven with semantics or an algorithm to establish.
 Grades select tiers in `.agents/tiers.md`.
 
-- [ ] Step 1 **[3]** Materialize the frozen Matched Luna bundle with
+- [x] Step 1 **[3]** Materialize the frozen Matched Luna bundle with
   `vision2code.py prepare-matched --include-api-arms`. Verify both program
   and target hashes against the archived grades and run `vision2code.py
   replay --record-id` for each baseline. Use transient native calls inside
@@ -140,7 +140,14 @@ Grades select tiers in `.agents/tiers.md`.
 
 ## Open questions
 
-- ⚠ OPEN: The agent decides in step 1 whether binary subtraction reaches
-  paired scoring and whether standalone cleanup can match terminal and
-  downstream selection behavior with the pinned wheel. Record the oracle
-  comparisons and the supported scope before writing the API.
+- **Settled in step 1.** Binary cuts agree with the oracle and reach paired
+  scoring on the terminal-cut knob. Complete removal keeps the kernel's
+  `OpDegenerateError`. The empty oracle compound exposes a worker reporting
+  regression.
+- **Settled in step 1.** Admit `Solid.clean()` with ADR-0040's unified
+  selection on the current solid. The second knob keeps identical body
+  bytes, oracle STEP hash and score through cleanup. Cleaned values keep
+  selection when wrapped and after standalone translation or scaling. New
+  Boolean results use ordinary selection. Physical face merging, joined
+  boundary blends and the oracle's retention of a merged side through a
+  cut remain strict regressions. [Probe evidence](../../tests/fixtures/solid-cut/)

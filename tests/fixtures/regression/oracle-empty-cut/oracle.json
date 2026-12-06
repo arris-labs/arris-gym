@@ -1,0 +1,8 @@
+{
+  "measures": null,
+  "message": "the oracle worker exited with code 1; its stderr ends:\nTraceback (most recent call last):\n  File \"tools/oracle/worker.py\", line 277, in _child\n    report = json.dumps(run_program(text), sort_keys=True) + \"\\n\"\n                        ^^^^^^^^^^^^^^^^^\n  File \"tools/oracle/worker.py\", line 198, in run_program\n    report[\"measures\"] = _measures(shape)\n                         ^^^^^^^^^^^^^^^^\n  File \"tools/oracle/worker.py\", line 120, in _measures\n    lo_x, lo_y, lo_z, hi_x, hi_y, hi_z = box.Get()\n                                         ^^^^^^^^^\nOCP.OCP.Standard.Standard_ConstructionError: Bnd_Box is void\n",
+  "program_sha256": "376f6f4874e6d67d842669a771dc373a0bffcb96415e982c6c23486de66f6a83",
+  "status": "crash",
+  "step_sha256": null,
+  "versions": null
+}
