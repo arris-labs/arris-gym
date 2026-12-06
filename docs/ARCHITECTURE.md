@@ -143,6 +143,7 @@ none of them (ADR-0003).
   switches to `Sketch` after `sketch()`, and returns to the root receiver
   after `finalize()`. The cylinder and cone factories return the `Solid`
   receiver, which continues through standalone `fuse` and `cut` chains.
+  The declared standalone cut forms take one or two positional tools.
   An assigned name carries its receiver when all its bindings agree.
 - **The ranking.** Per family: distinct calls, then distinct selector
   strings, then distinct API forms, ascending, ties by name. `select_slice`
@@ -501,7 +502,7 @@ copies, including the placement expression `pnt + dir * height` (ADR-0045).
 Parallel edge selectors end `unsupported_api` if the unknown meridian
 of a conical seam can change which edges the selector keeps (ADR-0020).
 `Solid.fuse` joins one or four positional solid tools, and `Solid.cut`
-subtracts two. Each returns a frozen solid or compound with tight bounds
+subtracts one or two. Each returns a frozen solid or compound with tight bounds
 when selected directly. The receiver and tools remain reusable. Their
 cylindrical seam records carry through the Boolean for later Workplane
 selection (ADR-0045).

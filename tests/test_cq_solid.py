@@ -487,23 +487,28 @@ result = cq.Workplane(obj=result.scale(2).translate((1, 2, 3))).val()
         assert fixture_cases.close(actual, expected)
 
 
+@pytest.mark.parametrize("arity", [1, 2])
 @given(radius=st.floats(0.25, 0.75))
 @settings(max_examples=20, deadline=None)
-def test_two_tool_cut_matches_closed_form(radius: float) -> None:
+def test_standalone_cut_matches_closed_form(arity: int, radius: float) -> None:
+    tools = "left" if arity == 1 else "left, right"
     outcome = run(
         f"""{PREFIX}
 stock = cq.Workplane("XY").box(6, 4, 2).val()
 left = {CYLINDER}({radius!r}, 4, cq.Vector(-1.5, 0, -2))
 right = left.translate((3, 0, 0))
-result = stock.cut(left, right)
+result = stock.cut({tools})
+assert stock.BoundingBox().xlen == 6
+assert left.BoundingBox().zlen == right.BoundingBox().zlen == 4
+assert result.BoundingBox().xlen == 6
 """,
         dialect="cq",
     )
     assert outcome.status is Status.OK, outcome.message
     assert outcome.measures is not None
     assert outcome.measures.solids == 1
-    assert outcome.measures.genus == 2
-    assert fixture_cases.close(outcome.measures.volume, 48 - 4 * math.pi * radius**2)
+    assert outcome.measures.genus == arity
+    assert fixture_cases.close(outcome.measures.volume, 48 - 2 * arity * math.pi * radius**2)
 
 
 @given(width=st.floats(1, 3), arity=st.sampled_from((1, 4)))
@@ -535,7 +540,9 @@ result = box.fuse({tools})
             "a.fuse(cq.Workplane(obj=b))",
             "a.fuse(Solid())",
             "a.cut()",
-            "a.cut(b)",
+            "a.cut(cq.Workplane(obj=b))",
+            "a.cut(Solid())",
+            "a.cut(b, tol=0.1)",
             "a.cut(b, b, b)",
             "a.cut(b, second=b)",
             "a.cut(b, b, tol=0.1)",

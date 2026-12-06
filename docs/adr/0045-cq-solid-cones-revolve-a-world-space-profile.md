@@ -107,3 +107,23 @@ The native cone meridian agrees on the measured axial and `(1, 2, 3)`
 controls. Other directions can have a different meridian in the locked
 oracle. Parallel selectors follow the conical seam bound in ADR-0020.
 [Seam selection](0020-a-cq-edge-selection-ranks-edges-by-their-centre-of-mass-and-a-blend-passes-over-seams-in-one-call.md#amendment-2026-12-05--parallel-selectors-on-conical-seams)
+
+## Amendment (2026-12-07) — one-tool subtraction
+
+`Solid.cut(self, first: Solid, /) -> Solid` subtracts a single solid or
+compound using the pinned `arris.build.Solid.cut` dispatch to `Model.cut`.
+The existing two-tool form continues to use `Model.cut_many`. Both forms
+keep the standalone Boolean result policy above, including the receiver
+and tool seam order, tight world-space bounds and reusable operands. The
+census admits both positional forms and carries the `Solid` receiver
+through each.
+[Pinned wheel API](../ARRIS_API.md#solid)
+
+The radius-one bore through a four-unit cube leaves volume 64 − 4π and
+genus one. The centered slab splits the six-unit box into a two-piece
+compound with total volume 16. A disjoint tool leaves the box's measures
+unchanged. Complete removal reports the kernel's `OpDegenerateError`.
+The locked oracle yields an empty compound in that case, with a strict
+regression covering the oracle worker's attempt to measure it. The
+terminal-cut Luna knob reaches paired scoring under reward version 1.
+[Cut controls and frozen programs](../../tests/fixtures/solid-cut/)

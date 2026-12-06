@@ -78,7 +78,7 @@ Grades select tiers in `.agents/tiers.md`.
   `tests/fixtures/solid-cut/`. Shrink new disagreements to strict regression
   fixtures. Settle scope here. If the binary cut fails its acceptance,
   record the deferral and remove the lift and replay steps.
-- [ ] Step 2 **[2]** Add the binary cut and its ADR-0045 amendment, public
+- [x] Step 2 **[2]** Add the binary cut and its ADR-0045 amendment, public
   docstring, closed-form and oracle fixtures, Hypothesis and reach
   checks. Migrate the live binary refusal and replay expectations with the
   form, then update Architecture and the Unreleased changelog.

@@ -1,4 +1,4 @@
-"""Constructed standalone cut and cleanup controls through transient native calls."""
+"""Constructed standalone cut and cleanup controls against the locked oracle."""
 
 from __future__ import annotations
 
@@ -49,7 +49,8 @@ CONTROLS = {
 )
 def test_successful_controls_agree_with_the_oracle(stage: str) -> None:
     control = CONTROLS[stage]
-    result = run(NATIVE + control.program, dialect="cq")
+    program = NATIVE + control.program if stage.startswith("split-side-") else control.program
+    result = run(program, dialect="cq")
     assert control.oracle.program_sha256 == hashlib.sha256(control.program.encode()).hexdigest()
     assert result.status is Status.OK, result.message
     assert control.oracle.status is OracleStatus.OK
@@ -71,7 +72,7 @@ def test_binary_cut_closed_forms(
     stage: str, volume: float, area: float, solids: int, genus: int
 ) -> None:
     control = CONTROLS[stage]
-    result = run(NATIVE + control.program, dialect="cq")
+    result = run(control.program, dialect="cq")
     assert result.measures is not None
     assert control.oracle.measures is not None
     assert result.measures.genus == genus
@@ -83,12 +84,12 @@ def test_binary_cut_closed_forms(
 
 def test_cut_of_all_material_keeps_the_kernel_refusal() -> None:
     control = CONTROLS["complete-removal"]
-    result = run(NATIVE + control.program, dialect="cq")
+    result = run(control.program, dialect="cq")
     assert result.status is Status.ARRIS_REFUSAL
     assert result.refusal is not None
     assert result.refusal.kind == "OpDegenerateError"
     assert result.refusal.message == result.message
-    assert "the result has no material" in result.message
+    assert result.message == "degenerate result: the result has no material (+b0, +b1)"
     assert result.body is None
 
 

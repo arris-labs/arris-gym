@@ -254,13 +254,15 @@ class Solid(metaclass=_SolidType):
 
     @census_form(
         "Solid.cut",
-        [("Solid",)] * 2,
+        [("Solid",)],
+        alternatives=([("Solid",)] * 2,),
         runtime_aliases=((lambda: Solid, "Solid"),),
     )
-    def cut(self, first: Solid, second: Solid, /) -> Solid:
-        """Remove two positional solid or compound tools from this value.
+    def cut(self, first: Solid, /, *others: Solid) -> Solid:
+        """Remove one or two positional solid or compound tools from this value.
 
-        All operands remain usable. Other argument forms raise `UnsupportedApi`.
+        A split returns a compound. All operands remain usable. Other argument
+        forms raise `UnsupportedApi`.
 
         >>> import arris_gym as ag
         >>> program = (
@@ -273,9 +275,10 @@ class Solid(metaclass=_SolidType):
         >>> round(cut.measures.volume, 6)
         12.858407
         """
-        if not all(issubclass(type(tool), Solid) for tool in (first, second)):
+        tools = (first, *others)
+        if not all(issubclass(type(tool), Solid) for tool in tools):
             raise UnsupportedApi("Solid.cut requires Solid operands")
-        return self._boolean_result(self._solid.cut(first._solid, second._solid), (first, second))
+        return self._boolean_result(self._solid.cut(*(tool._solid for tool in tools)), tools)
 
     def _boolean_result(self, result: arris.build.Solid, tools: tuple[Solid, ...]) -> Solid:
         seams = self._seams
