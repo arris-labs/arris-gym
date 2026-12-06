@@ -699,3 +699,34 @@ Both CI architectures reproduce 292 paired scores, 274 useful pairs and zero
 Gym timeouts. Two upstream-scored knobs reach the unsupported one-tool
 `Solid.cut` form.
 [Solid cone and Boolean replay report](../../docs/reports/benchcad-vision2code-solid-fuse.md#verification-after-retirement-review)
+
+### Standalone cut and cleanup replay
+
+Run the 11-arm [replay sequence](#translation-replay) with support for
+one-tool `Solid.cut` and zero-argument `Solid.clean`. Use the solid-fuse
+retirement replay as the control, reproduced by the same sequence at
+`eafea0d` or taken from either Vision2Code rerun artifact. Set `control`
+to the directory containing the control's eleven arm outputs. Supply both
+roots to verify the Gym and comparison digests, frozen inputs and changed
+rows.
+[Solid-fuse control artifacts](../../docs/reports/benchcad-vision2code-solid-fuse.md#verification-after-retirement-review)
+
+```sh
+BENCHCAD_SOLID_CUT_BEFORE="$control" \
+  BENCHCAD_SOLID_CUT_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_solid_cut_replay.py
+
+arm=matched/gpt-6-luna
+mkdir -p "$root/timing/$arm"
+for id in lobed_knob_002911_s20260505 lobed_knob_008970_s20260505; do
+  uv run --locked --offline python tools/benchcad/timing.py "$root/$arm" --record-id "$id" \
+    > "$root/timing/$arm/$id.json"
+done
+```
+
+The replay has 294 paired scores, 274 useful pairs and zero Gym timeouts.
+Both knobs reach scoring with frozen upstream voxel IoUs of zero. Compare
+the probe score digests with the fixture. The time margins depend on the
+runner.
+[Standalone cut and cleanup report](../../docs/reports/benchcad-vision2code-solid-cut.md) ·
+[Replay fixture](../../tests/fixtures/benchcad-vision2code/solid-cut/replay.json)

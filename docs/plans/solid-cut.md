@@ -88,7 +88,7 @@ Grades select tiers in `.agents/tiers.md`.
   checks. Migrate the live cleanup refusal and update the live Luna replay,
   Architecture and the Unreleased changelog. Otherwise record the blocker
   in the probe evidence and keep the scope at cut.
-- [ ] Step 4 **[2] [conductor-run]** Run the 11-arm offline sequence at the
+- [x] Step 4 **[2] [conductor-run]** Run the 11-arm offline sequence at the
   C3 deadlines. Use `tools/benchcad/timing.py <bundle> --record-id <id>` on
   the two knobs. Record digests, statuses, pairs, timing margins and residual
   blockers against the solid-fuse control in
