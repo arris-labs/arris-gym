@@ -21,6 +21,8 @@
         4.8989794855663575
       ]
     ],
+    "shells": 1,
+    "genus": 0,
     "solids": 1
   },
   "xfail": "A chamfer on the joined rim needs a boundary edge that spans multiple arris edges"

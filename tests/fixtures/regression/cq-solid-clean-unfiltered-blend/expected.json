@@ -21,6 +21,8 @@
         4.842871488651569
       ]
     ],
+    "shells": 1,
+    "genus": 0,
     "solids": 1
   },
   "xfail": "Blending all unified boundaries needs joined edge fragments"
