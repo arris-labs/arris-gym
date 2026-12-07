@@ -98,7 +98,7 @@ algorithm to establish. Grades select the tiers in `.agents/tiers.md`.
   with an offline test. Record quantities and timings in
   `docs/reports/benchcad-vision2code-cq-wire.md`. Use `tools/benchcad/timing.py`
   on the Matched Astra bundle with its record ID and prepare the CI jobs.
-- [ ] Step 6 **[2] [CI] [conductor-run]** Verify the gate and replay matrices
+- [x] Step 6 **[2] [CI] [conductor-run]** Verify the gate and replay matrices
   in Acceptance. If Astra approaches a deadline locally, time it with four
   workers on each target architecture before the full matrix. Record run
   links, margins and artifact digests in the report.

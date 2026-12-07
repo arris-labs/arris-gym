@@ -94,3 +94,45 @@ uv run --locked --offline python tools/benchcad/timing.py "$root/matched/gpt-6.2
 BENCHCAD_CQ_WIRE_BEFORE="$control" BENCHCAD_CQ_WIRE_REPLAY="$root/replay" \
   uv run --locked --offline pytest tests/test_benchcad_cq_wire_replay.py
 ```
+
+## Cross-architecture verification
+
+The gate and replay matrices pass on x86-64 and aarch64 at
+`5dcb04c3ad1e`. The two Vision2Code jobs write identical
+`rescore.json` and `comparison.json` files for all eleven arms. Each
+architecture reproduces the 296 paired scores and 276 useful pairs at
+the established deadlines. The four concurrent timing scores on each
+architecture reproduce Astra's committed score digest.
+[GitHub Actions run](https://github.com/arris-labs/arris-gym/actions/runs/47915370422)
+
+| Architecture | Program margin (s) | Target margin (s) | Score margin (s) | Smallest concurrent score margin (s) | Artifact |
+|---|---:|---:|---:|---:|---|
+| x86-64 | 4.777 | 4.951 | 59.529 | 59.219 | [Astra timing](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16102556617) |
+| aarch64 | 4.755 | 4.971 | 59.418 | 59.344 | [Astra timing](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16101329348) |
+
+C1 reproduces all 300 fidelity agreements and all 300 exact-IoU-1
+scores. C2 reproduces reach of 15,656 of 17,900 BenchCAD programs with
+12,824 agreements, and 968 of 968 CAD-Recode programs with 916
+agreements. Both C2 corpora have zero unclassified rows, timeouts and
+in-subset `cq_bug` rows. The BenchCAD census places all 405
+`cq.Wire.makeHelix` calls outside the subset.
+
+| Artifact | Canonical digest on both architectures |
+|---|---|
+| C1 fidelity | `1d4c45df5c6fe1d78ed31d589a53cbfb79140f00bca0e963310715de4cd27295` |
+| C1 rescore | `51725f9290e773ea691a977f590ee48dae4fe0dbf6dec046ce1489bca02f177e` |
+| C2 BenchCAD fidelity | `c305ae84738b819ca4c69c17d9cc18de50fdd8216253fede8027c83f40928782` |
+| C2 BenchCAD oracle | `db298f073af368bc5a73f6856134cd0c8bcafa4bb3a9f6a7911de668fd49136b` |
+| C2 CAD-Recode fidelity | `deb1789fa4e1bfddbc108c3bb58bfb247ee3673221caa9f4637a62e8aa66153d` |
+| C2 CAD-Recode oracle | `8d28ce1199f0b98f0878bdd63789fcfed2ee2e2648178b9a7289b17f2c1f195f` |
+
+C2 wall times cover the full corpus jobs in GitHub Actions. The
+Vision2Code wall times sum the eleven replay commands.
+
+| Replay | x86-64 wall (s) | aarch64 wall (s) | Artifacts |
+|---|---:|---:|---|
+| C1 fidelity | 80.19 | 36.86 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16102028659) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16102599270) |
+| C1 rescore | 472.95 | 336.61 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16104115507) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16102993226) |
+| C2 BenchCAD | 3570.00 | 2322.00 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16108257132) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16105968218) |
+| C2 CAD-Recode | 152.00 | 78.00 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16101189686) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16101263486) |
+| Vision2Code | 449.12 | 239.00 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16101669916) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16101759720) |
