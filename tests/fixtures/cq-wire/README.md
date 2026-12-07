@@ -39,6 +39,10 @@ for each row. The original programs stay frozen in the Matched archive.
 
 ## Polygon and displacement controls
 
+The [bare wire fixture](bare-wire/) uses a straight-through collinear
+corner and selects the wire as the program result. The selection returns
+the existing non-solid `runtime` outcome after construction succeeds.
+
 [Recorded oracle and native rows](boundaries.jsonl) cover the programs
 defined in [boundaries.py](boundaries.py). The `make-polygon` rows
 select the produced wire for measurement. The NaN and infinity cases

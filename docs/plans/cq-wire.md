@@ -74,7 +74,7 @@ algorithm to establish. Grades select the tiers in `.agents/tiers.md`.
   and `replay --record-id`. Record hashes, licences, oracle measures,
   closed forms and the edited Workplane controls under `tests/fixtures/cq-wire/`.
   Write ADR-0047 with the measured invalid-input outcomes and validation stage.
-- [ ] Step 2 **[2]** Land `Wire`, its factory, both exports, declarations,
+- [x] Step 2 **[2]** Land `Wire`, its factory, both exports, declarations,
   census receiver and live helix migration. Add a runnable docstring and
   program-worker fixtures for closure, list mutation, wire reuse, a bare wire
   result and wrong forms. Generate translated/reversed vertex lists with

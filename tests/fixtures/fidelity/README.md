@@ -42,7 +42,7 @@ table gives (an optional `"dialect"` names the dialect the program runs in). `te
 | Fixture | arris | Oracle (planted) | Row |
 |---|---|---|---|
 | `class-cq-bug` | `runtime` (`AttributeError`) | `ok` | `cq_bug` |
-| `class-cq-bug-oracle-invalid` | `unsupported_api` (`cq.Wire`, run as `"dialect": "cq"` in `expected.json`) | `invalid` | `cq_bug` |
+| `class-cq-bug-oracle-invalid` | `unsupported_api` (`Wire.makeHelix`, run as `"dialect": "cq"` in `expected.json`) | `invalid` | `cq_bug` |
 | `class-arris-refusal` | `arris_refusal` (`OpDegenerateError`, a fillet of 10 on a 3-high box) | `ok` | `arris_refusal` |
 | `class-arris-bug` | `crash` (`os._exit(3)`) | `ok` | `arris_bug` |
 | `class-occt-wrong` | `ok`, the 2 x 3 x 4 box | `ok`, volume 25 | `occt_wrong` by its closed form, 24 |

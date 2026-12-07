@@ -5,6 +5,11 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- In the CadQuery dialect, use `cq.Wire.makePolygon(vertices)` to create
+  a frozen wire from a closed list of world-space vectors at one Y
+  coordinate. Invalid outlines return `runtime`. Other wire forms such
+  as `Wire.makeHelix` return `unsupported_api`.
+
 - In the CadQuery dialect, use `Solid.fuse` with one or four positional
   solid tools and `Solid.cut` with one or two. A result can contain several
   pieces. The original operands remain usable. Newly supported programs

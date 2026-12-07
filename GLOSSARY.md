@@ -219,7 +219,7 @@ the value from `Workplane.val()`, `cq.Solid.makeCylinder()` or
 `cq.Solid.makeCone()` has receiver `Solid`. Standalone `fuse` and `cut`
 continue with that receiver (ADR-0045), as does `Solid.clean` (ADR-0046).
 A call on the value from `Solid.BoundingBox()` has receiver `BoundBox`
-(ADR-0041).
+(ADR-0041). `cq.Wire.makePolygon()` produces receiver `Wire` (ADR-0047).
 
 **API form**:
 A call with its argument form, the kinds of its arguments:

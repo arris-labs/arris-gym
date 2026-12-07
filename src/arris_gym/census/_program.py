@@ -42,7 +42,16 @@ _VECTOR_OPERATORS: Final[dict[type[ast.operator], str]] = {
     ast.Add: "Vector.__add__",
     ast.Mult: "Vector.__mul__",
 }
-_ASSIGNABLE_FACTORIES: Final = ("cadquery.Solid.makeCone", "cadquery.Vector")
+_FACTORY_RECEIVERS: Final = {
+    "cadquery.Solid.makeCylinder": "Solid",
+    "cadquery.Solid.makeCone": "Solid",
+    "cadquery.Wire.makePolygon": "Wire",
+}
+_ASSIGNABLE_FACTORIES: Final = (
+    "cadquery.Solid.makeCone",
+    "cadquery.Vector",
+    "cadquery.Wire.makePolygon",
+)
 # The stack of the thread a program is parsed on. A thread's default stack
 # comes from the process's `ulimit -s`; a fixed one makes the parser's own
 # limits (`RecursionError`, `MemoryError`) the only ones a program meets. The
@@ -348,11 +357,7 @@ class _Program:
                 path = self.call_path(node.func)
                 if path is not None:
                     if _is_cadquery(path) and "." in path:
-                        root = (
-                            "Solid"
-                            if path in ("cadquery.Solid.makeCylinder", "cadquery.Solid.makeCone")
-                            else path.rsplit(".", 1)[-1]
-                        )
+                        root = _FACTORY_RECEIVERS.get(path, path.rsplit(".", 1)[-1])
                         receiver = _Receiver(root)
                     break
                 if isinstance(node.func, ast.Attribute):

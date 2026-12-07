@@ -8,6 +8,7 @@ from arris_gym.cq._plane import Plane
 from arris_gym.cq._solid import Solid
 from arris_gym.cq._unsupported import UnsupportedApi, is_python_name
 from arris_gym.cq._vector import Vector
+from arris_gym.cq._wire import Wire
 from arris_gym.cq._workplane import Workplane
 
 
@@ -33,5 +34,6 @@ def program_module() -> ModuleType:
     module.Solid = Solid  # type: ignore[attr-defined]
     module.UnsupportedApi = UnsupportedApi  # type: ignore[attr-defined]
     module.Vector = Vector  # type: ignore[attr-defined]
+    module.Wire = Wire  # type: ignore[attr-defined]
     module.Workplane = Workplane  # type: ignore[attr-defined]
     return module

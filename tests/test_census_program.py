@@ -359,3 +359,20 @@ def test_the_builtins_are_those_of_the_interpreter_without_site() -> None:
     ).stdout.split()
     module_attributes = {"__doc__", "__loader__", "__name__", "__package__", "__spec__"}
     assert frozenset(names) - module_attributes == _program._PYTHON_BUILTINS
+
+
+def test_wire_receiver_survives_import_alias_assignment_and_chain() -> None:
+    row = census(
+        "from cadquery import Wire as Path\n"
+        "polygon = Path.makePolygon\n"
+        "wire = polygon(vertices)\n"
+        "wire.edges()\n"
+        "result = Path.makePolygon(vertices).close()\n"
+    )
+    assert isinstance(row, ProgramCensus)
+    assert dict(row.forms) == {
+        "cq.Wire.makePolygon(name)": 2,
+        "Wire.close()": 1,
+        "Wire.edges()": 1,
+    }
+    assert not row.unknown

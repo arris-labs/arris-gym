@@ -83,6 +83,8 @@ def load(d: pathlib.Path) -> tuple[OracleReport, Verdict | None, dict[str, Any]]
 def test_each_planted_fixture_comes_back_in_its_class(d: pathlib.Path) -> None:
     report, verdict, want = load(d)
     result = arris_gym.run((d / "program.py").read_text(), dialect=want.get("dialect", "arris"))
+    if "message" in want:
+        assert result.message == want["message"]
     row = compare(result, report, verdict)
     assert row.status.value == want["status"], result.message
     assert row.oracle_status.value == want["oracle_status"]

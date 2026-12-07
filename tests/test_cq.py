@@ -188,6 +188,7 @@ def test_the_caller_module_shows_cadquery_names_and_subset_metadata() -> None:
         "Subset",
         "UnsupportedApi",
         "Vector",
+        "Wire",
         "Workplane",
         "subset",
     ]

@@ -532,7 +532,7 @@ def test_programs_see_the_public_cadquery_names() -> None:
     text = """
 import cadquery as cq
 assert sorted(name for name in vars(cq) if not name.startswith('_')) == [
-    'BoundBox', 'Plane', 'Solid', 'UnsupportedApi', 'Vector', 'Workplane'
+    'BoundBox', 'Plane', 'Solid', 'UnsupportedApi', 'Vector', 'Wire', 'Workplane'
 ]
 assert cq.__name__ == 'arris_gym.cq'
 try:
@@ -784,3 +784,21 @@ def test_census_tracks_the_bounds_centre_as_a_vector() -> None:
     assert reach([saved], SUBSET).stems == ()
     result = run(source.text, dialect="cq")
     assert result.status is Status.UNSUPPORTED_API
+
+
+@pytest.mark.parametrize(
+    ("expression", "admitted"),
+    [
+        ("Path.makePolygon(vertices)", True),
+        ("Path.makePolygon([])", True),
+        ("Path.makePolygon(())", False),
+        ("Path.makePolygon(listOfVertices=vertices)", False),
+        ("Path.makeHelix(2, 10, 3)", False),
+        ("cq.Wire.makeHelix(2, 10, 3)", False),
+    ],
+)
+def test_polygon_declaration_does_not_admit_other_wire_forms(
+    expression: str, admitted: bool
+) -> None:
+    source = f"import cadquery as cq\nfrom cadquery import Wire as Path\nresult = {expression}"
+    assert reach([program(source)], SUBSET).in_subset == int(admitted)

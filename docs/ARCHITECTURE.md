@@ -179,6 +179,9 @@ none of them (ADR-0003).
   applies (ADR-0044). Addition and multiplication on an established
   `Vector` receiver use the declared operator forms. The cone and Vector
   factories also resolve through direct callable assignments (ADR-0045).
+  `cq.Wire.makePolygon` declares one positional list and gives calls on
+  its result receiver `Wire`, including through aliases and assignments
+  (ADR-0047).
   Foreign calls must belong to the fixed Python builtins
   or standard-library roots in `census/_foreign.py`. The current subset
   defers literal polygon lofts beyond the limits in ADR-0026. The static proof counts edges
@@ -516,6 +519,13 @@ selection for edges and blends on the supplied body. Translation and
 scaling preserve the selection behavior, and a new Boolean result uses
 ordinary edge selection. Selectors and blends that require joined edge
 fragments return `unsupported_api` (ADR-0046).
+`cq.Wire.makePolygon(vertices)` snapshots a list of world-space vectors
+at one Y coordinate. The simple XZ polygon must enclose area and repeat
+its first vertex at the end. Invalid polygon data ends `runtime` at
+construction. Other wire forms, including `Wire.makeHelix`, end
+`unsupported_api`. A standalone wire adds nothing to a Workplane stack
+and produces the existing non-solid `runtime` outcome when selected as
+the program result (ADR-0047).
 A `union` of disjoint solids, or a `cut` that splits its base,
 leaves a compound: the one solid `fuse` or `cut` returns, with an outer shell
 per piece. Later calls act on it as on any solid (ADR-0016). A `union` on a chain

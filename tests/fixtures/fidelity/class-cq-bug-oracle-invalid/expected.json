@@ -3,5 +3,6 @@
   "outcome": "disagree",
   "disagreement": "cq_bug",
   "status": "unsupported_api",
+  "message": "Wire.makeHelix",
   "oracle_status": "invalid"
 }
