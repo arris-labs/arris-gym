@@ -50,16 +50,21 @@ def test_polygon_snapshots_translated_and_reversed_vertices(
     points: list[tuple[float, float, float]] = [(a + x, b + y, c + z) for a, b, c in _RECTANGLE]
     if reverse:
         points.reverse()
-    suffix = f"""expected = {tuple(points)!r}
-vertices.clear()
-assert isinstance(wire, cq.Wire)
-assert wire._corners == expected
-vertices.append(cq.Vector(1, 2, 3))
-assert wire._corners == expected
-result = cq.Workplane('XY').box(1, 1, 1)
+    suffix = """vertices[:] = [cq.Vector(1, 2, 3)]
+result = cq.Solid.extrudeLinear(wire, [], cq.Vector(0, -2, 0))
 """
     result = run(_wire_program(points) + suffix, dialect="cq")
-    assert result.status is Status.OK, result.message
+    _check_measures(
+        result,
+        OracleMeasures(
+            volume=24,
+            area=52,
+            centroid=(x + 1.5, y + 4, z + 2),
+            bounds=((x, y + 3, z), (x + 3, y + 5, z + 4)),
+            faces=6,
+            solids=1,
+        ),
+    )
     open_result = run(_wire_program(points, closes=False) + suffix, dialect="cq")
     assert open_result.status is Status.RUNTIME
     assert "explicit closing vertex" in open_result.message
