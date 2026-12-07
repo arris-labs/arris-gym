@@ -535,9 +535,10 @@ an empty list. A zero or nonfinite displacement ends `runtime`. Other
 directions, nonempty inner lists and taper end `unsupported_api`. Native
 kernel refusals keep their details (ADR-0047).
 `cq.Solid.makeBox(length, width, height, point)` extends from its lower
-world corner along +X, +Y and +Z. Dimensions must be finite and greater
-than `1e-7`. Both corners must be finite. Other forms, including a supplied
-axis or a missing corner, end `unsupported_api` (ADR-0047).
+world corner along +X, +Y and +Z. Dimensions must be integers or floats,
+finite and greater than `1e-7`. Both corners must be finite. Other forms,
+including a supplied axis or a missing corner, end
+`unsupported_api` (ADR-0047).
 A `union` of disjoint solids, or a `cut` that splits its base,
 leaves a compound: the one solid `fuse` or `cut` returns, with an outer shell
 per piece. Later calls act on it as on any solid (ADR-0016). A `union` on a chain

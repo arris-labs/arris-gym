@@ -175,6 +175,10 @@ class _SolidType(type):
         (-1.0, 8.0, 11.0)
         """
         dimensions = length, width, height
+        if not all(
+            issubclass(type(value), int | float) and type(value) is not bool for value in dimensions
+        ):
+            raise UnsupportedApi("Solid.makeBox requires numeric dimensions")
         if not all(math.isfinite(value) and value > _BOX_MIN_DIMENSION for value in dimensions):
             raise ValueError("Solid.makeBox dimensions must be finite and greater than 1e-7")
         x, y, z = pnt._xyz
