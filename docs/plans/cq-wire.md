@@ -66,7 +66,7 @@ Use arris 0.13.0, reward version 1 and the frozen model and upstream grades.
 geometric or semantic checks. **[3]** unproven, with semantics or an
 algorithm to establish. Grades select the tiers in `.agents/tiers.md`.
 
-- [ ] Step 1 **[3]** Establish the boundaries with the locked
+- [x] Step 1 **[3]** Establish the boundaries with the locked
   `tools/oracle_run.py` and Gym program workers. Probe closure and winding,
   duplicate/collinear vertices, self-crossing and nonfinite inputs,
   zero and signed box dimensions, and both normal directions. Reproduce
@@ -134,7 +134,9 @@ tools README, C3 roadmap and `AGENTS.md` current state.
 
 ## Open questions
 
-⚠ OPEN: Which malformed or degenerate inputs fail at construction versus
-extrusion, and what does the pinned oracle do at its box dimension limits?
-The agent settles these cases with controls in step 1 and records the
-resulting status rules in ADR-0047. Option A settles the API scope.
+*Settled in step 1.* Invalid polygon data ends `runtime` at
+`Wire.makePolygon`. A zero or nonfinite displacement ends `runtime` at
+extrusion. Box dimensions must be strictly greater than `1e-7`. The
+pinned wheel's checker rejects the first oracle-valid box above that
+limit, recorded as a strict native regression without changing the
+admitted dimensions. [ADR-0047](../adr/0047-cq-standalone-polygon-wires-are-closed-in-xz.md)

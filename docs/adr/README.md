@@ -63,3 +63,4 @@ training cycle starts from.
 | [0044](0044-cq-plane-sets-an-explicit-drawing-plane.md) | `cq.Plane` sets an explicit drawing plane | accepted |
 | [0045](0045-cq-solid-cones-revolve-a-world-space-profile.md) | `cq.Solid` cones revolve a world-space profile | accepted |
 | [0046](0046-cq-solid-clean-unifies-edge-selection-when-wrapped.md) | `cq.Solid.clean` unifies edge selection when wrapped | accepted |
+| [0047](0047-cq-standalone-polygon-wires-are-closed-in-xz.md) | `cq` standalone polygon wires are closed in XZ | accepted |
