@@ -23,6 +23,7 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
 - A crash on both sides is `agree` under ADR-0006, so it never reaches the arris report; decide whether `arris_rows` lists every arris `crash` regardless of outcome (gym.md: an arris crash goes to arris as a fixture candidate)
 - `tools/check_layers.py` sees `import`, `from` and literal `importlib.import_module`; a computed name evades it, as it would evade any static check
 - Evaluate `Solid.makeLoft`, the first blocker on one upstream-scored venturi in the [solid cone and Boolean replay](reports/benchcad-vision2code-solid-fuse.md#changed-records-and-first-blockers).
+- Assert matching locked-oracle STEP digests and recorded program hashes for the frozen Vector and tuple Bonsai probes in the [offline replay test](../tests/test_benchcad_workplane_translate_vector_replay.py).
 - Revisit other `Solid.makeCone` forms when a frozen prediction needs them. The subset supports explicit placement through the five-argument form in ADR-0045.
 - Revisit positional `cq.Plane` with `cq.Vector` arguments if a future cohort needs the form. It is the first blocker on three upstream export errors in the [explicit plane replay](reports/benchcad-vision2code-cq-plane.md#changed-records-and-first-blockers).
 - Decide whether to admit bare `cq.Workplane()`. C2 deferred this form.

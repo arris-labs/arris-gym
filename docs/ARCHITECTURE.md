@@ -1581,6 +1581,15 @@ reward version 1. Of 310 upstream-scored records, 16 remain unpaired. Ten
 stop at a kernel refusal and six stop at an unsupported form.
 [Standalone cut and cleanup replay](reports/benchcad-vision2code-solid-cut.md)
 
+Positional vectors in `Workplane.translate` (ADR-0037) bring one frozen
+Matched Bonsai phone stand to useful paired scoring under reward version 1.
+The other 719 Gym rows reproduce field for field. Both architectures
+reproduce all eleven Gym and comparison digest pairs with 295 paired
+scores, 275 useful pairs and zero Gym timeouts. Of 310 upstream-scored
+records, 15 remain unpaired. Ten stop at a kernel refusal and five stop at
+an unsupported form.
+[Positional Vector replay](reports/benchcad-vision2code-workplane-translate-vector.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a

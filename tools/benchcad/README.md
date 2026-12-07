@@ -732,3 +732,25 @@ records is `cq.Wire`. Compare the probe score digests with the fixture.
 The time margins depend on the runner.
 [Standalone cut and cleanup report](../../docs/reports/benchcad-vision2code-solid-cut.md) ·
 [Replay fixture](../../tests/fixtures/benchcad-vision2code/solid-cut/replay.json)
+
+### Positional Vector translation replay
+
+Run the [eleven-arm replay sequence](#translation-replay) with support for
+positional vectors in `Workplane.translate`. The standalone-cut CI
+artifacts provide the control. Set
+`BENCHCAD_WORKPLANE_TRANSLATE_VECTOR_BEFORE` to an extracted standalone-cut
+replay root to check every changed and unchanged Gym row.
+
+```bash
+BENCHCAD_WORKPLANE_TRANSLATE_VECTOR_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_workplane_translate_vector_replay.py
+uv run --locked --offline python tools/benchcad/timing.py "$root/matched/bonsai" \
+  --record-id phone_stand_007980_s20260505
+```
+
+Both architectures reproduce 295 paired scores, 275 useful pairs and zero
+Gym timeouts across 720 records and 310 upstream scores. The Matched Bonsai
+phone stand is the sole changed row. Of the remaining unsupported forms,
+`cq.Wire` is the first blocker on two upstream-scored records.
+[Replay and CI artifacts](../../docs/reports/benchcad-vision2code-workplane-translate-vector.md) ·
+[Replay fixture](../../tests/fixtures/benchcad-vision2code/workplane-translate-vector/replay.json)

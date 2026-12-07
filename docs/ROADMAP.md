@@ -261,11 +261,15 @@ Gym timeouts. C1 and C2 reproduce.
 One-tool `Solid.cut` and standalone `Solid.clean()` bring two frozen
 Matched Luna knobs to paired scoring. Both upstream voxel IoUs are zero.
 The 720 records reproduce on both CI architectures with 294 paired scores,
-274 useful pairs and zero Gym timeouts. C1 and C2 reproduce. Among the
-remaining unsupported forms, `cq.Wire` is the first blocker on two records.
-The next probe evaluates positional vectors in `Workplane.translate`, whose
-tuple adaptation already reached a useful pair.
-[Standalone cut and cleanup replay](reports/benchcad-vision2code-solid-cut.md) ·
+274 useful pairs and zero Gym timeouts. C1 and C2 reproduce.
+[Standalone cut and cleanup replay](reports/benchcad-vision2code-solid-cut.md)
+
+Positional vectors in `Workplane.translate` (ADR-0037) bring one frozen
+Matched Bonsai phone stand to useful paired scoring. The 720 records
+reproduce on both CI architectures with 295 paired scores, 275 useful
+pairs and zero Gym timeouts. C1 and C2 reproduce. The next probe
+evaluates `cq.Wire`, the first blocker on two upstream-scored records.
+[Positional Vector replay](reports/benchcad-vision2code-workplane-translate-vector.md) ·
 [Backlog](BACKLOG.md)
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include

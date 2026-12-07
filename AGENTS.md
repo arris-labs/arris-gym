@@ -35,10 +35,10 @@ unclassified rows and timeouts, and matching fidelity digests on x86-64
 and aarch64 against committed oracle reports (ADR-0030).
 **0.2.0 published** (2026-11-28). **0.3.0 release prepared** (2026-11-28).
 **C3 open.** C1, C2 and the 720 Vision2Code arm records reproduce on
-both CI architectures on arris 0.13.0. One-tool `Solid.cut` and
-`Solid.clean()` bring Vision2Code to 294 paired scores and 274 useful pairs.
-[Replay](docs/reports/benchcad-vision2code-solid-cut.md)
-**Next:** evaluate positional vectors in `Workplane.translate`.
+both CI architectures on arris 0.13.0. Positional vectors in
+`Workplane.translate` bring Vision2Code to 295 paired scores and 275 useful pairs.
+[Replay](docs/reports/benchcad-vision2code-workplane-translate-vector.md)
+**Next:** evaluate the `cq.Wire` calls that block two upstream-scored records.
 
 ## Rules that are not derivable from the code
 
