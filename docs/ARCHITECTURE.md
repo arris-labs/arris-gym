@@ -181,7 +181,8 @@ none of them (ADR-0003).
   factories also resolve through direct callable assignments (ADR-0045).
   `cq.Wire.makePolygon` declares one positional list and gives calls on
   its result receiver `Wire`, including through aliases and assignments
-  (ADR-0047).
+  (ADR-0047). `cq.Solid.extrudeLinear` declares positional wire, list and
+  vector arguments and gives calls on its result receiver `Solid`.
   Foreign calls must belong to the fixed Python builtins
   or standard-library roots in `census/_foreign.py`. The current subset
   defers literal polygon lofts beyond the limits in ADR-0026. The static proof counts edges
@@ -526,6 +527,11 @@ construction. Other wire forms, including `Wire.makeHelix`, end
 `unsupported_api`. A standalone wire adds nothing to a Workplane stack
 and produces the existing non-solid `runtime` outcome when selected as
 the program result (ADR-0047).
+`cq.Solid.extrudeLinear(wire, [], displacement)` builds a solid in either
+world Y direction from the wire's XZ plane. Winding preserves the region,
+and the same wire can be extruded again. A zero or nonfinite displacement
+ends `runtime`. Other directions, inner wires and taper end
+`unsupported_api`. Native kernel refusals keep their details (ADR-0047).
 A `union` of disjoint solids, or a `cut` that splits its base,
 leaves a compound: the one solid `fuse` or `cut` returns, with an outer shell
 per piece. Later calls act on it as on any solid (ADR-0016). A `union` on a chain

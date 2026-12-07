@@ -80,10 +80,10 @@ class Measures(_Frozen):
     """What the kernel measures of a body, read by the body worker.
 
     `bounds` is the pair (lowest corner, highest corner). The kernel reports
-    tight bounds for a selected standalone `cq.Solid` cylinder and conservative
-    bounds padded by its tolerance for other bodies. `face_kinds` pairs each
-    surface kind with its face count, sorted by kind, so its order never depends
-    on a hash.
+    tight bounds for selected `cq.Solid` factory or Boolean results and their
+    transformed or cleaned copies. Other bounds include the kernel's padding.
+    `face_kinds` pairs each surface kind with its face count, sorted by kind,
+    so its order never depends on a hash.
     `shells` includes sealed cavity shells. `solids` counts the outer shells,
     one per material piece. It is None when no count is available. A known
     count must be positive and at most `shells`.

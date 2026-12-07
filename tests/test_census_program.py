@@ -376,3 +376,23 @@ def test_wire_receiver_survives_import_alias_assignment_and_chain() -> None:
         "Wire.edges()": 1,
     }
     assert not row.unknown
+
+
+def test_extrusion_result_is_a_solid_through_aliases_and_chains() -> None:
+    row = census(
+        "from cadquery import Solid as Shape, Wire as Path, Vector as Vec\n"
+        "extrude = Shape.extrudeLinear\n"
+        "wire = Path.makePolygon(vertices)\n"
+        "solid = extrude(wire, [], Vec(0, 2, 0))\n"
+        "solid.clean()\n"
+        "result = Shape.extrudeLinear(wire, [], Vec(0, 2, 0)).BoundingBox()\n"
+    )
+    assert isinstance(row, ProgramCensus)
+    assert dict(row.forms) == {
+        "Solid.BoundingBox()": 1,
+        "Solid.clean()": 1,
+        "cq.Solid.extrudeLinear(name, list, call)": 2,
+        "cq.Vector(num, num, num)": 2,
+        "cq.Wire.makePolygon(name)": 1,
+    }
+    assert not row.unknown

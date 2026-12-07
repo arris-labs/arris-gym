@@ -18,6 +18,10 @@ reaches `Solid.makeBox`. Luna builds its first panel, then reaches
 `0.0121824`. Astra's outline has shoelace area `0.09638335` and a
 thickness of `0.77`, giving prism volume `0.0742151795`.
 
+The live factory also reproduces both original prism prefixes against
+those locked oracle measures. Astra's prefix reaches the placed box call.
+Luna's complete original reaches `unsupported_api` at `Solid.rotate`.
+
 The complete Astra control uses three uncentered XY Workplane boxes and
 keeps all three cuts and cleanup. The complete Luna control wraps the
 panels in Workplanes for rotation and takes their solids before the
@@ -38,6 +42,10 @@ scores under reward version 1 and the original program and target hashes
 for each row. The original programs stay frozen in the Matched archive.
 
 ## Polygon and displacement controls
+
+The live [rectangle](rectangle-prism/) and [concave](concave-prism/)
+fixtures check the closed forms below under ADR-0005. The rectangle reuses
+one wire for both directions after clearing the source vertex list.
 
 The [bare wire fixture](bare-wire/) uses a straight-through collinear
 corner and selects the wire as the program result. The selection returns

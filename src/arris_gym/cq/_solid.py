@@ -14,6 +14,7 @@ from arris_gym.cq._forms import census_form, numbers_of, shape_of
 from arris_gym.cq._selector import Seam, seams_of
 from arris_gym.cq._unsupported import UnsupportedApi, is_python_name
 from arris_gym.cq._vector import Vector, cross
+from arris_gym.cq._wire import Wire
 
 _UP = Vector(0, 0, 1)
 # CadQuery's cone builder treats smaller nonzero radii, heights and
@@ -115,6 +116,42 @@ class _SolidType(type):
         profile.append((0.0, height))
         built = arris.build.Sketch(plane, arris.Loop.polygon(profile)).revolve("y", math.tau)
         # Conical seams use the selector's bounded rule.
+        return cast("type[Solid]", cls)._from_solid(built, (), standalone_cylinder=True)
+
+    @census_form(
+        "cq.Solid.extrudeLinear",
+        [("Wire",), ("list",), ("Vector",)],
+        runtime_aliases=((Wire, "Wire"), (Vector, "Vector")),
+    )
+    def extrudeLinear(cls, outerWire: Wire, innerWires: list[Wire], vecNormal: Vector, /) -> Solid:
+        """Extrude a standalone polygon wire in either direction along world Y.
+
+        The inner-wire list must be empty. A zero or nonfinite displacement
+        raises `ValueError`. Other argument forms and directions raise
+        `UnsupportedApi`. The wire remains available for another extrusion.
+
+        >>> from arris_gym import cq
+        >>> points = [cq.Vector(x, 5, z) for x, z in [(0, 0), (3, 0), (0, 4), (0, 0)]]
+        >>> wire = cq.Wire.makePolygon(points)
+        >>> box = cq.Solid.extrudeLinear(wire, [], cq.Vector(0, -2, 0)).BoundingBox()
+        >>> box.ymin, box.ymax
+        (3.0, 5.0)
+        """
+        if not issubclass(type(outerWire), Wire) or not issubclass(type(vecNormal), Vector):
+            raise UnsupportedApi("Solid.extrudeLinear requires a Wire and a Vector displacement")
+        if innerWires:
+            raise UnsupportedApi("Solid.extrudeLinear requires an empty inner-wire list")
+        dx, dy, dz = vecNormal._xyz
+        if not all(math.isfinite(component) for component in (dx, dy, dz)):
+            raise ValueError("Solid.extrudeLinear displacement must be finite")
+        if dx or dz:
+            raise UnsupportedApi("Solid.extrudeLinear requires a world Y displacement")
+        if dy == 0:
+            raise ValueError("Solid.extrudeLinear displacement must be nonzero")
+        corners = outerWire._corners
+        plane = arris.build.Workplane.of((0, corners[0][1], 0), (0, -1, 0), (1, 0, 0))
+        outline = arris.Loop.polygon([(x, z) for x, _, z in corners])
+        built = arris.build.Sketch(plane, outline).extrude(-dy)
         return cast("type[Solid]", cls)._from_solid(built, (), standalone_cylinder=True)
 
     def __getattr__(cls, name: str) -> NoReturn:

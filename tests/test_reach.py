@@ -410,6 +410,7 @@ def declared_programs(draw: st.DrawFn) -> tuple[CorpusProgram, cq.CensusForm]:
     values = {
         **VALUES,
         "Plane": "plane",
+        "Wire": "wire",
         "Vector": "cq.Vector(0, 0, 1)",
         "Solid": "wp.box(2, 4, 6).val()",
     }
@@ -801,4 +802,20 @@ def test_polygon_declaration_does_not_admit_other_wire_forms(
     expression: str, admitted: bool
 ) -> None:
     source = f"import cadquery as cq\nfrom cadquery import Wire as Path\nresult = {expression}"
+    assert reach([program(source)], SUBSET).in_subset == int(admitted)
+
+
+@pytest.mark.parametrize(
+    ("expression", "admitted"),
+    [
+        ("Shape.extrudeLinear(wire, [], Vec(0, 2, 0)).clean()", True),
+        ("Shape.extrudeLinear(wire, (), Vec(0, 2, 0))", False),
+        ("Shape.extrudeLinear(wire, [], (0, 2, 0))", False),
+        ("Shape.extrudeLinear(wire, [], Vec(0, 2, 0), taper=3)", False),
+    ],
+)
+def test_extrusion_reach_follows_the_positional_declaration(
+    expression: str, admitted: bool
+) -> None:
+    source = f"from cadquery import Solid as Shape, Vector as Vec\nresult = {expression}"
     assert reach([program(source)], SUBSET).in_subset == int(admitted)

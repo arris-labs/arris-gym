@@ -45,9 +45,11 @@ _VECTOR_OPERATORS: Final[dict[type[ast.operator], str]] = {
 _FACTORY_RECEIVERS: Final = {
     "cadquery.Solid.makeCylinder": "Solid",
     "cadquery.Solid.makeCone": "Solid",
+    "cadquery.Solid.extrudeLinear": "Solid",
     "cadquery.Wire.makePolygon": "Wire",
 }
 _ASSIGNABLE_FACTORIES: Final = (
+    "cadquery.Solid.extrudeLinear",
     "cadquery.Solid.makeCone",
     "cadquery.Vector",
     "cadquery.Wire.makePolygon",

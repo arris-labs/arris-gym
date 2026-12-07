@@ -1,0 +1,12 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "measures": {
+    "volume": 12,
+    "area": 40,
+    "centroid": [1, 4, 1.5],
+    "bounds": [[0, 3, 0], [3, 5, 4]],
+    "faces": 8,
+    "solids": 1
+  }
+}

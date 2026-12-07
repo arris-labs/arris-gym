@@ -80,7 +80,7 @@ algorithm to establish. Grades select the tiers in `.agents/tiers.md`.
   result and wrong forms. Generate translated/reversed vertex lists with
   Hypothesis, check snapshot and admission behavior, and test unsupported
   helix lookup with both direct and imported names.
-- [ ] Step 3 **[2]** Land `extrudeLinear`, its declaration, Solid receiver,
+- [x] Step 3 **[2]** Land `extrudeLinear`, its declaration, Solid receiver,
   docstring and checked prism fixtures. Generate dimensions, nonzero signed dy,
   translated planes and both windings with Hypothesis. Verify world bounds,
   centroid, volume and reuse of the same wire, including a concave outline.
