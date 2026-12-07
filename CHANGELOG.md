@@ -5,12 +5,6 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
-- In the CadQuery dialect, pass a positional `cq.Vector` to
-  `Workplane.translate` to move a solid, compound or visible wire of one
-  plain pending rectangle in world coordinates. Vector subclasses also
-  work. Newly supported programs receive geometry-based scores under
-  reward version 1.
-
 - In the CadQuery dialect, use `Solid.fuse` with one or four positional
   solid tools and `Solid.cut` with one or two. A result can contain several
   pieces. The original operands remain usable. Newly supported programs
@@ -31,12 +25,6 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
   when the direction of a conical seam can change which edges it keeps.
   Newly supported programs receive geometry-based scores
   under reward version 1.
-
-- In the CadQuery dialect, `Workplane.translate` also accepts one plain
-  pending rectangle. A three-number tuple or list moves the visible wire.
-  Use `extrude(distance)` to build from the rectangle's drawing placement.
-  Other operations on the translated rectangle return `unsupported_api`.
-  Newly supported programs receive geometry-based scores under reward version 1.
 
 - In the CadQuery dialect, use `Workplane.rotate(start, end, angle)` to
   turn the current solid or compound about the world line through two
@@ -103,13 +91,16 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
   `unsupported_api`, and invalid numeric values return `runtime`. Newly supported programs
   receive geometry-based scores under reward version 1.
 
-- In the CadQuery dialect, use `Workplane.translate` with a positional
-  three-number tuple or list to move the current solid or compound in
-  world coordinates. The drawing plane and source branch retain their
-  positions. Update
-  custom stubs or overrides of the positional parameter to accept
-  `tuple[float, float, float] | list[int] | list[float]`. Newly supported
-  programs receive geometry-based scores under reward version 1.
+- In the CadQuery dialect, pass a positional `cq.Vector` (including
+  subclasses) or a three-number tuple or list to `Workplane.translate`.
+  This moves the current solid or compound or the visible wire of one
+  plain pending rectangle in world coordinates while preserving the
+  drawing plane and source branch. Use `extrude(distance)` to build from
+  the rectangle's drawing placement. Other operations on the translated
+  rectangle return `unsupported_api`. Update custom stubs or overrides of
+  the positional parameter to accept
+  `tuple[float, float, float] | list[int] | list[float] | cq.Vector`.
+  Newly supported programs receive geometry-based scores under reward version 1.
 
 - `cq.CensusForm` includes a keyword-only `required_keywords` tuple that
   defaults to empty. Include the field when serializing declarations so
