@@ -22,6 +22,8 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
 - `fidelity/_oracle.py` imports the private `sandbox._run.ended` and `sandbox._zygote.Outcome`, so the public `parse_outcome` takes a private type: give `sandbox` a public outcome type or move the parse
 - A crash on both sides is `agree` under ADR-0006, so it never reaches the arris report; decide whether `arris_rows` lists every arris `crash` regardless of outcome (gym.md: an arris crash goes to arris as a fixture candidate)
 - `tools/check_layers.py` sees `import`, `from` and literal `importlib.import_module`; a computed name evades it, as it would evade any static check
+- Evaluate `Solid.rotate`, the first blocker on the Matched Luna phone stand in the [standalone wire and placed box replay](reports/benchcad-vision2code-cq-wire.md#changed-records-and-remaining-blockers).
+- Consider removing the private `_standalone_cylinder` flag now that no consumer reads it except to carry it forward when copying a solid.
 - Evaluate `Solid.makeLoft`, the first blocker on one upstream-scored venturi in the [solid cone and Boolean replay](reports/benchcad-vision2code-solid-fuse.md#changed-records-and-first-blockers).
 - Assert matching locked-oracle STEP digests and recorded program hashes for the frozen Vector and tuple Bonsai probes in the [offline replay test](../tests/test_benchcad_workplane_translate_vector_replay.py).
 - Revisit other `Solid.makeCone` forms when a frozen prediction needs them. The subset supports explicit placement through the five-argument form in ADR-0045.
@@ -157,6 +159,18 @@ A defect a run measured, one block each:
 The kernel consumer idea records the measured need for same-domain face
 merging and usable joined boundaries.
 [Arris consumer idea](../../arris/docs/ideas/unify-same-domain-body-faces.md)
+
+### arris-box-oracle-minimum
+
+- What — The body checker reports zero signed area on four faces of a thin
+  box that the locked oracle admits.
+- Where — `arris.build.Solid.box` and the body checker on arris 0.13.0.
+- Seen — [ADR-0047 boundary probe](../tests/fixtures/cq-wire/).
+- Reproduce — `uv run --locked pytest --runxfail tests/test_regression.py -k arris-box-oracle-minimum`.
+- Measured — Width `nextafter(1e-7, inf)` with the other sides 3 and 4.
+  The closed form and locked oracle give one six-face solid.
+- State — [Strict regression](../tests/fixtures/regression/arris-box-oracle-minimum/).
+  Filed with arris in `../arris/docs/ideas/box-checker-thin-face-area.md`.
 
 ### oracle-empty-cut
 

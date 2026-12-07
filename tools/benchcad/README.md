@@ -754,3 +754,26 @@ phone stand is the sole changed row. Of the remaining unsupported forms,
 `cq.Wire` is the first blocker on two upstream-scored records.
 [Replay and CI artifacts](../../docs/reports/benchcad-vision2code-workplane-translate-vector.md) ·
 [Replay fixture](../../tests/fixtures/benchcad-vision2code/workplane-translate-vector/replay.json)
+
+### Standalone wire and placed box replay
+
+Run the [eleven-arm replay sequence](#translation-replay) with support
+for closed XZ polygon wires, signed world Y extrusion and corner-placed
+boxes. Set `control` to an extracted positional Vector replay artifact
+to compare every record with its control.
+[Control artifacts](../../docs/reports/benchcad-vision2code-workplane-translate-vector.md#cross-architecture-verification)
+
+```bash
+BENCHCAD_CQ_WIRE_BEFORE="$control" \
+  BENCHCAD_CQ_WIRE_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_cq_wire_replay.py
+uv run --locked --offline python tools/benchcad/timing.py "$root/matched/gpt-6.2-astra" \
+  --record-id phone_stand_000985_s20260505
+```
+
+Both architectures reproduce 296 paired scores, 276 useful pairs and zero
+Gym timeouts across 720 records and 310 upstream scores. Astra earns a
+useful score. Luna advances to `Solid.rotate`. The other 718 Gym rows
+match the control field for field.
+[Replay and CI artifacts](../../docs/reports/benchcad-vision2code-cq-wire.md) ·
+[Replay fixture](../../tests/fixtures/benchcad-vision2code/cq-wire/replay.json)

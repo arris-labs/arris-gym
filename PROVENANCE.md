@@ -300,6 +300,16 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   program hash.
   [Scale replay](docs/reports/benchcad-vision2code-solid-scale.md)
 
+- CadQuery 2.3.0's `Wire.makePolygon`, `Solid.extrudeLinear` and
+  `Solid.makeBox` (`cadquery/occ_impl/shapes.py`) are exercised in the
+  locked oracle. The probes cover explicit closure, malformed outlines,
+  winding, signed displacement and the placed box dimension limit.
+  ADR-0047 records the supported forms and the stage at which Gym
+  refuses invalid inputs. Replay comparisons preserve the original
+  program bytes, STEP targets and upstream grades.
+  [Boundary fixtures](tests/fixtures/cq-wire/) ·
+  [Replay report](docs/reports/benchcad-vision2code-cq-wire.md)
+
 ## Benchmark scorers read
 
 Read to reproduce the field's metrics in `src/arris_gym/reward/_field.py`;

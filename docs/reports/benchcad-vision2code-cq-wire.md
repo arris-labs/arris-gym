@@ -136,3 +136,20 @@ Vision2Code wall times sum the eleven replay commands.
 | C2 BenchCAD | 3570.00 | 2322.00 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16108257132) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16105968218) |
 | C2 CAD-Recode | 152.00 | 78.00 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16101189686) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16101263486) |
 | Vision2Code | 449.12 | 239.00 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16101669916) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47915370422/artifacts/16101759720) |
+
+## Verification after retirement review
+
+The retirement review found that classes resembling lists or numbers
+could reach the factories through the shared form checker. The repairs
+check the actual types and stored list contents. The concave fixture
+also reuses one wire for extrusions in both directions.
+
+The follow-up run at `b1f385a` repeats the gate, the four-worker Astra
+timing probe and all eleven Vision2Code arms on both architectures. All
+44 replay JSON files match the full CI run byte for byte. The smallest
+concurrent score margins are 58.993 s on x86-64 and 59.373 s on aarch64.
+The pinned BenchCAD and CAD-Recode sources contain none of the three
+factory names, so the corpus results come from the full run above.
+[Follow-up run](https://github.com/arris-labs/arris-gym/actions/runs/47934364750) ·
+[x86-64 replay](https://github.com/arris-labs/arris-gym/actions/runs/47934364750/artifacts/16112810495) ·
+[aarch64 replay](https://github.com/arris-labs/arris-gym/actions/runs/47934364750/artifacts/16112660363)

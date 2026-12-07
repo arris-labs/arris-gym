@@ -1613,6 +1613,16 @@ records, 15 remain unpaired. Ten stop at a kernel refusal and five stop at
 an unsupported form.
 [Positional Vector replay](reports/benchcad-vision2code-workplane-translate-vector.md)
 
+Standalone polygon extrusion and placed boxes (ADR-0047) allow Matched
+Astra's phone stand to reach useful paired scoring. Matched Luna's phone
+stand advances to `Solid.rotate`. The other 718 Gym rows match the
+positional Vector control field for field. Both architectures reproduce
+all eleven Gym and comparison digest pairs with 296 paired scores, 276
+useful pairs and zero Gym timeouts under reward version 1. Of 310
+upstream-scored records, 14 remain unpaired. Ten stop at a kernel refusal
+and four stop at an unsupported form.
+[Standalone wire and placed box replay](reports/benchcad-vision2code-cq-wire.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a

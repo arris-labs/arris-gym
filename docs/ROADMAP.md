@@ -267,9 +267,16 @@ The 720 records reproduce on both CI architectures with 294 paired scores,
 Positional vectors in `Workplane.translate` (ADR-0037) bring one frozen
 Matched Bonsai phone stand to useful paired scoring. The 720 records
 reproduce on both CI architectures with 295 paired scores, 275 useful
-pairs and zero Gym timeouts. C1 and C2 reproduce. The next probe
-evaluates `cq.Wire`, the first blocker on two upstream-scored records.
-[Positional Vector replay](reports/benchcad-vision2code-workplane-translate-vector.md) ·
+pairs and zero Gym timeouts. C1 and C2 reproduce.
+[Positional Vector replay](reports/benchcad-vision2code-workplane-translate-vector.md)
+
+Standalone polygon wires, signed extrusion and placed boxes (ADR-0047)
+bring a frozen Matched Astra phone stand to useful paired scoring. The
+Matched Luna phone stand advances to `Solid.rotate`. The 720 arm
+records reproduce on both CI architectures with 296 paired scores, 276
+useful pairs and zero Gym timeouts. C1 and C2 reproduce. The next
+probe evaluates standalone rotation for the Luna program.
+[Standalone wire and placed box replay](reports/benchcad-vision2code-cq-wire.md) ·
 [Backlog](BACKLOG.md)
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
