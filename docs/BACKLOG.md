@@ -25,7 +25,6 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
 - Evaluate `Solid.makeLoft`, the first blocker on one upstream-scored venturi in the [solid cone and Boolean replay](reports/benchcad-vision2code-solid-fuse.md#changed-records-and-first-blockers).
 - Revisit other `Solid.makeCone` forms when a frozen prediction needs them. The subset supports explicit placement through the five-argument form in ADR-0045.
 - Revisit positional `cq.Plane` with `cq.Vector` arguments if a future cohort needs the form. It is the first blocker on three upstream export errors in the [explicit plane replay](reports/benchcad-vision2code-cq-plane.md#changed-records-and-first-blockers).
-- Evaluate the positional `cq.Vector` form of `Workplane.translate`. The matched Bonsai program `phone_stand_007980_s20260505` reached a useful pair when its three vector arguments were expressed as tuples in the probe recorded at `045e25f`.
 - Decide whether to admit bare `cq.Workplane()`. C2 deferred this form.
   It is the first `unsupported_api` on 15 calibration programs in
   `tests/fixtures/fidelity/`, as checked by `tests/test_cq_calibration.py`.
