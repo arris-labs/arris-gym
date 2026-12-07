@@ -92,7 +92,7 @@ algorithm to establish. Grades select the tiers in `.agents/tiers.md`.
   Exercise invalid dimensions from step 1, missing corners and explicit axes.
   Score the original Astra against its hash-verified target after its cuts and
   cleanup. Steps 2–4 each document the new public API and its Unreleased bullet.
-- [ ] Step 5 **[2] [conductor-run]** Run the [11-arm offline sequence](../../tools/benchcad/README.md#translation-replay).
+- [x] Step 5 **[2] [conductor-run]** Run the [11-arm offline sequence](../../tools/benchcad/README.md#translation-replay).
   Save frozen input hashes, both changed rows, all arm digests, remaining
   blockers and counts in `tests/fixtures/benchcad-vision2code/cq-wire/replay.json`
   with an offline test. Record quantities and timings in

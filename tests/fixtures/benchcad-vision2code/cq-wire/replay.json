@@ -1,0 +1,671 @@
+{
+  "expansion/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "39c6009437891e4bb95f9556f61972bd8f07013f19d674e1bb3a7ddb581b24df",
+      "gym_digest": "66fa693c6db305079ffbe812964198022e3c2979442bb6e25b22cbc6a40475ee",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.20759832577705742,
+      "paired": 86,
+      "useful": 80
+    },
+    "before": {
+      "comparison_digest": "39c6009437891e4bb95f9556f61972bd8f07013f19d674e1bb3a7ddb581b24df",
+      "gym_digest": "66fa693c6db305079ffbe812964198022e3c2979442bb6e25b22cbc6a40475ee",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.20759832577705742,
+      "paired": 86,
+      "useful": 80
+    },
+    "changed": {},
+    "inputs_sha256": "46a8b8a2c1c43214f694545ee41a305f59885c90854f560fc4e51d4b38483003",
+    "records": 90,
+    "statuses": {
+      "after": {
+        "arris_refusal": 3,
+        "ok": 87
+      },
+      "before": {
+        "arris_refusal": 3,
+        "ok": 87
+      }
+    },
+    "unpaired_upstream_rows": {
+      "phone_stand_005044_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 1 and 4",
+        "program_sha256": "10a96d47253d12b6834a4e9ffbc44e7f3c28f89214ea1e1a708a26d5be3543a6",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_000151_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 2 and 7",
+        "program_sha256": "f0f2af967757828c5b548a5064d18fb612c6cef3f2e3cc1f108a4589f14298b1",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_000559_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 2 and 7",
+        "program_sha256": "b2ac898e86082ab1c5414afb64f0ac784e547930fd9369cb306a7e46dab8ec89",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      }
+    },
+    "upstream_scored": 89
+  },
+  "expansion/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "5c65195a72f566fd16a3b2c171745376d55e403e2548e6f87a7a60729862d81a",
+      "gym_digest": "05a711147bfa6fc9a96ac16a82ff6e56e68a9a9b273bb1d65be3c18437defdbb",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.20678132426278784,
+      "paired": 88,
+      "useful": 87
+    },
+    "before": {
+      "comparison_digest": "5c65195a72f566fd16a3b2c171745376d55e403e2548e6f87a7a60729862d81a",
+      "gym_digest": "05a711147bfa6fc9a96ac16a82ff6e56e68a9a9b273bb1d65be3c18437defdbb",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.20678132426278784,
+      "paired": 88,
+      "useful": 87
+    },
+    "changed": {},
+    "inputs_sha256": "3b0cbc5a26f8e022bf80220a267d3b70371bda42f58e7e174db91cf8c8aff413",
+    "records": 90,
+    "statuses": {
+      "after": {
+        "arris_refusal": 2,
+        "ok": 88
+      },
+      "before": {
+        "arris_refusal": 2,
+        "ok": 88
+      }
+    },
+    "unpaired_upstream_rows": {
+      "lobed_knob_000203_s20260507": {
+        "licence": "CC-BY-4.0",
+        "message": "degenerate result: two faces of one lump of the result meet at a tangent contact (+f9, +f12)",
+        "program_sha256": "3821522b9055420ceb8004cadc4c32e915bb4658c3d8225e6b74e211e740b167",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "phone_stand_005218_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f14)",
+        "program_sha256": "88bd3e2f2e941ec96313c51f31d4320d9cbb23a7570621708f8aa6a967d2e8be",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      }
+    },
+    "upstream_scored": 90
+  },
+  "matched/bonsai": {
+    "after": {
+      "comparison_digest": "d28e596f7e44f3a67d8b8fb9faf2b4eac73933d75efde1f35a28d0279cfdee38",
+      "gym_digest": "da7253486a2f171ca28f6f09f4732ffdad3c2ed787c3113d6ade0a93998081a8",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.6057729309157706,
+      "paired": 10,
+      "useful": 10
+    },
+    "before": {
+      "comparison_digest": "d28e596f7e44f3a67d8b8fb9faf2b4eac73933d75efde1f35a28d0279cfdee38",
+      "gym_digest": "da7253486a2f171ca28f6f09f4732ffdad3c2ed787c3113d6ade0a93998081a8",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.6057729309157706,
+      "paired": 10,
+      "useful": 10
+    },
+    "changed": {},
+    "inputs_sha256": "f2952f6d0703e3091ddd0ed81fdb44d3f12797f18f64482638aeb80d34d6d067",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "ok": 10,
+        "runtime": 1,
+        "syntax": 5,
+        "unsupported_api": 14
+      },
+      "before": {
+        "ok": 10,
+        "runtime": 1,
+        "syntax": 5,
+        "unsupported_api": 14
+      }
+    },
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 10
+  },
+  "matched/gpt-6-luna": {
+    "after": {
+      "comparison_digest": "149beb99e23cdab146b954de2f3bb6f6a1b4da3f877bdb85927b32034c31ec7b",
+      "gym_digest": "ea8c9b2336fbaa558c62af6b8690499562d77b3e06fdf907a4b2bb3a5edfc239",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.09554183225080236,
+      "paired": 21,
+      "useful": 11
+    },
+    "before": {
+      "comparison_digest": "149beb99e23cdab146b954de2f3bb6f6a1b4da3f877bdb85927b32034c31ec7b",
+      "gym_digest": "ea8c9b2336fbaa558c62af6b8690499562d77b3e06fdf907a4b2bb3a5edfc239",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.09554183225080236,
+      "paired": 21,
+      "useful": 11
+    },
+    "changed": {
+      "phone_stand_007788_s20260505": {
+        "after": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_007788_s20260505",
+          "program_refusal": null,
+          "program_sha256": "dc8f20c2748f4ffc5d799534ca0bc1328169081c96e63def5f8f6011c0a4e279",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "Solid.rotate",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "565a0fe58c8a3b1ba163bc63ec0b115915206ee120ca54e2173d46d4ea0ac440",
+          "target_sha256": "93dd02eeadc2adf6d1e1d08139c8eb278628e16b59b129bb1d4768cb2c2299cb",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_007788_s20260505",
+          "program_refusal": null,
+          "program_sha256": "dc8f20c2748f4ffc5d799534ca0bc1328169081c96e63def5f8f6011c0a4e279",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "cq.Wire",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "565a0fe58c8a3b1ba163bc63ec0b115915206ee120ca54e2173d46d4ea0ac440",
+          "target_sha256": "93dd02eeadc2adf6d1e1d08139c8eb278628e16b59b129bb1d4768cb2c2299cb",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "paired": {
+          "after": false,
+          "before": false
+        },
+        "upstream_outcome": "scored",
+        "upstream_voxel_iou": 0.0,
+        "useful": {
+          "after": false,
+          "before": false
+        }
+      }
+    },
+    "inputs_sha256": "58051ba6493ebd9abf78b3bb5b5d880d5e0f0d772c5bd009667ba9afdb901d61",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "arris_refusal": 4,
+        "ok": 21,
+        "unsupported_api": 5
+      },
+      "before": {
+        "arris_refusal": 4,
+        "ok": 21,
+        "unsupported_api": 5
+      }
+    },
+    "unpaired_upstream_rows": {
+      "lobed_knob_008476_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "kernel bug: one curve entered twice on a face was not found",
+        "program_sha256": "18b9a4a7c331d59f02089fc8851cf2b7d4cf9a0aa399e5dd70d0607270e09bdc",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "phone_stand_007788_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Solid.rotate",
+        "program_sha256": "dc8f20c2748f4ffc5d799534ca0bc1328169081c96e63def5f8f6011c0a4e279",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "phone_stand_009177_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 0 and 6",
+        "program_sha256": "9bd2d9815816351fdd0eef1755f44d613bc4a8f15b7c5e42936cf28998055688",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_000123_s20260507": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 2 and 7",
+        "program_sha256": "ceaa6959d135df828e003daad2c186b4aa5f0f054cdfce24ce69c08f19f07fec",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_000483_s20260507": {
+        "licence": "CC-BY-4.0",
+        "message": "Vector.normalized",
+        "program_sha256": "f8ca570c1920c9240ed3b45fbd09d2417547c30cf92de4fcb22ca3c997bc1332",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "venturi_tube_001886_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 1 and 6",
+        "program_sha256": "9ad64dbad8b4b7c7457680cd5a4caf452c7a006f09446a6477215916348e50a0",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_002867_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Solid.makeLoft",
+        "program_sha256": "aec818f15f5bb2bd4a2bbc62678b85d497bb1c80d1bc44c9c525ac1724f98add",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "venturi_tube_009069_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.add",
+        "program_sha256": "03bcbc8651f3ecfd3e3390d6ae057b7dc4aa0c7eddd8800a576106c30cf44259",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      }
+    },
+    "upstream_scored": 29
+  },
+  "matched/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "74dda6f70acffe4a14e3829cc976ddd0af4cb77b6819833202c33b666b47e3b1",
+      "gym_digest": "4edab20dd6f7352608d51d45eb340dc0ff09e1a28e4784cef4f57a523fbfcef8",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.2167873989388287,
+      "paired": 30,
+      "useful": 29
+    },
+    "before": {
+      "comparison_digest": "74dda6f70acffe4a14e3829cc976ddd0af4cb77b6819833202c33b666b47e3b1",
+      "gym_digest": "4edab20dd6f7352608d51d45eb340dc0ff09e1a28e4784cef4f57a523fbfcef8",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.2167873989388287,
+      "paired": 30,
+      "useful": 29
+    },
+    "changed": {},
+    "inputs_sha256": "b0a796007352fff536ba059d96d02d2c5c4a1dcd44775b94238c9ed46dd911b6",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "ok": 30
+      },
+      "before": {
+        "ok": 30
+      }
+    },
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 30
+  },
+  "matched/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "240828ffe571977889fd1782ce0e9bc8bac933a6a5734c3613062b4df51f5b28",
+      "gym_digest": "92107b40190a87c2faef760db853257ec357827781e3a778861b0ad64971f598",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.20735046940231563,
+      "paired": 30,
+      "useful": 29
+    },
+    "before": {
+      "comparison_digest": "097a189791a982227243f97df4a4e8b52669442af44e8ee0567e8c325fc72c6d",
+      "gym_digest": "960143164d2852bcf2886e674d087ca2b3a2033e2c5df8962cbbc37f8e2a4954",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.16763252598589246,
+      "paired": 29,
+      "useful": 28
+    },
+    "changed": {
+      "phone_stand_000985_s20260505": {
+        "after": {
+          "candidate_sha256": "c21b11698da57184e6d3969568cbc2e6619ba72d031541697c02f03d23373586",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_000985_s20260505",
+          "program_refusal": null,
+          "program_sha256": "9a3de1a22c289025d2979b97cda849ae192c7233732938ed3bb6a47e51141beb",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 116.6354722229996,
+              "voxel_iou_64": 0.0372557928214448
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.17848841414412062,
+            "message": "",
+            "reward": 0.19153830249269554,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.026239752468439022,
+            "topology": 0.71,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "7624dffe0e51d945d05609f999f1044c62a9c6eb2d1b4a483115d9a4be596865",
+          "target_sha256": "fb860626f13e60ed7662ddb9b8d9b8f33e03cd972d4513669ade2288d1d8cb1c",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_000985_s20260505",
+          "program_refusal": null,
+          "program_sha256": "9a3de1a22c289025d2979b97cda849ae192c7233732938ed3bb6a47e51141beb",
+          "program_status": "unsupported_api",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "cq.Wire",
+            "reward": -1.0,
+            "reward_version": 1,
+            "status": "unsupported_api",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "7624dffe0e51d945d05609f999f1044c62a9c6eb2d1b4a483115d9a4be596865",
+          "target_sha256": "fb860626f13e60ed7662ddb9b8d9b8f33e03cd972d4513669ade2288d1d8cb1c",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "paired": {
+          "after": true,
+          "before": false
+        },
+        "timing": {
+          "concurrent_score_wall_margins_seconds": [
+            59.70212240103865,
+            59.69418664695695,
+            59.685564235027414,
+            59.70177014998626
+          ],
+          "program_wall_margin_seconds": 4.826681083010044,
+          "score_digest": "da78c0fbd13442f0b3cdab6e42f1afd88f645230c23e78b36813a6805cfbdeb5",
+          "scoring_wall_margin_seconds": 59.70531586004654,
+          "target_wall_margin_seconds": 4.977896124997642
+        },
+        "upstream_outcome": "scored",
+        "upstream_voxel_iou": 0.0373,
+        "useful": {
+          "after": true,
+          "before": false
+        }
+      }
+    },
+    "inputs_sha256": "8fc3d54910b114b06655f578ad538b30c2abe369f8ce488782dcb63271eb39ee",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "ok": 30
+      },
+      "before": {
+        "ok": 29,
+        "unsupported_api": 1
+      }
+    },
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 30
+  },
+  "matched/gpt-6.2-sol": {
+    "after": {
+      "comparison_digest": "71e3bd907fabc3dfcd78aac6127cdb28e6537860a90edd5b0d876671ad9b5b40",
+      "gym_digest": "dba373067316b3e841ae8e715bf5e1345d4cb14c29ca04c8374c7bae1d4658b4",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.1799090044105432,
+      "paired": 29,
+      "useful": 28
+    },
+    "before": {
+      "comparison_digest": "71e3bd907fabc3dfcd78aac6127cdb28e6537860a90edd5b0d876671ad9b5b40",
+      "gym_digest": "dba373067316b3e841ae8e715bf5e1345d4cb14c29ca04c8374c7bae1d4658b4",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.1799090044105432,
+      "paired": 29,
+      "useful": 28
+    },
+    "changed": {},
+    "inputs_sha256": "01cfc6d62a66df5bfc3f328b8a134bad231c297cd23a1f9347b22015c7165cc6",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "arris_refusal": 1,
+        "ok": 29
+      },
+      "before": {
+        "arris_refusal": 1,
+        "ok": 29
+      }
+    },
+    "unpaired_upstream_rows": {
+      "phone_stand_005924_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f8)",
+        "program_sha256": "ed816723fa9d9459751f9de2e0fb0ba22b1b9ad84055dfa5de5eaf57f5d18782",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      }
+    },
+    "upstream_scored": 30
+  },
+  "matched/qwen": {
+    "after": {
+      "comparison_digest": "c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591",
+      "gym_digest": "d3b2027f273262fe1c00e5e8d263a307d6179f7d697b86ce5ed969486c9ec0fc",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591",
+      "gym_digest": "d3b2027f273262fe1c00e5e8d263a307d6179f7d697b86ce5ed969486c9ec0fc",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "syntax": 28,
+        "unsupported_api": 2
+      },
+      "before": {
+        "syntax": 28,
+        "unsupported_api": 2
+      }
+    },
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 0
+  },
+  "pilot": {
+    "after": {
+      "comparison_digest": "279a0cc2d9441268453913152b8c1707e42335d8a60881c5dcbe9629522a575a",
+      "gym_digest": "c2a8897ecdffea59d1d9ef4eec21a6c5cf1aacb9b9fa02550321013004584f7f",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "before": {
+      "comparison_digest": "279a0cc2d9441268453913152b8c1707e42335d8a60881c5dcbe9629522a575a",
+      "gym_digest": "c2a8897ecdffea59d1d9ef4eec21a6c5cf1aacb9b9fa02550321013004584f7f",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "changed": {},
+    "inputs_sha256": "722aaafe558da7cd2f65763d835e4067634cf7ac593c4ad821a34e9fa88f9d5e",
+    "records": 300,
+    "statuses": {
+      "after": {
+        "ok": 2,
+        "runtime": 3,
+        "syntax": 264,
+        "unsupported_api": 31
+      },
+      "before": {
+        "ok": 2,
+        "runtime": 3,
+        "syntax": 264,
+        "unsupported_api": 31
+      }
+    },
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 2
+  },
+  "qwen-compact": {
+    "after": {
+      "comparison_digest": "ae7294631b9be12f5439e07154353da0848b8c8ba17f6417c557e34262a21e40",
+      "gym_digest": "e22fbf31da87eccc479409697025df9bc7ffb14d5a03f20ba8c28d6c8c6cfbb6",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "ae7294631b9be12f5439e07154353da0848b8c8ba17f6417c557e34262a21e40",
+      "gym_digest": "e22fbf31da87eccc479409697025df9bc7ffb14d5a03f20ba8c28d6c8c6cfbb6",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "49d4a36305c85f0bb280fdf9b703434dd9bdbb44974fef088430ee0b9713794e",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "runtime": 1,
+        "syntax": 4,
+        "unsupported_api": 25
+      },
+      "before": {
+        "runtime": 1,
+        "syntax": 4,
+        "unsupported_api": 25
+      }
+    },
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 0
+  },
+  "qwen-default": {
+    "after": {
+      "comparison_digest": "c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591",
+      "gym_digest": "d3b2027f273262fe1c00e5e8d263a307d6179f7d697b86ce5ed969486c9ec0fc",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591",
+      "gym_digest": "d3b2027f273262fe1c00e5e8d263a307d6179f7d697b86ce5ed969486c9ec0fc",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "syntax": 28,
+        "unsupported_api": 2
+      },
+      "before": {
+        "syntax": 28,
+        "unsupported_api": 2
+      }
+    },
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 0
+  }
+}
