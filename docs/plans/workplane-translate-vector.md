@@ -64,7 +64,7 @@ model captures and upstream regrading.
 **[3]** unproven with semantics or an algorithm to establish.
 Grades select tiers in `.agents/tiers.md`.
 
-- [ ] Step 1 **[2]** Materialize Matched Bonsai with
+- [x] Step 1 **[2]** Materialize Matched Bonsai with
   `vision2code.py prepare-matched --include-api-arms`. Verify the frozen
   program and target hashes and reproduce the first blocker with
   `replay --record-id phone_stand_007980_s20260505`. Use

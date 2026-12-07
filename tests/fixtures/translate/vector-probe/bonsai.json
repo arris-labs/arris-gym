@@ -1,0 +1,103 @@
+{
+  "blocked_gym_row": {
+    "candidate_sha256": null,
+    "dialect": "cq",
+    "licence": "CC-BY-4.0",
+    "name": "phone_stand_007980_s20260505",
+    "program_refusal": null,
+    "program_sha256": "923b834046f7ea897dff99ddfbdffe8e4d1ca10a43450089aa13641756ee186c",
+    "program_status": "unsupported_api",
+    "score": {
+      "field": null,
+      "iou": null,
+      "iou_route": null,
+      "measures": null,
+      "message": "Workplane.translate(call)",
+      "reward": -1.0,
+      "reward_version": 1,
+      "status": "unsupported_api",
+      "surface": null,
+      "topology": null,
+      "versions": {
+        "arris": "0.13.0",
+        "arris_gym": "0.3.1.dev0",
+        "numpy": "2.3.4"
+      }
+    },
+    "source": "BenchCAD/BenchCAD",
+    "stage": "program",
+    "step_sha256": "789307223fb4efb81a76a76c2fb042807f04ecbbf4e3f61119f5021be21d2f50",
+    "target_sha256": "39e7ba50c0ec18cd4d0f80c344299be76db24ff74fbc96cad201a77db805b310",
+    "versions": {
+      "arris": "0.13.0",
+      "arris_gym": "0.3.1.dev0",
+      "numpy": "2.3.4"
+    }
+  },
+  "manifest_pins": {
+    "code_gen_revision": "5919f578ab09ec283603a082fab07c7639ab56eb",
+    "oracle_lock_sha256": "761df055d6b5e6868ad5601e8bc5164e8d805cc00aab4a7ca2a8bc4a52d6cef7",
+    "upstream_commit": "77fd16a80a4e5fc39964ee23b6cc3225beefac8f"
+  },
+  "model": {
+    "licence": "Apache-2.0",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "model_revision": "e0fc5f3d47b9c926d52677d303b19df356a2376614b3e1cb9973865fc04ca431",
+    "program_sha256": "923b834046f7ea897dff99ddfbdffe8e4d1ca10a43450089aa13641756ee186c"
+  },
+  "record": {
+    "family": "phone_stand",
+    "licence": "CC-BY-4.0",
+    "record_id": "phone_stand_007980_s20260505",
+    "reference_sha256": "160b38aae1629330880ac6365292cbe6bf1e8c0230108e06114305b026f2b07c",
+    "render_sha256": "b921edd1a46d0d8011e355b19160541f8840c513be1b9492f7eda0e1c3e96177",
+    "source": "BenchCAD/BenchCAD",
+    "stem": "phone_stand_007980_s20260505",
+    "step_sha256": "789307223fb4efb81a76a76c2fb042807f04ecbbf4e3f61119f5021be21d2f50",
+    "target_sha256": "5adc8262d257941cbb93c6538f2642a3262463aeacc2446bd85b6b54ae8a5085"
+  },
+  "tuple_gym_row": {
+    "candidate_sha256": "38a15eea1e95c73d6028cc92402f323c6691facef62a509145e24112a4c56a65",
+    "dialect": "cq",
+    "licence": "CC-BY-4.0",
+    "name": "phone_stand_007980_s20260505",
+    "program_refusal": null,
+    "program_sha256": "cc5640f723cff4dae2e4597c7d2c79a4ea10d8b457fb3bfd81557bccd4d71d40",
+    "program_status": "ok",
+    "score": {
+      "field": {
+        "chamfer_x1000": 36.410219338106316,
+        "voxel_iou_64": 0.00023316817254444768
+      },
+      "iou": 1.6487917877287621e-06,
+      "iou_route": "exact",
+      "measures": 0.1943565283794082,
+      "message": "",
+      "reward": 0.17481059236581198,
+      "reward_version": 1,
+      "status": "ok",
+      "surface": 0.032011634718714675,
+      "topology": 0.4916666666666667,
+      "versions": {
+        "arris": "0.13.0",
+        "arris_gym": "0.3.1.dev0",
+        "numpy": "2.3.4"
+      }
+    },
+    "source": "BenchCAD/BenchCAD",
+    "stage": "none",
+    "step_sha256": "789307223fb4efb81a76a76c2fb042807f04ecbbf4e3f61119f5021be21d2f50",
+    "target_sha256": "39e7ba50c0ec18cd4d0f80c344299be76db24ff74fbc96cad201a77db805b310",
+    "versions": {
+      "arris": "0.13.0",
+      "arris_gym": "0.3.1.dev0",
+      "numpy": "2.3.4"
+    }
+  },
+  "upstream_grade": {
+    "iou": 0.0002,
+    "message": "",
+    "outcome": "scored",
+    "stage": null
+  }
+}
