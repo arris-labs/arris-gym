@@ -83,7 +83,7 @@ Grades select tiers in `.agents/tiers.md`.
   list body hashes. Cover reach, subclass acceptance, impostors, stack
   and argument refusals, and native nonfinite errors in the same commit.
   Update Architecture §Dialects, provenance and the Unreleased changelog.
-- [ ] Step 3 **[2] [conductor-run]** Run the 11-arm offline Vision2Code
+- [x] Step 3 **[2] [conductor-run]** Run the 11-arm offline Vision2Code
   sequence against the standalone cut control. Run
   `tools/benchcad/timing.py <bonsai-bundle> --record-id phone_stand_007980_s20260505`
   locally. Record the row diff, per-arm digests, counts, timing margins and
