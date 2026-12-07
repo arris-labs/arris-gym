@@ -1,6 +1,6 @@
 # Idea: cq-wire
 
-- Status: Open
+- Status: Accepted (A), awaiting plan
 - Raised: 2026-12-07
 - Prompt (verbatim from the human): "$idea cq.Wire"
 
@@ -97,3 +97,9 @@ include standalone rotation for Luna too (B), or defer (C)?
 There are no later questions.
 
 ## Decision
+
+- **Q1** — “yes” (A). Accept `Wire.makePolygon` for explicitly closed
+  polygons parallel to XZ, `Solid.extrudeLinear` with a nonzero normal
+  displacement and an empty inner-wire list, and the corner-placed
+  four-argument `Solid.makeBox`. Defer standalone rotation. Adopt the
+  proposed **standalone wire** glossary entry.

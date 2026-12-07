@@ -291,6 +291,10 @@ further up the chain (ADR-0038).
 be a `cq` result or a tool for `Workplane.cut`, which puts the cut solid
 on the stack (ADR-0039, ADR-0041).
 
+**Standalone wire**:
+A frozen `cq.Wire` value carrying an ordered chain of edges in world
+coordinates. A solid factory can consume it directly.
+
 **Vector**:
 A frozen `cq` value with three numeric components. Addition sums two
 vectors component by component. Multiplication by a scalar scales each
