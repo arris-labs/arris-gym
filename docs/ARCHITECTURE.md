@@ -530,9 +530,10 @@ and produces the existing non-solid `runtime` outcome when selected as
 the program result (ADR-0047).
 `cq.Solid.extrudeLinear(wire, [], displacement)` builds a solid in either
 world Y direction from the wire's XZ plane. Winding preserves the region,
-and the same wire can be extruded again. A zero or nonfinite displacement
-ends `runtime`. Other directions, inner wires and taper end
-`unsupported_api`. Native kernel refusals keep their details (ADR-0047).
+and the same wire can be extruded again. The inner-wire argument must be
+an empty list. A zero or nonfinite displacement ends `runtime`. Other
+directions, nonempty inner lists and taper end `unsupported_api`. Native
+kernel refusals keep their details (ADR-0047).
 `cq.Solid.makeBox(length, width, height, point)` extends from its lower
 world corner along +X, +Y and +Z. Dimensions must be finite and greater
 than `1e-7`. Both corners must be finite. Other forms, including a supplied

@@ -141,7 +141,8 @@ class _SolidType(type):
         """
         if not issubclass(type(outerWire), Wire) or not issubclass(type(vecNormal), Vector):
             raise UnsupportedApi("Solid.extrudeLinear requires a Wire and a Vector displacement")
-        if innerWires:
+        # Use the stored length even for a list subclass.
+        if not issubclass(type(innerWires), list) or list.__len__(innerWires) != 0:
             raise UnsupportedApi("Solid.extrudeLinear requires an empty inner-wire list")
         dx, dy, dz = vecNormal._xyz
         if not all(math.isfinite(component) for component in (dx, dy, dz)):

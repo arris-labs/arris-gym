@@ -178,6 +178,33 @@ def test_checked_solid_fixture(slug: str) -> None:
     _check_measures(result, OracleMeasures.model_validate(expected["measures"]))
 
 
+def test_concave_wire_can_be_reused_in_either_direction() -> None:
+    source = (_FIXTURES / "concave-prism" / "program.py").read_text()
+    program = (
+        source
+        + """first = result
+
+class EmptyInnerWires(list):
+    def __len__(self):
+        return 1
+
+second = Solid.extrudeLinear(wire, EmptyInnerWires(), Vector(0, 3, 0))
+"""
+    )
+    for selected, dy in (("first", -2), ("second", 3)):
+        _check_measures(
+            run(program + f"result = {selected}", dialect="cq"),
+            OracleMeasures(
+                volume=6 * abs(dy),
+                area=12 + 14 * abs(dy),
+                centroid=(1, 5 + dy / 2, 1.5),
+                bounds=((0, min(5, 5 + dy), 0), (3, max(5, 5 + dy), 4)),
+                faces=8,
+                solids=1,
+            ),
+        )
+
+
 @pytest.mark.parametrize(
     ("call", "status", "message"),
     [
