@@ -141,7 +141,8 @@ class _SolidType(type):
         """
         if not issubclass(type(outerWire), Wire) or not issubclass(type(vecNormal), Vector):
             raise UnsupportedApi("Solid.extrudeLinear requires a Wire and a Vector displacement")
-        if innerWires:
+        # Use the stored length even for a list subclass.
+        if not issubclass(type(innerWires), list) or list.__len__(innerWires) != 0:
             raise UnsupportedApi("Solid.extrudeLinear requires an empty inner-wire list")
         dx, dy, dz = vecNormal._xyz
         if not all(math.isfinite(component) for component in (dx, dy, dz)):
@@ -174,6 +175,10 @@ class _SolidType(type):
         (-1.0, 8.0, 11.0)
         """
         dimensions = length, width, height
+        if not all(
+            issubclass(type(value), int | float) and type(value) is not bool for value in dimensions
+        ):
+            raise UnsupportedApi("Solid.makeBox requires numeric dimensions")
         if not all(math.isfinite(value) and value > _BOX_MIN_DIMENSION for value in dimensions):
             raise ValueError("Solid.makeBox dimensions must be finite and greater than 1e-7")
         x, y, z = pnt._xyz

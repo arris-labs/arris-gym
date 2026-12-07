@@ -319,7 +319,7 @@ class _Program:
         return ".".join([path, *reversed(attrs)])
 
     def call_path(self, node: ast.expr) -> str | None:
-        """Resolve imports and direct names assigned to the cone or Vector factory."""
+        """Resolve imports and names assigned to recognized CadQuery factories."""
         path = self.dotted(node)
         if path is not None or not isinstance(node, ast.Name):
             return path

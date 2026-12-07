@@ -2,6 +2,10 @@ name: CI
 
 on:
   workflow_call:
+    inputs:
+      gate_only:
+        type: boolean
+        default: false
   push:
     # plan/** so a plan's [CI] step runs on its own branch (.agents/rules/git.md).
     branches: [main, "plan/**", "!plan/cq-wire"]
@@ -35,6 +39,7 @@ jobs:
   # machines' tables can be diffed with tools/rescore_diff.py. Independent of
   # the gate, so a digest is compared even when a test fails.
   rescore:
+    if: ${{ !inputs.gate_only }}
     strategy:
       fail-fast: false
       matrix:
@@ -85,7 +90,7 @@ jobs:
           path: rescore-out/
 
   c1-fidelity:
-    if: github.ref == 'refs/heads/plan/cq-wire'
+    if: github.ref == 'refs/heads/plan/cq-wire' && !inputs.gate_only
     strategy:
       fail-fast: false
       matrix:

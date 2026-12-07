@@ -62,9 +62,13 @@ class _WireType(type):
         >>> isinstance(cq.Wire.makePolygon(vertices + vertices[:1]), cq.Wire)
         True
         """
-        if not all(issubclass(type(vertex), Vector) for vertex in listOfVertices):
-            raise UnsupportedApi("Wire.makePolygon requires a list of Vector vertices")
-        vertices = tuple((vertex.x, vertex.y, vertex.z) for vertex in listOfVertices)
+        wrong_form = "Wire.makePolygon requires a list of Vector vertices"
+        if not issubclass(type(listOfVertices), list):
+            raise UnsupportedApi(wrong_form)
+        stored_vertices = tuple(list.__iter__(listOfVertices))
+        if not all(issubclass(type(vertex), Vector) for vertex in stored_vertices):
+            raise UnsupportedApi(wrong_form)
+        vertices = tuple((vertex.x, vertex.y, vertex.z) for vertex in stored_vertices)
         if not all(math.isfinite(coord) for vertex in vertices for coord in vertex):
             raise ValueError("Wire.makePolygon vertices must be finite")
         if len(vertices) < 4 or vertices[0] != vertices[-1]:

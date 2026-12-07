@@ -7,20 +7,20 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 - In the CadQuery dialect, use `cq.Solid.makeBox(length, width, height,
   point)` to place a box by its lower world corner. The box extends along
-  the positive world axes. Invalid dimensions or coordinates return
-  `runtime`. Newly supported programs receive geometry-based scores
-  under reward version 1.
+  the positive world axes. Invalid numeric values return `runtime`. Wrong
+  argument types return `unsupported_api`. Newly supported programs receive
+  geometry-based scores under reward version 1.
 
 - In the CadQuery dialect, use `cq.Solid.extrudeLinear(wire, [], vector)`
   to extrude a standalone polygon in either world Y direction. Reuse the
   wire to make another solid. Zero or nonfinite vectors return `runtime`.
-  Newly supported programs receive geometry-based scores under reward
-  version 1.
+  The inner-wire argument must be an empty list. Newly supported programs
+  receive geometry-based scores under reward version 1.
 
 - In the CadQuery dialect, use `cq.Wire.makePolygon(vertices)` to create
   a frozen wire from a closed list of world-space vectors at one Y
-  coordinate. Invalid outlines return `runtime`. Other wire forms such
-  as `Wire.makeHelix` return `unsupported_api`.
+  coordinate. Invalid outlines return `runtime`. Wrong input types and
+  other wire forms such as `Wire.makeHelix` return `unsupported_api`.
 
 - In the CadQuery dialect, use `Solid.fuse` with one or four positional
   solid tools and `Solid.cut` with one or two. A result can contain several

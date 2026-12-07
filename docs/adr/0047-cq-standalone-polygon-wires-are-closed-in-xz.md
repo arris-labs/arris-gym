@@ -31,6 +31,8 @@ nonfinite coordinates and invalid polygon data with `runtime` at
 `makePolygon`, including when the program never extrudes the wire.
 [Construction and extrusion probes](../../tests/fixtures/cq-wire/#polygon-and-displacement-controls)
 
+The vertex list and its elements must have actual list and Vector types,
+including subclasses. Construction reads the entries stored in the list.
 Wrong kinds, counts or keywords, direct construction, mutation and
 unsupported methods raise `UnsupportedApi`. A standalone wire adds
 nothing to a Workplane's pending wires. Returning the wire as the program

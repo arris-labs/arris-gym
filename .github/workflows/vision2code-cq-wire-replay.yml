@@ -67,10 +67,8 @@ jobs:
   c1:
     needs: timing
     uses: ./.github/workflows/ci.yml
-
-  c2:
-    needs: timing
-    uses: ./.github/workflows/fidelity.yml
+    with:
+      gate_only: true
 
   replay:
     needs: timing
