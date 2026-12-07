@@ -1,6 +1,6 @@
 # Idea: workplane-translate-vector
 
-- Status: Open
+- Status: Accepted (A), awaiting plan
 - Raised: 2026-12-07
 - Prompt (verbatim from the human): "$idea workplane-translate-vector"
 
@@ -106,3 +106,8 @@ world-space translation rules.
 Amend ADR-0037 if A or B is accepted. There are no dependent questions.
 
 ## Decision
+
+- **Q1** — "yes" (A). Accept a positional `cq.Vector` on a solid,
+  compound or single plain pending rectangle using the existing
+  world-space translation behavior. Amend ADR-0037 when the API form
+  is added.
