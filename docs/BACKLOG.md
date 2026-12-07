@@ -154,6 +154,10 @@ A defect a run measured, one block each:
 - Measured — The oracle merges five faces to four. It bevels the joined rim, chamfers with no edge filter and retains the merged side through a second cut. Gym keeps the original faces, refuses the joined boundary and selects an interior tangent edge after the new cut. Cleaning that new solid recovers the parallel-edge chamfer.
 - State — Strict regressions [split topology](../tests/fixtures/regression/cq-solid-clean-split-topology/), [joined rim](../tests/fixtures/regression/cq-solid-clean-joined-rim/), [unfiltered blend](../tests/fixtures/regression/cq-solid-clean-unfiltered-blend/) and [new cut](../tests/fixtures/regression/cq-solid-clean-after-new-cut/).
 
+The kernel consumer idea records the measured need for same-domain face
+merging and usable joined boundaries.
+[Arris consumer idea](../../arris/docs/ideas/unify-same-domain-body-faces.md)
+
 ### oracle-empty-cut
 
 - What — The oracle worker crashes when it measures an empty compound.

@@ -724,9 +724,11 @@ for id in lobed_knob_002911_s20260505 lobed_knob_008970_s20260505; do
 done
 ```
 
-The replay has 294 paired scores, 274 useful pairs and zero Gym timeouts.
-Both knobs reach scoring with frozen upstream voxel IoUs of zero. Compare
-the probe score digests with the fixture. The time margins depend on the
-runner.
+The local replay and both CI architectures reproduce eleven Gym and
+comparison digest pairs with 294 paired scores, 274 useful pairs and
+zero Gym timeouts. Both knobs reach scoring with frozen upstream voxel
+IoUs of zero. The first unsupported form on two remaining upstream-scored
+records is `cq.Wire`. Compare the probe score digests with the fixture.
+The time margins depend on the runner.
 [Standalone cut and cleanup report](../../docs/reports/benchcad-vision2code-solid-cut.md) ·
 [Replay fixture](../../tests/fixtures/benchcad-vision2code/solid-cut/replay.json)

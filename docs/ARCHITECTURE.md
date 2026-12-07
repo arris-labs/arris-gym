@@ -1571,6 +1571,14 @@ with 292 paired scores, 274 useful pairs and zero Gym timeouts under reward
 version 1. Of the 310 upstream-scored records, 18 remain unpaired.
 [Solid cone and Boolean replay](reports/benchcad-vision2code-solid-fuse.md)
 
+One-tool `Solid.cut` and standalone `Solid.clean()` bring two frozen
+Matched Luna knobs to paired scoring. Both upstream voxel IoUs are zero.
+Both CI architectures reproduce all eleven Gym and comparison digest
+pairs with 294 paired scores, 274 useful pairs and zero Gym timeouts under
+reward version 1. Of 310 upstream-scored records, 16 remain unpaired. Ten
+stop at a kernel refusal and six stop at an unsupported form.
+[Standalone cut and cleanup replay](reports/benchcad-vision2code-solid-cut.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a

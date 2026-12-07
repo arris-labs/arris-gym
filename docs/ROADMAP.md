@@ -255,9 +255,17 @@ zero Gym timeouts. C1 and C2 reproduce.
 Placed cones and measured standalone Boolean forms (ADR-0045) bring three
 venturis to useful paired scoring. The 720 arm records reproduce on
 both CI architectures with 292 paired scores, 274 useful pairs and zero
-Gym timeouts. C1 and C2 reproduce. Evaluate the one-tool `Solid.cut` form
-reached by two upstream-scored knobs.
-[Solid cone and Boolean replay](reports/benchcad-vision2code-solid-fuse.md) ·
+Gym timeouts. C1 and C2 reproduce.
+[Solid cone and Boolean replay](reports/benchcad-vision2code-solid-fuse.md)
+
+One-tool `Solid.cut` and standalone `Solid.clean()` bring two frozen
+Matched Luna knobs to paired scoring. Both upstream voxel IoUs are zero.
+The 720 records reproduce on both CI architectures with 294 paired scores,
+274 useful pairs and zero Gym timeouts. C1 and C2 reproduce. Among the
+remaining unsupported forms, `cq.Wire` is the first blocker on two records.
+The next probe evaluates positional vectors in `Workplane.translate`, whose
+tuple adaptation already reached a useful pair.
+[Standalone cut and cleanup replay](reports/benchcad-vision2code-solid-cut.md) ·
 [Backlog](BACKLOG.md)
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include

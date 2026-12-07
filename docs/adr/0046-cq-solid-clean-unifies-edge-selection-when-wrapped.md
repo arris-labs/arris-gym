@@ -56,3 +56,18 @@ The terminal cleanup keeps identical body bytes, judged measures and
 score for `lobed_knob_008970_s20260505`. The frozen upstream zero voxel IoU
 permits a paired score while the useful pair count stays the same.
 [Frozen stage scores](../../tests/fixtures/solid-cut/stages.jsonl)
+
+## Amendment 2026-12-07 — reading a wrapped solid
+
+The Workplane keeps unified selection while operating on the supplied
+cleaned solid. `Workplane.val()` extracts a fresh standalone value with the
+body and seam records under ADR-0041. Wrapping that value starts with
+ordinary edge selection. Call `clean()` on the extracted value to use
+unified selection in its new Workplane.
+
+In the split-side parallel-chamfer control, replacing `base.clean()` with
+`cq.Workplane(obj=base.clean()).val()` as the chamfering Workplane's input
+selects the interior tangent edge and reaches `OpDegenerateError`.
+Calling `clean()` on the extracted value reproduces the body hash of the
+original wrapped chamfer.
+[Split-side control](../../tests/fixtures/solid-cut/#constructed-controls)

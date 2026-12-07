@@ -126,3 +126,29 @@ The Vision2Code wall times sum the eleven replay commands.
 | C2 BenchCAD | Intel Xeon 6975P-C | Neoverse-N2 | 2833.97 | 2229.94 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47713490200/artifacts/16016670153) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47713490200/artifacts/16015634289) |
 | C2 CAD-Recode | AMD EPYC 7763 | Neoverse-N2 | 143.65 | 76.27 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47713490200/artifacts/16014616338) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47713490200/artifacts/16014007849) |
 | Vision2Code | AMD EPYC 9V45 | Neoverse-N2 | 260.39 | 235.79 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47713490200/artifacts/16014427734) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47713490200/artifacts/16013953240) |
+
+### Verification after retirement review
+
+The repair in `8a4a8d0` declares the one- and two-tool overloads of
+`Solid.cut`. The decorated runtime implementation and census forms are
+identical to the implementation used for the first run. The local replay
+at the repaired commit reproduces all 22 Gym and comparison files byte
+for byte. The strict mypy regression checks the refused three-tool call.
+[Typed overloads](../../src/arris_gym/cq/_solid.py)
+
+The rerun at `c6837ff` reproduces the same Vision2Code artifacts and C1 and
+C2 canonical digests on both architectures. Both timing jobs reproduce
+the local score digests before the matrices start. The minimum margin is
+4.621 s for program execution, 4.879 s for target reading and 55.729 s
+for a concurrent score.
+[Verification rerun](https://github.com/arris-labs/arris-gym/actions/runs/47720547047)
+
+The Vision2Code wall times sum the eleven replay commands.
+
+| Replay | x86-64 CPU | aarch64 CPU | x86-64 wall (s) | aarch64 wall (s) | Artifacts |
+|---|---|---|---:|---:|---|
+| C1 fidelity | AMD EPYC 9V45 | Neoverse-N2 | 50.32 | 44.28 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47720547047/artifacts/16017053966) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47720547047/artifacts/16017466148) |
+| C1 rescore | AMD EPYC 7763 | Neoverse-N2 | 585.39 | 325.40 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47720547047/artifacts/16017109277) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47720547047/artifacts/16016922935) |
+| C2 BenchCAD | AMD EPYC 7763 | Neoverse-V3 | 4277.59 | 1853.95 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47720547047/artifacts/16020048987) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47720547047/artifacts/16018378460) |
+| C2 CAD-Recode | AMD EPYC 9V74 | Neoverse-N2 | 125.97 | 76.92 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47720547047/artifacts/16017416488) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47720547047/artifacts/16017730629) |
+| Vision2Code | AMD EPYC 7763 | Neoverse-N2 | 410.64 | 235.26 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47720547047/artifacts/16018075693) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47720547047/artifacts/16018105274) |
