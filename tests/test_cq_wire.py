@@ -164,8 +164,8 @@ def test_prism_measures_from_either_winding(
         _check_measures(run(_prism_program(winding, dy), dialect="cq"), expectation)
 
 
-@pytest.mark.parametrize("slug", ["rectangle-prism", "concave-prism"])
-def test_checked_prism_fixture(slug: str) -> None:
+@pytest.mark.parametrize("slug", ["rectangle-prism", "concave-prism", "placed-box"])
+def test_checked_solid_fixture(slug: str) -> None:
     fixture = _FIXTURES / slug
     expected = json.loads((fixture / "expected.json").read_text())
     result = run((fixture / "program.py").read_text(), dialect=expected["dialect"])
@@ -218,7 +218,7 @@ def test_a_short_extrusion_keeps_the_native_refusal() -> None:
 @pytest.mark.parametrize(
     ("model", "record_id", "marker", "result_expression", "next_call"),
     [
-        ("gpt-6.2-astra", "phone_stand_000985_s20260505", "slot = ", "part", "Solid.makeBox"),
+        ("gpt-6.2-astra", "phone_stand_000985_s20260505", "slot = ", "part", None),
         (
             "gpt-6-luna",
             "phone_stand_007788_s20260505",
@@ -228,8 +228,8 @@ def test_a_short_extrusion_keeps_the_native_refusal() -> None:
         ),
     ],
 )
-def test_frozen_original_prism_reaches_the_next_call(
-    model: str, record_id: str, marker: str, result_expression: str, next_call: str
+def test_frozen_original_prisms_and_full_programs(
+    model: str, record_id: str, marker: str, result_expression: str, next_call: str | None
 ) -> None:
     archive = _FIXTURES.parent / "benchcad-vision2code" / "matched" / model
     prediction = next(
@@ -254,4 +254,92 @@ def test_frozen_original_prism_reaches_the_next_call(
     assert expected is not None
     _check_measures(run(prism, dialect="cq"), expected)
     result = run(source, dialect="cq")
-    assert (result.status, result.message) == (Status.UNSUPPORTED_API, next_call)
+    if next_call is None:
+        expected = reports["original"].measures
+        assert expected is not None
+        _check_measures(result, expected)
+    else:
+        assert (result.status, result.message) == (Status.UNSUPPORTED_API, next_call)
+
+
+@given(
+    corner=st.tuples(st.integers(-20, 20), st.integers(-20, 20), st.integers(-20, 20)),
+    length=st.integers(1, 48).map(lambda quarters: quarters / 4),
+    width=st.integers(1, 48).map(lambda quarters: quarters / 4),
+    height=st.integers(1, 48).map(lambda quarters: quarters / 4),
+)
+@settings(max_examples=30, deadline=None)
+def test_placed_box_measures(
+    corner: tuple[int, int, int], length: float, width: float, height: float
+) -> None:
+    x, y, z = corner
+    result = run(
+        "from cadquery import Solid, Vector\n"
+        f"result = Solid.makeBox({length}, {width}, {height}, Vector{corner!r})",
+        dialect="cq",
+    )
+    expectation = OracleMeasures(
+        volume=length * width * height,
+        area=2 * (length * width + length * height + width * height),
+        centroid=(x + length / 2, y + width / 2, z + height / 2),
+        bounds=(corner, (x + length, y + width, z + height)),
+        faces=6,
+        solids=1,
+    )
+    _check_measures(result, expectation)
+
+
+@pytest.mark.parametrize(
+    ("args", "status", "message"),
+    [
+        ("0, 3, 4, V(0, 0, 0)", Status.RUNTIME, "dimensions must be finite"),
+        ("-2, 3, 4, V(0, 0, 0)", Status.RUNTIME, "dimensions must be finite"),
+        ("-limit, 3, 4, V(0, 0, 0)", Status.RUNTIME, "dimensions must be finite"),
+        ("nextafter(limit, 0), 3, 4, V(0, 0, 0)", Status.RUNTIME, "dimensions must be finite"),
+        ("limit, 3, 4, V(0, 0, 0)", Status.RUNTIME, "dimensions must be finite"),
+        ("2, limit, 4, V(0, 0, 0)", Status.RUNTIME, "dimensions must be finite"),
+        ("2, 3, limit, V(0, 0, 0)", Status.RUNTIME, "dimensions must be finite"),
+        ("nan, 3, 4, V(0, 0, 0)", Status.RUNTIME, "dimensions must be finite"),
+        ("inf, 3, 4, V(0, 0, 0)", Status.RUNTIME, "dimensions must be finite"),
+        ("2, 3, 4, V(inf, 0, 0)", Status.RUNTIME, "corners must be finite"),
+        ("2, 3, 4, V(0, nan, 0)", Status.RUNTIME, "corners must be finite"),
+        ("1e308, 3, 4, V(1e308, 0, 0)", Status.RUNTIME, "corners must be finite"),
+        ("2, 3, 4", Status.UNSUPPORTED_API, "cq.Solid.makeBox("),
+        ("2, 3, 4, (0, 0, 0)", Status.UNSUPPORTED_API, "cq.Solid.makeBox("),
+        (
+            "2, 3, 4, type('Vector', (), {})()",
+            Status.UNSUPPORTED_API,
+            "cq.Solid.makeBox(num, num, num, call)",
+        ),
+        ("True, 3, 4, V(0, 0, 0)", Status.UNSUPPORTED_API, "cq.Solid.makeBox("),
+        ("2, 3, 4, pnt=V(0, 0, 0)", Status.UNSUPPORTED_API, "pnt=call"),
+        ("2, 3, 4, V(0, 0, 0), V(0, 0, 1)", Status.UNSUPPORTED_API, "cq.Solid.makeBox("),
+        ("2, 3, 4, V(0, 0, 0), dir=V(0, 0, 1)", Status.UNSUPPORTED_API, "dir=call"),
+    ],
+)
+def test_placed_box_refuses_bad_dimensions_or_forms(
+    args: str, status: Status, message: str
+) -> None:
+    program = f"""from cadquery import Solid, Vector as V, Workplane
+from math import inf, nan, nextafter
+limit = 1e-7
+Solid.makeBox({args})
+result = Workplane('XY').box(1, 1, 1)
+"""
+    result = run(program, dialect="cq")
+    assert result.status is status
+    assert message in result.message
+
+
+def test_thinnest_oracle_valid_box_passes_admission_and_reaches_the_checker() -> None:
+    row = _probe("box-above-limit.native-box")
+    result = run(
+        "from cadquery import Solid, Vector\nfrom math import inf, nextafter\n"
+        "result = Solid.makeBox(nextafter(1e-7, inf), 3, 4, Vector(0, 0, 0))",
+        dialect="cq",
+    )
+    # The independent desired valid geometry is held in the strict native regression.
+    native = row["gym"]
+    assert isinstance(native, Mapping)
+    assert result.status.value == native["status"]
+    assert result.message == native["message"]

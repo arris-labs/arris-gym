@@ -396,3 +396,20 @@ def test_extrusion_result_is_a_solid_through_aliases_and_chains() -> None:
         "cq.Wire.makePolygon(name)": 1,
     }
     assert not row.unknown
+
+
+def test_placed_box_result_is_a_solid_through_aliases_and_chains() -> None:
+    row = census(
+        "from cadquery import Solid as Shape, Vector as Vec\n"
+        "box = Shape.makeBox\n"
+        "tool = box(2, 3, 4, Vec(-3, 5, 7))\n"
+        "result = Shape.makeBox(4, 5, 6, Vec(-4, 4, 6)).cut(tool).clean()\n"
+    )
+    assert isinstance(row, ProgramCensus)
+    assert dict(row.forms) == {
+        "Solid.clean()": 1,
+        "Solid.cut(name)": 1,
+        "cq.Solid.makeBox(num, num, num, call)": 2,
+        "cq.Vector(num, num, num)": 2,
+    }
+    assert not row.unknown

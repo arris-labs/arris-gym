@@ -46,9 +46,11 @@ _FACTORY_RECEIVERS: Final = {
     "cadquery.Solid.makeCylinder": "Solid",
     "cadquery.Solid.makeCone": "Solid",
     "cadquery.Solid.extrudeLinear": "Solid",
+    "cadquery.Solid.makeBox": "Solid",
     "cadquery.Wire.makePolygon": "Wire",
 }
 _ASSIGNABLE_FACTORIES: Final = (
+    "cadquery.Solid.makeBox",
     "cadquery.Solid.extrudeLinear",
     "cadquery.Solid.makeCone",
     "cadquery.Vector",

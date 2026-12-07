@@ -19,8 +19,8 @@ reaches `Solid.makeBox`. Luna builds its first panel, then reaches
 thickness of `0.77`, giving prism volume `0.0742151795`.
 
 The live factory also reproduces both original prism prefixes against
-those locked oracle measures. Astra's prefix reaches the placed box call.
-Luna's complete original reaches `unsupported_api` at `Solid.rotate`.
+those locked oracle measures. The complete Luna original reaches
+`unsupported_api` at `Solid.rotate`.
 
 The complete Astra control uses three uncentered XY Workplane boxes and
 keeps all three cuts and cleanup. The complete Luna control wraps the
@@ -89,6 +89,9 @@ The pinned wheel refuses a `1e-7` displacement for having no thickness.
 
 ## Placed box controls
 
+The live [placed box fixture](placed-box/) checks the closed form below
+under ADR-0005 and queries both world corners through `BoundingBox()`.
+
 The 2-by-3-by-4 box beginning at (−3,5,7) has volume 24, area 52,
 centroid (−2,6.5,9), and opposite corner (−1,8,11). The oracle rejects
 zero, negative and positive dimensions at or below `1e-7` in the
@@ -98,6 +101,31 @@ there. NaN and infinite dimensions produce invalid boxes in the
 oracle. An infinite corner leaves that worker without a valid frame.
 [Boundary rows](boundaries.jsonl) ·
 [Thin native box regression](../regression/arris-box-oracle-minimum/)
+
+With the placed box factory, the original Astra prediction runs all three
+cuts and cleanup. The replay verifies its complete program and target
+against the archived hashes and gives one solid with 25 faces. Its volume
+is `0.06839770486842105`. Its volume, area, centroid and bounds agree with
+the locked oracle for the original under ADR-0005. Its exact IoU is zero,
+its normalized voxel IoU at 64 is `0.0372557928214448`, and its reward is
+`0.19153830249269554` under reward version 1.
+
+The original and the edited Workplane control both tessellate to 88
+triangles. Their triangle coordinates and order differ, which changes
+seeded surface sampling. The surface term changes from
+`0.026239788977610937` to `0.026239752468439022`, accounting for the
+reward decrease of approximately `4.93e-9`. The measures and topology
+terms and both IoUs agree. The field Chamfer changes from
+`116.63380474282569` to `116.6354722229996`.
+
+```sh
+root=$(mktemp -d)
+uv run --locked --offline python tools/benchcad/vision2code.py prepare-matched \
+  --include-api-arms --out "$root/matched"
+uv run --locked --offline python tools/benchcad/vision2code.py replay \
+  --bundle "$root/matched/gpt-6.2-astra" --record-id phone_stand_000985_s20260505 \
+  --out "$root/astra-wire" --workers 4 --score-timeout 60
+```
 
 ## Reproduction
 

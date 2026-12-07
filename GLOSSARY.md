@@ -220,7 +220,8 @@ the value from `Workplane.val()`, `cq.Solid.makeCylinder()` or
 continue with that receiver (ADR-0045), as does `Solid.clean` (ADR-0046).
 A call on the value from `Solid.BoundingBox()` has receiver `BoundBox`
 (ADR-0041). `cq.Wire.makePolygon()` produces receiver `Wire`.
-`cq.Solid.extrudeLinear()` produces receiver `Solid` (ADR-0047).
+`cq.Solid.extrudeLinear()` and `cq.Solid.makeBox()` produce receiver `Solid`
+(ADR-0047).
 
 **API form**:
 A call with its argument form, the kinds of its arguments:
@@ -288,7 +289,7 @@ along its local axis, and each false flag starts it at the point along the
 positive axis. The result puts the solid on the stack, fused with stock
 further up the chain (ADR-0038).
 `val()` wraps the first solid or compound on the current stack as a
-`cq.Solid` value. A `cq.Solid` from `val()` or a cylinder, cone or extrusion factory can
+`cq.Solid` value. A `cq.Solid` from `val()` or a cylinder, cone, extrusion or box factory can
 be a `cq` result or a tool for `Workplane.cut`, which puts the cut solid
 on the stack (ADR-0039, ADR-0041).
 

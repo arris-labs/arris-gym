@@ -86,7 +86,7 @@ algorithm to establish. Grades select the tiers in `.agents/tiers.md`.
   centroid, volume and reuse of the same wire, including a concave outline.
   Exercise holes, taper, wrong types and oblique directions. Replay the two
   originals through the prism to `Solid.makeBox` and `Solid.rotate` respectively.
-- [ ] Step 4 **[2]** Land the four-argument box factory, declaration,
+- [x] Step 4 **[2]** Land the four-argument box factory, declaration,
   Solid receiver, docstring and corner-placement fixtures. Generate corners
   and positive dimensions with Hypothesis and check closed-form measures.
   Exercise invalid dimensions from step 1, missing corners and explicit axes.

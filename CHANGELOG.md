@@ -5,6 +5,12 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- In the CadQuery dialect, use `cq.Solid.makeBox(length, width, height,
+  point)` to place a box by its lower world corner. The box extends along
+  the positive world axes. Invalid dimensions or coordinates return
+  `runtime`. Newly supported programs receive geometry-based scores
+  under reward version 1.
+
 - In the CadQuery dialect, use `cq.Solid.extrudeLinear(wire, [], vector)`
   to extrude a standalone polygon in either world Y direction. Reuse the
   wire to make another solid. Zero or nonfinite vectors return `runtime`.

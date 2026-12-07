@@ -20,6 +20,8 @@ _UP = Vector(0, 0, 1)
 # CadQuery's cone builder treats smaller nonzero radii, heights and
 # changes of radius as degenerate.
 _CONE_RESOLUTION = 1e-7
+# CadQuery's box builder rejects dimensions at or below this admission limit (ADR-0047).
+_BOX_MIN_DIMENSION = 1e-7
 
 
 def _cone_side(axis: tuple[float, float, float]) -> tuple[float, float, float]:
@@ -152,6 +154,33 @@ class _SolidType(type):
         plane = arris.build.Workplane.of((0, corners[0][1], 0), (0, -1, 0), (1, 0, 0))
         outline = arris.Loop.polygon([(x, z) for x, _, z in corners])
         built = arris.build.Sketch(plane, outline).extrude(-dy)
+        return cast("type[Solid]", cls)._from_solid(built, (), standalone_cylinder=True)
+
+    @census_form(
+        "cq.Solid.makeBox",
+        [("num",), ("num",), ("num",), ("Vector",)],
+        runtime_aliases=((Vector, "Vector"),),
+    )
+    def makeBox(cls, length: float, width: float, height: float, pnt: Vector, /) -> Solid:
+        """Place a box with lower corner `pnt` and sides along world +X, +Y and +Z.
+
+        Each dimension must be finite and greater than 1e-7. The lower
+        and upper corners must be finite. Invalid coordinates or dimensions
+        raise `ValueError`. Other argument forms raise `UnsupportedApi`.
+
+        >>> from arris_gym import cq
+        >>> bounds = cq.Solid.makeBox(2, 3, 4, cq.Vector(-3, 5, 7)).BoundingBox()
+        >>> bounds.xmax, bounds.ymax, bounds.zmax
+        (-1.0, 8.0, 11.0)
+        """
+        dimensions = length, width, height
+        if not all(math.isfinite(value) and value > _BOX_MIN_DIMENSION for value in dimensions):
+            raise ValueError("Solid.makeBox dimensions must be finite and greater than 1e-7")
+        x, y, z = pnt._xyz
+        opposite = (x + length, y + width, z + height)
+        if not all(math.isfinite(value) for value in (*pnt._xyz, *opposite)):
+            raise ValueError("Solid.makeBox corners must be finite")
+        built = arris.build.Solid.box(pnt._xyz, opposite)
         return cast("type[Solid]", cls)._from_solid(built, (), standalone_cylinder=True)
 
     def __getattr__(cls, name: str) -> NoReturn:

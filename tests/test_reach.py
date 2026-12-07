@@ -819,3 +819,24 @@ def test_extrusion_reach_follows_the_positional_declaration(
 ) -> None:
     source = f"from cadquery import Solid as Shape, Vector as Vec\nresult = {expression}"
     assert reach([program(source)], SUBSET).in_subset == int(admitted)
+
+
+@pytest.mark.parametrize(
+    ("expression", "admitted"),
+    [
+        ("Shape.makeBox(2, 3, 4, Vec(-3, 5, 7)).BoundingBox()", True),
+        ("Shape.makeBox(2, 3, 4)", False),
+        ("Shape.makeBox(2, 3, 4, (0, 0, 0))", False),
+        ("Shape.makeBox(2, 3, 4, point, direction)", False),
+        ("Shape.makeBox(2, 3, 4, point, dir=direction)", False),
+        ("cq.Worker.makeBox(2, 3, 4, point)", False),
+    ],
+)
+def test_placed_box_reach_follows_the_positional_declaration(
+    expression: str, admitted: bool
+) -> None:
+    source = (
+        "import cadquery as cq\nfrom cadquery import Solid as Shape, Vector as Vec\n"
+        f"result = {expression}"
+    )
+    assert reach([program(source)], SUBSET).in_subset == int(admitted)
