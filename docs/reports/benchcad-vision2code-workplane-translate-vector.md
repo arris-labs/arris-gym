@@ -69,3 +69,47 @@ decimal places.
 | Record | Program | Target | Scoring | Minimum concurrent scoring |
 |---|---:|---:|---:|---:|
 | `phone_stand_007980_s20260505` | 4.831 | 4.979 | 59.716 | 59.702 |
+
+## Cross-architecture verification
+
+The diagnostic ref `plan/workplane-translate-vector` at `66e96a3` runs
+on `ubuntu-latest` (x86-64) and `ubuntu-24.04-arm` (aarch64). The two
+four-worker timing jobs reproduce the local score digest before the
+matrices start.
+[Timing, gate and replay run](https://github.com/arris-labs/arris-gym/actions/runs/47862483460)
+
+| Architecture | Matched Bonsai record | Program margin (s) | Target margin (s) | Score margin (s) | Minimum concurrent score margin (s) | Artifacts |
+|---|---|---:|---:|---:|---:|---|
+| x86-64 | `phone_stand_007980_s20260505` | 4.634 | 4.874 | 59.553 | 59.263 | [Timing run](https://github.com/arris-labs/arris-gym/actions/runs/47862483460/artifacts/16078224721) |
+| aarch64 | `phone_stand_007980_s20260505` | 4.758 | 4.974 | 59.484 | 59.430 | [Timing run](https://github.com/arris-labs/arris-gym/actions/runs/47862483460/artifacts/16076829657) |
+
+Both gates pass. All 22 Vision2Code Gym and comparison files on each
+runner match the local replay byte for byte. C1 reproduces the committed
+reports with 300 fidelity agreements and 300 `ok` rescores, all with
+exact IoU 1. C2 reaches 15,656 of 17,900 BenchCAD programs with 12,824
+oracle agreements and all 968 CAD-Recode programs with 916 agreements.
+Both corpora have zero timeouts, unclassified rows and in-subset
+`cq_bug` rows. The C2 fidelity tables and oracle reports match the
+standalone-cut controls byte for byte after decompression.
+[Vision2Code digests](../../tests/fixtures/benchcad-vision2code/workplane-translate-vector/replay.json) ·
+[C1 controls](../../tests/fixtures/c1/README.md) ·
+[C2 controls](benchcad-vision2code-solid-cut.md#verification-after-retirement-review)
+
+| Artifact | Canonical digest on both architectures |
+|---|---|
+| C1 fidelity | `1d4c45df5c6fe1d78ed31d589a53cbfb79140f00bca0e963310715de4cd27295` |
+| C1 rescore | `51725f9290e773ea691a977f590ee48dae4fe0dbf6dec046ce1489bca02f177e` |
+| C2 BenchCAD fidelity | `c305ae84738b819ca4c69c17d9cc18de50fdd8216253fede8027c83f40928782` |
+| C2 BenchCAD oracle | `db298f073af368bc5a73f6856134cd0c8bcafa4bb3a9f6a7911de668fd49136b` |
+| C2 CAD-Recode fidelity | `deb1789fa4e1bfddbc108c3bb58bfb247ee3673221caa9f4637a62e8aa66153d` |
+| C2 CAD-Recode oracle | `8d28ce1199f0b98f0878bdd63789fcfed2ee2e2648178b9a7289b17f2c1f195f` |
+
+The Vision2Code wall times sum the eleven replay commands.
+
+| Replay | x86-64 CPU | aarch64 CPU | x86-64 wall (s) | aarch64 wall (s) | Artifacts |
+|---|---|---|---:|---:|---|
+| C1 fidelity | AMD EPYC 9V74 | Neoverse-N2 | 61.31 | 43.35 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47862483460/artifacts/16077968121) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47862483460/artifacts/16078799228) |
+| C1 rescore | AMD EPYC 9V74 | Neoverse-N2 | 471.23 | 323.36 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47862483460/artifacts/16078609205) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47862483460/artifacts/16079222425) |
+| C2 BenchCAD | AMD EPYC 9V74 | Neoverse-N2 | 3591.54 | 2235.03 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47862483460/artifacts/16083033656) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47862483460/artifacts/16081223525) |
+| C2 CAD-Recode | Intel Xeon Platinum 8370C | Neoverse-N2 | 146.83 | 70.04 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47862483460/artifacts/16080045697) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47862483460/artifacts/16078288253) |
+| Vision2Code | Intel Xeon 6973P-C | Neoverse-N2 | 273.16 | 235.37 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/47862483460/artifacts/16076984716) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/47862483460/artifacts/16078238920) |

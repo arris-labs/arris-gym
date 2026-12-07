@@ -91,7 +91,7 @@ Grades select tiers in `.agents/tiers.md`.
   `tests/fixtures/benchcad-vision2code/workplane-translate-vector/replay.json`,
   its offline test and `docs/reports/benchcad-vision2code-workplane-translate-vector.md`.
   Prepare the branch-scoped verification jobs for step 4.
-- [ ] Step 4 **[2] [CI] [conductor-run]** Verify the matrices in Acceptance.
+- [x] Step 4 **[2] [CI] [conductor-run]** Verify the matrices in Acceptance.
   If a changed score runs close to a deadline, verify four-worker timing
   on both architectures before the full matrix. Record run links and
   artifact digests in the replay report.
