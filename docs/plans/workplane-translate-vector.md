@@ -51,6 +51,10 @@ model captures and upstream regrading.
   cut report are historical controls. The similarly named Vector
   subclass and impostor fixtures under `regression/` exercise
   `Solid.translate`. Keep the C1 historical subset in `tests/fixture_cases.py`.
+  *Settled:* The gate also exercises the live Bonsai arm in
+  `test_benchcad_matched.py` and `test_benchcad_translate_replay.py`.
+  Update the live comparison digest, pair count and translated record
+  outcome in step 2. Keep the archived replay rows.
 - The layer boundary keeps this argument handling in `cq` and CadQuery
   in the locked oracle worker. Architecture §Dialects describes the
   public form and §The re-scored table records the replay. The existing
@@ -73,7 +77,7 @@ Grades select tiers in `.agents/tiers.md`.
   Record the numeric oracle evidence and the tuple probe score, with
   source and licence, under `tests/fixtures/translate/`. Keep corpus
   source in the frozen bundle.
-- [ ] Step 2 **[2]** Admit the form and land the ADR-0037 amendment,
+- [x] Step 2 **[2]** Admit the form and land the ADR-0037 amendment,
   runnable docstring, numeric fixtures and live test migration. Extend
   the box displacement Hypothesis property to compare Vector, tuple and
   list body hashes. Cover reach, subclass acceptance, impostors, stack

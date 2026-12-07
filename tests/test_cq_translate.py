@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
-from hypothesis import given, settings
+from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
 import arris_gym as ag
@@ -16,6 +17,7 @@ from arris_gym.fidelity import FidelityOutcome, OracleReport, OracleStatus, comp
 
 _ROOT = fixture_cases.ROOT / "translate"
 _RECTANGLE_FIXTURE = fixture_cases.ROOT / "regression/cq-translate-pending-rectangle"
+_VECTOR_PROBE = _ROOT / "vector-probe"
 _CQ = "import cadquery as cq\n"
 _BOX = 'cq.Workplane("YZ", origin=(1, 2, 3)).box(4, 6, 2)'
 _PLAIN_RECTANGLE = 'cq.Workplane("XZ").rect(2, 4)'
@@ -24,6 +26,7 @@ _GUARDED_CONTEXTS: list[tuple[str, str]] = json.loads(
     (_RECTANGLE_FIXTURE / "guarded-contexts.json").read_text()
 )
 _DISPLACEMENT = (7, -5, 3)
+_DISPLACEMENT_FORMS = ("(7, -5, 3)", "[7, -5, 3]", "cq.Vector(7, -5, 3)")
 _PLANES = {"XY": (0, 1, 2), "YZ": (2, 0, 1), "XZ": (0, 2, 1), "ZX": (1, 2, 0)}
 _COORDINATES = st.tuples(*(st.integers(-12, 12) for _ in range(3)))
 
@@ -61,8 +64,40 @@ def test_translation_controls(case: fixture_cases.Case) -> None:
         )
 
 
+@pytest.mark.parametrize(
+    ("slug", "expected_path", "solids"),
+    [
+        ("box", _ROOT / "box-moved/expected.json", 1),
+        ("compound", _ROOT / "compound/expected.json", 2),
+        ("rectangle", _RECTANGLE_FIXTURE / "expected.json", 1),
+    ],
+)
+def test_vector_and_tuple_match_the_locked_oracle_and_construction(
+    slug: str, expected_path: Path, solids: int
+) -> None:
+    expected = json.loads(expected_path.read_text())
+    reports = json.loads((_VECTOR_PROBE / "oracle.json").read_text())
+    stems = (f"{slug}-vector", f"{slug}-tuple")
+    vector, tuple_ = ag.run_many(
+        [(_VECTOR_PROBE / f"{stem}.py").read_text() for stem in stems], dialect="cq"
+    )
+    oracle_vector, oracle_tuple = (OracleReport.model_validate(reports[stem]) for stem in stems)
+    assert oracle_vector.step_sha256 is not None
+    assert oracle_vector.step_sha256 == oracle_tuple.step_sha256
+    for result, oracle in ((vector, oracle_vector), (tuple_, oracle_tuple)):
+        assert result.program_sha256 == oracle.program_sha256
+        assert fixture_cases.check(result, expected) == [], result.message
+        assert result.measures is not None
+        assert result.measures.solids == solids
+        assert compare(result, oracle).outcome is FidelityOutcome.AGREE
+    assert vector.body is not None
+    assert tuple_.body is not None
+    assert vector.body.sha256 == tuple_.body.sha256
+
+
 @pytest.mark.parametrize("plane", _PLANES)
 @settings(max_examples=12, deadline=None)
+@example(sizes=(2, 4, 6), origin=(1, 2, 3), steps=(0, 0, 0))
 @given(
     sizes=st.tuples(*(st.integers(1, 8) for _ in range(3))),
     origin=_COORDINATES,
@@ -77,7 +112,8 @@ def test_a_box_moves_by_world_displacement_on_each_named_plane(
     # Quarters include fractional and negative displacements with exact inputs.
     displacement = tuple(value / 4 for value in steps)
     source = _CQ + f"result = cq.Workplane({plane!r}, origin={origin!r}).box{sizes!r}"
-    programs = [f"{source}.translate({vec!r})\n" for vec in (displacement, list(displacement))]
+    arguments = (repr(displacement), repr(list(displacement)), f"cq.Vector{displacement!r}")
+    programs = [f"{source}.translate({argument})\n" for argument in arguments]
     results = ag.run_many(programs, dialect="cq")
     centroid = [a + b for a, b in zip(origin, displacement, strict=True)]
     a, b, c = sizes
@@ -104,10 +140,11 @@ def test_a_box_moves_by_world_displacement_on_each_named_plane(
         assert fixture_cases.check(result, expected) == [], result.message
         assert result.measures is not None
         assert result.measures.solids == 1
-    as_tuple, as_list = results
+    as_tuple, as_list, as_vector = results
     assert as_tuple.body is not None
     assert as_list.body is not None
-    assert as_tuple.body.sha256 == as_list.body.sha256
+    assert as_vector.body is not None
+    assert as_tuple.body.sha256 == as_list.body.sha256 == as_vector.body.sha256
 
 
 def test_rounded_draft_retains_its_cap_rim_for_edge_selection() -> None:
@@ -142,8 +179,11 @@ def test_rounded_draft_retains_its_cap_rim_for_edge_selection() -> None:
     [
         ("(7, -5, 3)", "Workplane.translate(tuple)", True),
         ("[7, -5, 3]", "Workplane.translate(list)", True),
+        ("cq.Vector(7, -5, 3)", "Workplane.translate(call)", True),
         ("vec=(7, -5, 3)", "Workplane.translate(vec=tuple)", False),
         ("vec=[7, -5, 3]", "Workplane.translate(vec=list)", False),
+        ("vec=cq.Vector(7, -5, 3)", "Workplane.translate(vec=call)", False),
+        ("cq.Vector(7, -5, 3), 0", "Workplane.translate(call, num)", False),
         ("7, -5, 3", "Workplane.translate(num, num, num)", False),
         ("", "Workplane.translate()", False),
     ],
@@ -166,12 +206,51 @@ def test_census_and_worker_agree_on_the_positional_displacement_forms(
 
 
 def test_census_matches_a_dynamic_argument_before_the_worker_knows_its_kind() -> None:
-    program = _CQ + f"result = {_BOX}.translate(cq.Vector(7, -5, 3))\n"
+    program = _CQ + f'result = {_BOX}.translate(cq.Workplane("XY"))\n'
     item = CorpusProgram(stem="translation", family="constructed", text=program)
     assert reach([item], ag.cq.subset()).in_subset == 1
     result = ag.run(program, dialect="cq")
     assert result.status is ag.Status.UNSUPPORTED_API
     assert result.message == "Workplane.translate(call)"
+
+
+def test_translate_reads_the_stored_components_of_a_vector_subclass() -> None:
+    program = (
+        _CQ
+        + """
+class Displacement(cq.Vector):
+    @property
+    def x(self):
+        raise AssertionError("translation should read the stored components")
+"""
+        + f"result = {_BOX}.translate(Displacement(7, -5, 3))\n"
+    )
+    (subclass, plain) = ag.run_many(
+        [program, _CQ + f"result = {_BOX}.translate(cq.Vector(7, -5, 3))\n"], dialect="cq"
+    )
+    assert subclass.status is plain.status is ag.Status.OK, subclass.message
+    assert subclass.body is not None
+    assert plain.body is not None
+    assert subclass.body.sha256 == plain.body.sha256
+
+
+def test_translate_refuses_a_vector_impostor() -> None:
+    program = (
+        _CQ
+        + """
+class Vector:
+    _xyz = (7, -5, 3)
+
+    @property
+    def __class__(self):
+        return cq.Vector
+"""
+        + f"result = {_BOX}.translate(Vector())\n"
+    )
+    result = ag.run(program, dialect="cq")
+    assert result.status is ag.Status.UNSUPPORTED_API
+    assert result.message == "Workplane.translate(call)"
+    assert result.body is None
 
 
 @pytest.mark.parametrize(
@@ -218,11 +297,9 @@ def test_malformed_displacements_are_refused_by_the_worker(
         f'{_BOX}.edges(">Z")',
     ],
 )
-@pytest.mark.parametrize("vec", [_DISPLACEMENT, list(_DISPLACEMENT)])
-def test_translation_refuses_other_current_stacks(
-    stack: str, vec: tuple[int, int, int] | list[int]
-) -> None:
-    result = ag.run(_CQ + f"result = {stack}.translate({vec!r})\n", dialect="cq")
+@pytest.mark.parametrize("vec", _DISPLACEMENT_FORMS)
+def test_translation_refuses_other_current_stacks(stack: str, vec: str) -> None:
+    result = ag.run(_CQ + f"result = {stack}.translate({vec})\n", dialect="cq")
     assert result.status is ag.Status.UNSUPPORTED_API
     assert result.message == "Workplane.translate on a stack without a solid"
     assert result.body is None
@@ -240,12 +317,15 @@ def test_translated_rectangle_matches_the_pinned_xz_control() -> None:
     assert compare(result, oracle).outcome is FidelityOutcome.AGREE
 
 
-def test_translated_rectangle_keeps_its_pending_wire_and_both_planes() -> None:
+@pytest.mark.parametrize("vec", [[7, -5, 3], ag.cq.Vector(7, -5, 3)])
+def test_translated_rectangle_keeps_its_pending_wire_and_both_planes(
+    vec: list[int] | ag.cq.Vector,
+) -> None:
     plane = ag.cq.Workplane("XZ").transformed(offset=ag.cq.Vector(0, 0, 2**40))
     plane = plane.transformed(offset=ag.cq.Vector(0, 0, -(2**40)))
     source = plane.rect(2, 4)
     (pending,) = source._visible_wires()
-    moved = source.translate([7, -5, 3])
+    moved = source.translate(vec)
     (stacked,) = moved._stack
     assert isinstance(stacked, _TranslatedRectangle)
     assert stacked.visible.plane.point(0, 0) == (7, -5, 3)
@@ -445,9 +525,23 @@ def test_nonfinite_displacement_keeps_the_kernels_typed_refusal(
     assert result.body is None
 
 
-@pytest.mark.parametrize("vec", [_DISPLACEMENT, list(_DISPLACEMENT)])
+@pytest.mark.parametrize("value", ["nan", "inf", "-inf"])
+@pytest.mark.parametrize("source", [_BOX, _PLAIN_RECTANGLE])
+def test_nonfinite_vector_preserves_the_equivalent_tuple_refusal(value: str, source: str) -> None:
+    coordinates = f"(0, float({value!r}), 0)"
+    as_vector, as_tuple = ag.run_many(
+        [_CQ + f"result = {source}.translate({form}{coordinates})\n" for form in ("cq.Vector", "")],
+        dialect="cq",
+    )
+    assert as_vector.status is as_tuple.status is ag.Status.ARRIS_REFUSAL
+    assert as_vector.message == as_tuple.message
+    assert as_vector.refusal == as_tuple.refusal
+    assert as_vector.body is as_tuple.body is None
+
+
+@pytest.mark.parametrize("vec", [_DISPLACEMENT, list(_DISPLACEMENT), ag.cq.Vector(*_DISPLACEMENT)])
 def test_the_moved_workplane_keeps_the_caller_as_parent(
-    vec: tuple[int, int, int] | list[int],
+    vec: tuple[int, int, int] | list[int] | ag.cq.Vector,
 ) -> None:
     source = ag.cq.Workplane("YZ", origin=(1, 2, 3)).box(4, 6, 2)
     moved = source.translate(vec)

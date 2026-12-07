@@ -298,3 +298,33 @@ finite` at translation. The oracle can place nonfinite coordinates on the
 visible wire and still extrude the finite pending wire in the nonfinite
 displacement controls. Newly supported programs are scored under reward
 version 1 (ADR-0021).
+
+## Amendment (2026-12-07). Positional Vector displacements
+
+`Workplane.translate(self, vec: tuple[float, float, float] | list[int] |
+list[float] | Vector, /) -> Workplane` accepts a positional Vector on the
+current solid, compound or single plain pending rectangle. A Vector or
+its subclass supplies its three stored world-space components. Tuple and
+list inputs still require three numbers and exclude booleans. All three
+forms keep the drawing plane, source branch, parent link and pending
+placement. A subclass is recognized by its actual type, as for
+`Solid.translate` in ADR-0042. The declaration admits the runtime
+kind `call`. The census already admits this dynamic form under ADR-0012.
+An unrelated value whose runtime kind is `call` ends `unsupported_api`
+with `Workplane.translate(call)`. Unsupported stacks retain their
+existing refusals. Nonfinite coordinates keep the kernel's typed refusal
+for the equivalent tuple, including its message and entities. Newly
+supported programs are scored under reward version 1.
+
+The locked CadQuery 2.3.0 oracle gives the same STEP digest for each
+constructed Vector and tuple pair. Arris 0.13.0 agrees under ADR-0005 on
+the YZ box (volume 48), the two-cube compound (volume 16) and the prism
+extruded from the XZ rectangle (volume 24). The rectangle's visible wire
+moves to `(7, -5, 3)` while its pending wire stays at `(0, 0, 0)`.
+Extrusion by 3 has centroid `(0, -1.5, 0)`. The original Matched Bonsai prediction for
+`phone_stand_007980_s20260505` and its tuple probe also produce the same
+oracle STEP digest. Both have volume 0.15, area 3.7 and two solids.
+[Constructed controls and frozen probe evidence](../../tests/fixtures/translate/vector-probe/)
+· [ADR-0005](0005-the-agreement-tolerance-is-set-from-a-calibration-set.md)
+· [ADR-0012](0012-reach-is-decided-statically-from-the-subsets-declarations.md)
+· [ADR-0042](0042-cq-solid-scale-copies-about-the-world-origin.md)

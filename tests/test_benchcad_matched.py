@@ -26,8 +26,8 @@ _EXPECTED = {
     "bonsai": (
         {
             "0.12.0": ("c46ef574ff4f60f0f88f0986d1924de6a673e278ca0d812077dace5fe23c5afa", 2),
-            # The translated rectangles add seven pairs under ADR-0037.
-            "0.13.0": ("738ca6228e3de47095121b2346c35d07e10db45d5c7196a3fe2dbbef715e3dba", 9),
+            # Positional Vector translation adds the tenth pair under ADR-0037.
+            "0.13.0": ("d28e596f7e44f3a67d8b8fb9faf2b4eac73933d75efde1f35a28d0279cfdee38", 10),
         },
         10,
     ),

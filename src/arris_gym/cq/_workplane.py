@@ -2821,8 +2821,12 @@ class Workplane:
         object.__setattr__(child, "_unified_edge_solid", solid)
         return child
 
-    @census_form("Workplane.translate", [("tuple", "list")])
-    def translate(self, vec: tuple[float, float, float] | list[int] | list[float], /) -> Workplane:
+    @census_form(
+        "Workplane.translate", [("tuple", "list", "call")], runtime_aliases=((Vector, "call"),)
+    )
+    def translate(
+        self, vec: tuple[float, float, float] | list[int] | list[float] | Vector, /
+    ) -> Workplane:
         """Move the current solid or visible rectangle by a world-space displacement.
 
         The result keeps the drawing plane and pending placement and has this
@@ -2830,22 +2834,30 @@ class Workplane:
         keeps its geometry. A stack holding one plain pending rectangle
         moves its visible wire. Only `extrude(distance)` can use that child,
         and it consumes the wire where it was drawn.
-        The positional tuple or list must contain three numbers and excludes
-        booleans. Other forms and stack contexts raise `UnsupportedApi`,
+        Accept a positional Vector, including subclasses, or a tuple or list
+        of three numbers excluding booleans.
+        Other forms and stack contexts raise `UnsupportedApi`,
         even if a parent holds stock. The kernel validates the displacement.
 
         >>> import arris_gym.cq as cq
         >>> box = cq.Workplane("YZ", origin=(1, 2, 3)).box(4, 6, 2)
-        >>> moved = box.translate([7, -5, 3])
+        >>> moved = box.translate(cq.Vector(7, -5, 3))
         >>> moved.val().BoundingBox().center
         Vector: (8.0, -3.0, 6.0)
         >>> rectangle = cq.Workplane("XZ").rect(2, 4)
         >>> rectangle.translate([7, -5, 3]).extrude(3).val().BoundingBox().center
         Vector: (0.0, -1.5, 0.0)
         """
-        displacement = numbers_of(vec, (3,))
-        if displacement is None:
-            raise UnsupportedApi(f"Workplane.translate({kind_of(vec)} with {shape_of(vec)})")
+        if issubclass(type(vec), Vector):
+            displacement: tuple[float, ...] = cast("Vector", vec)._xyz
+        else:
+            kind = kind_of(vec)
+            if kind == "call":
+                raise UnsupportedApi("Workplane.translate(call)")
+            numbers = numbers_of(vec, (3,))
+            if numbers is None:
+                raise UnsupportedApi(f"Workplane.translate({kind} with {shape_of(vec)})")
+            displacement = numbers
         self._refuse_translated_rectangle("Workplane.translate")
         dx, dy, dz = displacement
 

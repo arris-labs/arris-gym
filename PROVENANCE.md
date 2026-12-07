@@ -173,13 +173,16 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
 - `Workplane.translate` and `Workplane.newObject` (`cadquery/cq.py`): the
   displacement acts in world coordinates on shapes on the current stack.
   The child keeps the drawing plane and pending-wire context and links
-  the caller as parent. The subset admits a positional three-number tuple
-  or list on a stack holding a solid, including a compound, or one plain
-  pending rectangle. `Workplane.extrude` reads pending wires from the
+  the caller as parent. `Shape.translate` (`cadquery/occ_impl/shapes.py`)
+  supplies the rigid displacement for positional vectors and sequences.
+  The subset admits a positional three-number tuple, list or Vector on a
+  stack holding a solid, including a compound, or one plain pending
+  rectangle. `Workplane.extrude` reads pending wires from the
   shared context, so extrusion after translation uses the rectangle's
   original placement. The subset keeps that pending wire on both source
-  and translated branches. ADR-0037 records the CadQuery 2.3.0 controls,
-  including the zero Z displacement CadQuery uses with a two-number list.
+  and translated branches. ADR-0037 records the CadQuery 2.3.0 controls
+  for Vector and tuple equivalence and the zero Z displacement CadQuery
+  uses with a two-number list.
 - `Workplane.rotate` and `Workplane.newObject` (`cadquery/cq.py`) and
   `Shape.rotate` (`cadquery/occ_impl/shapes.py`) turn the stack's shapes
   about the directed world line through two points. The child keeps the
