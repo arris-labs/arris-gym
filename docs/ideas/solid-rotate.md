@@ -1,6 +1,6 @@
 # Idea: solid-rotate
 
-- Status: Open
+- Status: Parked
 - Raised: 2026-12-08
 - Prompt (verbatim from the human): "$idea Evaluate Solid.rotate for the Matched Luna phone stand"
 
@@ -94,3 +94,7 @@ tuple form now (B), or admit the wider standalone signature (C)?
 pairs. No later questions or ADR are needed for A.
 
 ## Decision
+
+**Q1 · 2026-12-08.** The human answered “yes,” selecting A. Revisit when a
+frozen prediction with positive upstream voxel IoU needs `Solid.rotate` or
+when a concrete consumer needs standalone rotation.
