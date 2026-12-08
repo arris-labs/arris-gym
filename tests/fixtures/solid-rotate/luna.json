@@ -1,0 +1,145 @@
+{
+  "original_replay": {
+    "comparison_digest": "a49dcff3e715d3b2043c8ff77e3e6d5178f1fa904e882aa562cfc4525b511abd",
+    "gym": {
+      "candidate_sha256": null,
+      "dialect": "cq",
+      "licence": "CC-BY-4.0",
+      "name": "phone_stand_007788_s20260505",
+      "program_refusal": null,
+      "program_sha256": "dc8f20c2748f4ffc5d799534ca0bc1328169081c96e63def5f8f6011c0a4e279",
+      "program_status": "unsupported_api",
+      "score": {
+        "field": null,
+        "iou": null,
+        "iou_route": null,
+        "measures": null,
+        "reward": -1.0,
+        "reward_version": 1,
+        "status": "unsupported_api",
+        "surface": null,
+        "topology": null,
+        "versions": {
+          "arris": "0.13.0",
+          "arris_gym": "0.3.1.dev0",
+          "numpy": "2.3.4"
+        }
+      },
+      "source": "BenchCAD/BenchCAD",
+      "stage": "program",
+      "step_sha256": "565a0fe58c8a3b1ba163bc63ec0b115915206ee120ca54e2173d46d4ea0ac440",
+      "target_sha256": "93dd02eeadc2adf6d1e1d08139c8eb278628e16b59b129bb1d4768cb2c2299cb",
+      "versions": {
+        "arris": "0.13.0",
+        "arris_gym": "0.3.1.dev0",
+        "numpy": "2.3.4"
+      }
+    },
+    "gym_digest": "d0338329513aab5bec9e551e2f84abb2d677c4d15007eab02d47e2af91b01ac2",
+    "message": "Solid.rotate"
+  },
+  "pins": {
+    "code_gen_revision": "5919f578ab09ec283603a082fab07c7639ab56eb",
+    "oracle_lock_sha256": "761df055d6b5e6868ad5601e8bc5164e8d805cc00aab4a7ca2a8bc4a52d6cef7",
+    "upstream_commit": "77fd16a80a4e5fc39964ee23b6cc3225beefac8f"
+  },
+  "prediction": {
+    "decoding": {
+      "image_detail": "high",
+      "max_output_tokens": 4096,
+      "reasoning_effort": "low",
+      "service_tier": "default"
+    },
+    "failure": null,
+    "licence": "OpenAI API terms",
+    "model": "gpt-6-luna",
+    "model_revision": "gpt-6-luna",
+    "program_sha256": "dc8f20c2748f4ffc5d799534ca0bc1328169081c96e63def5f8f6011c0a4e279",
+    "prompt_sha256": "eb94505e1d3e73fa17a54abc4f84e7d3765e9b31dd194633d9cc2823c90391f0",
+    "raw_response_sha256": "0a51627c354f95764884c8eca75ee362d0b630bf5d9f3ff199025bed53d098c7",
+    "record_id": "phone_stand_007788_s20260505",
+    "render_sha256": "b569882e3421ae1f60affec8509c55dc3640bd7d5d5e2162168f34092c638a69"
+  },
+  "task": {
+    "family": "phone_stand",
+    "licence": "CC-BY-4.0",
+    "record_id": "phone_stand_007788_s20260505",
+    "reference_sha256": "ccd3e399bad74028c78a3c3a56d2e0826e2b8b3fa230d0f04750320c26fb642c",
+    "render_sha256": "b569882e3421ae1f60affec8509c55dc3640bd7d5d5e2162168f34092c638a69",
+    "source": "BenchCAD/BenchCAD",
+    "stem": "phone_stand_007788_s20260505",
+    "step_sha256": "565a0fe58c8a3b1ba163bc63ec0b115915206ee120ca54e2173d46d4ea0ac440",
+    "target_sha256": "c13fac0a840bdb5fdcf2a5fdd26c247d3c14d5e610d8de8e751da80c4850896c"
+  },
+  "upstream": {
+    "iou": 0.0,
+    "message": "",
+    "outcome": "scored",
+    "stage": null
+  },
+  "workplane_substitution": {
+    "body_sha256": "ff0f927654f5d741b52965486d3796257da57a67774b88524092608c618e0fb0",
+    "dialect": "cq",
+    "measures": {
+      "area": 2.8240538778489097,
+      "bounds": [
+        [
+          -0.653967446420107,
+          0.010036959095382825,
+          -0.4800000000000001
+        ],
+        [
+          0.653967446420107,
+          0.6022115404543884,
+          0.4800000000000001
+        ]
+      ],
+      "centroid": [
+        5.340185810059623e-17,
+        0.2566582662859789,
+        0.036314372853679194
+      ],
+      "face_kinds": [
+        [
+          "plane",
+          14
+        ]
+      ],
+      "faces": 14,
+      "genus": 0,
+      "shells": 1,
+      "solids": 1,
+      "volume": 0.024363246022858505
+    },
+    "message": "",
+    "program_sha256": "34dbfa5edf1783ee3b30948261cdd184f9426527f9095a01671ea1423ed2f897",
+    "refusal": null,
+    "score": {
+      "field": {
+        "chamfer_x1000": 158.3440635471862,
+        "voxel_iou_64": 0.0
+      },
+      "iou": 1.876292898954676e-07,
+      "iou_route": "exact",
+      "measures": 0.18351411115333194,
+      "message": "",
+      "reward": 0.20218979850253974,
+      "reward_version": 1,
+      "status": "ok",
+      "surface": 0.025827561099644014,
+      "topology": 0.8214285714285714,
+      "versions": {
+        "arris": "0.13.0",
+        "arris_gym": "0.3.1.dev0",
+        "numpy": "2.3.4"
+      }
+    },
+    "status": "ok",
+    "versions": {
+      "arris": "0.13.0",
+      "arris_gym": "0.3.1.dev0",
+      "numpy": "2.3.4"
+    },
+    "violations": []
+  }
+}

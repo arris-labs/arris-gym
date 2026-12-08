@@ -69,7 +69,7 @@ grades, arris 0.13.0 and reward version 1.
 **[3]** unproven with semantics or an algorithm to establish.
 Grades select tiers in `.agents/tiers.md`.
 
-- [ ] Step 1 **[3]** Use `tools/oracle_run.py` for standalone box,
+- [x] Step 1 **[3]** Use `tools/oracle_run.py` for standalone box,
   compound and cleaned cylinder controls. Contrast the frozen original
   and the rotation-only Workplane substitution using `vision2code.py
   prepare-matched --include-api-arms` and `replay --record-id` for the
@@ -136,9 +136,10 @@ BenchCAD tools README, C3 roadmap and `AGENTS.md` current state.
 
 ## Open questions
 
-- ⚠ OPEN: Do the standalone oracle's numeric boundary outcomes differ
-  from the Workplane controls? The agent records any differences in step 1
-  and preserves the pinned wheel's refusal contract in step 3.
+- *Settled* in step 1. The standalone and Workplane oracle reports agree
+  across all 14 boundary cases. Both oracle forms give incorrect placements
+  on the two distant-axis controls. The Gym closed forms and native refusal
+  contract govern step 3. [Numeric boundary controls](../../tests/fixtures/solid-rotate/README.md#numeric-boundaries)
 - ⚠ OPEN: Do the frozen original's exact IoU, reward or timing margins
   differ from the diagnostic run? The agent measures these in step 4 and
   verifies the margins and digests on both architectures in step 5.
