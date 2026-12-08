@@ -88,7 +88,7 @@ Grades select tiers in `.agents/tiers.md`.
   compounds, zero turns, malformed forms and native axis or angle refusals.
   Score frozen Luna once against its original target. Amend ADR-0043 and
   update the dialect docs, provenance and Unreleased changelog.
-- [ ] Step 4 **[2] [conductor-run]** Run the [eleven-arm offline replay](../../tools/benchcad/README.md#translation-replay)
+- [x] Step 4 **[2] [conductor-run]** Run the [eleven-arm offline replay](../../tools/benchcad/README.md#translation-replay)
   and compare it with the standalone wire replay. Store input hashes,
   Luna's before and after rows, remaining blockers and all per-arm digests
   in `tests/fixtures/benchcad-vision2code/solid-rotate/replay.json` with an
@@ -140,6 +140,8 @@ BenchCAD tools README, C3 roadmap and `AGENTS.md` current state.
   across all 14 boundary cases. Both oracle forms give incorrect placements
   on the two distant-axis controls. The Gym closed forms and native refusal
   contract govern step 3. [Numeric boundary controls](../../tests/fixtures/solid-rotate/README.md#numeric-boundaries)
-- ⚠ OPEN: Do the frozen original's exact IoU, reward or timing margins
-  differ from the diagnostic run? The agent measures these in step 4 and
-  verifies the margins and digests on both architectures in step 5.
+- *Settled* in step 4. The frozen original's body digest and full score
+  match the Workplane substitution. The diagnostic fixture recorded
+  geometry and scores. The original's minimum concurrent scoring margin
+  is 59.541 s in the local probe. Step 5 verifies the margins and digests
+  on both architectures. [Local replay and timing](../reports/benchcad-vision2code-solid-rotate.md)
