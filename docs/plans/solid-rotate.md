@@ -95,7 +95,7 @@ Grades select tiers in `.agents/tiers.md`.
   offline verification test. Time Luna with `tools/benchcad/timing.py --record-id`
   on its full Matched bundle. Record the results in
   `docs/reports/benchcad-vision2code-solid-rotate.md` and prepare the CI jobs.
-- [ ] Step 5 **[2] [CI] [conductor-run]** Run the grouped verification on
+- [x] Step 5 **[2] [CI] [conductor-run]** Run the grouped verification on
   `plan/solid-rotate` after push authorization. If a probe approaches a
   deadline, time Luna on each architecture with four workers before the full
   matrix. Record machine settings, smallest margins, digests and artifact
@@ -145,3 +145,8 @@ BenchCAD tools README, C3 roadmap and `AGENTS.md` current state.
   geometry and scores. The original's minimum concurrent scoring margin
   is 59.541 s in the local probe. Step 5 verifies the margins and digests
   on both architectures. [Local replay and timing](../reports/benchcad-vision2code-solid-rotate.md)
+- *Verified* in step 5. All 14 jobs pass on the verification ref. The
+  eleven replay digest pairs and C1 and C2 controls reproduce on both
+  architectures. Luna's smallest concurrent margins are 59.239 s on
+  x86-64 and 59.345 s on aarch64.
+  [CI evidence](../reports/benchcad-vision2code-solid-rotate.md#cross-architecture-verification)
