@@ -25,6 +25,26 @@ _CONE_RESOLUTION = 1e-7
 _BOX_MIN_DIMENSION = 1e-7
 
 
+def _rotation_kind(value: object) -> str:
+    """Classify rotation values without reading instance or metaclass attributes."""
+    cls = type(value)
+    if cls is bool:
+        return "bool"
+    if issubclass(cls, int | float):
+        return "num"
+    if issubclass(cls, tuple):
+        return "tuple"
+    if issubclass(cls, list):
+        return "list"
+    if issubclass(cls, str):
+        return "str"
+    if value is None:
+        return "none"
+    if issubclass(cls, Vector):
+        return "call"
+    return "object"
+
+
 def _rotation_float(value: float) -> float:
     """Read the stored number of an admitted int or float, including subclasses."""
     if issubclass(type(value), float):
@@ -326,7 +346,7 @@ class Solid(metaclass=_SolidType):
     @census_form(
         "Solid.rotate",
         [("tuple",), ("tuple",), ("num",)],
-        runtime_aliases=((tuple, "tuple"), (bool, "bool"), (int, "num"), (float, "num")),
+        runtime_kind=_rotation_kind,
     )
     def rotate(
         self,
@@ -351,20 +371,12 @@ class Solid(metaclass=_SolidType):
         (4.0, 0.0, 7.0)
         """
         reason = "Solid.rotate requires two three-number tuples and a numeric angle"
-        if (
-            not issubclass(type(axisStartPoint), tuple)
-            or not issubclass(type(axisEndPoint), tuple)
-            or tuple.__len__(axisStartPoint) != 3
-            or tuple.__len__(axisEndPoint) != 3
-        ):
+        if tuple.__len__(axisStartPoint) != 3 or tuple.__len__(axisEndPoint) != 3:
             raise UnsupportedApi(reason)
         # Read stored coordinates even when a tuple subclass overrides iteration.
         start = tuple(tuple.__iter__(axisStartPoint))
         end = tuple(tuple.__iter__(axisEndPoint))
-        if not all(
-            issubclass(type(value), int | float) and type(value) is not bool
-            for value in (*start, *end, angleDegrees)
-        ):
+        if not all(_rotation_kind(value) == "num" for value in (*start, *end)):
             raise UnsupportedApi(reason)
         ax, ay, az = map(_rotation_float, start)
         bx, by, bz = map(_rotation_float, end)

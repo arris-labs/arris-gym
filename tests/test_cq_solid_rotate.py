@@ -202,6 +202,8 @@ def test_a_zero_turn_is_a_fresh_copy_of_the_original_placement() -> None:
         "(0, 0, 0), (0, 0, 1), type('num', (), {})()",
         "Endpoints((0, 0)), (0, 0, 1), 90",
         "Endpoints((False, 0, 0)), (0, 0, 1), 90",
+        "(0, 0, 0), (0, 0, 1), UnknownNumber()",
+        "(0, 0, 0), (0, 0, 1), angleDegrees=UnknownNumber()",
     ],
 )
 def test_malformed_forms_name_the_unsupported_solid_call(args: str) -> None:
@@ -221,6 +223,12 @@ class Endpoints(tuple):
         return iter((0, 0, 0))
     def __len__(self):
         return 3
+class UnknownKind(type):
+    @property
+    def __name__(self):
+        raise ValueError("type name property was read")
+class UnknownNumber(metaclass=UnknownKind):
+    pass
 """
     result = _run(_BOX + prefix + f"result = source.rotate({args})\n")
     assert result.status is ag.Status.UNSUPPORTED_API

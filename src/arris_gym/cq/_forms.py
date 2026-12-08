@@ -53,10 +53,15 @@ def kind_of(value: object, *, aliases: Sequence[_RuntimeAlias] = ()) -> str:
     return type(value).__name__
 
 
-def _form_text(name: str, args: Sequence[object], kwargs: Mapping[str, object]) -> str:
+def _form_text(
+    name: str,
+    args: Sequence[object],
+    kwargs: Mapping[str, object],
+    argument_kind: Callable[[object], str],
+) -> str:
     """`name(kind, ...; keyword=kind, ...)`, keywords sorted: the census's spelling."""
-    positional = ", ".join(kind_of(a) for a in args)
-    named = ", ".join(f"{k}={kind_of(v)}" for k, v in sorted(kwargs.items()))
+    positional = ", ".join(argument_kind(a) for a in args)
+    named = ", ".join(f"{k}={argument_kind(v)}" for k, v in sorted(kwargs.items()))
     inside = f"{positional}; {named}" if positional and named else positional or named
     return f"{name}({inside})"
 
@@ -71,6 +76,7 @@ def census_form[**P, R, S](
     keyword_only: Mapping[str, Sequence[str]] | None = None,
     positional_only: Sequence[Sequence[str] | None] | None = None,
     runtime_aliases: Sequence[_RuntimeAlias] = (),
+    runtime_kind: Callable[[object], str] | None = None,
 ) -> Callable[[Callable[Concatenate[S, P], R]], Callable[Concatenate[S, P], R]]:
     """Decorate a method so that only the census's form of it runs.
 
@@ -86,8 +92,11 @@ def census_form[**P, R, S](
     arguments nor separate forms specified, the decorator declares a call
     without arguments. `runtime_aliases` lets classes and their subclasses
     match declared kinds. A callable can resolve the class at validation
-    time, for methods declared within the aliased class. Any other form
-    raises `UnsupportedApi` before the method runs.
+    time, for methods declared within the aliased class. `runtime_kind`
+    supplies a classifier for both validation and refusal messages,
+    overriding the usual classifier and its aliases. These checks use the
+    stored text of keyword names. Any other form raises `UnsupportedApi`
+    before the method runs.
     """
     separate = keyword_only is not None or positional_only is not None
     ordinary = (
@@ -116,27 +125,32 @@ def census_form[**P, R, S](
             ),
         )
     checks = tuple((form.positional, dict(form.keywords), form.required_keywords) for form in forms)
+    check_kind = runtime_kind or functools.partial(kind_of, aliases=runtime_aliases)
+    describe_kind = runtime_kind or kind_of
 
     def decorate(
         method: Callable[Concatenate[S, P], R],
     ) -> Callable[Concatenate[S, P], R]:
         @functools.wraps(method)
         def checked(self: S, /, *args: P.args, **kwargs: P.kwargs) -> R:
+            checked_kwargs: Mapping[str, object] = kwargs
+            if runtime_kind is not None and kwargs:
+                checked_kwargs = {str.__str__(key): value for key, value in kwargs.items()}
             fits = any(
                 len(args) == len(slots)
                 and all(
-                    kinds is None or kind_of(arg, aliases=runtime_aliases) in kinds
+                    kinds is None or check_kind(arg) in kinds
                     for arg, kinds in zip(args, slots, strict=True)
                 )
-                and all(key in kwargs for key in required)
+                and all(key in checked_kwargs for key in required)
                 and all(
-                    key in allowed and kind_of(value, aliases=runtime_aliases) in allowed[key]
-                    for key, value in kwargs.items()
+                    key in allowed and check_kind(value) in allowed[key]
+                    for key, value in checked_kwargs.items()
                 )
                 for slots, allowed, required in checks
             )
             if not fits:
-                raise UnsupportedApi(_form_text(name, args, kwargs))
+                raise UnsupportedApi(_form_text(name, args, checked_kwargs, describe_kind))
             return method(self, *args, **kwargs)
 
         checked.__census_form__ = forms[0]  # type: ignore[attr-defined]
