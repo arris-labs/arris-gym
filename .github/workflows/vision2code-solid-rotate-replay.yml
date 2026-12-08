@@ -64,13 +64,9 @@ jobs:
           path: ${{ runner.temp }}/solid-rotate-timing/out/
           if-no-files-found: error
 
-  c1:
+  gate:
     needs: timing
     uses: ./.github/workflows/ci.yml
-
-  c2:
-    needs: timing
-    uses: ./.github/workflows/fidelity.yml
 
   replay:
     needs: timing

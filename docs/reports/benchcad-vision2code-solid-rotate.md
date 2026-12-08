@@ -85,3 +85,52 @@ uv run --locked --offline python tools/benchcad/timing.py "$root/matched/gpt-6-l
 BENCHCAD_SOLID_ROTATE_BEFORE="$control" BENCHCAD_SOLID_ROTATE_REPLAY="$root/replay" \
   uv run --locked --offline pytest tests/test_benchcad_solid_rotate_replay.py
 ```
+
+## Cross-architecture verification
+
+All 14 jobs pass at `e44fe545fc2d` on `plan/solid-rotate`. The two
+Vision2Code jobs reproduce the local `rescore.json` and
+`comparison.json` byte for byte for all eleven arms. Both artifact
+sets pass the row comparison against the standalone wire control.
+The timing jobs use four logical CPUs and four workers on an Intel
+Xeon 6975P-C (x86-64) and an Arm Neoverse-N2 (aarch64). The program
+and target deadlines are 5 s and the score deadline is 60 s. Each
+of the four concurrent scores matches Luna's local score digest.
+[GitHub Actions run](https://github.com/arris-labs/arris-gym/actions/runs/48015357244)
+
+| Architecture | Program margin (s) | Target margin (s) | Score margin (s) | Smallest concurrent score margin (s) | Artifact |
+|---|---:|---:|---:|---:|---|
+| x86-64 | 4.772 | 4.957 | 59.524 | 59.239 | [Luna timing](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16147700866) |
+| aarch64 | 4.756 | 4.979 | 59.440 | 59.345 | [Luna timing](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16145649848) |
+
+C1 reproduces 300 fidelity agreements and 300 exact-IoU-1 scores.
+C2 uses four workers with a 240 s program deadline for BenchCAD
+and 30 s for CAD-Recode. BenchCAD reproduces 15,656 reachable
+programs out of 17,900 and 12,824 agreements. CAD-Recode reproduces
+reach of 968 out of 968 and 916 agreements. Both corpora reproduce
+their committed oracle reports and have zero unclassified rows,
+timeouts and in-subset `cq_bug` rows.
+
+| Artifact | Canonical digest on both architectures |
+|---|---|
+| C1 fidelity | `1d4c45df5c6fe1d78ed31d589a53cbfb79140f00bca0e963310715de4cd27295` |
+| C1 rescore | `51725f9290e773ea691a977f590ee48dae4fe0dbf6dec046ce1489bca02f177e` |
+| C2 BenchCAD fidelity | `c305ae84738b819ca4c69c17d9cc18de50fdd8216253fede8027c83f40928782` |
+| C2 BenchCAD oracle | `db298f073af368bc5a73f6856134cd0c8bcafa4bb3a9f6a7911de668fd49136b` |
+| C2 CAD-Recode fidelity | `deb1789fa4e1bfddbc108c3bb58bfb247ee3673221caa9f4637a62e8aa66153d` |
+| C2 CAD-Recode oracle | `8d28ce1199f0b98f0878bdd63789fcfed2ee2e2648178b9a7289b17f2c1f195f` |
+
+The replay jobs use four logical CPUs and four workers. On x86-64,
+they use Python 3.12.16 and glibc 2.43. On aarch64, they use Python
+3.12.3 and glibc 2.39. BenchCAD runs on AMD EPYC 9V74 and Arm
+Neoverse-N2, and Vision2Code runs on AMD EPYC 7763 and Arm
+Neoverse-V3. Each artifact includes its machine settings. The
+Vision2Code wall times sum the eleven replay commands.
+
+| Replay | x86-64 wall (s) | aarch64 wall (s) | Artifacts |
+|---|---:|---:|---|
+| C1 fidelity | 75.34 | 41.11 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16147222397) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16147441723) |
+| C1 rescore | 357.90 | 262.55 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16148195567) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16147419373) |
+| C2 BenchCAD | 4517.62 | 2228.05 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16152802377) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16148109559) |
+| C2 CAD-Recode | 135.50 | 77.40 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16147956258) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16146828467) |
+| Vision2Code | 418.84 | 179.18 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16146809313) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16148315201) |
