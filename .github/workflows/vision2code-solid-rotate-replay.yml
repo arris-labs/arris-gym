@@ -1,0 +1,148 @@
+name: Vision2Code standalone solid rotation replay
+
+on:
+  push:
+    branches: [plan/solid-rotate]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  timing:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Time the Matched Luna phone stand at the replay deadlines
+        shell: bash
+        run: |
+          root="$RUNNER_TEMP/solid-rotate-timing"
+          mkdir -p "$root/out"
+          {
+            git rev-parse HEAD
+            uname -m
+            lscpu
+          } > "$root/out/machine.txt"
+          uv run --locked --offline python tools/benchcad/vision2code.py prepare-matched \
+            --include-api-arms --out "$root/matched"
+          id=phone_stand_007788_s20260505
+          frozen=tests/fixtures/benchcad-vision2code/solid-rotate/replay.json
+          expected=$(jq -e --arg id "$id" '."matched/gpt-6-luna".changed[$id]' "$frozen")
+          uv run --locked --offline python tools/benchcad/timing.py "$root/matched/gpt-6-luna" \
+            --record-id "$id" > "$root/out/$id.json"
+          jq -e --argjson expected "$expected" '
+            .workers == 4 and .program_timeout_seconds == 5
+            and .target_timeout_seconds == 5 and .score_timeout_seconds == 60
+            and (.rows | length == 1 and all(.[];
+              .record_id == $expected.after.name
+              and .program_sha256 == $expected.after.program_sha256
+              and .candidate_sha256 == $expected.after.candidate_sha256
+              and .target_sha256 == $expected.after.target_sha256
+              and .step_sha256 == $expected.after.step_sha256
+              and .program_status == "ok" and .target_status == "ok" and .score_status == "ok"
+              and .score_digest == $expected.timing.score_digest
+              and .program_wall_margin_seconds > 0 and .target_wall_margin_seconds > 0
+              and .scoring_wall_margin_seconds > 0
+              and (.score_digest as $digest | .four_concurrent_scores
+                | length == 4 and all(.[];
+                  .status == "ok" and .digest == $digest and .wall_margin_seconds > 0))
+            ))
+          ' "$root/out/$id.json"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: solid-rotate-timing-${{ matrix.os }}
+          path: ${{ runner.temp }}/solid-rotate-timing/out/
+          if-no-files-found: error
+
+  c1:
+    needs: timing
+    uses: ./.github/workflows/ci.yml
+
+  c2:
+    needs: timing
+    uses: ./.github/workflows/fidelity.yml
+
+  replay:
+    needs: timing
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Prepare frozen bundles
+        shell: bash
+        run: |
+          root="$RUNNER_TEMP/solid-rotate"
+          fixture=tests/fixtures/benchcad-vision2code
+          vision2code=(uv run --locked --offline python tools/benchcad/vision2code.py)
+          mkdir -p "$root/pilot" "$root/inputs"
+          tar -xzf "$fixture/baseline/bundle.tar.gz" -C "$root/pilot"
+          "${vision2code[@]}" prepare-matched --include-api-arms --out "$root/inputs/matched"
+          "${vision2code[@]}" prepare-matched --cohort expansion --include-api-arms --out "$root/inputs/expansion"
+          "${vision2code[@]}" prepare-qwen --cohort probe --out "$root/inputs/qwen-input"
+          for arm in default compact; do
+            frozen="$fixture/qwen-prompt/probe/$arm"
+            "${vision2code[@]}" grade-qwen --bundle "$root/inputs/qwen-input" \
+              --capture "$frozen" --frozen "$frozen" --out "$root/inputs/qwen-$arm"
+          done
+      - name: Replay the 720 frozen records
+        shell: bash
+        run: |
+          root="$RUNNER_TEMP/solid-rotate"
+          out="$RUNNER_TEMP/solid-rotate-replay"
+          workers=4
+          score_timeout=60
+          mkdir -p "$out"
+          {
+            git rev-parse HEAD
+            uname -m
+            lscpu
+            getconf GNU_LIBC_VERSION
+            uv run --locked --offline python --version
+            printf 'cpus=%s\nworkers=%s\nscore_timeout_seconds=%s\n' \
+              "$(nproc)" "$workers" "$score_timeout"
+          } | tee "$out/machine.txt"
+          for bundle in "$root/pilot" \
+            "$root"/inputs/matched/{qwen,bonsai,gpt-6-luna,gpt-6.1-terra,gpt-6.2-sol,gpt-6.2-astra} \
+            "$root"/inputs/expansion/{gpt-6.1-terra,gpt-6.2-astra} "$root"/inputs/qwen-{default,compact}; do
+            arm=${bundle##*/}
+            case "$bundle" in
+              */inputs/matched/*) arm=matched/$arm ;;
+              */inputs/expansion/*) arm=expansion/$arm ;;
+            esac
+            mkdir -p "$out/$(dirname "$arm")"
+            /usr/bin/time -a -o "$out/machine.txt" -f "$arm wall_seconds=%e" \
+              uv run --locked --offline python tools/benchcad/vision2code.py replay \
+                --bundle "$bundle" --out "$out/$arm" --workers "$workers" --score-timeout "$score_timeout"
+            jq -r --arg arm "$arm" \
+              '"\($arm) gym_digest=\(.gym_digest) comparison_digest=\(.digest)"' "$out/$arm/comparison.json" \
+              | tee -a "$out/machine.txt"
+          done
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: solid-rotate-replay-${{ matrix.os }}
+          path: ${{ runner.temp }}/solid-rotate-replay/
+          if-no-files-found: error
+      - name: Verify the replay against the committed standalone rotation replay
+        env:
+          BENCHCAD_SOLID_ROTATE_REPLAY: ${{ runner.temp }}/solid-rotate-replay
+        run: |
+          uv run --locked --offline pytest tests/test_benchcad_solid_rotate_replay.py
