@@ -68,8 +68,8 @@ continues to cover its native bounds discrepancy.
 `luna.json` records the task, capture and grading pins, the one-record
 frozen replay and the rotation-only edit. The recorder verifies the
 original program and raw target against the archived upstream grade and
-loads the entire frozen bundle before scoring. The original stops at
-`Solid.rotate` with `unsupported_api` and reward −1. The edit wraps
+loads the entire frozen bundle before scoring. The original stopped at
+`Solid.rotate` with `unsupported_api` and reward −1 in that replay. The edit wraps
 both standalone receivers in `Workplane(obj=...)` and unwraps each
 rotated copy with `.val()`. It retains the original panel construction,
 rotation arguments and final fuse. The upstream grade is from the frozen
@@ -84,9 +84,14 @@ and the frozen upstream voxel IoU are both 0. The four-view dumps show
 the two V-shaped panels on the edited Gym and imported oracle bodies.
 The frozen target has a flat base and an angled back.
 
+With standalone rotation, the original produces the same body SHA-256,
+exact IoU and reward as the Workplane substitution. The offline test
+checks the frozen program, raw STEP target and imported target body
+hashes, and both graders report normalized voxel IoU of zero.
+
 ## Reproduction
 
-Run from the checkout at the introducing commit for the original
+Run from the checkout at `005f569` to reproduce the original
 blocker. The Gym worker uses a 5 s program and target deadline and a
 60 s score deadline. The oracle worker uses 30 s per program to match
 the Workplane controls. The optional four-view dumps use imported oracle

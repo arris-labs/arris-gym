@@ -1,8 +1,9 @@
 # Standalone polygon wire and placed box controls
 
 The frozen Matched Astra `phone_stand_000985_s20260505` and Matched Luna
-`phone_stand_007788_s20260505` programs reproduce `unsupported_api` at
-`cq.Wire` under `vision2code.py replay --record-id`. Both predictions
+`phone_stand_007788_s20260505` programs reached `unsupported_api` at
+`cq.Wire` in the introducing checkout's `vision2code.py replay
+--record-id` runs. Both predictions
 and both full target files match the SHA-256 values in their archived
 grades. BenchCAD revision `5919f578ab09ec283603a082fab07c7639ab56eb`
 supplies the targets under CC-BY-4.0. OpenAI API terms apply to the
@@ -18,9 +19,11 @@ reaches `Solid.makeBox`. Luna builds its first panel, then reaches
 `0.0121824`. Astra's outline has shoelace area `0.09638335` and a
 thickness of `0.77`, giving prism volume `0.0742151795`.
 
-The live factory also reproduces both original prism prefixes against
-those locked oracle measures. The complete Luna original reaches
-`unsupported_api` at `Solid.rotate`.
+The live factory reproduces both original prism prefixes against those
+locked oracle measures. The complete Luna original reached
+`unsupported_api` at `Solid.rotate` in the archived replay. The live
+test compares both complete programs with their locked oracle reports.
+[Standalone rotation](../solid-rotate/)
 
 The complete Astra control uses three uncentered XY Workplane boxes and
 keeps all three cuts and cleanup. The complete Luna control wraps the
@@ -129,8 +132,9 @@ uv run --locked --offline python tools/benchcad/vision2code.py replay \
 
 ## Reproduction
 
-Run from the checkout at the introducing commit to reproduce the
-original blocker reports. The evidence includes the measured timeout. The verifier compares
+Run the recorder from the standalone-wire introducing checkout
+(`5fb13d1`) to reproduce the original blocker reports.
+The evidence includes the measured timeout. The verifier compares
 Gym records exactly. It verifies successful oracle reports by program
 hash, versions, status, counts and ADR-0005 measures. Luna's prism-only
 edit ending in a fuse regenerated with a changed oracle STEP hash and

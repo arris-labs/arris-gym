@@ -291,7 +291,8 @@ further up the chain (ADR-0038).
 `val()` wraps the first solid or compound on the current stack as a
 `cq.Solid` value. A `cq.Solid` from `val()` or a cylinder, cone, extrusion or box factory can
 be a `cq` result or a tool for `Workplane.cut`, which puts the cut solid
-on the stack (ADR-0039, ADR-0041).
+on the stack (ADR-0039, ADR-0041). `Solid.rotate` returns a standalone
+copy turned by signed degrees about a directed world line (ADR-0043).
 
 **Standalone wire**:
 A frozen `cq.Wire` value carrying an ordered chain of edges in world

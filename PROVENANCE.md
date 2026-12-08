@@ -188,7 +188,9 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   about the directed world line through two points. The child keeps the
   drawing plane and pending placement and links the caller as parent.
   The subset admits a solid or compound and uses arris's rigid motion.
-  ADR-0043 records the CadQuery 2.3.0 controls.
+  Standalone `Solid.rotate` uses that same motion and takes two positional
+  three-number tuples and a positional signed angle in degrees. ADR-0043
+  records the CadQuery 2.3.0 controls for both receivers.
 - `Workplane.clean` and `Workplane.newObject` (`cadquery/cq.py`) and
   `Shape.clean` (`cadquery/occ_impl/shapes.py`): CadQuery cleans the
   shapes on the current stack and returns a child. In the subset the

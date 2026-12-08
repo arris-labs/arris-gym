@@ -413,3 +413,26 @@ def test_placed_box_result_is_a_solid_through_aliases_and_chains() -> None:
         "cq.Vector(num, num, num)": 2,
     }
     assert not row.unknown
+
+
+def test_solid_rotation_keeps_the_receiver_through_factory_alias_assignment_and_chain() -> None:
+    row = census(
+        "from cadquery import Solid as Shape, Vector as Vec, Workplane\n"
+        "box = Shape.makeBox\n"
+        "stock = box(2, 3, 4, Vec(-3, 5, 7))\n"
+        "turned = stock.rotate((0, 0, 0), (0, 0, 1), -90)\n"
+        "turned.BoundingBox()\n"
+        "result = Workplane('XY').box(2, 3, 4).val().rotate((0, 0, 0), (0, 0, 1), 90).clean()\n"
+    )
+    assert isinstance(row, ProgramCensus)
+    assert dict(row.forms) == {
+        "Solid.BoundingBox()": 1,
+        "Solid.clean()": 1,
+        "Solid.rotate(tuple, tuple, num)": 2,
+        "Workplane.box(num, num, num)": 1,
+        "Workplane.val()": 1,
+        "cq.Solid.makeBox(num, num, num, call)": 1,
+        "cq.Vector(num, num, num)": 1,
+        "cq.Workplane(str)": 1,
+    }
+    assert not row.unknown

@@ -11,6 +11,7 @@ import arris.build
 
 from arris_gym.cq._bound_box import BoundBox
 from arris_gym.cq._forms import census_form, numbers_of, shape_of
+from arris_gym.cq._rotation import rotate_solid
 from arris_gym.cq._selector import Seam, seams_of
 from arris_gym.cq._unsupported import UnsupportedApi, is_python_name
 from arris_gym.cq._vector import Vector, cross
@@ -22,6 +23,13 @@ _UP = Vector(0, 0, 1)
 _CONE_RESOLUTION = 1e-7
 # CadQuery's box builder rejects dimensions at or below this admission limit (ADR-0047).
 _BOX_MIN_DIMENSION = 1e-7
+
+
+def _rotation_float(value: float) -> float:
+    """Read the stored number of an admitted int or float, including subclasses."""
+    if issubclass(type(value), float):
+        return float.__float__(value)
+    return int.__float__(cast("int", value))
 
 
 def _cone_side(axis: tuple[float, float, float]) -> tuple[float, float, float]:
@@ -315,6 +323,61 @@ class Solid(metaclass=_SolidType):
             unified_edges=self._unified_edges,
         )
 
+    @census_form(
+        "Solid.rotate",
+        [("tuple",), ("tuple",), ("num",)],
+        runtime_aliases=((tuple, "tuple"), (bool, "bool"), (int, "num"), (float, "num")),
+    )
+    def rotate(
+        self,
+        axisStartPoint: tuple[float, float, float],
+        axisEndPoint: tuple[float, float, float],
+        angleDegrees: float,
+        /,
+    ) -> Solid:
+        """Copy the solid or compound about the directed world line from start to end.
+
+        Pass two positional triples of numbers and a signed angle in degrees.
+        The source remains usable, including after a zero turn. The copy
+        retains the bounds policy and unified edge selection, and its seam
+        records follow the body. The kernel validates the axis and angle.
+        Other forms, including Boolean coordinates or angles, raise
+        `UnsupportedApi`. Numeric conversion can raise `OverflowError`.
+
+        >>> import arris_gym.cq as cq
+        >>> source = cq.Workplane("XY", origin=(3, 5, 7)).box(2, 4, 6).val()
+        >>> center = source.rotate((1, 2, 0), (1, 2, 1), -90).BoundingBox().center
+        >>> tuple(round(value, 9) for value in (center.x, center.y, center.z))
+        (4.0, 0.0, 7.0)
+        """
+        reason = "Solid.rotate requires two three-number tuples and a numeric angle"
+        if (
+            not issubclass(type(axisStartPoint), tuple)
+            or not issubclass(type(axisEndPoint), tuple)
+            or tuple.__len__(axisStartPoint) != 3
+            or tuple.__len__(axisEndPoint) != 3
+        ):
+            raise UnsupportedApi(reason)
+        # Read stored coordinates even when a tuple subclass overrides iteration.
+        start = tuple(tuple.__iter__(axisStartPoint))
+        end = tuple(tuple.__iter__(axisEndPoint))
+        if not all(
+            issubclass(type(value), int | float) and type(value) is not bool
+            for value in (*start, *end, angleDegrees)
+        ):
+            raise UnsupportedApi(reason)
+        ax, ay, az = map(_rotation_float, start)
+        bx, by, bz = map(_rotation_float, end)
+        moved, rotation = rotate_solid(
+            self._solid, (ax, ay, az), (bx, by, bz), _rotation_float(angleDegrees)
+        )
+        return Solid._from_solid(
+            moved,
+            self._seams if rotation is None else rotation.turn_seams(self._seams),
+            standalone_cylinder=self._standalone_cylinder,
+            unified_edges=self._unified_edges,
+        )
+
     @census_form("Solid.clean", [])
     def clean(self, /) -> Solid:
         """Copy this solid or compound with unified edge selection.
@@ -323,7 +386,7 @@ class Solid(metaclass=_SolidType):
         Wrapping the copy in `Workplane(obj=solid)` uses unified face
         boundaries for edge selection and blends. Selectors and blends
         that need joined boundary fragments raise `UnsupportedApi`.
-        Translating or scaling the copy carries this selection behavior.
+        Translating, scaling or rotating the copy carries this selection behavior.
         A new Boolean result uses ordinary edge selection. The source
         keeps its selection behavior. Arguments raise `UnsupportedApi`.
 

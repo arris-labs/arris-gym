@@ -184,6 +184,10 @@ none of them (ADR-0003).
   (ADR-0047). `cq.Solid.extrudeLinear` declares positional wire, list and
   vector arguments. `cq.Solid.makeBox` declares three numbers and a vector.
   Both give calls on their results receiver `Solid` (ADR-0047).
+  `Solid.rotate` declares two positional tuples and one number and retains
+  the `Solid` receiver for subsequent calls. A solid from an aliased
+  factory or `Workplane.val()` also admits the form. Receivers obtained by
+  calling a local function stay unresolved (ADR-0043).
   Foreign calls must belong to the fixed Python builtins
   or standard-library roots in `census/_foreign.py`. The current subset
   defers literal polygon lofts beyond the limits in ADR-0026. The static proof counts edges
@@ -496,6 +500,15 @@ three-number tuple or a vector. Unary minus on a `Vector` returns the
 three negated components, so `solid.translate(-solid.BoundingBox().center)`
 centers the solid's tight bounds at the world origin (ADR-0042).
 
+`Solid.rotate(start, end, angle)` copies a solid or compound about a
+directed world line. Pass two positional three-number tuples and a
+positional signed angle in degrees. Boolean coordinates and angles and
+other argument forms return `unsupported_api`. An integer too large
+to convert to a float returns `runtime`. The kernel validates the axis
+and angle. A valid zero turn returns a copy. The source remains usable.
+The copy keeps the bounds and unified edge selection policies, and its
+cylindrical seam records follow the body (ADR-0043).
+
 `cq.Solid.makeCylinder(radius, height, pnt[, dir])` places a full cylinder
 at the world-space vector `pnt`. Its height extends along the unit
 direction of `dir`, which defaults to +Z. Calling the factory on a cylinder
@@ -517,8 +530,8 @@ selection (ADR-0045).
 `Solid.clean()` returns a frozen copy of a solid or compound with unified
 edge selection on that body. The body bytes, topology, bounds policy and
 seam records carry through cleanup. `Workplane(obj=solid)` uses that
-selection for edges and blends on the supplied body. Translation and
-scaling preserve the selection behavior, and a new Boolean result uses
+selection for edges and blends on the supplied body. Translation, scaling
+and rotation preserve the selection behavior. A new Boolean result uses
 ordinary edge selection. Selectors and blends that require joined edge
 fragments return `unsupported_api` (ADR-0046).
 `cq.Wire.makePolygon(vertices)` snapshots a list of world-space vectors

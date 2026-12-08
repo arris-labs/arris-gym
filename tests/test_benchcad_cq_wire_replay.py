@@ -185,10 +185,8 @@ def test_luna_first_blocker_moves_to_rotation() -> None:
     assert change["paired"] == change["useful"] == {"before": False, "after": False}
 
 
-@pytest.mark.parametrize(("arm", "name"), _CHANGED.items())
-def test_replay_rescores_changed_record_offline(
-    arm: str, name: str, pilot: dict[str, bytes]
-) -> None:
+def test_replay_rescores_changed_record_offline(pilot: dict[str, bytes]) -> None:
+    arm, name = _ASTRA_ARM, _ASTRA
     inputs, predictions = frozen_inputs(arm, pilot)
     task = inputs[name][0]
     table = rescore(

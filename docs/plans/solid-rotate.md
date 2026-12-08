@@ -81,7 +81,7 @@ Grades select tiers in `.agents/tiers.md`.
   measures and body hashes before and after the extraction using
   `tests/test_cq_rotate.py` and the rotation regressions. Exercise the
   drawing context and full-revolve selectors.
-- [ ] Step 3 **[2]** Add the public form, runnable docstring, seam and
+- [x] Step 3 **[2]** Add the public form, runnable docstring, seam and
   cleanup carry-through and census tests. Migrate the live blocker checks.
   Generate boxes, offsets and signed quarter turns with Hypothesis and
   check source reuse, closed forms and repeatable body digests. Check

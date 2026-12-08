@@ -248,20 +248,19 @@ def test_a_short_extrusion_keeps_the_native_refusal() -> None:
 
 
 @pytest.mark.parametrize(
-    ("model", "record_id", "marker", "result_expression", "next_call"),
+    ("model", "record_id", "marker", "result_expression"),
     [
-        ("gpt-6.2-astra", "phone_stand_000985_s20260505", "slot = ", "part", None),
+        ("gpt-6.2-astra", "phone_stand_000985_s20260505", "slot = ", "part"),
         (
             "gpt-6-luna",
             "phone_stand_007788_s20260505",
             "# Panels are angled",
             "make_panel(left_panel, (0, thickness, 0))",
-            "Solid.rotate",
         ),
     ],
 )
 def test_frozen_original_prisms_and_full_programs(
-    model: str, record_id: str, marker: str, result_expression: str, next_call: str | None
+    model: str, record_id: str, marker: str, result_expression: str
 ) -> None:
     archive = _FIXTURES.parent / "benchcad-vision2code" / "matched" / model
     prediction = next(
@@ -285,13 +284,9 @@ def test_frozen_original_prisms_and_full_programs(
     expected = reports["prism"].measures
     assert expected is not None
     _check_measures(run(prism, dialect="cq"), expected)
-    result = run(source, dialect="cq")
-    if next_call is None:
-        expected = reports["original"].measures
-        assert expected is not None
-        _check_measures(result, expected)
-    else:
-        assert (result.status, result.message) == (Status.UNSUPPORTED_API, next_call)
+    expected = reports["original"].measures
+    assert expected is not None
+    _check_measures(run(source, dialect="cq"), expected)
 
 
 @given(

@@ -151,3 +151,36 @@ Direct native turns with the unscaled small directions remain strict
 regressions on arris 0.13.0.
 [Native subnormal square](../../tests/fixtures/regression/arris-rotate-axis-norm-subnormal/) ·
 [Native square rounded to zero](../../tests/fixtures/regression/arris-rotate-axis-norm-underflow/)
+
+## Amendment of 2026-12-08
+
+`Solid.rotate(axisStartPoint, axisEndPoint, angleDegrees, /) -> Solid`
+copies a standalone solid or compound about the same directed world
+line. A valid zero turn returns a fresh copy. The source keeps its
+original placement and remains available to other operations. The two
+endpoints are actual three-item tuples and the angle and coordinates
+are actual integers or floats, including subclasses. Read the stored
+items of a tuple subclass. Booleans and objects that imitate the
+admitted types, other counts and keywords raise `UnsupportedApi`
+naming `Solid.rotate`. Numeric conversion overflow gives `runtime`.
+The one positional form is shared by the runtime and census. Factory
+aliases, assignments and chains keep the receiver, including after
+`Workplane.val()`. Receivers from local function calls stay unresolved.
+[Static reach](0012-reach-is-decided-statically-from-the-subsets-declarations.md)
+
+Both rotation receivers use the same world-line motion and cylindrical
+seam placement, including the numeric range handling and native
+refusal order above. The standalone copy keeps the source's bounds
+policy and any unified edge selection for `Workplane(obj=solid)`.
+The Workplane operation also retains its drawing context and handles
+its verified full-revolve meridian.
+[Standalone cleanup](0046-cq-solid-clean-unifies-edge-selection-when-wrapped.md)
+
+The standalone box and compound turns and the two cleaned curved
+controls agree with the locked oracle under ADR-0005. The standalone
+numeric boundaries have the same closed-form placements or native
+refusals as the Workplane controls. The oracle's distant-axis
+placements and the native circular-cap bounds discrepancy remain
+recorded with their controls.
+[Standalone controls](../../tests/fixtures/solid-rotate/) ·
+[Agreement rule](0005-the-agreement-tolerance-is-set-from-a-calibration-set.md)

@@ -5,6 +5,13 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- In the CadQuery dialect, use `Solid.rotate(start, end, angle)` to
+  copy a solid or compound about a world line. Supply two three-number
+  tuples and a signed angle in degrees. The original remains usable.
+  Other forms return `unsupported_api`. The kernel validates the axis
+  and angle. Newly supported programs receive geometry-based scores
+  under reward version 1.
+
 - In the CadQuery dialect, use `cq.Solid.makeBox(length, width, height,
   point)` to place a box by its lower world corner. The box extends along
   the positive world axes. Invalid numeric values return `runtime`. Wrong

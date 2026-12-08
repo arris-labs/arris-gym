@@ -274,6 +274,18 @@ def test_solid_factory_reach_covers_inline_calls_names_and_aliases(text: str, fo
         (".translate((1, 2, 3))", "Solid.translate(tuple)", True),
         (".translate(cq.Vector(1, 2, 3))", "Solid.translate(call)", True),
         (".translate([1, 2, 3])", "Solid.translate(list)", False),
+        (".rotate((0, 0, 0), (0, 0, 1), 90)", "Solid.rotate(tuple, tuple, num)", True),
+        (".rotate((0, 0, 0), (0, 0, 1), True)", "Solid.rotate(tuple, tuple, bool)", False),
+        (
+            ".rotate((0, 0, 0), (0, 0, 1), angleDegrees=90)",
+            "Solid.rotate(tuple, tuple; angleDegrees=num)",
+            False,
+        ),
+        (
+            ".rotate([0, 0, 0], (0, 0, 1), 90)",
+            "Solid.rotate(list, tuple, num)",
+            False,
+        ),
         (".fuse(s).cut(s, s).BoundingBox()", "Solid.BoundingBox()", True),
         (".fuse(s, s, s, s).scale(2)", "Solid.scale(num)", True),
         (".fuse(s).cut(s)", "Solid.cut(name)", True),
