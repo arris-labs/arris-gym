@@ -274,9 +274,15 @@ Standalone polygon wires, signed extrusion and placed boxes (ADR-0047)
 bring a frozen Matched Astra phone stand to useful paired scoring. The
 Matched Luna phone stand advances to `Solid.rotate`. The 720 arm
 records reproduce on both CI architectures with 296 paired scores, 276
-useful pairs and zero Gym timeouts. C1 and C2 reproduce. The next
-probe evaluates standalone rotation for the Luna program.
-[Standalone wire and placed box replay](reports/benchcad-vision2code-cq-wire.md) ·
+useful pairs and zero Gym timeouts. C1 and C2 reproduce.
+[Standalone wire and placed box replay](reports/benchcad-vision2code-cq-wire.md)
+
+Standalone `Solid.rotate` (ADR-0043) brings the Matched Luna phone stand
+to paired scoring with zero normalized voxel IoU from both graders.
+The 720 arm records reproduce on both CI architectures with 297 paired
+scores, 276 useful pairs and zero Gym timeouts. C1 and C2 reproduce.
+The next probe evaluates `Solid.makeLoft` for a scored Matched Luna venturi.
+[Standalone rotation replay](reports/benchcad-vision2code-solid-rotate.md) ·
 [Backlog](BACKLOG.md)
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include

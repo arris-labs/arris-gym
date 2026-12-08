@@ -134,3 +134,34 @@ Vision2Code wall times sum the eleven replay commands.
 | C2 BenchCAD | 4517.62 | 2228.05 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16152802377) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16148109559) |
 | C2 CAD-Recode | 135.50 | 77.40 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16147956258) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16146828467) |
 | Vision2Code | 418.84 | 179.18 | [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16146809313) · [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/48015357244/artifacts/16148315201) |
+
+## Verification after retirement review
+
+The review found that validating arguments and formatting refusals could
+evaluate a custom type attribute or keyword formatter and return `runtime`.
+The repair in `7e2e664` classifies standalone rotation arguments by
+their actual types and reads keyword names as stored strings. The
+regressions assert `unsupported_api` naming `Solid.rotate`.
+[Argument type regression](../../tests/fixtures/regression/cq-solid-rotate-class-property/) ·
+[Keyword name regression](../../tests/fixtures/regression/cq-solid-rotate-keyword-name/)
+
+Both hosted gates pass in the follow-up run at `01613b970ea0`.
+All 44 replay JSON files match the full run byte for byte. The four
+concurrent timing scores on each architecture match Luna's committed score digest.
+Both replay jobs use four logical CPUs and four workers. The x86-64
+replay uses AMD EPYC 9V74, Python 3.12.16 and glibc 2.43. The
+aarch64 replay uses Arm Neoverse-V3, Python 3.12.3 and glibc 2.39.
+[Follow-up run](https://github.com/arris-labs/arris-gym/actions/runs/48031924268) ·
+[x86-64 replay](https://github.com/arris-labs/arris-gym/actions/runs/48031924268/artifacts/16154734303) ·
+[aarch64 replay](https://github.com/arris-labs/arris-gym/actions/runs/48031924268/artifacts/16154372234)
+
+| Architecture | Program margin (s) | Target margin (s) | Score margin (s) | Smallest concurrent score margin (s) | Artifact |
+|---|---:|---:|---:|---:|---|
+| x86-64 | 4.639 | 4.880 | 59.495 | 59.163 | [Luna timing](https://github.com/arris-labs/arris-gym/actions/runs/48031924268/artifacts/16154831216) |
+| aarch64 | 4.753 | 4.980 | 59.450 | 59.342 | [Luna timing](https://github.com/arris-labs/arris-gym/actions/runs/48031924268/artifacts/16155291033) |
+
+The full run supplies the C1 and C2 corpus verification. The pinned
+program texts match their hashes in the committed census rows.
+BenchCAD accounts for all 156 `.rotate` references as
+`Workplane.rotate` calls. The C1 slice and CAD-Recode each have
+zero `.rotate` references.

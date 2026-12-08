@@ -71,3 +71,12 @@ selects the interior tangent edge and reaches `OpDegenerateError`.
 Calling `clean()` on the extracted value reproduces the body hash of the
 original wrapped chamfer.
 [Split-side control](../../tests/fixtures/solid-cut/#constructed-controls)
+
+## Amendment 2026-12-08 — rotating a cleaned solid
+
+`Solid.rotate` carries unified edge selection to the standalone copy.
+Wrapping that copy in `Workplane(obj=solid)` uses unified face boundaries
+on the turned body. The split-cylinder control chamfers the two edges
+parallel to Y and agrees with the locked oracle under ADR-0005.
+[Rotation decision](0043-cq-workplane-rotate-turns-the-current-solid-about-a-world-line.md#amendment-of-2026-12-08) ·
+[Standalone controls](../../tests/fixtures/solid-rotate/)

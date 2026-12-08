@@ -88,6 +88,7 @@ With standalone rotation, the original produces the same body SHA-256,
 exact IoU and reward as the Workplane substitution. The offline test
 checks the frozen program, raw STEP target and imported target body
 hashes, and both graders report normalized voxel IoU of zero.
+[Eleven-arm replay and CI evidence](../../../docs/reports/benchcad-vision2code-solid-rotate.md)
 
 ## Reproduction
 

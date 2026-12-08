@@ -35,10 +35,10 @@ unclassified rows and timeouts, and matching fidelity digests on x86-64
 and aarch64 against committed oracle reports (ADR-0030).
 **0.2.0 published** (2026-11-28). **0.3.0 release prepared** (2026-11-28).
 **C3 open.** C1, C2 and the 720 Vision2Code arm records reproduce on
-both CI architectures on arris 0.13.0. Standalone polygon extrusion and
-placed boxes bring Vision2Code to 296 paired scores and 276 useful pairs.
-[Replay](docs/reports/benchcad-vision2code-cq-wire.md)
-**Next:** evaluate `Solid.rotate`, the first blocker on a scored Luna phone stand.
+both CI architectures on arris 0.13.0. Standalone rotation brings
+Vision2Code to 297 paired scores and 276 useful pairs.
+[Replay](docs/reports/benchcad-vision2code-solid-rotate.md)
+Next, evaluate `Solid.makeLoft`, the first blocker on a scored Luna venturi.
 
 ## Rules that are not derivable from the code
 

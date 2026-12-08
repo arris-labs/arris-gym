@@ -1636,6 +1636,16 @@ upstream-scored records, 14 remain unpaired. Ten stop at a kernel refusal
 and four stop at an unsupported form.
 [Standalone wire and placed box replay](reports/benchcad-vision2code-cq-wire.md)
 
+Standalone `Solid.rotate` (ADR-0043) brings the frozen Matched Luna
+phone stand to paired scoring. Both graders give it zero normalized
+voxel IoU. The other 719 Gym rows match the standalone wire control
+field for field. Both architectures reproduce all eleven Gym and
+comparison digest pairs with 297 paired scores, 276 useful pairs and zero
+Gym timeouts under reward version 1. Of 310 upstream-scored records, 13
+remain unpaired. Ten stop at a kernel refusal and three at an unsupported
+form.
+[Standalone rotation replay](reports/benchcad-vision2code-solid-rotate.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a
