@@ -76,7 +76,7 @@ Grades select tiers in `.agents/tiers.md`.
   control. Record hash-verified input provenance, oracle measures and
   closed forms under `tests/fixtures/solid-rotate/`. Check standalone
   numeric edge cases against ADR-0043 and inspect the curved and Luna bodies.
-- [ ] Step 2 **[2]** Share the native motion and seam transform underneath
+- [x] Step 2 **[2]** Share the native motion and seam transform underneath
   `Workplane.rotate`. Compare existing control statuses, refusal details,
   measures and body hashes before and after the extraction using
   `tests/test_cq_rotate.py` and the rotation regressions. Exercise the

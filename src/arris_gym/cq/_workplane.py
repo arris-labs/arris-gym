@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import functools
 import math
-import sys
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from fractions import Fraction
@@ -22,6 +21,7 @@ from arris_gym.cq._draft import disc_draft, rect_draft
 from arris_gym.cq._forms import census_form, kind_of, numbers_of, shape_of
 from arris_gym.cq._plane import Plane
 from arris_gym.cq._profile_limits import CLOSE_GAP, MAX_CURVED_SIDES
+from arris_gym.cq._rotation import rotate_solid
 from arris_gym.cq._selector import (
     AXIS_SELECTORS,
     NO_FACES,
@@ -2929,97 +2929,24 @@ class Workplane:
             raise UnsupportedApi("Workplane.rotate on a stack without a solid")
         (solid,) = solids
 
-        direction = sub(end, start)
-        direction_scale = Fraction(1)
-        coincident = (0.0, 0.0, 0.0)
-        if all(map(math.isfinite, (*start, *end))):
-            # Scale by a positive factor to preserve the direction (ADR-0043).
-            if not all(map(math.isfinite, direction)):
-                direction = sub([value / 2 for value in end], [value / 2 for value in start])
-                direction_scale *= 2
-            squared = dot(direction, direction)
-            if direction != coincident and (
-                squared < sys.float_info.min or not math.isfinite(squared)
-            ):
-                dx, dy, dz = direction
-                largest = max(abs(dx), abs(dy), abs(dz))
-                direction = (dx / largest, dy / largest, dz / largest)
-                direction_scale *= Fraction(largest)
-        angle = math.radians(angleDegrees)
-        if (
-            not all(map(math.isfinite, direction))
-            or direction == coincident
-            or not math.isfinite(angle)
-        ):
-            # Native validation owns the order and words of these refusals.
-            return self._derive(solid.moved(axis=direction, angle=angle))
-
-        length = math.hypot(*direction)
-        unit = tuple(component / length for component in direction)
-        sine = math.sin(angle)
-        half_sine = math.sin(angle / 2)
-        versine = 2 * half_sine * half_sine
-
-        def turn_delta(once: _XYZ) -> _XYZ:
-            # Rodrigues' formula gives R(vector) minus vector directly.
-            twice = cross(unit, once)
-            return (
-                sine * once[0] + versine * twice[0],
-                sine * once[1] + versine * twice[1],
-                sine * once[2] + versine * twice[2],
-            )
-
-        # A large offset and a small angle can have a finite shift even
-        # when the unscaled cross products overflow.
-        scale = max(1.0, *map(abs, start))
-        if any(start) and sum(component != 0.0 for component in direction) > 1:
-            # cross(end - start, start) = cross(end, start). Form the determinant
-            # from the endpoints before rounding can create a false offset
-            # from a large component parallel to the line.
-            ax, ay, az = map(Fraction, start)
-            ex, ey, ez = map(Fraction, end)
-            divisor = direction_scale * Fraction(length) * Fraction(scale)
-            axis_cross = (
-                float((ey * az - ez * ay) / divisor),
-                float((ez * ax - ex * az) / divisor),
-                float((ex * ay - ey * ax) / divisor),
-            )
-        else:
-            axis_cross = cross(unit, [value / scale for value in start])
-        dx, dy, dz = turn_delta(axis_cross)
-        sx, sy, sz = dx * scale, dy * scale, dz * scale
-        moved = solid.moved((-sx, -sy, -sz), axis=direction, angle=angle)
+        moved, rotation = rotate_solid(solid, cast("_XYZ", start), cast("_XYZ", end), angleDegrees)
         child = self._derive(moved)
+        if rotation is None:
+            return child
 
-        def turn_vector(vector: _XYZ) -> _XYZ:
-            dx, dy, dz = turn_delta(cross(unit, vector))
-            return (vector[0] + dx, vector[1] + dy, vector[2] + dz)
-
-        def turn_point(point: _XYZ) -> _XYZ:
-            x, y, z = turn_vector(point)
-            return (x - sx, y - sy, z - sz)
-
-        if self._seams is not None:
-            seams = tuple(
-                replace(
-                    seam,
-                    point=turn_point(seam.point),
-                    axis=turn_vector(seam.axis),
-                    side=turn_vector(seam.side),
-                    rotated=True,
-                )
-                for seam in self._seams
-            )
-            object.__setattr__(child, "_seams", seams)
+        object.__setattr__(child, "_seams", rotation.turn_seams(self._seams))
         revolve = self._revolve_seams
         if revolve is not None and revolve.solid is solid:
             axes = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
-            turned_axis = turn_vector(axes[revolve.axial])
+            turned_axis = rotation.turn_vector(axes[revolve.axial])
             axial = max(range(3), key=lambda index: abs(turned_axis[index]))
             placement = None
             if math.hypot(*cross(turned_axis, axes[axial])) <= solid.model.angular_tolerance:
                 placement = RevolveSeams(
-                    moved, turn_point(revolve.origin), axial, turn_vector(revolve.side)
+                    moved,
+                    rotation.turn_point(revolve.origin),
+                    axial,
+                    rotation.turn_vector(revolve.side),
                 )
             object.__setattr__(child, "_revolve_seams", placement)
         if self._unified_edge_solid is solid:
