@@ -1,6 +1,6 @@
 # Idea: Solid.makeLoft for the Matched Luna venturi
 
-- Status: Open
+- Status: Accepted (A)
 - Raised: 2026-12-08
 - Prompt (verbatim from the human): "Evaluate Solid.makeLoft for the Matched Luna venturi"
 
@@ -140,3 +140,10 @@ plane, wire and loft contract and its glossary wording in a new round.
 A new ADR accompanies admission.
 
 ## Decision
+
+- **Q1 (2026-12-08)** “yes”. Defer `Solid.makeLoft` admission and file the
+  reduced evidence in arris. The consumer report is
+  `../arris/docs/ideas/arris-gym-tilted-circle-loft.md` relative to the Gym
+  repo root. It records a compact reproducer on 0.13.0 and identifies
+  Arris ADR-0129 and ADR-0130 as the next replay candidates. Revisit
+  admission and the glossary wording after that replay.
