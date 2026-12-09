@@ -1,0 +1,127 @@
+name: arris 0.14.0 timing
+
+on:
+  push:
+    branches: [plan/bump-arris-0-14]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    env:
+      UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/arris-014-probe-venv
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - name: Install the locked environment and override only arris
+        run: |
+          uv sync --locked --extra corpus
+          uv pip install --python "$UV_PROJECT_ENVIRONMENT/bin/python" --no-deps arris==0.14.0
+          "$UV_PROJECT_ENVIRONMENT/bin/python" -c 'from importlib.metadata import version; assert version("arris") == "0.14.0"'
+      - name: Record runner details
+        id: machine
+        run: |
+          out="$RUNNER_TEMP/arris-0.14.0-timing"
+          mkdir "$out"
+          echo "OUT=$out" >> "$GITHUB_ENV"
+          {
+            git rev-parse HEAD
+            uname -m
+            lscpu
+            getconf GNU_LIBC_VERSION
+            "$UV_PROJECT_ENVIRONMENT/bin/python" --version
+            "$UV_PROJECT_ENVIRONMENT/bin/python" -c 'from importlib.metadata import version; print("arris=" + version("arris"))'
+            if [[ -r /sys/fs/cgroup/cpu.max ]]; then
+              sed 's/^/cpu.max=/' /sys/fs/cgroup/cpu.max
+            else
+              echo 'cpu.max=unavailable'
+            fi
+          } | tee "$out/machine.txt"
+      - name: Replay the four selected BenchCAD programs with the full C2 inputs
+        run: |
+          root=tests/fixtures/c2/benchcad
+          cat > "$OUT/slice.txt" <<'STEMS'
+          double_simplex_sprocket_006913_s20260505
+          double_simplex_sprocket_011623_s20260505
+          double_simplex_sprocket_013358_s20260505
+          lobed_knob_006797_s20260505
+          STEMS
+
+          # The full verdict files include a verdict for this unselected stem.
+          jq -e 'has("double_simplex_sprocket_009154_s20260505")' "$root/verdicts.json"
+          "$UV_PROJECT_ENVIRONMENT/bin/python" tools/cq_corpus.py --corpus benchcad \
+            --slice "$OUT/slice.txt" --verdicts "$root/verdicts.json" \
+              "$root/loft-replay/verdicts.json" "$root/loft-replay/trim-verdict.json" \
+              "$root/shell-replay/verdicts.json" \
+            --replay-oracle-rows "$root/oracle.jsonl.gz" \
+            --out-dir "$OUT/c2" --work-dir "$RUNNER_TEMP/c2-probe-work" \
+            --workers 4 --timeout 240 --timings "$OUT/c2-times.jsonl" \
+            2>&1 | tee "$OUT/c2.log"
+
+          gzip -dc "$OUT/c2/fidelity.json.gz" | jq -e '
+            .programs == 4 and (.timed_out | length) == 0
+          '
+          revision=$("$UV_PROJECT_ENVIRONMENT/bin/python" -c \
+            'from arris_gym.census.benchcad import REVISION; print(REVISION)')
+          jq -se --rawfile stems "$OUT/slice.txt" --arg revision "$revision" '
+            map(.stem) == ($stems | split("\n") | map(select(length > 0)))
+            and all(.[];
+              .workers == 4 and .status != "timeout" and .dialect == "cq"
+              and .revision == $revision and .licence == "CC-BY-4.0"
+              and .source == "BenchCAD/BenchCAD@\($revision)/code_gen"
+            )
+          ' "$OUT/c2-times.jsonl"
+      - name: Compare one and four workers on the frozen C1 score case
+        if: ${{ !cancelled() && steps.machine.outcome == 'success' }}
+        run: |
+          "$UV_PROJECT_ENVIRONMENT/bin/python" tools/rescore_timing_probe.py \
+            --workers 4 --deadline 60 | tee "$OUT/c1-score.json"
+      - name: Replay and time one record from the frozen matched Terra bundle
+        if: ${{ !cancelled() && steps.machine.outcome == 'success' }}
+        run: |
+          bundles="$RUNNER_TEMP/vision2code-matched-bundles"
+          "$UV_PROJECT_ENVIRONMENT/bin/python" tools/benchcad/vision2code.py prepare-matched \
+            --include-api-arms --out "$bundles"
+          bundle="$bundles/gpt-6.1-terra"
+          record_id=lobed_knob_006797_s20260505
+          "$UV_PROJECT_ENVIRONMENT/bin/python" tools/benchcad/vision2code.py replay \
+            --bundle "$bundle" --record-id "$record_id" --out "$OUT/terra-replay" \
+            --workers 4 --score-timeout 60
+          "$UV_PROJECT_ENVIRONMENT/bin/python" tools/benchcad/timing.py \
+            "$bundle" --record-id "$record_id" | tee "$OUT/terra-times.json"
+          jq -e --arg id "$record_id" --slurpfile timing "$OUT/terra-times.json" \
+            --slurpfile manifest "$bundle/manifest.json" '
+            ($timing[0].rows[0]) as $sample
+            | .programs == 1 and (.rows | length) == 1
+              and $sample.record_id == $id
+              and $sample.dialect == "cq"
+              and any($manifest[0].tasks[];
+                .record_id == $id and .source == $sample.source and .licence == $sample.licence
+              )
+              and .rows[0].name == $id and .rows[0].stage == "none"
+              and (.rows[0] | {program_sha256, candidate_sha256, target_sha256, step_sha256, score})
+                == ($sample | {program_sha256, candidate_sha256, target_sha256, step_sha256, score})
+              and $sample.score_status == "ok"
+              and ($sample.four_concurrent_scores | length) == 4
+              and all($sample.four_concurrent_scores[];
+                .status == "ok" and .digest == $sample.score_digest
+              )
+          ' "$OUT/terra-replay/rescore.json"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: arris-0.14.0-timing-${{ matrix.os }}
+          path: ${{ env.OUT }}/
+          if-no-files-found: error
