@@ -8,3 +8,6 @@ Both kernels build the unfilleted solid. arris 0.12.0 raises
 `OpDegenerateError` on the fillet and identifies two edges and a vertex.
 The recorded CadQuery 2.3.0 and Open CASCADE 7.9.3.0 run for this program
 passes the validity check with one solid.
+
+arris 0.14.0 builds one solid and agrees with the pinned oracle.
+[Pin report](../../../../docs/reports/arris-0.14.0.md#benchcad)

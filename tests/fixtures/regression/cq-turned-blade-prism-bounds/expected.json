@@ -24,6 +24,5 @@
     "solids": 1,
     "shells": 1,
     "genus": 0
-  },
-  "xfail": "The rotated blade prism's bounds exceed the extrema of its six vertices."
+  }
 }

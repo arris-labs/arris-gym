@@ -15,6 +15,7 @@ from arris_gym.rescore import RescoreEntry, rescore
 from arris_gym.sandbox import Dialect
 from benchcad_replay_cases import (
     FIXTURES,
+    active_pin_changes,
     artifact_rows,
     frozen_inputs,
     inputs_hash,
@@ -197,7 +198,11 @@ def test_cq_solid_scores_each_changed_program_offline(arm: str, pilot: dict[str,
         for row in table.rows
     }
     expected = dict(changed)
+    active = active_pin_changes(arm)
     for name, archived in changed.items():
+        if name in active:
+            expected[name] = _changed_row(active[name], inputs[name][2])
+            continue
         if archived["score"]["message"] == "Solid.makeCone":
             probe = _CONE_PROBE[name]
             assert probe["arm"] == arm

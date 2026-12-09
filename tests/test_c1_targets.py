@@ -66,5 +66,5 @@ def test_rescore_has_each_pinned_program_and_step_target() -> None:
         assert score.program_status is score.score.status is Status.OK
         assert score.score.iou_route is IouRoute.EXACT
         assert score.score.iou == 1.0
-        assert score.versions.arris == "0.13.0"
+        assert score.versions.arris == "0.14.0"
         assert score.score.reward_version == 1

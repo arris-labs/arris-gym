@@ -46,6 +46,7 @@ VERDICT_FILES = {
         "loft-replay/verdicts.json",
         "loft-replay/trim-verdict.json",
         "shell-replay/verdicts.json",
+        "loft-replay/wing-verdicts.json",
     ),
     "cadrecode": ("verdicts.json",),
 }
@@ -53,29 +54,29 @@ VERDICT_FILES = {
 FIGURES = {
     "benchcad": {
         "in_subset": 15_656,
-        "agree": 12_824,
+        "agree": 13_106,
         "in_subset_cq_bug": 0,
         "in_subset_by_design": 2,  # ADR-0025's corner patches
         "timed_out": 0,
         "classes": {
-            "arris_bug": 352,
-            "arris_refusal": 881,
+            "arris_bug": 54,
+            "arris_refusal": 592,
             "by_design": 2,
             "cq_bug": 2_243,
-            "occt_wrong": 1_598,
+            "occt_wrong": 1_903,
         },
         "unclassified": 0,
         "oracle_ok": 17_568,
     },
     "cadrecode": {
         "in_subset": 968,
-        "agree": 916,
+        "agree": 918,
         "in_subset_cq_bug": 0,
         "in_subset_by_design": 0,
         "timed_out": 0,
         "classes": {
             "arris_bug": 0,
-            "arris_refusal": 30,
+            "arris_refusal": 28,
             "by_design": 0,
             "cq_bug": 0,
             "occt_wrong": 22,
@@ -210,7 +211,7 @@ def test_the_baseline_table_has_a_row_per_program_and_its_digest_is_stated(corpu
     assert sum(table.outcomes.values()) == count
     assert sum(table.statuses.values()) == count
     assert table.digest in (C2 / corpus / "README.md").read_text("utf-8")
-    assert {entry.row.versions.arris for entry in table.entries} == {"0.13.0"}
+    assert {entry.row.versions.arris for entry in table.entries} == {"0.14.0"}
 
 
 @pytest.mark.parametrize("corpus", sorted(CORPORA))
@@ -278,15 +279,9 @@ def test_benchcads_arris_bugs_are_verdict_families() -> None:
     bugs = [e for e in entries if e.row.disagreement is DisagreementClass.ARRIS_BUG]
     want = {
         "bellows": 40,
-        "shaft_collar": 76,
-        "clevis_pin": 126,
-        "piston": 56,
-        "propeller": 41,
-        "gusseted_bracket": 4,
-        "knob": 5,
-        "wing_nut": 1,
-        "cam": 1,
-        "spacer_ring": 2,
+        "shaft_collar": 2,
+        "propeller": 11,
+        "spacer_ring": 1,
     }
     assert Counter(e.name.rsplit("_", 2)[0] for e in bugs) == want
     assert all(e.row.verdict is not None for e in bugs)
@@ -312,6 +307,8 @@ def test_benchcads_rebuilt_closed_forms_and_loose_collars_have_verified_verdicts
         "shaft_collar_003754",
         "shaft_collar_017017",
         "shaft_collar_018706",
+        "shaft_collar_001810",
+        "shaft_collar_016133",
     )
     for stem in occt:
         row = rows[f"{stem}_s20260505"]
@@ -321,7 +318,7 @@ def test_benchcads_rebuilt_closed_forms_and_loose_collars_have_verified_verdicts
         assert row.verdict is not None
         assert row.verdict.evidence.kind == "closed_form"
 
-    for number in ("001810", "013346", "016133", "017799"):
+    for number in ("013346", "017799"):
         row = rows[f"shaft_collar_{number}_s20260505"]
         assert row.status is Status.OK
         assert row.oracle_status is OracleStatus.OK
@@ -330,7 +327,9 @@ def test_benchcads_rebuilt_closed_forms_and_loose_collars_have_verified_verdicts
         assert row.deltas.bounds > BOUNDS_ABS
         assert row.verdict is not None
         assert row.verdict.evidence.kind == "fixture"
-        assert row.verdict.evidence.path == "tests/fixtures/regression/cq-cross-hole-bounds"
+        assert row.verdict.evidence.path == (
+            "tests/fixtures/regression/cq-cross-hole-through-filleted-rims"
+        )
 
 
 def test_benchcads_rivet_seams_and_torus_solids_resolve_replay_disagreements() -> None:

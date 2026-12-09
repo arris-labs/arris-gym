@@ -1,0 +1,5007 @@
+{
+  "expansion/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "b055ad6b74c636bf372778b0c2ffbd1de18c2b51cc8b004c8c1e7850beb08f22",
+      "gym_digest": "d4b2dcdb0ef96067115b3ef99a23bb7d969e8bf49e82ff5c4f40b4ee20767450",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.20759832577682297,
+      "paired": 86,
+      "useful": 80
+    },
+    "before": {
+      "comparison_digest": "39c6009437891e4bb95f9556f61972bd8f07013f19d674e1bb3a7ddb581b24df",
+      "gym_digest": "66fa693c6db305079ffbe812964198022e3c2979442bb6e25b22cbc6a40475ee",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.20759832577705742,
+      "paired": 86,
+      "useful": 80
+    },
+    "changed": {
+      "venturi_tube_000129_s20260505": {
+        "after": {
+          "candidate_sha256": "f672425c89e19cfdee196d3aa61871ac1791bf28dba4286335f5ceaa03f1e32e",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000129_s20260505",
+          "program_refusal": null,
+          "program_sha256": "da084b11da99af7d19e08544829450515dfac5106cb248d103ef8de97efd0dcf",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 126.0493032213005,
+              "voxel_iou_64": 0.03205534431770173
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13449926821029476,
+            "message": "",
+            "reward": 0.17008752883205214,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0037152310747474064,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "97d6d8b1a13b894ddb5ec15bfa14741e86baa567b33a4a4d72bfacd6bbc7daa9",
+          "target_sha256": "f6886658d94e40d78abce0d3e3593e28434db92f1e9fe97770d9d0b96e7cdb4c",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "f672425c89e19cfdee196d3aa61871ac1791bf28dba4286335f5ceaa03f1e32e",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000129_s20260505",
+          "program_refusal": null,
+          "program_sha256": "da084b11da99af7d19e08544829450515dfac5106cb248d103ef8de97efd0dcf",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 126.0493032213005,
+              "voxel_iou_64": 0.03205534431770173
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1344992682194411,
+            "message": "",
+            "reward": 0.17008752883350708,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0037152310763786203,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "97d6d8b1a13b894ddb5ec15bfa14741e86baa567b33a4a4d72bfacd6bbc7daa9",
+          "target_sha256": "f6886658d94e40d78abce0d3e3593e28434db92f1e9fe97770d9d0b96e7cdb4c",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_000190_s20260505": {
+        "after": {
+          "candidate_sha256": "4ea038e77300e8c2dc2b1d6f98baf689d1b23c6af9961e2191eb8ff09a845ab3",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000190_s20260505",
+          "program_refusal": null,
+          "program_sha256": "af210b94784dac24606912d6216318d774ee4383fb8473625a38608738ff92ed",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.4491584112523394,
+              "voxel_iou_64": 0.4255498263706198
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13185459502523839,
+            "message": "",
+            "reward": 0.17187534895032902,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0031194997635235833,
+            "topology": 0.5961538461538461,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "f68fec06502e9c3f27429fe071613d5cee600dedef9c4b82053785d483f9a23d",
+          "target_sha256": "250aa1b0973cc7049c23b85e63fb35b52a04575f2069cd070588936645f9db2b",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "4ea038e77300e8c2dc2b1d6f98baf689d1b23c6af9961e2191eb8ff09a845ab3",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000190_s20260505",
+          "program_refusal": null,
+          "program_sha256": "af210b94784dac24606912d6216318d774ee4383fb8473625a38608738ff92ed",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.4491584112523394,
+              "voxel_iou_64": 0.4255498263706198
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13185459502933455,
+            "message": "",
+            "reward": 0.17187534895096626,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.003119499764147647,
+            "topology": 0.5961538461538461,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "f68fec06502e9c3f27429fe071613d5cee600dedef9c4b82053785d483f9a23d",
+          "target_sha256": "250aa1b0973cc7049c23b85e63fb35b52a04575f2069cd070588936645f9db2b",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_001113_s20260505": {
+        "after": {
+          "candidate_sha256": "911286355f783b353c758fb56af39835b0ad3ca9f18e6d2e3268f59fb7b32afb",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001113_s20260505",
+          "program_refusal": null,
+          "program_sha256": "fc5e7238888f112aa059c9dd890f3e9e98f58f57345352dc84e2c367e7450f6d",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 143.66601157043536,
+              "voxel_iou_64": 0.02082358446420215
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13104960534078158,
+            "message": "",
+            "reward": 0.16828143697910208,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002943944931769396,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "076c5957b64737858e96a46b3a7f15cc4fed8c65b25d9c24cd7f5339c5ec7a62",
+          "target_sha256": "01337d95aca8b03c9f105ebc636e7bace2d2fca4c9a48ab98899dfa60759c728",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "911286355f783b353c758fb56af39835b0ad3ca9f18e6d2e3268f59fb7b32afb",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001113_s20260505",
+          "program_refusal": null,
+          "program_sha256": "fc5e7238888f112aa059c9dd890f3e9e98f58f57345352dc84e2c367e7450f6d",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 143.66601157043536,
+              "voxel_iou_64": 0.02082358446420215
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13104960534743962,
+            "message": "",
+            "reward": 0.16828143698013057,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002943944932729749,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "076c5957b64737858e96a46b3a7f15cc4fed8c65b25d9c24cd7f5339c5ec7a62",
+          "target_sha256": "01337d95aca8b03c9f105ebc636e7bace2d2fca4c9a48ab98899dfa60759c728",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_001119_s20260505": {
+        "after": {
+          "candidate_sha256": "b5e02ba207ff66be492cf474cb7f53ae68550f66995dbf5b97a89c9e055dc68b",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001119_s20260505",
+          "program_refusal": null,
+          "program_sha256": "696a01c278c0bcefe2d61e048c3b37c2b6fac40bf4160fed882e2ba4495594d3",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 114.8225685593215,
+              "voxel_iou_64": 0.004096298957959037
+            },
+            "iou": 0.0020615508360099168,
+            "iou_route": "exact",
+            "measures": 0.15553399301667412,
+            "message": "",
+            "reward": 0.1758031034093275,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.008835384449119585,
+            "topology": 0.5833333333333333,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "cd2162cd249d3dd4b9ad8d6c715c4fc60f51c4481e93da0e31ed3d41e8e14496",
+          "target_sha256": "78fc7d010f6bdaeb10faf886336ec5ba7a0776ed6f39deb54f61c72e7bddfc8e",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "b5e02ba207ff66be492cf474cb7f53ae68550f66995dbf5b97a89c9e055dc68b",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001119_s20260505",
+          "program_refusal": null,
+          "program_sha256": "696a01c278c0bcefe2d61e048c3b37c2b6fac40bf4160fed882e2ba4495594d3",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 114.8225685593215,
+              "voxel_iou_64": 0.004096298957959037
+            },
+            "iou": 0.0020615508359536857,
+            "iou_route": "exact",
+            "measures": 0.15553399301667412,
+            "message": "",
+            "reward": 0.17580310340929714,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.008835384449119585,
+            "topology": 0.5833333333333333,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "cd2162cd249d3dd4b9ad8d6c715c4fc60f51c4481e93da0e31ed3d41e8e14496",
+          "target_sha256": "78fc7d010f6bdaeb10faf886336ec5ba7a0776ed6f39deb54f61c72e7bddfc8e",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_001778_s20260505": {
+        "after": {
+          "candidate_sha256": "b8573e2587e8a57869f286116fbc33bcf940d2abaed7084ed73048ec5f156eae",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001778_s20260505",
+          "program_refusal": null,
+          "program_sha256": "8921cf07ac7f5cf5a254ece7094e0fe54751c85f2b15c119457b69f180d19317",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 135.5766889533417,
+              "voxel_iou_64": 0.030817610062893082
+            },
+            "iou": 0.0,
+            "iou_route": "sampled",
+            "measures": 0.1324954530968834,
+            "message": "",
+            "reward": 0.17220297810453486,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.004905524315625494,
+            "topology": 0.5961538461538461,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "f1c29af9f973f41258f67f79dc40b7487ea1d5f90438903b9044f4c1a3fdb77f",
+          "target_sha256": "457771256af411d5c0cf5f08359be418e1311a9203027445f14226b3733db23d",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "b8573e2587e8a57869f286116fbc33bcf940d2abaed7084ed73048ec5f156eae",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001778_s20260505",
+          "program_refusal": null,
+          "program_sha256": "8921cf07ac7f5cf5a254ece7094e0fe54751c85f2b15c119457b69f180d19317",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 135.5766889533417,
+              "voxel_iou_64": 0.030817610062893082
+            },
+            "iou": 0.0,
+            "iou_route": "sampled",
+            "measures": 0.13249545309925953,
+            "message": "",
+            "reward": 0.1722029781049254,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.004905524316142249,
+            "topology": 0.5961538461538461,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "f1c29af9f973f41258f67f79dc40b7487ea1d5f90438903b9044f4c1a3fdb77f",
+          "target_sha256": "457771256af411d5c0cf5f08359be418e1311a9203027445f14226b3733db23d",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_001921_s20260505": {
+        "after": {
+          "candidate_sha256": "47f3c71e17acc8bc8dd373614493128df8b0a6573612443ad5b8d155c31ea528",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001921_s20260505",
+          "program_refusal": null,
+          "program_sha256": "aa83cddf4e2f2235c0b0ca91272282bbbb71d82e1bad21d3ea74d862ac95c0fe",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 124.41484600222947,
+              "voxel_iou_64": 0.03589590188453485
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.14241027242905854,
+            "message": "",
+            "reward": 0.1703021543164622,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.006551554416530287,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fb41f0a0e027fb629f000eadb6080ce4ff379634677a6b6376827f5f2ae7c18a",
+          "target_sha256": "8a0e0b11aacedf2d366f50d84b7a0a601f1d022c6abd51a57d81cd5f9c8910c7",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "47f3c71e17acc8bc8dd373614493128df8b0a6573612443ad5b8d155c31ea528",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001921_s20260505",
+          "program_refusal": null,
+          "program_sha256": "aa83cddf4e2f2235c0b0ca91272282bbbb71d82e1bad21d3ea74d862ac95c0fe",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 124.41484600222947,
+              "voxel_iou_64": 0.03589590188453485
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.14241027243259705,
+            "message": "",
+            "reward": 0.17030215431707196,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.006551554417508598,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fb41f0a0e027fb629f000eadb6080ce4ff379634677a6b6376827f5f2ae7c18a",
+          "target_sha256": "8a0e0b11aacedf2d366f50d84b7a0a601f1d022c6abd51a57d81cd5f9c8910c7",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_001929_s20260505": {
+        "after": {
+          "candidate_sha256": "a87d1537500dc45272f0340785662206215f9800dc78120a3d32f20a8c2cb89a",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001929_s20260505",
+          "program_refusal": null,
+          "program_sha256": "a34e1d6877fd464ed5ccb18545d6697727905b48c1f70214ccd72a587aaba455",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 124.24169901861187,
+              "voxel_iou_64": 0.0
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13546277272328894,
+            "message": "",
+            "reward": 0.1711678081336254,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002817287525788058,
+            "topology": 0.5833333333333333,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "6bfb6ea20174536357de44b0e9b64d45abaad71fd10a25eeb8443693726bfd19",
+          "target_sha256": "8cc9542b4b8306ac85bf39dc5f86bcb39d36d81322a9f59dc2b93181dec79dd6",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "a87d1537500dc45272f0340785662206215f9800dc78120a3d32f20a8c2cb89a",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001929_s20260505",
+          "program_refusal": null,
+          "program_sha256": "a34e1d6877fd464ed5ccb18545d6697727905b48c1f70214ccd72a587aaba455",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 124.24169901861187,
+              "voxel_iou_64": 0.0
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1354627727342051,
+            "message": "",
+            "reward": 0.17116780813531193,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0028172875273647204,
+            "topology": 0.5833333333333333,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "6bfb6ea20174536357de44b0e9b64d45abaad71fd10a25eeb8443693726bfd19",
+          "target_sha256": "8cc9542b4b8306ac85bf39dc5f86bcb39d36d81322a9f59dc2b93181dec79dd6",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_002230_s20260505": {
+        "after": {
+          "candidate_sha256": "8f80c3fe9e6621b7ff0d53cf8a45973e96f94a376e990face970cfcdfffd7fd9",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_002230_s20260505",
+          "program_refusal": null,
+          "program_sha256": "a0816ce8c80c3f8dfe94977536dfbbec70d64b29d0f6ac27b18c9640f193cfc4",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 152.09971356678693,
+              "voxel_iou_64": 0.020103388856978748
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13035968252229937,
+            "message": "",
+            "reward": 0.16821756641563246,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.003160752465291582,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "9463de6b5fac4306c8da7b6fc6fc210aad76701fb9b4956c8a0846b4c9d6625a",
+          "target_sha256": "9fe9ba99165ee73780e1c35510c22ec33ca248a4cffaadac612a0ac521cd6c94",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "8f80c3fe9e6621b7ff0d53cf8a45973e96f94a376e990face970cfcdfffd7fd9",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_002230_s20260505",
+          "program_refusal": null,
+          "program_sha256": "a0816ce8c80c3f8dfe94977536dfbbec70d64b29d0f6ac27b18c9640f193cfc4",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 152.09971356678693,
+              "voxel_iou_64": 0.020103388856978748
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13035968253183414,
+            "message": "",
+            "reward": 0.16821756641711544,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0031607524667417383,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "9463de6b5fac4306c8da7b6fc6fc210aad76701fb9b4956c8a0846b4c9d6625a",
+          "target_sha256": "9fe9ba99165ee73780e1c35510c22ec33ca248a4cffaadac612a0ac521cd6c94",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_003350_s20260505": {
+        "after": {
+          "candidate_sha256": "f30a011465505e1a9e942dddc55e257e91fd5e0d6fe36a470082a2ea568880c4",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_003350_s20260505",
+          "program_refusal": null,
+          "program_sha256": "1b918bad4b97328faa1d9ecb90604430ea67104d4c3395ce809c78716c769181",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 123.85250182646688,
+              "voxel_iou_64": 0.04884873214806179
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13257671295532167,
+            "message": "",
+            "reward": 0.1697774898037687,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.003341200935028376,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "7ac6bbae066b86e63ebaf17c5b185f8d3be74a5fa126d89568e9bb8e5ac9e0cd",
+          "target_sha256": "0bdbe3304590d8a66cbb31040cbd2ad391a50693b68cff1ddacf40c878b3c84c",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "f30a011465505e1a9e942dddc55e257e91fd5e0d6fe36a470082a2ea568880c4",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_003350_s20260505",
+          "program_refusal": null,
+          "program_sha256": "1b918bad4b97328faa1d9ecb90604430ea67104d4c3395ce809c78716c769181",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 123.85250182646688,
+              "voxel_iou_64": 0.04884873214806179
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13257671296706305,
+            "message": "",
+            "reward": 0.16977748980561017,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0033412009369275606,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "7ac6bbae066b86e63ebaf17c5b185f8d3be74a5fa126d89568e9bb8e5ac9e0cd",
+          "target_sha256": "0bdbe3304590d8a66cbb31040cbd2ad391a50693b68cff1ddacf40c878b3c84c",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_003422_s20260505": {
+        "after": {
+          "candidate_sha256": "2f015900c5fa28c582a963c34febf0afc87faf079b4bcbb6b64bc72a0ebbfb6d",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_003422_s20260505",
+          "program_refusal": null,
+          "program_sha256": "cdd4ce6ce9b39641fc582c622edba79afe0b70aa6a2d11a8552b375507c74517",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 130.25749585938388,
+              "voxel_iou_64": 0.032217797063543954
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13215295916143746,
+            "message": "",
+            "reward": 0.1744477341647433,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002645071688512837,
+            "topology": 0.625,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "37975b05b0663496d4ad35e8320e0bca5df9440d54a0d85d0b86863be33661ba",
+          "target_sha256": "99dcff5acab94e4b3351932fded7eff378a9d717867d35858ea7c7920fa69d6c",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "2f015900c5fa28c582a963c34febf0afc87faf079b4bcbb6b64bc72a0ebbfb6d",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_003422_s20260505",
+          "program_refusal": null,
+          "program_sha256": "cdd4ce6ce9b39641fc582c622edba79afe0b70aa6a2d11a8552b375507c74517",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 130.25749585938388,
+              "voxel_iou_64": 0.032217797063543954
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13215295916992328,
+            "message": "",
+            "reward": 0.17444773416604148,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0026450716896432433,
+            "topology": 0.625,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "37975b05b0663496d4ad35e8320e0bca5df9440d54a0d85d0b86863be33661ba",
+          "target_sha256": "99dcff5acab94e4b3351932fded7eff378a9d717867d35858ea7c7920fa69d6c",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_004332_s20260505": {
+        "after": {
+          "candidate_sha256": "02f3d44bbbf21c3654d764d3cfef102b2414e9b3c09f340ccd6be8aaa36dbfe0",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_004332_s20260505",
+          "program_refusal": null,
+          "program_sha256": "d2f479dfa2e34f0a8c42a8096130c94708d2de0556eaae4e08d56969cdd062fd",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 134.12853033566594,
+              "voxel_iou_64": 0.029020485048269366
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13333362948926114,
+            "message": "",
+            "reward": 0.16862497293165957,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0032046315429750762,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "4b3d39228573fc1e2c10e099ded7708ab75030c181395f6d3b191ace5966a70c",
+          "target_sha256": "502870ea48127d74ca2d1995170b5024cd7a4bfca8d46478c94fcdcbe8d67a14",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "02f3d44bbbf21c3654d764d3cfef102b2414e9b3c09f340ccd6be8aaa36dbfe0",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_004332_s20260505",
+          "program_refusal": null,
+          "program_sha256": "d2f479dfa2e34f0a8c42a8096130c94708d2de0556eaae4e08d56969cdd062fd",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 134.12853033566594,
+              "voxel_iou_64": 0.029020485048269366
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13333362949295413,
+            "message": "",
+            "reward": 0.16862497293223677,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0032046315435576597,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "4b3d39228573fc1e2c10e099ded7708ab75030c181395f6d3b191ace5966a70c",
+          "target_sha256": "502870ea48127d74ca2d1995170b5024cd7a4bfca8d46478c94fcdcbe8d67a14",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_004538_s20260505": {
+        "after": {
+          "candidate_sha256": "33a7da96b5eaf1be778a1b211751eeda139ebd13f9779608126e24497ae8e858",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_004538_s20260505",
+          "program_refusal": null,
+          "program_sha256": "b8f4d3ab911d962494114f18656951aecc27b6b08cd623bc0d078409ca25d36f",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.7006785817411076,
+              "voxel_iou_64": 0.41100826240914456
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13338593705838372,
+            "message": "",
+            "reward": 0.1697883609102562,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0026125035466886175,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "f7173e88f4f452a8441421908596693efd0ef80a30833097fbda8fc4c904a4ce",
+          "target_sha256": "e7236f28ae6a92438a6e22afa1354d74b86cf8812f0177bfe97c4fbfaae5f07e",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "33a7da96b5eaf1be778a1b211751eeda139ebd13f9779608126e24497ae8e858",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_004538_s20260505",
+          "program_refusal": null,
+          "program_sha256": "b8f4d3ab911d962494114f18656951aecc27b6b08cd623bc0d078409ca25d36f",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.7006785817411076,
+              "voxel_iou_64": 0.41100826240914456
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13338593706851096,
+            "message": "",
+            "reward": 0.16978836091180555,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0026125035480379774,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "f7173e88f4f452a8441421908596693efd0ef80a30833097fbda8fc4c904a4ce",
+          "target_sha256": "e7236f28ae6a92438a6e22afa1354d74b86cf8812f0177bfe97c4fbfaae5f07e",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_005161_s20260505": {
+        "after": {
+          "candidate_sha256": "7ef1db51e5571bd4fb92fd608340952f76ff710918274f8271ab8e18a9676b30",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005161_s20260505",
+          "program_refusal": null,
+          "program_sha256": "dccf7f03058f84a4b309c6b3c8009c0c40e448118cc8708aeb6d7e4c1c977865",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 137.10369333067945,
+              "voxel_iou_64": 0.03632860877941379
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13156448357954606,
+            "message": "",
+            "reward": 0.16956565473178506,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0027842816294437085,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "67ae4191c695eec67e0f6e6002f7f12a1d7fb4d3786d9bc9268f39367a1e8d15",
+          "target_sha256": "a20b778b6731e71476954b9d58105dc8652aba1ac43e797f2be83f4b7e099b0a",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "7ef1db51e5571bd4fb92fd608340952f76ff710918274f8271ab8e18a9676b30",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005161_s20260505",
+          "program_refusal": null,
+          "program_sha256": "dccf7f03058f84a4b309c6b3c8009c0c40e448118cc8708aeb6d7e4c1c977865",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 137.10369333067945,
+              "voxel_iou_64": 0.03632860877941379
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13156448358405326,
+            "message": "",
+            "reward": 0.1695656547324777,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002784281630067144,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "67ae4191c695eec67e0f6e6002f7f12a1d7fb4d3786d9bc9268f39367a1e8d15",
+          "target_sha256": "a20b778b6731e71476954b9d58105dc8652aba1ac43e797f2be83f4b7e099b0a",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_005393_s20260505": {
+        "after": {
+          "candidate_sha256": "5e96945eeb35f9bda9c91b0eb5d999bafea2addded850358f0c50e1624041b15",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005393_s20260505",
+          "program_refusal": null,
+          "program_sha256": "a1de1bde819e1407bcb49fbee0c4220308e8e8f7db96a6169b17adee7e2571eb",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.617767673170012,
+              "voxel_iou_64": 0.29035532994923857
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1312433855461433,
+            "message": "",
+            "reward": 0.17432903943040456,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0026754250494461767,
+            "topology": 0.625,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "c2b393e5bd77cf1bf49f055dde18f3c6f85d5163eef77bd6076665310ba3e609",
+          "target_sha256": "dc87ffdc2e32862b9c323f914ecb67cc77aa39c1a446db112807d67a023c697b",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "5e96945eeb35f9bda9c91b0eb5d999bafea2addded850358f0c50e1624041b15",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005393_s20260505",
+          "program_refusal": null,
+          "program_sha256": "a1de1bde819e1407bcb49fbee0c4220308e8e8f7db96a6169b17adee7e2571eb",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.617767673170012,
+              "voxel_iou_64": 0.29035532994923857
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13124338555622575,
+            "message": "",
+            "reward": 0.17432903943194736,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0026754250507916573,
+            "topology": 0.625,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "c2b393e5bd77cf1bf49f055dde18f3c6f85d5163eef77bd6076665310ba3e609",
+          "target_sha256": "dc87ffdc2e32862b9c323f914ecb67cc77aa39c1a446db112807d67a023c697b",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_005397_s20260505": {
+        "after": {
+          "candidate_sha256": "bcd2f4c6c9ee4ad692e2bfe36ba95f2ba93da6364139520b943c86abff30f958",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005397_s20260505",
+          "program_refusal": null,
+          "program_sha256": "4f28e91a3315d1efd8a5c8c57c815d322ce51ec580f73b7a380062761bd9fe68",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 110.19497026410946,
+              "voxel_iou_64": 0.0414557394992475
+            },
+            "iou": 0.0,
+            "iou_route": "sampled",
+            "measures": 0.1362699906882178,
+            "message": "",
+            "reward": 0.20916480647856825,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.005691538782658052,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "7de6a7a712a7128c5fb60395597f2e3661931e01af349cb296560fde17a247eb",
+          "target_sha256": "cc2a32c9d38f89cac9f4fd6f5edf6c13506f59876d322ae1a44c9c38ea3e4910",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "bcd2f4c6c9ee4ad692e2bfe36ba95f2ba93da6364139520b943c86abff30f958",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005397_s20260505",
+          "program_refusal": null,
+          "program_sha256": "4f28e91a3315d1efd8a5c8c57c815d322ce51ec580f73b7a380062761bd9fe68",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 110.19497026410946,
+              "voxel_iou_64": 0.0414557394992475
+            },
+            "iou": 0.0,
+            "iou_route": "sampled",
+            "measures": 0.1362699906897086,
+            "message": "",
+            "reward": 0.20916480647882008,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.005691538783032595,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "7de6a7a712a7128c5fb60395597f2e3661931e01af349cb296560fde17a247eb",
+          "target_sha256": "cc2a32c9d38f89cac9f4fd6f5edf6c13506f59876d322ae1a44c9c38ea3e4910",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_005639_s20260505": {
+        "after": {
+          "candidate_sha256": "f100ced0647e5f99dd2f59611302db8c9971e7c354639473e021cdf6e077582b",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005639_s20260505",
+          "program_refusal": null,
+          "program_sha256": "62dccda35ae43e4ff2656700c5c0ea39a9876c5e591bd70971a95372103bb36c",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.48129194559682154,
+              "voxel_iou_64": 0.6771362586605081
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13894713237841694,
+            "message": "",
+            "reward": 0.1982149682702431,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.005237817771531978,
+            "topology": 0.875,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fcadd8ec073d6fea2099c599de108e41146df0464d0f87146a2df4ffc8842d24",
+          "target_sha256": "eb0fe6d5da4781590d0bf2373087c27ec71a9d0cf8f62dd61403a727339e2f49",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "f100ced0647e5f99dd2f59611302db8c9971e7c354639473e021cdf6e077582b",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005639_s20260505",
+          "program_refusal": null,
+          "program_sha256": "62dccda35ae43e4ff2656700c5c0ea39a9876c5e591bd70971a95372103bb36c",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.48129194559682154,
+              "voxel_iou_64": 0.6771362586605081
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1389471323800996,
+            "message": "",
+            "reward": 0.19821496827052373,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.005237817771927901,
+            "topology": 0.875,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fcadd8ec073d6fea2099c599de108e41146df0464d0f87146a2df4ffc8842d24",
+          "target_sha256": "eb0fe6d5da4781590d0bf2373087c27ec71a9d0cf8f62dd61403a727339e2f49",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_005841_s20260505": {
+        "after": {
+          "candidate_sha256": "137234b1ac17e17bfccb31645ca50f2d149c2a2406bb9c64e553bcb09a48f3b6",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005841_s20260505",
+          "program_refusal": null,
+          "program_sha256": "d6a31a59ff926b6bf2cceaa55a8f419993c988f1236209745584c71475f64197",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 146.2364257346187,
+              "voxel_iou_64": 0.013471082750936898
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13281636000820307,
+            "message": "",
+            "reward": 0.16858761851151793,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.003445201615576384,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "922673d7a8438f596f23a92751b2984c7174710d7112643f9d36c5f031087d6a",
+          "target_sha256": "2c94cae7ebba6d23519e46b9eedf3e5536cf91e4d6377465ed997826964735a1",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "137234b1ac17e17bfccb31645ca50f2d149c2a2406bb9c64e553bcb09a48f3b6",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005841_s20260505",
+          "program_refusal": null,
+          "program_sha256": "d6a31a59ff926b6bf2cceaa55a8f419993c988f1236209745584c71475f64197",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 146.2364257346187,
+              "voxel_iou_64": 0.013471082750936898
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13281636001957567,
+            "message": "",
+            "reward": 0.16858761851330856,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.003445201617467671,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "922673d7a8438f596f23a92751b2984c7174710d7112643f9d36c5f031087d6a",
+          "target_sha256": "2c94cae7ebba6d23519e46b9eedf3e5536cf91e4d6377465ed997826964735a1",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_005998_s20260505": {
+        "after": {
+          "candidate_sha256": "e8b704ef06c78c42eee5b0a807b006d4482a2aef5ec4aa44b9502ba64e6aad14",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005998_s20260505",
+          "program_refusal": null,
+          "program_sha256": "b1fc7b542c842406b725b0ebb16bb4ace8c21d8d48b339e6ccfb22ee27f8718f",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 107.71777165039374,
+              "voxel_iou_64": 0.06657420249653259
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13437113250491928,
+            "message": "",
+            "reward": 0.17001138042309283,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0032793044915353353,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "61de7c44e13d6388ee96e2c88e14a6c6c7aa33aa75ba83303c1ffeee11474527",
+          "target_sha256": "cc997c6418a524ca5261d416e0a509b400f9e76ae140eca55540b70ddcffa2a2",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "e8b704ef06c78c42eee5b0a807b006d4482a2aef5ec4aa44b9502ba64e6aad14",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005998_s20260505",
+          "program_refusal": null,
+          "program_sha256": "b1fc7b542c842406b725b0ebb16bb4ace8c21d8d48b339e6ccfb22ee27f8718f",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 107.71777165039374,
+              "voxel_iou_64": 0.06657420249653259
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1343711325196668,
+            "message": "",
+            "reward": 0.17001138042540545,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.003279304493918466,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "61de7c44e13d6388ee96e2c88e14a6c6c7aa33aa75ba83303c1ffeee11474527",
+          "target_sha256": "cc997c6418a524ca5261d416e0a509b400f9e76ae140eca55540b70ddcffa2a2",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_006423_s20260505": {
+        "after": {
+          "candidate_sha256": "4c5cadb962c00b5bb6dda4d0566dd0cdc431c6f37bfc0fa68f6921e13599c00a",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006423_s20260505",
+          "program_refusal": null,
+          "program_sha256": "7fc3f4e02ef7ca4ce37ce79ddd1bff71613168dde3c3ad20fd88620a8a32f6cd",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 94.11893680344107,
+              "voxel_iou_64": 0.015635858234885336
+            },
+            "iou": 0.0023290792303570494,
+            "iou_route": "exact",
+            "measures": 0.15929558618244466,
+            "message": "",
+            "reward": 0.17650905761825836,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.009232968142485446,
+            "topology": 0.5833333333333333,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "70c70ca0fdd929ebd20bf5cc768e1e92377278bf5759483b2514e21d6c57fdb5",
+          "target_sha256": "4b583276b3191de89a90d277dd4b197e1fd7631b05d2566024aa7def827211a9",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "4c5cadb962c00b5bb6dda4d0566dd0cdc431c6f37bfc0fa68f6921e13599c00a",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006423_s20260505",
+          "program_refusal": null,
+          "program_sha256": "7fc3f4e02ef7ca4ce37ce79ddd1bff71613168dde3c3ad20fd88620a8a32f6cd",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 94.11893680344107,
+              "voxel_iou_64": 0.015635858234885336
+            },
+            "iou": 0.002329079230307133,
+            "iou_route": "exact",
+            "measures": 0.15929558618244466,
+            "message": "",
+            "reward": 0.17650905761823144,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.009232968142485446,
+            "topology": 0.5833333333333333,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "70c70ca0fdd929ebd20bf5cc768e1e92377278bf5759483b2514e21d6c57fdb5",
+          "target_sha256": "4b583276b3191de89a90d277dd4b197e1fd7631b05d2566024aa7def827211a9",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_006599_s20260505": {
+        "after": {
+          "candidate_sha256": "0819949a6682377eadefb24de76d9ca3e08e700f9be2f6c284ac3ab3fb1b3953",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006599_s20260505",
+          "program_refusal": null,
+          "program_sha256": "5c8d7f507dfd83d17e39fc9873506df9b601651d8f94dafc446341086b85b2ee",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 132.87287031533185,
+              "voxel_iou_64": 0.04206291148500366
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13223924485411848,
+            "message": "",
+            "reward": 0.16846783790445713,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0031350530136551673,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "e413b669bf59be44b00c246d7da7b872f7c6033f4ed739783231d5c05969e6d9",
+          "target_sha256": "5d80fcd027a098bbb48ed096de888f96bf776ebcd9b1f1b8671c778e2f14b217",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "0819949a6682377eadefb24de76d9ca3e08e700f9be2f6c284ac3ab3fb1b3953",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006599_s20260505",
+          "program_refusal": null,
+          "program_sha256": "5c8d7f507dfd83d17e39fc9873506df9b601651d8f94dafc446341086b85b2ee",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 132.87287031533185,
+              "voxel_iou_64": 0.04206291148500366
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13223924485768124,
+            "message": "",
+            "reward": 0.16846783790501194,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.003135053014201974,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "e413b669bf59be44b00c246d7da7b872f7c6033f4ed739783231d5c05969e6d9",
+          "target_sha256": "5d80fcd027a098bbb48ed096de888f96bf776ebcd9b1f1b8671c778e2f14b217",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_006660_s20260505": {
+        "after": {
+          "candidate_sha256": "d11076aab17b49fa9971575c7660d14c5823e6e32ed3bf9af5e1c7deb7f65d64",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006660_s20260505",
+          "program_refusal": null,
+          "program_sha256": "dc0b17da1260f8f8ad1e06dfde250d062edad338be29278eea95f05c7a88157b",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 149.62300647336696,
+              "voxel_iou_64": 0.018377895475719483
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13296861055699222,
+            "message": "",
+            "reward": 0.1699909773811744,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.00453069279562246,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "74aa8bc752e9aefd2b79ebc417df90b20a29eb83f7eb7320118bbf3deb282834",
+          "target_sha256": "5ab13bd800463a9bf9873f20a22bde1181fc1177c3fdd89f104aa281a97f5108",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "d11076aab17b49fa9971575c7660d14c5823e6e32ed3bf9af5e1c7deb7f65d64",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006660_s20260505",
+          "program_refusal": null,
+          "program_sha256": "dc0b17da1260f8f8ad1e06dfde250d062edad338be29278eea95f05c7a88157b",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 149.62300647336696,
+              "voxel_iou_64": 0.018377895475719483
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13296861056187811,
+            "message": "",
+            "reward": 0.16999097738196908,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.004530692796623043,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "74aa8bc752e9aefd2b79ebc417df90b20a29eb83f7eb7320118bbf3deb282834",
+          "target_sha256": "5ab13bd800463a9bf9873f20a22bde1181fc1177c3fdd89f104aa281a97f5108",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_008760_s20260505": {
+        "after": {
+          "candidate_sha256": "7e1098519f7cc3e9729871d1f6223fe7c181595b7bd9de750d8368c17105a95a",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_008760_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e5bb8b6283144f7ada12463f40acc21588a1882f13cd9a49d568e291e3d6557f",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 136.73381782168764,
+              "voxel_iou_64": 0.032617845117845115
+            },
+            "iou": 0.0018962427829560923,
+            "iou_route": "exact",
+            "measures": 0.14540744758114005,
+            "message": "",
+            "reward": 0.17788250170456588,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.007248334654190066,
+            "topology": 0.625,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "8e00948b2de9d79a18875f9c077df19698d269f5217b5e0b421c97e1f07439ee",
+          "target_sha256": "a532858ef55aecb4b7afa78526c3905f43bd481903f0350060dd027a88a1048b",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "7e1098519f7cc3e9729871d1f6223fe7c181595b7bd9de750d8368c17105a95a",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_008760_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e5bb8b6283144f7ada12463f40acc21588a1882f13cd9a49d568e291e3d6557f",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 136.73381782168764,
+              "voxel_iou_64": 0.032617845117845115
+            },
+            "iou": 0.001896242782952259,
+            "iou_route": "exact",
+            "measures": 0.14540744758329588,
+            "message": "",
+            "reward": 0.17788250170494244,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.007248334654838998,
+            "topology": 0.625,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "8e00948b2de9d79a18875f9c077df19698d269f5217b5e0b421c97e1f07439ee",
+          "target_sha256": "a532858ef55aecb4b7afa78526c3905f43bd481903f0350060dd027a88a1048b",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      }
+    },
+    "inputs_sha256": "46a8b8a2c1c43214f694545ee41a305f59885c90854f560fc4e51d4b38483003",
+    "records": 90,
+    "statuses": {
+      "after": {
+        "arris_refusal": 3,
+        "ok": 87
+      },
+      "before": {
+        "arris_refusal": 3,
+        "ok": 87
+      }
+    },
+    "unpaired_upstream_rows": {
+      "phone_stand_005044_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 1 and 4",
+        "program_sha256": "10a96d47253d12b6834a4e9ffbc44e7f3c28f89214ea1e1a708a26d5be3543a6",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_000151_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 2 and 7",
+        "program_sha256": "f0f2af967757828c5b548a5064d18fb612c6cef3f2e3cc1f108a4589f14298b1",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_000559_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 2 and 7",
+        "program_sha256": "b2ac898e86082ab1c5414afb64f0ac784e547930fd9369cb306a7e46dab8ec89",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      }
+    },
+    "upstream_scored": 89,
+    "version_only": 68
+  },
+  "expansion/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "44228de2b53f73965151b99c34e60346275eecee8efdbc417dd0c1c4cca0547d",
+      "gym_digest": "5ecd4a464335213989d849f1756e773ea5ab2f559b888276b2ddac774990fc27",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.21461443929843646,
+      "paired": 89,
+      "useful": 88
+    },
+    "before": {
+      "comparison_digest": "5c65195a72f566fd16a3b2c171745376d55e403e2548e6f87a7a60729862d81a",
+      "gym_digest": "05a711147bfa6fc9a96ac16a82ff6e56e68a9a9b273bb1d65be3c18437defdbb",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.20678132426278784,
+      "paired": 88,
+      "useful": 87
+    },
+    "changed": {
+      "phone_stand_005218_s20260505": {
+        "after": {
+          "candidate_sha256": "0e10603781f5ca526810e51fb086da8e31aa6f829bdebf895486ddc9615156ea",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_005218_s20260505",
+          "program_refusal": null,
+          "program_sha256": "88bd3e2f2e941ec96313c51f31d4320d9cbb23a7570621708f8aa6a967d2e8be",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.3417919864397072,
+              "voxel_iou_64": 0.5367732688345427
+            },
+            "iou": 9.789811320200508e-07,
+            "iou_route": "exact",
+            "measures": 0.19370385065125617,
+            "message": "",
+            "reward": 0.20498035322995367,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.03220034164098632,
+            "topology": 0.8275862068965517,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "5385441b4d803bc57c0faecc3998c0d961f10400b97929187746af97efeddcb1",
+          "target_sha256": "90e8c263901c42833cabf9463462de77512724a20d08e535051d85eb1f2b19e4",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_005218_s20260505",
+          "program_refusal": {
+            "entities": [
+              "+f4",
+              "+e2",
+              "+f14"
+            ],
+            "kind": "OpDegenerateError",
+            "message": "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f14)"
+          },
+          "program_sha256": "88bd3e2f2e941ec96313c51f31d4320d9cbb23a7570621708f8aa6a967d2e8be",
+          "program_status": "arris_refusal",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f14)",
+            "reward": -0.5,
+            "reward_version": 1,
+            "status": "arris_refusal",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "5385441b4d803bc57c0faecc3998c0d961f10400b97929187746af97efeddcb1",
+          "target_sha256": "90e8c263901c42833cabf9463462de77512724a20d08e535051d85eb1f2b19e4",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_000129_s20260505": {
+        "after": {
+          "candidate_sha256": "2c02a2e647b626e1a17dc23eae11042e8bfc4e3241fa22cefae46ed372442085",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000129_s20260505",
+          "program_refusal": null,
+          "program_sha256": "cbfbfa8412d724dd4496ccdc9f45603cd631b7115f6eb091530f4907962e4a10",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.5784396245358497,
+              "voxel_iou_64": 0.49654049654049653
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13352294319102725,
+            "message": "",
+            "reward": 0.2083847959849389,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0026607307714830034,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "97d6d8b1a13b894ddb5ec15bfa14741e86baa567b33a4a4d72bfacd6bbc7daa9",
+          "target_sha256": "f6886658d94e40d78abce0d3e3593e28434db92f1e9fe97770d9d0b96e7cdb4c",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "2c02a2e647b626e1a17dc23eae11042e8bfc4e3241fa22cefae46ed372442085",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000129_s20260505",
+          "program_refusal": null,
+          "program_sha256": "cbfbfa8412d724dd4496ccdc9f45603cd631b7115f6eb091530f4907962e4a10",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.5784396245358497,
+              "voxel_iou_64": 0.49654049654049653
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13352294320016714,
+            "message": "",
+            "reward": 0.2083847959863399,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.00266073077272093,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "97d6d8b1a13b894ddb5ec15bfa14741e86baa567b33a4a4d72bfacd6bbc7daa9",
+          "target_sha256": "f6886658d94e40d78abce0d3e3593e28434db92f1e9fe97770d9d0b96e7cdb4c",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_000190_s20260505": {
+        "after": {
+          "candidate_sha256": "d30f3ff01569b2fdbbc10e2745470068acea338d1157249fda1bfd08cf96d8bf",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000190_s20260505",
+          "program_refusal": null,
+          "program_sha256": "3698029182d0aba2a22dc8f24f25b857c15ac48e50cc8520fdaa75042a49fbc6",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.39057429077644057,
+              "voxel_iou_64": 0.6077909887359199
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13195608805604125,
+            "message": "",
+            "reward": 0.20823880747614512,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0031461895450336295,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "f68fec06502e9c3f27429fe071613d5cee600dedef9c4b82053785d483f9a23d",
+          "target_sha256": "250aa1b0973cc7049c23b85e63fb35b52a04575f2069cd070588936645f9db2b",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "d30f3ff01569b2fdbbc10e2745470068acea338d1157249fda1bfd08cf96d8bf",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000190_s20260505",
+          "program_refusal": null,
+          "program_sha256": "3698029182d0aba2a22dc8f24f25b857c15ac48e50cc8520fdaa75042a49fbc6",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.39057429077644057,
+              "voxel_iou_64": 0.6077909887359199
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13195608806013392,
+            "message": "",
+            "reward": 0.20823880747678247,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.003146189545662102,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "f68fec06502e9c3f27429fe071613d5cee600dedef9c4b82053785d483f9a23d",
+          "target_sha256": "250aa1b0973cc7049c23b85e63fb35b52a04575f2069cd070588936645f9db2b",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_000559_s20260505": {
+        "after": {
+          "candidate_sha256": "3d3cacaf633a9e21c61e8702fb17bb96bdf3d3d64718dfe65cbcf40def28d2b7",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000559_s20260505",
+          "program_refusal": null,
+          "program_sha256": "7cfe49964189fbdcc36f7d56253819ac25e4b891bf4a05d90db0fbecb79907f6",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.32763971828299915,
+              "voxel_iou_64": 0.7697540554683412
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1314113459897748,
+            "message": "",
+            "reward": 0.2081719314197955,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.003195553416117668,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "7c9affdc8eeb62b949362e6039d957bd8259bae62b3f7d87453618916b5e1beb",
+          "target_sha256": "e3b522ff53163e6e0c1506bd12a9451bad14a9d504293f29bd92a7c98a00111e",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "3d3cacaf633a9e21c61e8702fb17bb96bdf3d3d64718dfe65cbcf40def28d2b7",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000559_s20260505",
+          "program_refusal": null,
+          "program_sha256": "7cfe49964189fbdcc36f7d56253819ac25e4b891bf4a05d90db0fbecb79907f6",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.32763971828299915,
+              "voxel_iou_64": 0.7697540554683412
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1314113459944162,
+            "message": "",
+            "reward": 0.2081719314205191,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.003195553416836317,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "7c9affdc8eeb62b949362e6039d957bd8259bae62b3f7d87453618916b5e1beb",
+          "target_sha256": "e3b522ff53163e6e0c1506bd12a9451bad14a9d504293f29bd92a7c98a00111e",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_001113_s20260505": {
+        "after": {
+          "candidate_sha256": "c8f338b6b1a366e8badaf1fb88c9bb9d4ab77c765b8a5cfe30736ffc4620b7a2",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001113_s20260505",
+          "program_refusal": null,
+          "program_sha256": "65849e5bf8f69bffa296cc6b4ca769d4b5c9d6ff63cf262b614c560beeea0182",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 130.42472328244799,
+              "voxel_iou_64": 0.02997979797979798
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1311319642589714,
+            "message": "",
+            "reward": 0.20810193773084848,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0029564633769431367,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "076c5957b64737858e96a46b3a7f15cc4fed8c65b25d9c24cd7f5339c5ec7a62",
+          "target_sha256": "01337d95aca8b03c9f105ebc636e7bace2d2fca4c9a48ab98899dfa60759c728",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "c8f338b6b1a366e8badaf1fb88c9bb9d4ab77c765b8a5cfe30736ffc4620b7a2",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001113_s20260505",
+          "program_refusal": null,
+          "program_sha256": "65849e5bf8f69bffa296cc6b4ca769d4b5c9d6ff63cf262b614c560beeea0182",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 130.42472328244799,
+              "voxel_iou_64": 0.02997979797979798
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13113196426562482,
+            "message": "",
+            "reward": 0.2081019377318768,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0029564633779068693,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "076c5957b64737858e96a46b3a7f15cc4fed8c65b25d9c24cd7f5339c5ec7a62",
+          "target_sha256": "01337d95aca8b03c9f105ebc636e7bace2d2fca4c9a48ab98899dfa60759c728",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_001778_s20260505": {
+        "after": {
+          "candidate_sha256": "5b96c425df5072c5ef93033cf115075d29b5db7f19ea73b12d8b6401e599019e",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001778_s20260505",
+          "program_refusal": null,
+          "program_sha256": "476ea236bfe0ef0835db0e8bf161049e52352f2c15a9205c6f5c6048efbeeb51",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.4089356218002003,
+              "voxel_iou_64": 0.752473886750962
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13018980650615958,
+            "message": "",
+            "reward": 0.2080015692532054,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0031551509249915376,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "f1c29af9f973f41258f67f79dc40b7487ea1d5f90438903b9044f4c1a3fdb77f",
+          "target_sha256": "457771256af411d5c0cf5f08359be418e1311a9203027445f14226b3733db23d",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "5b96c425df5072c5ef93033cf115075d29b5db7f19ea73b12d8b6401e599019e",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001778_s20260505",
+          "program_refusal": null,
+          "program_sha256": "476ea236bfe0ef0835db0e8bf161049e52352f2c15a9205c6f5c6048efbeeb51",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.4089356218002003,
+              "voxel_iou_64": 0.752473886750962
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13018980650853312,
+            "message": "",
+            "reward": 0.20800156925357444,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0031551509253514892,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "f1c29af9f973f41258f67f79dc40b7487ea1d5f90438903b9044f4c1a3fdb77f",
+          "target_sha256": "457771256af411d5c0cf5f08359be418e1311a9203027445f14226b3733db23d",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_001921_s20260505": {
+        "after": {
+          "candidate_sha256": "03fb526b26aa62d4549b97d408228b382ec83aed9ae1a11332ac1ea94de938f4",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001921_s20260505",
+          "program_refusal": null,
+          "program_sha256": "32954f040cd28bdaa4c24754c6106a78af367865ae727af51bd255ca59d87c12",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.4758386499313676,
+              "voxel_iou_64": 0.7184373511195807
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13097254239033185,
+            "message": "",
+            "reward": 0.20808381283242688,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002981626738756196,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fb41f0a0e027fb629f000eadb6080ce4ff379634677a6b6376827f5f2ae7c18a",
+          "target_sha256": "8a0e0b11aacedf2d366f50d84b7a0a601f1d022c6abd51a57d81cd5f9c8910c7",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "03fb526b26aa62d4549b97d408228b382ec83aed9ae1a11332ac1ea94de938f4",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001921_s20260505",
+          "program_refusal": null,
+          "program_sha256": "32954f040cd28bdaa4c24754c6106a78af367865ae727af51bd255ca59d87c12",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.4758386499313676,
+              "voxel_iou_64": 0.7184373511195807
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13097254239386677,
+            "message": "",
+            "reward": 0.2080838128329736,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0029816267392711367,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fb41f0a0e027fb629f000eadb6080ce4ff379634677a6b6376827f5f2ae7c18a",
+          "target_sha256": "8a0e0b11aacedf2d366f50d84b7a0a601f1d022c6abd51a57d81cd5f9c8910c7",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_001929_s20260505": {
+        "after": {
+          "candidate_sha256": "7044ba17c29fdaa4b4a209569481ac3b90347ba6bd46789c865948c9abc1a8d0",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001929_s20260505",
+          "program_refusal": null,
+          "program_sha256": "437ce556f52fc7d22f16ede11c851e684e09f0cf9899c09740386e33c7890409",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 101.47344889718408,
+              "voxel_iou_64": 0.050879223857560225
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1355465242566386,
+            "message": "",
+            "reward": 0.20867975095966734,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0028220013705268533,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "6bfb6ea20174536357de44b0e9b64d45abaad71fd10a25eeb8443693726bfd19",
+          "target_sha256": "8cc9542b4b8306ac85bf39dc5f86bcb39d36d81322a9f59dc2b93181dec79dd6",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "7044ba17c29fdaa4b4a209569481ac3b90347ba6bd46789c865948c9abc1a8d0",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001929_s20260505",
+          "program_refusal": null,
+          "program_sha256": "437ce556f52fc7d22f16ede11c851e684e09f0cf9899c09740386e33c7890409",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 101.47344889718408,
+              "voxel_iou_64": 0.050879223857560225
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13554652426754676,
+            "message": "",
+            "reward": 0.2086797509613531,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002822001372105703,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "6bfb6ea20174536357de44b0e9b64d45abaad71fd10a25eeb8443693726bfd19",
+          "target_sha256": "8cc9542b4b8306ac85bf39dc5f86bcb39d36d81322a9f59dc2b93181dec79dd6",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_002230_s20260505": {
+        "after": {
+          "candidate_sha256": "ef1c91f007202be6e80e1a31599cd0b6d1a359d864480a47c5ab5377b14946aa",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_002230_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e95469cc886c575e2e07787844f0474249c0d938d8bc73daea87e9ba877b9abe",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.41142154483580856,
+              "voxel_iou_64": 0.6661907481439178
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13038991797552277,
+            "message": "",
+            "reward": 0.20802970517192232,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0031634536683461585,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "9463de6b5fac4306c8da7b6fc6fc210aad76701fb9b4956c8a0846b4c9d6625a",
+          "target_sha256": "9fe9ba99165ee73780e1c35510c22ec33ca248a4cffaadac612a0ac521cd6c94",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "ef1c91f007202be6e80e1a31599cd0b6d1a359d864480a47c5ab5377b14946aa",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_002230_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e95469cc886c575e2e07787844f0474249c0d938d8bc73daea87e9ba877b9abe",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.41142154483580856,
+              "voxel_iou_64": 0.6661907481439178
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13038991798505514,
+            "message": "",
+            "reward": 0.2080297051734051,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0031634536697973405,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "9463de6b5fac4306c8da7b6fc6fc210aad76701fb9b4956c8a0846b4c9d6625a",
+          "target_sha256": "9fe9ba99165ee73780e1c35510c22ec33ca248a4cffaadac612a0ac521cd6c94",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_003350_s20260505": {
+        "after": {
+          "candidate_sha256": "9f6b334dddd38663cfc847f58422579e73a117e60bd775c4e75eb39cc82a229f",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_003350_s20260505",
+          "program_refusal": null,
+          "program_sha256": "f0f4676b6807c7c263eadb264782173c63a02c38eb6c98752c6ca6c25dceaccc",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.6120277821308739,
+              "voxel_iou_64": 0.5100931677018633
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1322750776478501,
+            "message": "",
+            "reward": 0.2082303383303895,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002764465540220373,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "7ac6bbae066b86e63ebaf17c5b185f8d3be74a5fa126d89568e9bb8e5ac9e0cd",
+          "target_sha256": "0bdbe3304590d8a66cbb31040cbd2ad391a50693b68cff1ddacf40c878b3c84c",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "9f6b334dddd38663cfc847f58422579e73a117e60bd775c4e75eb39cc82a229f",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_003350_s20260505",
+          "program_refusal": null,
+          "program_sha256": "f0f4676b6807c7c263eadb264782173c63a02c38eb6c98752c6ca6c25dceaccc",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.6120277821308739,
+              "voxel_iou_64": 0.5100931677018633
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13227507765958693,
+            "message": "",
+            "reward": 0.20823033833219318,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0027644655418439584,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "7ac6bbae066b86e63ebaf17c5b185f8d3be74a5fa126d89568e9bb8e5ac9e0cd",
+          "target_sha256": "0bdbe3304590d8a66cbb31040cbd2ad391a50693b68cff1ddacf40c878b3c84c",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_003422_s20260505": {
+        "after": {
+          "candidate_sha256": "e1b5148051402cb9df110dd9db1c08b5c17f6f030434bd7234eeb8b868b9da55",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_003422_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e269396c6d3b744f77b9d56c0f5430193adc52a29024e94b6f817746b58ee2da",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.3500036234840698,
+              "voxel_iou_64": 0.7604355716878403
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13223480465245885,
+            "message": "",
+            "reward": 0.208208582152917,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.00264358166544461,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "37975b05b0663496d4ad35e8320e0bca5df9440d54a0d85d0b86863be33661ba",
+          "target_sha256": "99dcff5acab94e4b3351932fded7eff378a9d717867d35858ea7c7920fa69d6c",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "e1b5148051402cb9df110dd9db1c08b5c17f6f030434bd7234eeb8b868b9da55",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_003422_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e269396c6d3b744f77b9d56c0f5430193adc52a29024e94b6f817746b58ee2da",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.3500036234840698,
+              "voxel_iou_64": 0.7604355716878403
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13223480466093873,
+            "message": "",
+            "reward": 0.20820858215421428,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0026435816665744843,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "37975b05b0663496d4ad35e8320e0bca5df9440d54a0d85d0b86863be33661ba",
+          "target_sha256": "99dcff5acab94e4b3351932fded7eff378a9d717867d35858ea7c7920fa69d6c",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_004332_s20260505": {
+        "after": {
+          "candidate_sha256": "aa4e56f7670a6af2258e2da2ece4f9753fbc0c1638a82baf0e0c0d73a73c8fe9",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_004332_s20260505",
+          "program_refusal": null,
+          "program_sha256": "188a044ecc6e182909e67465a716b9b31febf82d993832b0562e5a552835238e",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.4059322338894547,
+              "voxel_iou_64": 0.8053032163024797
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13345793459676714,
+            "message": "",
+            "reward": 0.20845393720746358,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.003237896569629765,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "4b3d39228573fc1e2c10e099ded7708ab75030c181395f6d3b191ace5966a70c",
+          "target_sha256": "502870ea48127d74ca2d1995170b5024cd7a4bfca8d46478c94fcdcbe8d67a14",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "aa4e56f7670a6af2258e2da2ece4f9753fbc0c1638a82baf0e0c0d73a73c8fe9",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_004332_s20260505",
+          "program_refusal": null,
+          "program_sha256": "188a044ecc6e182909e67465a716b9b31febf82d993832b0562e5a552835238e",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.4059322338894547,
+              "voxel_iou_64": 0.8053032163024797
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1334579346004562,
+            "message": "",
+            "reward": 0.20845393720804095,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.00323789657021734,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "4b3d39228573fc1e2c10e099ded7708ab75030c181395f6d3b191ace5966a70c",
+          "target_sha256": "502870ea48127d74ca2d1995170b5024cd7a4bfca8d46478c94fcdcbe8d67a14",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_004538_s20260505": {
+        "after": {
+          "candidate_sha256": "da2db06e2c6388b9998f79ce7d5dec1977112e115465e10d70e8f105fd84d5cc",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_004538_s20260505",
+          "program_refusal": null,
+          "program_sha256": "81437ca08ef3473412a2af61ddc1233466d76c9b2dbd7ca849629147bde90438",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.4835769382423138,
+              "voxel_iou_64": 0.7128627111303595
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13346714347238922,
+            "message": "",
+            "reward": 0.20837322931179253,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002630851429777449,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "f7173e88f4f452a8441421908596693efd0ef80a30833097fbda8fc4c904a4ce",
+          "target_sha256": "e7236f28ae6a92438a6e22afa1354d74b86cf8812f0177bfe97c4fbfaae5f07e",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "da2db06e2c6388b9998f79ce7d5dec1977112e115465e10d70e8f105fd84d5cc",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_004538_s20260505",
+          "program_refusal": null,
+          "program_sha256": "81437ca08ef3473412a2af61ddc1233466d76c9b2dbd7ca849629147bde90438",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.4835769382423138,
+              "voxel_iou_64": 0.7128627111303595
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1334671434825094,
+            "message": "",
+            "reward": 0.20837322931334196,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002630851431134685,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "f7173e88f4f452a8441421908596693efd0ef80a30833097fbda8fc4c904a4ce",
+          "target_sha256": "e7236f28ae6a92438a6e22afa1354d74b86cf8812f0177bfe97c4fbfaae5f07e",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_005161_s20260505": {
+        "after": {
+          "candidate_sha256": "e897bde223167b2fd200f42143f53635ed4091f1694bb510b22cd46a07df704c",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005161_s20260505",
+          "program_refusal": null,
+          "program_sha256": "9e682805aeab6cc8142fbe92acc57029fec09878fcde8e3000d40a9faecd7a16",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.42793097703413935,
+              "voxel_iou_64": 0.5823631740934029
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13168172190719002,
+            "message": "",
+            "reward": 0.2081549624114593,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0027994811406564834,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "67ae4191c695eec67e0f6e6002f7f12a1d7fb4d3786d9bc9268f39367a1e8d15",
+          "target_sha256": "a20b778b6731e71476954b9d58105dc8652aba1ac43e797f2be83f4b7e099b0a",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "e897bde223167b2fd200f42143f53635ed4091f1694bb510b22cd46a07df704c",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005161_s20260505",
+          "program_refusal": null,
+          "program_sha256": "9e682805aeab6cc8142fbe92acc57029fec09878fcde8e3000d40a9faecd7a16",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.42793097703413935,
+              "voxel_iou_64": 0.5823631740934029
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1316817219116928,
+            "message": "",
+            "reward": 0.2081549624121517,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002799481141282745,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "67ae4191c695eec67e0f6e6002f7f12a1d7fb4d3786d9bc9268f39367a1e8d15",
+          "target_sha256": "a20b778b6731e71476954b9d58105dc8652aba1ac43e797f2be83f4b7e099b0a",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_005393_s20260505": {
+        "after": {
+          "candidate_sha256": "d0ba984f7a11f5da60a43429c8e0df77c9cd165bb1fefe8b6fc941bce9377855",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005393_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e6dc60ec83e4cc1b911e990bf34233b127b7a481a3596e33e13bb8f4e9c109b3",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.6111245586321683,
+              "voxel_iou_64": 0.34598012646793136
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1312979247474972,
+            "message": "",
+            "reward": 0.20807984656904768,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002626864652855961,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "c2b393e5bd77cf1bf49f055dde18f3c6f85d5163eef77bd6076665310ba3e609",
+          "target_sha256": "dc87ffdc2e32862b9c323f914ecb67cc77aa39c1a446db112807d67a023c697b",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "d0ba984f7a11f5da60a43429c8e0df77c9cd165bb1fefe8b6fc941bce9377855",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005393_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e6dc60ec83e4cc1b911e990bf34233b127b7a481a3596e33e13bb8f4e9c109b3",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.6111245586321683,
+              "voxel_iou_64": 0.34598012646793136
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13129792475757474,
+            "message": "",
+            "reward": 0.20807984657058703,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0026268646541811056,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "c2b393e5bd77cf1bf49f055dde18f3c6f85d5163eef77bd6076665310ba3e609",
+          "target_sha256": "dc87ffdc2e32862b9c323f914ecb67cc77aa39c1a446db112807d67a023c697b",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_005397_s20260505": {
+        "after": {
+          "candidate_sha256": "3ed854fdccbbf6d5a03a6740bf8590a924b881c6b037b3df2425f02513913eca",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005397_s20260505",
+          "program_refusal": null,
+          "program_sha256": "8f67d88bc18a4f686136eba68bd125e7b1ddfa368079ce159f190a27ee279c03",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.4512218693601816,
+              "voxel_iou_64": 0.7691211401425179
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1337655244615369,
+            "message": "",
+            "reward": 0.20845928117222123,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0029698916289906483,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "7de6a7a712a7128c5fb60395597f2e3661931e01af349cb296560fde17a247eb",
+          "target_sha256": "cc2a32c9d38f89cac9f4fd6f5edf6c13506f59876d322ae1a44c9c38ea3e4910",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "3ed854fdccbbf6d5a03a6740bf8590a924b881c6b037b3df2425f02513913eca",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005397_s20260505",
+          "program_refusal": null,
+          "program_sha256": "8f67d88bc18a4f686136eba68bd125e7b1ddfa368079ce159f190a27ee279c03",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.4512218693601816,
+              "voxel_iou_64": 0.7691211401425179
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1337655244630168,
+            "message": "",
+            "reward": 0.20845928117245072,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0029698916292106854,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "7de6a7a712a7128c5fb60395597f2e3661931e01af349cb296560fde17a247eb",
+          "target_sha256": "cc2a32c9d38f89cac9f4fd6f5edf6c13506f59876d322ae1a44c9c38ea3e4910",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_005639_s20260505": {
+        "after": {
+          "candidate_sha256": "ad0fbae1bc713c548dd67ebb440c8a9f18c9d62f5de122df88861de524a3f696",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005639_s20260505",
+          "program_refusal": null,
+          "program_sha256": "7afc1f0c4d3f1159074baaf263dfe6deb0c656e8dc8551bce25afba381f08957",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.2782396166978351,
+              "voxel_iou_64": 0.11936182785109317
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13340613865411727,
+            "message": "",
+            "reward": 0.20836570856278555,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002636146996145959,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fcadd8ec073d6fea2099c599de108e41146df0464d0f87146a2df4ffc8842d24",
+          "target_sha256": "eb0fe6d5da4781590d0bf2373087c27ec71a9d0cf8f62dd61403a727339e2f49",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "ad0fbae1bc713c548dd67ebb440c8a9f18c9d62f5de122df88861de524a3f696",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005639_s20260505",
+          "program_refusal": null,
+          "program_sha256": "7afc1f0c4d3f1159074baaf263dfe6deb0c656e8dc8551bce25afba381f08957",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 1.2782396166978351,
+              "voxel_iou_64": 0.11936182785109317
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13340613865579543,
+            "message": "",
+            "reward": 0.2083657085630425,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0026361469963712783,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fcadd8ec073d6fea2099c599de108e41146df0464d0f87146a2df4ffc8842d24",
+          "target_sha256": "eb0fe6d5da4781590d0bf2373087c27ec71a9d0cf8f62dd61403a727339e2f49",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_005841_s20260505": {
+        "after": {
+          "candidate_sha256": "b7e7b48c67ac06ad1a2cb12be3e3806006819996acda660df62e8ca425820edc",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005841_s20260505",
+          "program_refusal": null,
+          "program_sha256": "d44480d5924d02da834a0cd5caddf7207f6d9e13de5dea24b8310aa1943f1269",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.5690941343883839,
+              "voxel_iou_64": 0.5293024272906188
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13256569874417307,
+            "message": "",
+            "reward": 0.20828156112913326,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002853272582739842,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "922673d7a8438f596f23a92751b2984c7174710d7112643f9d36c5f031087d6a",
+          "target_sha256": "2c94cae7ebba6d23519e46b9eedf3e5536cf91e4d6377465ed997826964735a1",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "b7e7b48c67ac06ad1a2cb12be3e3806006819996acda660df62e8ca425820edc",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005841_s20260505",
+          "program_refusal": null,
+          "program_sha256": "d44480d5924d02da834a0cd5caddf7207f6d9e13de5dea24b8310aa1943f1269",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.5690941343883839,
+              "voxel_iou_64": 0.5293024272906188
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13256569875554136,
+            "message": "",
+            "reward": 0.20828156113088647,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0028532725843582523,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "922673d7a8438f596f23a92751b2984c7174710d7112643f9d36c5f031087d6a",
+          "target_sha256": "2c94cae7ebba6d23519e46b9eedf3e5536cf91e4d6377465ed997826964735a1",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_005998_s20260505": {
+        "after": {
+          "candidate_sha256": "199109d265c2b47489c0bc08f585b9daa2f615bb5109af234a3acb0a605f0e6f",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005998_s20260505",
+          "program_refusal": null,
+          "program_sha256": "0ecd56effb84f61323a31c885ffe9b007608d2641056664fbebf9a50b3563d79",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.8232329176172614,
+              "voxel_iou_64": 0.4886169607285145
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13397166825095794,
+            "message": "",
+            "reward": 0.2084433779880709,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0026459464754930834,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "61de7c44e13d6388ee96e2c88e14a6c6c7aa33aa75ba83303c1ffeee11474527",
+          "target_sha256": "cc997c6418a524ca5261d416e0a509b400f9e76ae140eca55540b70ddcffa2a2",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "199109d265c2b47489c0bc08f585b9daa2f615bb5109af234a3acb0a605f0e6f",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_005998_s20260505",
+          "program_refusal": null,
+          "program_sha256": "0ecd56effb84f61323a31c885ffe9b007608d2641056664fbebf9a50b3563d79",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.8232329176172614,
+              "voxel_iou_64": 0.4886169607285145
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13397166826569887,
+            "message": "",
+            "reward": 0.20844337799033025,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0026459464774880835,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "61de7c44e13d6388ee96e2c88e14a6c6c7aa33aa75ba83303c1ffeee11474527",
+          "target_sha256": "cc997c6418a524ca5261d416e0a509b400f9e76ae140eca55540b70ddcffa2a2",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_006599_s20260505": {
+        "after": {
+          "candidate_sha256": "c95944bfee6d14b7015bbb8ef098f12f485b48ff9274c3a53eee3e0f9e438191",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006599_s20260505",
+          "program_refusal": null,
+          "program_sha256": "102a792c6af89934d9f004d5cd904eaa554311601bf698f91608def16e3bf011",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.41068712940651103,
+              "voxel_iou_64": 0.8094879518072289
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13236760919358007,
+            "message": "",
+            "reward": 0.20829665484295923,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.003163167420932552,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "e413b669bf59be44b00c246d7da7b872f7c6033f4ed739783231d5c05969e6d9",
+          "target_sha256": "5d80fcd027a098bbb48ed096de888f96bf776ebcd9b1f1b8671c778e2f14b217",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "c95944bfee6d14b7015bbb8ef098f12f485b48ff9274c3a53eee3e0f9e438191",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006599_s20260505",
+          "program_refusal": null,
+          "program_sha256": "102a792c6af89934d9f004d5cd904eaa554311601bf698f91608def16e3bf011",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.41068712940651103,
+              "voxel_iou_64": 0.8094879518072289
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1323676091971389,
+            "message": "",
+            "reward": 0.208296654843514,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.003163167421483408,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "e413b669bf59be44b00c246d7da7b872f7c6033f4ed739783231d5c05969e6d9",
+          "target_sha256": "5d80fcd027a098bbb48ed096de888f96bf776ebcd9b1f1b8671c778e2f14b217",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_006660_s20260505": {
+        "after": {
+          "candidate_sha256": "fb4a97cc4b4e00cc6349a1db0a88746e1ad751098c876271ddd428161ce18299",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006660_s20260505",
+          "program_refusal": null,
+          "program_sha256": "3bfbcd11b65de1ceeed2364c067a95b498c4e319942bf0e041a09fb6d29d96c2",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.38166322555611554,
+              "voxel_iou_64": 0.8944828485718013
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13364512769861672,
+            "message": "",
+            "reward": 0.20866793271723463,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.004635855392010164,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "74aa8bc752e9aefd2b79ebc417df90b20a29eb83f7eb7320118bbf3deb282834",
+          "target_sha256": "5ab13bd800463a9bf9873f20a22bde1181fc1177c3fdd89f104aa281a97f5108",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "fb4a97cc4b4e00cc6349a1db0a88746e1ad751098c876271ddd428161ce18299",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006660_s20260505",
+          "program_refusal": null,
+          "program_sha256": "3bfbcd11b65de1ceeed2364c067a95b498c4e319942bf0e041a09fb6d29d96c2",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.38166322555611554,
+              "voxel_iou_64": 0.8944828485718013
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13364512770349757,
+            "message": "",
+            "reward": 0.2086679327180312,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.004635855393029616,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "74aa8bc752e9aefd2b79ebc417df90b20a29eb83f7eb7320118bbf3deb282834",
+          "target_sha256": "5ab13bd800463a9bf9873f20a22bde1181fc1177c3fdd89f104aa281a97f5108",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_008760_s20260505": {
+        "after": {
+          "candidate_sha256": "38bd603e57a49f9f1335df28ca2c73821b7bfa4f0df6da3b93020f74ff558ae5",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_008760_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e77d7a733881647e49a4032137882b6103c75762b19529a17a09650405cc8e2f",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.6717615400280857,
+              "voxel_iou_64": 0.37373974208675265
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.14691965278916277,
+            "message": "",
+            "reward": 0.2110021127103336,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.008651552472567416,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "8e00948b2de9d79a18875f9c077df19698d269f5217b5e0b421c97e1f07439ee",
+          "target_sha256": "a532858ef55aecb4b7afa78526c3905f43bd481903f0350060dd027a88a1048b",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "38bd603e57a49f9f1335df28ca2c73821b7bfa4f0df6da3b93020f74ff558ae5",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_008760_s20260505",
+          "program_refusal": null,
+          "program_sha256": "e77d7a733881647e49a4032137882b6103c75762b19529a17a09650405cc8e2f",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.6717615400280857,
+              "voxel_iou_64": 0.37373974208675265
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.14691965279132232,
+            "message": "",
+            "reward": 0.21100211271072594,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.008651552473314159,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "8e00948b2de9d79a18875f9c077df19698d269f5217b5e0b421c97e1f07439ee",
+          "target_sha256": "a532858ef55aecb4b7afa78526c3905f43bd481903f0350060dd027a88a1048b",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      }
+    },
+    "inputs_sha256": "3b0cbc5a26f8e022bf80220a267d3b70371bda42f58e7e174db91cf8c8aff413",
+    "records": 90,
+    "statuses": {
+      "after": {
+        "arris_refusal": 1,
+        "ok": 89
+      },
+      "before": {
+        "arris_refusal": 2,
+        "ok": 88
+      }
+    },
+    "unpaired_upstream_rows": {
+      "lobed_knob_000203_s20260507": {
+        "licence": "CC-BY-4.0",
+        "message": "degenerate result: two faces of one lump of the result meet at a tangent contact (+f9, +f12)",
+        "program_sha256": "3821522b9055420ceb8004cadc4c32e915bb4658c3d8225e6b74e211e740b167",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      }
+    },
+    "upstream_scored": 90,
+    "version_only": 68
+  },
+  "matched/bonsai": {
+    "after": {
+      "comparison_digest": "92e9ed722fda56c11e5b929dc5e37efc3439cd007fd2c0fd347c05436fa6f0ef",
+      "gym_digest": "555c24a2af713d1b311bc7b6424bab2e31fcd822ca1fd07f9240b615194701e9",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.6057729309157706,
+      "paired": 10,
+      "useful": 10
+    },
+    "before": {
+      "comparison_digest": "d28e596f7e44f3a67d8b8fb9faf2b4eac73933d75efde1f35a28d0279cfdee38",
+      "gym_digest": "da7253486a2f171ca28f6f09f4732ffdad3c2ed787c3113d6ade0a93998081a8",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.6057729309157706,
+      "paired": 10,
+      "useful": 10
+    },
+    "changed": {},
+    "inputs_sha256": "f2952f6d0703e3091ddd0ed81fdb44d3f12797f18f64482638aeb80d34d6d067",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "ok": 10,
+        "runtime": 1,
+        "syntax": 5,
+        "unsupported_api": 14
+      },
+      "before": {
+        "ok": 10,
+        "runtime": 1,
+        "syntax": 5,
+        "unsupported_api": 14
+      }
+    },
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 10,
+    "version_only": 30
+  },
+  "matched/gpt-6-luna": {
+    "after": {
+      "comparison_digest": "499de1717a301ab74a824973368ca5e9d2e395318fe99baecdac6aed3f2972f8",
+      "gym_digest": "abb19088b3a91327fc64c954cbad6fb3cb46279811b1ad2294dcd26a9de1ae19",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.03220916778265632,
+      "paired": 23,
+      "useful": 11
+    },
+    "before": {
+      "comparison_digest": "11dbc8d7f7074357c5efaf1724620fdd2e6fb7519fc123b296af64e5d760ee29",
+      "gym_digest": "9778d1c4a3231153c95cb58cf4255b46e1071c10256a8a8b97f8351b8876d51f",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.05546883896738437,
+      "paired": 22,
+      "useful": 11
+    },
+    "changed": {
+      "lobed_knob_008476_s20260505": {
+        "after": {
+          "candidate_sha256": "281520253690befb1cd5ced37a065cb69093b9079acd8dd37330d8dd6df51cec",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008476_s20260505",
+          "program_refusal": null,
+          "program_sha256": "18b9a4a7c331d59f02089fc8851cf2b7d4cf9a0aa399e5dd70d0607270e09bdc",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 15.041658602222492,
+              "voxel_iou_64": 0.5395624313561663
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.2159875724964143,
+            "message": "",
+            "reward": 0.19779013554412078,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.03616157968225815,
+            "topology": 0.7083333333333334,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "09cf0a150711f82130aa89c944a7f23f2e8f3d10379013f7ba3e79b33355a3b7",
+          "target_sha256": "1e02d68a1e43310abe3292e20e3d7ff3641c3310d58fa3ced44e1feb0bc91593",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "lobed_knob_008476_s20260505",
+          "program_refusal": {
+            "entities": [],
+            "kind": "OpInternalError",
+            "message": "kernel bug: one curve entered twice on a face was not found"
+          },
+          "program_sha256": "18b9a4a7c331d59f02089fc8851cf2b7d4cf9a0aa399e5dd70d0607270e09bdc",
+          "program_status": "arris_refusal",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "kernel bug: one curve entered twice on a face was not found",
+            "reward": -0.5,
+            "reward_version": 1,
+            "status": "arris_refusal",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "09cf0a150711f82130aa89c944a7f23f2e8f3d10379013f7ba3e79b33355a3b7",
+          "target_sha256": "1e02d68a1e43310abe3292e20e3d7ff3641c3310d58fa3ced44e1feb0bc91593",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_002456_s20260505": {
+        "after": {
+          "candidate_sha256": "5b0419f2a0cdb50dac13c61cddb22537bb3b8ebfda805b77ab1b4017e630db49",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_002456_s20260505",
+          "program_refusal": null,
+          "program_sha256": "6da99d1b1a5641fe64089972756a9115a3e2b32201e57b53fc5e2af85cebaa96",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 137.27624787944634,
+              "voxel_iou_64": 0.027119869824624842
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.12967739074171447,
+            "message": "",
+            "reward": 0.20787547713021948,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0027335509636150493,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fd9e7f97531b5b31e9a0ac150545dc5cca481a47b37142d7fce24bff182d7154",
+          "target_sha256": "802d42ac9e6fc73565257c392e7395b67550757a539068c44c986ad59afba3aa",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "5b0419f2a0cdb50dac13c61cddb22537bb3b8ebfda805b77ab1b4017e630db49",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_002456_s20260505",
+          "program_refusal": null,
+          "program_sha256": "6da99d1b1a5641fe64089972756a9115a3e2b32201e57b53fc5e2af85cebaa96",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 137.27624787944634,
+              "voxel_iou_64": 0.027119869824624842
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1296773907544655,
+            "message": "",
+            "reward": 0.2078754771321717,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002733550965324812,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fd9e7f97531b5b31e9a0ac150545dc5cca481a47b37142d7fce24bff182d7154",
+          "target_sha256": "802d42ac9e6fc73565257c392e7395b67550757a539068c44c986ad59afba3aa",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_006810_s20260505": {
+        "after": {
+          "candidate_sha256": "c705fc4caa268ba0d97fb2a19798f79d6ca9ddb83a7b9a1c1af4b1c7c177bbf0",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006810_s20260505",
+          "program_refusal": null,
+          "program_sha256": "3de721b2b9cef63dca3682a7720bcaca983f8bc4a2f18867027204ab10bcd2cb",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 120.56653256106847,
+              "voxel_iou_64": 0.024767358625626342
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13134765112978206,
+            "message": "",
+            "reward": 0.19311672960755372,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002850345963208302,
+            "topology": 0.8333333333333333,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "4a80745e82d9e58aaae5f205370354885e69113cf6ecc6e13fe232d1609024d2",
+          "target_sha256": "2e56336379e89fb2741117b21ea54cc7cdd0be9a8ba672f4b8bd4eed4ed2effe",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "c705fc4caa268ba0d97fb2a19798f79d6ca9ddb83a7b9a1c1af4b1c7c177bbf0",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006810_s20260505",
+          "program_refusal": null,
+          "program_sha256": "3de721b2b9cef63dca3682a7720bcaca983f8bc4a2f18867027204ab10bcd2cb",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 120.56653256106847,
+              "voxel_iou_64": 0.024767358625626342
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13134765113190602,
+            "message": "",
+            "reward": 0.1931167296078808,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0028503459635073137,
+            "topology": 0.8333333333333333,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "4a80745e82d9e58aaae5f205370354885e69113cf6ecc6e13fe232d1609024d2",
+          "target_sha256": "2e56336379e89fb2741117b21ea54cc7cdd0be9a8ba672f4b8bd4eed4ed2effe",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      }
+    },
+    "inputs_sha256": "58051ba6493ebd9abf78b3bb5b5d880d5e0f0d772c5bd009667ba9afdb901d61",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "arris_refusal": 3,
+        "ok": 23,
+        "unsupported_api": 4
+      },
+      "before": {
+        "arris_refusal": 4,
+        "ok": 22,
+        "unsupported_api": 4
+      }
+    },
+    "unpaired_upstream_rows": {
+      "phone_stand_009177_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 0 and 6",
+        "program_sha256": "9bd2d9815816351fdd0eef1755f44d613bc4a8f15b7c5e42936cf28998055688",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_000123_s20260507": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 2 and 7",
+        "program_sha256": "ceaa6959d135df828e003daad2c186b4aa5f0f054cdfce24ce69c08f19f07fec",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_000483_s20260507": {
+        "licence": "CC-BY-4.0",
+        "message": "Vector.normalized",
+        "program_sha256": "f8ca570c1920c9240ed3b45fbd09d2417547c30cf92de4fcb22ca3c997bc1332",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "venturi_tube_001886_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "the profile is not valid: loop 0 crosses itself: segments 1 and 6",
+        "program_sha256": "9ad64dbad8b4b7c7457680cd5a4caf452c7a006f09446a6477215916348e50a0",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "arris_refusal"
+      },
+      "venturi_tube_002867_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Solid.makeLoft",
+        "program_sha256": "aec818f15f5bb2bd4a2bbc62678b85d497bb1c80d1bc44c9c525ac1724f98add",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      },
+      "venturi_tube_009069_s20260505": {
+        "licence": "CC-BY-4.0",
+        "message": "Workplane.add",
+        "program_sha256": "03bcbc8651f3ecfd3e3390d6ae057b7dc4aa0c7eddd8800a576106c30cf44259",
+        "source": "BenchCAD/BenchCAD",
+        "stage": "program",
+        "status": "unsupported_api"
+      }
+    },
+    "upstream_scored": 29,
+    "version_only": 27
+  },
+  "matched/gpt-6.1-terra": {
+    "after": {
+      "comparison_digest": "78f4f6b0b9b2ac06f6ff7d24a92fefca95a17de0348e4a54abe2555cda474594",
+      "gym_digest": "88647e3f0177a23008efad2b9e112a86f19cd31a782fff5efaf16e4cfc0603e0",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.21678739893868912,
+      "paired": 30,
+      "useful": 29
+    },
+    "before": {
+      "comparison_digest": "74dda6f70acffe4a14e3829cc976ddd0af4cb77b6819833202c33b666b47e3b1",
+      "gym_digest": "4edab20dd6f7352608d51d45eb340dc0ff09e1a28e4784cef4f57a523fbfcef8",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.2167873989388287,
+      "paired": 30,
+      "useful": 29
+    },
+    "changed": {
+      "venturi_tube_000483_s20260507": {
+        "after": {
+          "candidate_sha256": "d76556cbde0e2ea5423ed1a4d564fc217c86e5e55790553029ddff7d700cfea5",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000483_s20260507",
+          "program_refusal": null,
+          "program_sha256": "11f323d7f678e45219849d48b9dba5fa0db804c777f77861ea05096f44ae9025",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 113.82339693037311,
+              "voxel_iou_64": 0.05423566114710823
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13504819399767373,
+            "message": "",
+            "reward": 0.16898282730742337,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.004140840188368101,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "ab462edd5a1a72b21a5ab8484b1f728b2e37bb63356069be5baeb433bacb0867",
+          "target_sha256": "8b1908dfc3c14e7ecbf06f381c335cc52a488a977b64b8506dab1bf154d80226",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "d76556cbde0e2ea5423ed1a4d564fc217c86e5e55790553029ddff7d700cfea5",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000483_s20260507",
+          "program_refusal": null,
+          "program_sha256": "11f323d7f678e45219849d48b9dba5fa0db804c777f77861ea05096f44ae9025",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 113.82339693037311,
+              "voxel_iou_64": 0.05423566114710823
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13504819400928306,
+            "message": "",
+            "reward": 0.1689828273092982,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.004140840190646468,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "ab462edd5a1a72b21a5ab8484b1f728b2e37bb63356069be5baeb433bacb0867",
+          "target_sha256": "8b1908dfc3c14e7ecbf06f381c335cc52a488a977b64b8506dab1bf154d80226",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_001886_s20260505": {
+        "after": {
+          "candidate_sha256": "9055877ae02324fc32cf54ec1bce5ae48517ca72c2c404c1833f25e0448988b2",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001886_s20260505",
+          "program_refusal": null,
+          "program_sha256": "bdbe3fc27615a494b8771cdc37d57f1949a2d15ee7166d52b474a436d89d8602",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 143.79579252964453,
+              "voxel_iou_64": 0.02347684809098294
+            },
+            "iou": 0.001536764910771085,
+            "iou_route": "exact",
+            "measures": 0.14219249328078487,
+            "message": "",
+            "reward": 0.17121491604362543,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.007383471900706495,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "b2937d716da895235c82531c955c7d2bad2f8771978e60b244f609b97c3e4119",
+          "target_sha256": "2d72b4dc9f6f8394a830013018c8339e65062b9bf895111a0eedc49b907cb077",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "9055877ae02324fc32cf54ec1bce5ae48517ca72c2c404c1833f25e0448988b2",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_001886_s20260505",
+          "program_refusal": null,
+          "program_sha256": "bdbe3fc27615a494b8771cdc37d57f1949a2d15ee7166d52b474a436d89d8602",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 143.79579252964453,
+              "voxel_iou_64": 0.02347684809098294
+            },
+            "iou": 0.0015367649107465053,
+            "iou_route": "exact",
+            "measures": 0.14219249328078487,
+            "message": "",
+            "reward": 0.17121491604361216,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.007383471900706495,
+            "topology": 0.5576923076923077,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "b2937d716da895235c82531c955c7d2bad2f8771978e60b244f609b97c3e4119",
+          "target_sha256": "2d72b4dc9f6f8394a830013018c8339e65062b9bf895111a0eedc49b907cb077",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_002456_s20260505": {
+        "after": {
+          "candidate_sha256": "283db00fd147b2571eb1f6f7082ced5ed8a924a52ab1ad94b90e9867b1e36184",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_002456_s20260505",
+          "program_refusal": null,
+          "program_sha256": "a6b3c005d8d32966f801d980c498166e995c469717d9092d9a836d7b6baa2d1d",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 149.81712176331524,
+              "voxel_iou_64": 0.0285330146399761
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.12975092010649872,
+            "message": "",
+            "reward": 0.169354053871847,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0030304313251721562,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fd9e7f97531b5b31e9a0ac150545dc5cca481a47b37142d7fce24bff182d7154",
+          "target_sha256": "802d42ac9e6fc73565257c392e7395b67550757a539068c44c986ad59afba3aa",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "283db00fd147b2571eb1f6f7082ced5ed8a924a52ab1ad94b90e9867b1e36184",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_002456_s20260505",
+          "program_refusal": null,
+          "program_sha256": "a6b3c005d8d32966f801d980c498166e995c469717d9092d9a836d7b6baa2d1d",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 149.81712176331524,
+              "voxel_iou_64": 0.0285330146399761
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.12975092011924974,
+            "message": "",
+            "reward": 0.1693540538738198,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0030304313270344972,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fd9e7f97531b5b31e9a0ac150545dc5cca481a47b37142d7fce24bff182d7154",
+          "target_sha256": "802d42ac9e6fc73565257c392e7395b67550757a539068c44c986ad59afba3aa",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_006810_s20260505": {
+        "after": {
+          "candidate_sha256": "b3f223cf6d2cc93f928017893df5480c75a227ef3ef4706510c005b0c5c4a6eb",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006810_s20260505",
+          "program_refusal": null,
+          "program_sha256": "d2225d0e282eaac4492fadaad915f19c1fc22fee9e547ea7c59727a5dbeb8051",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.6212234969156357,
+              "voxel_iou_64": 0.4816348101823307
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13510954420531224,
+            "message": "",
+            "reward": 0.17037617044762093,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.005243041120980183,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "4a80745e82d9e58aaae5f205370354885e69113cf6ecc6e13fe232d1609024d2",
+          "target_sha256": "2e56336379e89fb2741117b21ea54cc7cdd0be9a8ba672f4b8bd4eed4ed2effe",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "b3f223cf6d2cc93f928017893df5480c75a227ef3ef4706510c005b0c5c4a6eb",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006810_s20260505",
+          "program_refusal": null,
+          "program_sha256": "d2225d0e282eaac4492fadaad915f19c1fc22fee9e547ea7c59727a5dbeb8051",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.6212234969156357,
+              "voxel_iou_64": 0.4816348101823307
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1351095442074362,
+            "message": "",
+            "reward": 0.17037617044797415,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0052430411214729935,
+            "topology": 0.5714285714285714,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "4a80745e82d9e58aaae5f205370354885e69113cf6ecc6e13fe232d1609024d2",
+          "target_sha256": "2e56336379e89fb2741117b21ea54cc7cdd0be9a8ba672f4b8bd4eed4ed2effe",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      }
+    },
+    "inputs_sha256": "b0a796007352fff536ba059d96d02d2c5c4a1dcd44775b94238c9ed46dd911b6",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "ok": 30
+      },
+      "before": {
+        "ok": 30
+      }
+    },
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 30,
+    "version_only": 26
+  },
+  "matched/gpt-6.2-astra": {
+    "after": {
+      "comparison_digest": "e854df095918e35522b0e90e4ea5d04fcec16e29f38b41018a32fe4790b10da5",
+      "gym_digest": "17ea0f6dde29e938323846731da2f5ebd9cceec502d1efebf3108eff2dd2eab4",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.20735046940218044,
+      "paired": 30,
+      "useful": 29
+    },
+    "before": {
+      "comparison_digest": "240828ffe571977889fd1782ce0e9bc8bac933a6a5734c3613062b4df51f5b28",
+      "gym_digest": "92107b40190a87c2faef760db853257ec357827781e3a778861b0ad64971f598",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.20735046940231563,
+      "paired": 30,
+      "useful": 29
+    },
+    "changed": {
+      "venturi_tube_000483_s20260507": {
+        "after": {
+          "candidate_sha256": "7b298af03b9ea450a152c4870ccccf4e2fe4b4642a7e2bedde4c3c28b36266f3",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000483_s20260507",
+          "program_refusal": null,
+          "program_sha256": "a78c39bbc70ce60c28809ab1128a7a71fd7b1e4207e0b7a57877c6d2a1bc64e8",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.5238947540719974,
+              "voxel_iou_64": 0.7266286164140917
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13453496691424288,
+            "message": "",
+            "reward": 0.2085223806926984,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0026678530316711613,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "ab462edd5a1a72b21a5ab8484b1f728b2e37bb63356069be5baeb433bacb0867",
+          "target_sha256": "8b1908dfc3c14e7ecbf06f381c335cc52a488a977b64b8506dab1bf154d80226",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "7b298af03b9ea450a152c4870ccccf4e2fe4b4642a7e2bedde4c3c28b36266f3",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000483_s20260507",
+          "program_refusal": null,
+          "program_sha256": "a78c39bbc70ce60c28809ab1128a7a71fd7b1e4207e0b7a57877c6d2a1bc64e8",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.5238947540719974,
+              "voxel_iou_64": 0.7266286164140917
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13453496692582165,
+            "message": "",
+            "reward": 0.2085223806944756,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002667853033256675,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "ab462edd5a1a72b21a5ab8484b1f728b2e37bb63356069be5baeb433bacb0867",
+          "target_sha256": "8b1908dfc3c14e7ecbf06f381c335cc52a488a977b64b8506dab1bf154d80226",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_002456_s20260505": {
+        "after": {
+          "candidate_sha256": "c92195b538a33d99fb312ae7b38ea4616973bf8039f9214680cc6cb281510678",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_002456_s20260505",
+          "program_refusal": null,
+          "program_sha256": "fe48609a2c4f5314060a9405f7355de2b9706fdc132c1da771e717586fb13170",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.4518655476747817,
+              "voxel_iou_64": 0.7610837438423645
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.12970478834814855,
+            "message": "",
+            "reward": 0.20787994106780747,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0027392195615362973,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fd9e7f97531b5b31e9a0ac150545dc5cca481a47b37142d7fce24bff182d7154",
+          "target_sha256": "802d42ac9e6fc73565257c392e7395b67550757a539068c44c986ad59afba3aa",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "c92195b538a33d99fb312ae7b38ea4616973bf8039f9214680cc6cb281510678",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_002456_s20260505",
+          "program_refusal": null,
+          "program_sha256": "fe48609a2c4f5314060a9405f7355de2b9706fdc132c1da771e717586fb13170",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.4518655476747817,
+              "voxel_iou_64": 0.7610837438423645
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.12970478836089666,
+            "message": "",
+            "reward": 0.20787994106975968,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002739219563249002,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fd9e7f97531b5b31e9a0ac150545dc5cca481a47b37142d7fce24bff182d7154",
+          "target_sha256": "802d42ac9e6fc73565257c392e7395b67550757a539068c44c986ad59afba3aa",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_006810_s20260505": {
+        "after": {
+          "candidate_sha256": "794757caef62dc893a0b34cc3ee2924aeaa3ec4867973aadb5704b96f2d631e4",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006810_s20260505",
+          "program_refusal": null,
+          "program_sha256": "8b989a8476640fb2d588e80355beb89908930267c1cd374fb4c792220a90a058",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.5291608909480251,
+              "voxel_iou_64": 0.6557514693534845
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13149710787076052,
+            "message": "",
+            "reward": 0.20814191847852775,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002887473451667298,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "4a80745e82d9e58aaae5f205370354885e69113cf6ecc6e13fe232d1609024d2",
+          "target_sha256": "2e56336379e89fb2741117b21ea54cc7cdd0be9a8ba672f4b8bd4eed4ed2effe",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "794757caef62dc893a0b34cc3ee2924aeaa3ec4867973aadb5704b96f2d631e4",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006810_s20260505",
+          "program_refusal": null,
+          "program_sha256": "8b989a8476640fb2d588e80355beb89908930267c1cd374fb4c792220a90a058",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.5291608909480251,
+              "voxel_iou_64": 0.6557514693534845
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.1314971078728818,
+            "message": "",
+            "reward": 0.20814191847885494,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0028874734519695354,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "4a80745e82d9e58aaae5f205370354885e69113cf6ecc6e13fe232d1609024d2",
+          "target_sha256": "2e56336379e89fb2741117b21ea54cc7cdd0be9a8ba672f4b8bd4eed4ed2effe",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      }
+    },
+    "inputs_sha256": "8fc3d54910b114b06655f578ad538b30c2abe369f8ce488782dcb63271eb39ee",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "ok": 30
+      },
+      "before": {
+        "ok": 30
+      }
+    },
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 30,
+    "version_only": 27
+  },
+  "matched/gpt-6.2-sol": {
+    "after": {
+      "comparison_digest": "6770a3f3ed8331b41452d2924110e36e1e209cda075d4d9575839eac5b078bfe",
+      "gym_digest": "a698daf3b77e532b5023269aeedf1bc644c24a749ceee6b54812ae03729c63b6",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.20278066235168563,
+      "paired": 30,
+      "useful": 29
+    },
+    "before": {
+      "comparison_digest": "71e3bd907fabc3dfcd78aac6127cdb28e6537860a90edd5b0d876671ad9b5b40",
+      "gym_digest": "dba373067316b3e841ae8e715bf5e1345d4cb14c29ca04c8374c7bae1d4658b4",
+      "gym_timeouts": [],
+      "mean_reward_all": 0.1799090044105432,
+      "paired": 29,
+      "useful": 28
+    },
+    "changed": {
+      "phone_stand_005924_s20260505": {
+        "after": {
+          "candidate_sha256": "cd4a0d3c1d979e8cf1fec604d077bf86c8fb787e8a244d0a6203a80ed5423c7d",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_005924_s20260505",
+          "program_refusal": null,
+          "program_sha256": "ed816723fa9d9459751f9de2e0fb0ba22b1b9ad84055dfa5de5eaf57f5d18782",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 2.944046140915773,
+              "voxel_iou_64": 0.2832068081814226
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.17575540726729633,
+            "message": "",
+            "reward": 0.1861497382383297,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.026493366008080166,
+            "topology": 0.6538461538461539,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "bbbcae17fc9e02c062b3c7579e6babfc066b870e8138637434b3eb2065c8e7a9",
+          "target_sha256": "0ebdae1c6ac43b53c8b986943cd2b4afd1ceef031a347135b2dc5b88f19db3e2",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": null,
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "phone_stand_005924_s20260505",
+          "program_refusal": {
+            "entities": [
+              "+f4",
+              "+e2",
+              "+f8"
+            ],
+            "kind": "OpDegenerateError",
+            "message": "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f8)"
+          },
+          "program_sha256": "ed816723fa9d9459751f9de2e0fb0ba22b1b9ad84055dfa5de5eaf57f5d18782",
+          "program_status": "arris_refusal",
+          "score": {
+            "field": null,
+            "iou": null,
+            "iou_route": null,
+            "measures": null,
+            "message": "degenerate result: two faces of one lump of the result meet at a tangent contact (+f4, +e2, +f8)",
+            "reward": -0.5,
+            "reward_version": 1,
+            "status": "arris_refusal",
+            "surface": null,
+            "topology": null,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "program",
+          "step_sha256": "bbbcae17fc9e02c062b3c7579e6babfc066b870e8138637434b3eb2065c8e7a9",
+          "target_sha256": "0ebdae1c6ac43b53c8b986943cd2b4afd1ceef031a347135b2dc5b88f19db3e2",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_000483_s20260507": {
+        "after": {
+          "candidate_sha256": "90703ad0b15e54d1c3702a69d278431cf1040af129118659326fee82e8547b4e",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000483_s20260507",
+          "program_refusal": null,
+          "program_sha256": "7f027d94d7c96fffff90cf67bdf628f7c6424a4f532b37822927c784c7b0e5e6",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.5141257450308123,
+              "voxel_iou_64": 0.7296915944366055
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13453485637895946,
+            "message": "",
+            "reward": 0.20852236646907502,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002667858206781216,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "ab462edd5a1a72b21a5ab8484b1f728b2e37bb63356069be5baeb433bacb0867",
+          "target_sha256": "8b1908dfc3c14e7ecbf06f381c335cc52a488a977b64b8506dab1bf154d80226",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "90703ad0b15e54d1c3702a69d278431cf1040af129118659326fee82e8547b4e",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_000483_s20260507",
+          "program_refusal": null,
+          "program_sha256": "7f027d94d7c96fffff90cf67bdf628f7c6424a4f532b37822927c784c7b0e5e6",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.5141257450308123,
+              "voxel_iou_64": 0.7296915944366055
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13453485639053825,
+            "message": "",
+            "reward": 0.2085223664708522,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0026678582083667374,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "ab462edd5a1a72b21a5ab8484b1f728b2e37bb63356069be5baeb433bacb0867",
+          "target_sha256": "8b1908dfc3c14e7ecbf06f381c335cc52a488a977b64b8506dab1bf154d80226",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_002456_s20260505": {
+        "after": {
+          "candidate_sha256": "d888480b6acd93e1a3febbd218d8126c4e017898cf4dbb52e52b5c43c4e808d6",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_002456_s20260505",
+          "program_refusal": null,
+          "program_sha256": "ae424290d8965b55e79803fac384c6ccd6bfd7cd84823761d4bd7b7e53efc9ad",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.38709052605294475,
+              "voxel_iou_64": 0.7463330457290768
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.12970473159476095,
+            "message": "",
+            "reward": 0.20787992833432217,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.002739181992810664,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fd9e7f97531b5b31e9a0ac150545dc5cca481a47b37142d7fce24bff182d7154",
+          "target_sha256": "802d42ac9e6fc73565257c392e7395b67550757a539068c44c986ad59afba3aa",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "d888480b6acd93e1a3febbd218d8126c4e017898cf4dbb52e52b5c43c4e808d6",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_002456_s20260505",
+          "program_refusal": null,
+          "program_sha256": "ae424290d8965b55e79803fac384c6ccd6bfd7cd84823761d4bd7b7e53efc9ad",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.38709052605294475,
+              "voxel_iou_64": 0.7463330457290768
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.12970473160750906,
+            "message": "",
+            "reward": 0.2078799283362744,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0027391819945233476,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "fd9e7f97531b5b31e9a0ac150545dc5cca481a47b37142d7fce24bff182d7154",
+          "target_sha256": "802d42ac9e6fc73565257c392e7395b67550757a539068c44c986ad59afba3aa",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      },
+      "venturi_tube_006810_s20260505": {
+        "after": {
+          "candidate_sha256": "ae41d272ff57f918acc0a81f408665d2b8584a69ba70373e41d8912e054e1430",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006810_s20260505",
+          "program_refusal": null,
+          "program_sha256": "99cf514644a3c71cd24b41518fd43e1372aaecce3a3c88c16db1ff6e27b513c3",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.5015185974845204,
+              "voxel_iou_64": 0.6222000995520159
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13149575934016883,
+            "message": "",
+            "reward": 0.20814171319169483,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0028873013390521354,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.14.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "4a80745e82d9e58aaae5f205370354885e69113cf6ecc6e13fe232d1609024d2",
+          "target_sha256": "2e56336379e89fb2741117b21ea54cc7cdd0be9a8ba672f4b8bd4eed4ed2effe",
+          "versions": {
+            "arris": "0.14.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        },
+        "before": {
+          "candidate_sha256": "ae41d272ff57f918acc0a81f408665d2b8584a69ba70373e41d8912e054e1430",
+          "dialect": "cq",
+          "licence": "CC-BY-4.0",
+          "name": "venturi_tube_006810_s20260505",
+          "program_refusal": null,
+          "program_sha256": "99cf514644a3c71cd24b41518fd43e1372aaecce3a3c88c16db1ff6e27b513c3",
+          "program_status": "ok",
+          "score": {
+            "field": {
+              "chamfer_x1000": 0.5015185974845204,
+              "voxel_iou_64": 0.6222000995520159
+            },
+            "iou": 0.0,
+            "iou_route": "exact",
+            "measures": 0.13149575934229016,
+            "message": "",
+            "reward": 0.20814171319202202,
+            "reward_version": 1,
+            "status": "ok",
+            "surface": 0.0028873013393543594,
+            "topology": 1.0,
+            "versions": {
+              "arris": "0.13.0",
+              "arris_gym": "0.3.1.dev0",
+              "numpy": "2.3.4"
+            }
+          },
+          "source": "BenchCAD/BenchCAD",
+          "stage": "none",
+          "step_sha256": "4a80745e82d9e58aaae5f205370354885e69113cf6ecc6e13fe232d1609024d2",
+          "target_sha256": "2e56336379e89fb2741117b21ea54cc7cdd0be9a8ba672f4b8bd4eed4ed2effe",
+          "versions": {
+            "arris": "0.13.0",
+            "arris_gym": "0.3.1.dev0",
+            "numpy": "2.3.4"
+          }
+        }
+      }
+    },
+    "inputs_sha256": "01cfc6d62a66df5bfc3f328b8a134bad231c297cd23a1f9347b22015c7165cc6",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "ok": 30
+      },
+      "before": {
+        "arris_refusal": 1,
+        "ok": 29
+      }
+    },
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 30,
+    "version_only": 26
+  },
+  "matched/qwen": {
+    "after": {
+      "comparison_digest": "57de432d4ea829c3cb0d83742db6be1b92af6f6bfa088ea7d200f63140ec51fe",
+      "gym_digest": "0b3f2ff7b2427afde018fd434d4001fb81418f045365b9607356b9f55154962b",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591",
+      "gym_digest": "d3b2027f273262fe1c00e5e8d263a307d6179f7d697b86ce5ed969486c9ec0fc",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "syntax": 28,
+        "unsupported_api": 2
+      },
+      "before": {
+        "syntax": 28,
+        "unsupported_api": 2
+      }
+    },
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 0,
+    "version_only": 30
+  },
+  "pilot": {
+    "after": {
+      "comparison_digest": "d5b1e8bdf90b9ca6e72aca7f45c956f89e769a6aab8114ac1023a5643bc5a639",
+      "gym_digest": "dcafacd34d31dc10d307a8f692f1f7ed1a0ac798f04add45ef5508445b4440df",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "before": {
+      "comparison_digest": "279a0cc2d9441268453913152b8c1707e42335d8a60881c5dcbe9629522a575a",
+      "gym_digest": "c2a8897ecdffea59d1d9ef4eec21a6c5cf1aacb9b9fa02550321013004584f7f",
+      "gym_timeouts": [],
+      "mean_reward_all": -0.992214270874314,
+      "paired": 2,
+      "useful": 2
+    },
+    "changed": {},
+    "inputs_sha256": "722aaafe558da7cd2f65763d835e4067634cf7ac593c4ad821a34e9fa88f9d5e",
+    "records": 300,
+    "statuses": {
+      "after": {
+        "ok": 2,
+        "runtime": 3,
+        "syntax": 264,
+        "unsupported_api": 31
+      },
+      "before": {
+        "ok": 2,
+        "runtime": 3,
+        "syntax": 264,
+        "unsupported_api": 31
+      }
+    },
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 2,
+    "version_only": 300
+  },
+  "qwen-compact": {
+    "after": {
+      "comparison_digest": "61294ae063f23e28c8597003c8d787ff526f78ee6fc5a7ec9084d955f4008f77",
+      "gym_digest": "df37b82a6736a8c3bb3b196ed7560c85079e639b32492b7ebae38eef73f1fa8d",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "ae7294631b9be12f5439e07154353da0848b8c8ba17f6417c557e34262a21e40",
+      "gym_digest": "e22fbf31da87eccc479409697025df9bc7ffb14d5a03f20ba8c28d6c8c6cfbb6",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "49d4a36305c85f0bb280fdf9b703434dd9bdbb44974fef088430ee0b9713794e",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "runtime": 1,
+        "syntax": 4,
+        "unsupported_api": 25
+      },
+      "before": {
+        "runtime": 1,
+        "syntax": 4,
+        "unsupported_api": 25
+      }
+    },
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 0,
+    "version_only": 30
+  },
+  "qwen-default": {
+    "after": {
+      "comparison_digest": "57de432d4ea829c3cb0d83742db6be1b92af6f6bfa088ea7d200f63140ec51fe",
+      "gym_digest": "0b3f2ff7b2427afde018fd434d4001fb81418f045365b9607356b9f55154962b",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "before": {
+      "comparison_digest": "c6d7bda7434e6bcae23e615d66cc07ddfcf2c3e4fd8c5e3dc6be1b95dce88591",
+      "gym_digest": "d3b2027f273262fe1c00e5e8d263a307d6179f7d697b86ce5ed969486c9ec0fc",
+      "gym_timeouts": [],
+      "mean_reward_all": -1.0,
+      "paired": 0,
+      "useful": 0
+    },
+    "changed": {},
+    "inputs_sha256": "581976052154d98ea6a9dfd4aae3bd9d017c9d14fce691475e9830897d6c122a",
+    "records": 30,
+    "statuses": {
+      "after": {
+        "syntax": 28,
+        "unsupported_api": 2
+      },
+      "before": {
+        "syntax": 28,
+        "unsupported_api": 2
+      }
+    },
+    "unpaired_upstream_rows": {},
+    "upstream_scored": 0,
+    "version_only": 30
+  }
+}

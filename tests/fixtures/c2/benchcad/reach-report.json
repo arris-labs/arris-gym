@@ -1,1 +1,1 @@
-{"agree":12824,"in_subset":15656,"in_subset_by_design":2,"in_subset_classes":{"arris_bug":352,"arris_refusal":880,"by_design":2,"cq_bug":0,"occt_wrong":1598},"in_subset_cq_bug":0,"in_subset_outcomes":{"agree":12824,"disagree":2832,"unclassified":0},"programs":17900,"timed_out":0}
+{"agree":13106,"in_subset":15656,"in_subset_by_design":2,"in_subset_classes":{"arris_bug":54,"arris_refusal":591,"by_design":2,"cq_bug":0,"occt_wrong":1903},"in_subset_cq_bug":0,"in_subset_outcomes":{"agree":13106,"disagree":2550,"unclassified":0},"programs":17900,"timed_out":0}

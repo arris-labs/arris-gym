@@ -85,13 +85,14 @@ def test_two_intersecting_flutes_match_the_construction(
         measured = oracle.measures
     assert measured is not None
     assert measured.solids == 1
-    request.node.add_marker(
-        pytest.mark.xfail(
-            reason="The reported volume differs from the section integral.",
-            strict=True,
-            raises=AssertionError,
+    if side == "oracle":
+        request.node.add_marker(
+            pytest.mark.xfail(
+                reason="The reported volume differs from the section integral.",
+                strict=True,
+                raises=AssertionError,
+            )
         )
-    )
     assert figures_agree(measured, exact)
 
 
@@ -136,11 +137,6 @@ def test_the_oracle_rejects_the_tangent_knob_cuts() -> None:
     assert report.status is OracleStatus.INVALID
 
 
-@pytest.mark.xfail(
-    reason="The kernel cannot find the fillet corner edge through the trim point.",
-    strict=True,
-    raises=AssertionError,
-)
 def test_a_wing_corner_fillet_does_not_raise_an_internal_kernel_error() -> None:
     """The reported oracle failure leaves the corner's geometry open."""
     program, _ = _record(_ROOT / "cq-wing-fillet-missing-trim-edge")

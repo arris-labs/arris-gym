@@ -7,5 +7,6 @@ One wing, the tapered hub and the bore reproduce arris's
 `OpInternalError` at the fillet. The recorded CadQuery 2.3.0 and Open
 CASCADE 7.9.3.0 run raises `Standard_ConstructionError` on this reduction.
 The original two-wing shape is invalid on the pinned oracle.
-The strict regression requires the candidate to build or return a typed
-geometric refusal. The desired corner geometry still needs evidence.
+The regression requires the candidate to build or return a typed
+geometric refusal. arris 0.14.0 reports the trim-fit refusal with two
+edge entities. The desired corner geometry still needs evidence.

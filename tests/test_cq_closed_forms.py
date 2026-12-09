@@ -534,10 +534,13 @@ def test_a_slot_that_stops_in_the_upper_rim_fillet_changes_the_box() -> None:
     closed = ClosedForm.model_validate(expected)
     assert result.program_sha256 == report.program_sha256
     assert closed.bounds[1][1] == math.sqrt(52.41**2 - 1.25**2)
-    differences = _agrees(result, expected)
-    assert len(differences) == 1
-    assert differences[0].startswith("bounds ")
-    cf.check_bug_cause(result, report, str(fixture))
+    assert _agrees(result, expected) == []
+    with pytest.raises(ValueError, match="loose"):
+        cf.check_bug_cause(result, report, str(fixture))
+    assert result.measures is not None
+    lo, hi = result.measures.bounds
+    wide = result.measures.model_copy(update={"bounds": (lo, (hi[0], 52.41, hi[2]))})
+    cf.check_bug_cause(result.model_copy(update={"measures": wide}), report, str(fixture))
 
 
 SPROCKET = """import cadquery as cq
@@ -1180,6 +1183,7 @@ def test_a_refusal_fixture_identifies_the_corpus_failure(slug: str) -> None:
     ("slug", "disagreement"),
     [
         ("cq-cotter-pin-self-contact", "arris_refusal"),
+        ("cq-wing-fillet-trim-misses-corner", "arris_refusal"),
         ("cq-retainer-plate-arc-loop-intersection", "arris_bug"),
     ],
 )
@@ -1244,15 +1248,14 @@ def test_a_family_fixture_classes_only_its_in_subset_rows(tmp_path: Path) -> Non
         gzip.decompress((C2 / "benchcad" / "fidelity.json.gz").read_bytes())
     )
     committed = json.loads((C2 / "benchcad" / "verdicts.json").read_text(encoding="utf-8"))
-    collars = [e for e in table.entries if e.name.startswith("shaft_collar_")]
-    # Rows outside the subset, of a family flagged below: no fixture classes them.
+    bellows = [e for e in table.entries if e.name.startswith("bellows_")]
+    bounds = [e for e in bellows if e.row.disagreement is DisagreementClass.ARRIS_BUG][:3]
+    agrees = [e for e in bellows if e.row.outcome is FidelityOutcome.AGREE][:3]
     outside = [e for e in table.entries if e.row.status is ag.Status.UNSUPPORTED_API][:3]
     channels = [e for e in table.entries if e.name.startswith("u_channel_") and e.row.verdict][:3]
     cotter = next(e for e in table.entries if e.name == "cotter_pin_000042_s20260507")
-    assert outside
-    assert len(channels) == 3
-    assert any(e.row.outcome.value == "agree" for e in collars)  # rows no verdict touches
-    picked = [*collars, *channels, cotter, *outside]
+    assert len(bounds) == len(agrees) == len(outside) == len(channels) == 3
+    picked = [*bounds, *agrees, *channels, cotter, *outside]
     path = tmp_path / "fidelity.json.gz"
     path.write_bytes(gzip.compress(fidelity_table(picked).to_json().encode()))
     texts = {e.name: "" for e in picked}
@@ -1262,38 +1265,14 @@ def test_a_family_fixture_classes_only_its_in_subset_rows(tmp_path: Path) -> Non
         "cotter_pin": "tests/fixtures/regression/cq-cotter-pin-self-contact",
         **{re.sub(r"_\d+_s\d+$", "", e.name): chamfer for e in outside},
     }
-    bugs = {"shaft_collar": "tests/fixtures/regression/cq-cross-hole-bounds"}
-    # Replay checks and boundary integrals explicitly own these stems.
-    root = C2 / "benchcad"
-    measured = set((root / "measure-replay.txt").read_text().splitlines())
-    failed = {
-        line.split("=", 1)[0] for line in (root / "failure-replay.txt").read_text().splitlines()
-    }
-    integrated = frozenset(
-        k
-        for k, v in committed.items()
-        if k.startswith("shaft_collar_") and "Green's theorem" in str(v["evidence"])
-    )
-    assert len(integrated) == 3
-    explicit = integrated | measured | failed
-    got = cf.verdicts_for(path, texts, refusals, bugs, explicit)
-    want = {k: v for k, v in committed.items() if k in texts and k not in explicit}
-    assert got == want
-    assert len([k for k in got if k.startswith("shaft_collar_")]) == 69
-    assert cotter.name in explicit
-    assert cotter.name not in got
-    assert not {e.name for e in outside} & set(got)
-    own = {
-        e.name
-        for e in collars
-        if e.row.program_sha256 in cf.COLLARS or e.row.program_sha256 in cf._RELEASED_COLLARS
-    }
-    assert len(own) == 8
-    assert (
-        set(cf.verdicts_for(path, texts, refusals)) == {e.name for e in [*channels, cotter]} | own
-    )
+    bellows_fixture = "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+    bugs = {"bellows": bellows_fixture}
+    # A replay can supply evidence for a named stem independently of the family rule.
+    got = cf.verdicts_for(path, texts, refusals, bugs, frozenset({cotter.name}))
+    assert got == {e.name: committed[e.name] for e in [*bounds, *channels]}
+    assert set(cf.verdicts_for(path, texts, refusals, bugs)) == {*got, cotter.name}
     with pytest.raises(ValueError, match="both"):
-        cf.verdicts_for(path, texts, refusals, {"u_channel": bugs["shaft_collar"]})
+        cf.verdicts_for(path, texts, refusals, {"u_channel": bellows_fixture})
 
 
 def test_a_row_stem_classes_that_row_alone(tmp_path: Path) -> None:
@@ -1306,25 +1285,22 @@ def test_a_row_stem_classes_that_row_alone(tmp_path: Path) -> None:
     table = FidelityTable.model_validate_json(
         gzip.decompress((C2 / "benchcad" / "fidelity.json.gz").read_bytes())
     )
-    collars = [
+    bellows = [
         e
         for e in table.entries
-        if e.name.startswith("shaft_collar_")
-        and e.row.verdict
-        and e.row.program_sha256 not in cf.COLLARS
-        and e.row.program_sha256 not in cf._RELEASED_COLLARS
+        if e.name.startswith("bellows_") and e.row.disagreement is DisagreementClass.ARRIS_BUG
     ]
-    assert len(collars) == 79
+    assert len(bellows) == 40
     path = tmp_path / "fidelity.json.gz"
-    path.write_bytes(gzip.compress(fidelity_table(collars).to_json().encode()))
-    texts = {e.name: "" for e in collars}
-    family = "tests/fixtures/regression/cq-cross-hole-bounds"
+    path.write_bytes(gzip.compress(fidelity_table(bellows).to_json().encode()))
+    texts = {e.name: "" for e in bellows}
+    family = "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
     one = "tests/fixtures/regression/cq-chamfer-slot-bounds"
-    got = cf.verdicts_for(path, texts, {}, {"shaft_collar": family, collars[0].name: one})
+    got = cf.verdicts_for(path, texts, {}, {"bellows": family, bellows[0].name: one})
     paths = {name: v["evidence"]["path"] for name, v in got.items()}  # type: ignore[index]
-    assert paths.pop(collars[0].name) == one
+    assert paths.pop(bellows[0].name) == one
     assert set(paths.values()) == {family}
-    assert len(paths) == 78
+    assert len(paths) == len(bellows) - 1
 
 
 def test_a_row_whose_program_no_closed_form_reads_stays_unclassified(
@@ -1586,14 +1562,16 @@ def test_side_bore_evidence_requires_both_z_bounds_to_be_loose() -> None:
     fixture = Path("tests/fixtures/regression/cq-through-side-bore-cylinder-bounds")
     result = ag.run((fixture / "program.py").read_text(), dialect="cq")
     report = OracleReport.model_validate_json((fixture / "oracle.json").read_text())
-    cf.check_bounds_cause(result, report, str(fixture))
+    with pytest.raises(ValueError, match="box is not loose"):
+        cf.check_bounds_cause(result, report, str(fixture))
 
     assert result.measures is not None
-    assert report.measures is not None
     lo, hi = result.measures.bounds
-    tightened = result.measures.model_copy(
-        update={"bounds": (lo, (hi[0], hi[1], report.measures.bounds[1][2]))}
-    )
+    excess = 2 * BOUNDS_ABS
+    lo = (lo[0], lo[1], lo[2] - excess)
+    wide = result.measures.model_copy(update={"bounds": (lo, (hi[0], hi[1], hi[2] + excess))})
+    cf.check_bounds_cause(result.model_copy(update={"measures": wide}), report, str(fixture))
+    tightened = wide.model_copy(update={"bounds": (lo, hi)})
     with pytest.raises(ValueError, match="both loose Z bounds"):
         cf.check_bounds_cause(
             result.model_copy(update={"measures": tightened}), report, str(fixture)
@@ -1608,12 +1586,12 @@ def test_keyway_bound_evidence_requires_material_above_the_original_end_plane() 
     report = OracleReport.model_validate_json((fixture / "oracle.json").read_text())
     path = "tests/fixtures/regression/cq-keyway-through-filleted-rim-bounds"
     assert result.program_sha256 == report.program_sha256
-    cf.check_bug_cause(result, report, path)
+    with pytest.raises(ValueError, match="loose upper Y bound"):
+        cf.check_bug_cause(result, report, path)
     assert result.measures is not None
     lo, hi = result.measures.bounds
-    tightened = result.measures.model_copy(update={"bounds": (lo, (hi[0], 0.0, hi[2]))})
-    with pytest.raises(ValueError, match="loose upper Y bound"):
-        cf.check_bug_cause(result.model_copy(update={"measures": tightened}), report, path)
+    wide = result.measures.model_copy(update={"bounds": (lo, (hi[0], 2 * BOUNDS_ABS, hi[2]))})
+    cf.check_bug_cause(result.model_copy(update={"measures": wide}), report, path)
 
 
 def test_collar_tight_bounds_evidence_reads_the_body_in_a_worker(
@@ -1637,7 +1615,14 @@ def test_collar_tight_bounds_evidence_reads_the_body_in_a_worker(
         pytest.fail("the fidelity caller must send the body bytes to a body worker")
 
     monkeypatch.setattr(arris, "Model", forbid_caller_model)
-    cf.check_bug_cause(result, report, fixture_path)
+    with pytest.raises(ValueError, match="raw bounds lack the outward-only gap"):
+        cf.check_bug_cause(result, report, fixture_path)
+    assert result.measures is not None
+    lo, hi = result.measures.bounds
+    wide = result.measures.model_copy(
+        update={"bounds": (lo, (hi[0], hi[1] + 2 * BOUNDS_ABS, hi[2]))}
+    )
+    cf.check_bug_cause(result.model_copy(update={"measures": wide}), report, fixture_path)
 
 
 def test_the_chamfered_collar_is_what_arris_builds_and_what_the_family_flag_never_takes(
@@ -2330,7 +2315,8 @@ show_object(result)
         cf._propeller_bounds(program.replace(".extrude(1)", ".extrude(1).faces('>Z')"))
 
 
-def test_propeller_construction_hides_a_blade_inside_the_hub() -> None:
+@pytest.mark.parametrize(("plane", "cap"), [("XY", ">Z"), ("XZ", ">Y")])
+def test_propeller_construction_hides_a_blade_inside_the_hub(plane: str, cap: str) -> None:
     program = """import cadquery as cq
 
 result = (
@@ -2354,11 +2340,149 @@ result = (
 # Export
 show_object(result)
 """
+    program = program.replace('"XY"', f'"{plane}"').replace('">Z"', f'"{cap}"')
     form = ClosedForm.model_validate(cf.propeller_closed_form(program))
     assert form.volume == pytest.approx(109 * math.pi / 6)
     assert form.area == pytest.approx((22 + 2 * math.sqrt(5)) * math.pi)
-    assert form.centroid == pytest.approx((0, 0, 35 / 109))
-    assert form.bounds == ((-2, -2, -2), (2, 2, 4))
+    centroid = (0, 0, 35 / 109) if plane == "XY" else (0, 35 / 109, 0)
+    bounds = ((-2, -2, -2), (2, 2, 4)) if plane == "XY" else ((-2, -2, -2), (2, 4, 2))
+    assert form.centroid == pytest.approx(centroid)
+    assert form.bounds == bounds
     result = ag.run(program, dialect="cq")
     assert result.status is ag.Status.OK, result.message
     assert _agrees(result, form.model_dump()) == []
+
+
+def test_clevis_construction_checks_its_removable_bore_sections() -> None:
+    program = """import cadquery as cq
+
+result = (
+    cq.Workplane("XZ")
+    .cylinder(20, 5)
+    .edges(">Z or <Z")
+    .chamfer(1)
+    .cut(
+        cq.Workplane("XZ")
+            .transformed(offset=cq.Vector(0, 0, -4), rotate=cq.Vector(90, 0, 0))
+            .cylinder(12, 1)
+    )
+    .cut(
+        cq.Workplane("XZ")
+            .transformed(offset=cq.Vector(0, 0, 4), rotate=cq.Vector(90, 0, 0))
+            .cylinder(12, 1)
+    )
+)
+
+# Export
+show_object(result)
+"""
+    form = cf.clevis_closed_form(program)
+    assert form["bounds"] == ((-5.0, -10.0, -5.0), (5.0, 10.0, 5.0))
+    assert form["centroid"] == (0.0, 0.0, 0.0)
+    assert _agrees(ag.run(program, dialect="cq"), form) == []
+    with pytest.raises(ValueError, match="bores overlap"):
+        cf.clevis_closed_form(program.replace("Vector(0, 0, 4)", "Vector(0, 0, -4)"))
+
+
+def test_collar_axis_sections_match_the_specialized_closed_form() -> None:
+    program = """import cadquery as cq
+
+result = (
+    cq.Workplane("XY")
+    .cylinder(16.55, 18.915)
+    .faces(">Z").workplane()
+    .hole(23.64)
+    .edges(">Z")
+    .chamfer(2.13)
+    .cut(
+        cq.Workplane("XY")
+            .transformed(offset=cq.Vector(0.0, 0.0, 8.275), rotate=cq.Vector(90.0, 0.0, 0.0))
+            .cylinder(41.83, 1.18)
+    )
+)
+
+# Export
+show_object(result)
+"""
+    from arris_gym.fidelity._agreement import figures_agree
+
+    form = ClosedForm.model_validate(cf.annular_cross_hole_closed_form(program))
+    former = ClosedForm.model_validate(cf.collar_closed_form(next(iter(cf.COLLARS))))
+    assert figures_agree(form, former)
+    with pytest.raises(ValueError, match="cut both walls"):
+        cf.annular_cross_hole_closed_form(program.replace("41.83", "18.0"))
+    with pytest.raises(ValueError, match="stock extrema"):
+        cf.annular_cross_hole_closed_form(
+            program.replace("0.0, 0.0, 8.275", "0.0, 0.0, 0.0").replace("41.83, 1.18", "41.83, 9.0")
+        )
+
+
+def test_piston_axis_sections_match_the_transverse_drill_integral() -> None:
+    program = """import cadquery as cq
+
+result = (
+    cq.Workplane("XY")
+    .moveTo(0.0, 0.0)
+    .lineTo(2.0, 0.0)
+    .lineTo(2.0, 2.0)
+    .lineTo(0.0, 2.0)
+    .close()
+    .revolve(360, (0, 0, 0), (0, 1, 0))
+    .transformed(offset=cq.Vector(0.0, 1.0, 0.0), rotate=cq.Vector(0, 0, 0))
+    .circle(0.5)
+    .cutThruAll()
+)
+
+# Export
+show_object(result)
+"""
+    expected = json.loads((REGRESSION / "cq-cross-hole-bounds/expected.json").read_bytes())[
+        "measures"
+    ]
+    form = ClosedForm.model_validate(cf.piston_closed_form(program))
+    assert form.volume == pytest.approx(expected["volume"], rel=VOLUME_REL)
+    assert form.area == pytest.approx(expected["area"], rel=AREA_REL)
+    assert form.centroid == pytest.approx((0, 1, 0), abs=CENTROID_DIAG)
+    assert form.bounds == ((-2, 0, -2), (2, 2, 2))
+    assert _agrees(ag.run(program, dialect="cq"), form.model_dump()) == []
+    with pytest.raises(ValueError, match="radial and axial"):
+        cf.piston_closed_form(program.replace(".lineTo(2.0, 2.0)", ".lineTo(1.0, 2.0)"))
+    with pytest.raises(ValueError, match="stock extrema"):
+        cf.piston_closed_form(program.replace(".circle(0.5)", ".circle(1.1)"))
+    with pytest.raises(ValueError, match="top rim blend"):
+        cf.piston_closed_form(
+            program.replace(
+                ".cutThruAll()", '.cutThruAll()\n    .faces(">Y")\n    .edges()\n    .fillet(0.6)'
+            )
+        )
+
+
+def test_pull_handle_cylinder_joins_match_the_two_overlap_integrals() -> None:
+    program = """import cadquery as cq
+
+result = (
+    cq.Workplane("YZ")
+    .transformed(offset=cq.Vector(-5, 0, 1.5), rotate=cq.Vector(0, 0, 0))
+    .cylinder(3, 1)
+    .union(
+        cq.Workplane("YZ")
+            .transformed(offset=cq.Vector(5, 0, 1.5), rotate=cq.Vector(0, 0, 0))
+            .cylinder(3, 1)
+    )
+    .union(
+        cq.Workplane("YZ")
+            .transformed(offset=cq.Vector(0, 0, 3), rotate=cq.Vector(0, 90, 0))
+            .cylinder(12, 1)
+    )
+)
+
+# Export
+show_object(result)
+"""
+    form = ClosedForm.model_validate(cf.pull_handle_closed_form(program))
+    assert form.volume == pytest.approx(18 * math.pi - 16 / 3)
+    assert form.area == pytest.approx(40 * math.pi - 16)
+    assert form.bounds == ((0, -6, -1), (4, 6, 1))
+    assert _agrees(ag.run(program, dialect="cq"), form.model_dump()) == []
+    with pytest.raises(ValueError, match="joins are not tangent"):
+        cf.pull_handle_closed_form(program.replace(".cylinder(12, 1)", ".cylinder(13, 1)"))

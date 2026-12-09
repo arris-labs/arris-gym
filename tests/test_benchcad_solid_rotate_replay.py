@@ -14,6 +14,7 @@ from arris_gym import Dialect, Score
 from arris_gym.rescore import RescoreEntry, RescoreRow, rescore
 from benchcad_replay_cases import (
     FIXTURES,
+    active_pin_changes,
     artifact_rows,
     frozen_inputs,
     inputs_hash,
@@ -189,9 +190,12 @@ def test_replay_rescores_luna_offline(pilot: dict[str, bytes]) -> None:
         score_timeout=_SCORE_DEADLINE,
     )
     (row,) = table.rows
-    expected = RescoreRow.model_validate(_RECORD[_LUNA_ARM]["changed"][_LUNA]["after"])
-    # The offline replay also runs after arris-gym's package version changes.
-    exclude: dict[str, Any] = {"versions": {"arris_gym"}, "score": {"versions": {"arris_gym"}}}
+    archived = _RECORD[_LUNA_ARM]["changed"][_LUNA]["after"]
+    expected = RescoreRow.model_validate(active_pin_changes(_LUNA_ARM).get(_LUNA, archived))
+    assert row.versions == row.score.versions
+    assert row.versions.arris == "0.14.0"
+    versions = {"arris_gym", "arris"}
+    exclude: dict[str, Any] = {"versions": versions, "score": {"versions": versions}}
     assert _row_json(row.model_dump(mode="json", exclude=exclude)) == _row_json(
         expected.model_dump(mode="json", exclude=exclude)
     )

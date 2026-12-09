@@ -79,7 +79,7 @@ def test_every_slice_program_builds_and_agrees_without_a_verdict() -> None:
     assert table.outcomes == {"agree": table.programs, "disagree": 0, "unclassified": 0}
     assert table.timed_out == ()
     assert table.digest in (C1 / "README.md").read_text(encoding="utf-8")
-    assert {entry.row.versions.arris for entry in table.entries} == {"0.13.0"}
+    assert {entry.row.versions.arris for entry in table.entries} == {"0.14.0"}
     for entry in table.entries:
         assert entry.row.status is Status.OK, entry.name
         assert entry.row.oracle_status is OracleStatus.OK, entry.name

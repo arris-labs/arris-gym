@@ -11,9 +11,12 @@ the oracle's volume and area equal the closed form of `expected.json`'s `note`
 to 1e-9. With the horizontal cylinder 14 long (the end disc past the tangent)
 arris builds it.
 
-Desired: `ok`, that closed form. Marked strict `xfail` until an arris release
+Desired: `ok`, that closed form. Initially marked strict `xfail` until an arris release
 fuses it. Reported to arris in `../arris/docs/ideas/fuse-contact-refusals.md`.
 
 Still failing as above on arris 0.11.1, the same words and numbers (plans/bump-arris-0-11 step 3, 2026-11-16).
 
 arris 0.12.0 still refuses with `OpUnsupportedError`, "no closed form for +f4 (plane surface) against +e1 (circle curve)".
+
+The existing closed-form assertions pass on arris 0.14.0.
+[Pin report](../../../../docs/reports/arris-0.14.0.md#benchcad)

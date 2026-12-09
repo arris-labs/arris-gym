@@ -147,3 +147,9 @@ A new ADR accompanies admission.
   repo root. It records a compact reproducer on 0.13.0 and identifies
   Arris ADR-0129 and ADR-0130 as the next replay candidates. Revisit
   admission and the glossary wording after that replay.
+
+The arris 0.14.0 replay derives the middle section parameter independently
+from the oracle STEP. Passing it improves volume, area, centroid and
+the tight bounds, with the three measure deltas still outside ADR-0005.
+The default loft keeps the 0.13.0 body and its measure errors.
+[Three-section prefix](../reports/arris-0.14.0.md#three-section-luna-prefix)

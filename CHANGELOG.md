@@ -5,6 +5,11 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- Pin arris 0.14.0. Transverse bore and smooth loft bounds are tighter,
+  and more tangent cuts and fuses build checked solids. Result rows
+  record the new kernel version. Some scores move under reward version 1
+  as kernel measures and build outcomes change.
+
 - In the CadQuery dialect, use `Solid.rotate(start, end, angle)` to
   copy a solid or compound about a world line. Supply two three-number
   tuples and a signed angle in degrees. The original remains usable.

@@ -76,7 +76,7 @@ and any change to the evidence for the deferred Luna venturi.
   `tools/benchcad/timing.py` plus selected replay on the matched Terra
   lobed knob. Include any new slow row from step 1. Start with the
   existing deadlines in Acceptance and record margins and score digests.
-- [ ] Step 3 **[2]** **[conductor-run]** — Stage the pin and lockfile,
+- [x] Step 3 **[2]** **[conductor-run]** — Stage the pin and lockfile,
   regenerate the API reference with `tools/gen_arris_api.py`, and replay
   all frozen inputs using the commands in Acceptance. Diff full rows
   against the 0.13.0 control before refreshing fixtures. Resolve changed
@@ -133,6 +133,10 @@ and any change to the evidence for the deferred Luna venturi.
   with positive margins and matching same-pin digests. The full
   CAD-Recode replay checks its established 30 s deadline.
   [Two-architecture timing evidence](../reports/arris-0.14.0.md#deadline-probes)
-- ⚠ OPEN: Which fidelity verdicts and score changes does 0.14.0 justify?
-  The agent adjudicates per row in step 3 from the pinned oracle and
-  reduced evidence. Step 1 records what the wheel changes for Luna.
+- *Settled* — Compare exact rows before and after the wheel change. The
+  restored candidate builds and independent constructions give 282 new
+  BenchCAD agreements and two new CAD-Recode agreements. C1 surface and
+  reward float changes follow its tighter venturi bounds. Vision2Code
+  has 58 payload changes, including three restored builds. The explicit
+  Luna section parameter leaves three measures outside ADR-0005.
+  [Row evidence](../reports/arris-0.14.0.md#fidelity-replay)

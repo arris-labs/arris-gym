@@ -9,7 +9,10 @@ Two kernels, two measures, both held to the closed form of `expected.json`'s `no
 
 Since both sides miss the closed form, no closed-form verdict passes `compare` (it holds the exonerated side to it), and the rows are `arris_bug` by this fixture (`tests/fixtures/c2/benchcad/verdicts.json`), each only after `tools/cq_closed_forms.py`'s `check_bounds_cause` has found its cause here: both sides `ok`, arris's box past the oracle's by more than ADR-0005's 1e-6 (the padding alone is 2e-7), volume and area within 1e-4 of each other and the face counts within 2: once arris reports a tight box they are `occt_wrong` by a closed form. A row with another cause stays unclassified until it is read on its own (`shaft_collar_004924` is `occt_wrong` by a closed form of its own, `shaft_collar_016155` `arris_bug` by `cq-chamfers-overlap-on-a-face`).
 
-Desired: `ok`, the closed form, bounds included. Marked strict `xfail` until an arris release boxes a body to its extent where a NURBS edge reaches it. Reported to arris in `../arris/docs/ideas/tight-body-bounds.md`.
+The regression passes on arris 0.14.0. The transverse bore changes
+the cylinder's Y extent by at most 2.03e−7 including kernel padding.
+The volume and area are within 1.5e−11 and 2.6e−11 of the closed form.
+[Pin report](../../../../docs/reports/arris-0.14.0.md#pre-pin-controls)
 
 Still failing as above on arris 0.11.1, the same words and numbers (plans/bump-arris-0-11 step 3, 2026-11-16).
 
@@ -20,6 +23,9 @@ hashes and the independent section integrals are checked by
 only outward past ADR-0005's limit. The isolated body worker reads the
 native bodies and checks them with `Model.tight_bounds`, bringing every
 judged measure inside the independent limits. The pinned Open CASCADE
-bounds agree with the construction and its default integrated measures differ. The fidelity
+bounds agree with the construction and its default integrated measures differ. The 0.13.0 fidelity
 rows keep the published bounds and cite this regression.
 [Source-geometry integrals](https://github.com/arris-labs/arris/blob/v0.13.0/tests/fixtures/regression/benchcad-shaft-collars.md#independent-integration-of-the-source-geometry)
+
+Two end-drilled collars still have a loose box on 0.14.0.
+[Filleted end control](../cq-cross-hole-through-filleted-rims/)

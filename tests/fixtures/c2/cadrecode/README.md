@@ -57,7 +57,7 @@ the library's code licence does not replace it.
 
 ## The table
 
-`fidelity.json.gz` compares all 968 programs under `cq` on arris 0.13.0
+`fidelity.json.gz` compares all 968 programs under `cq` on arris 0.14.0
 with the committed oracle rows from CadQuery 2.3.0 and Open CASCADE 7.9.3.0.
 `arris-report.json` and `.md` carry the refusals. `reach-report.json`
 checks this table against the census and `cq.subset()`.
@@ -75,17 +75,17 @@ uv run --locked --extra corpus python tools/cq_corpus.py --corpus cadrecode \
   --out-dir "$work/out" --work-dir "$work/chunks" --workers 4 --timeout 30
 ```
 
-All counts are over the 968 programs. Reach is **968**. All 916
-agreements are two successful builds. The 52 disagreements are 30
+All counts are over the 968 programs. Reach is **968**. All 918
+agreements are two successful builds. The 50 disagreements are 28
 `arris_refusal` and 22 `occt_wrong`. There are zero `arris_bug`,
 `cq_bug`, `by_design`, unclassified or timed-out rows. The oracle ends
-`ok` on all 968. arris ends `ok` on 938 and `arris_refusal` on 30.
+`ok` on all 968. arris ends `ok` on 940 and `arris_refusal` on 28.
 
 The table digest is
-`deb1789fa4e1bfddbc108c3bb58bfb247ee3673221caa9f4637a62e8aa66153d`.
+`dfa2e37f2eb63916237e5ffa86bc7f62286532b5d9d58a85e451a09abde9716f`.
 The oracle reports reproduce byte-for-byte, with uncompressed SHA-256
 `8d28ce1199f0b98f0878bdd63789fcfed2ee2e2648178b9a7289b17f2c1f195f`.
-[arris 0.13.0 comparison](../../../../docs/reports/arris-0.13.0.md#cad-recode)
+[arris 0.14.0 comparison](../../../../docs/reports/arris-0.14.0.md#cad-recode)
 
 ### arris 0.12.0 control
 

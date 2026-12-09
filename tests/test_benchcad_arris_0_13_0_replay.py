@@ -14,6 +14,7 @@ from arris_gym.rescore import RescoreEntry, rescore
 from arris_gym.sandbox import Dialect
 from benchcad_replay_cases import (
     FIXTURES,
+    active_pin_changes,
     artifact_rows,
     frozen_inputs,
     inputs_hash,
@@ -197,8 +198,12 @@ def test_scores_each_changed_program_offline(arm: str, pilot: dict[str, bytes]) 
         workers=4,
         score_timeout=60,
     )
+    active = active_pin_changes(arm)
     for row in table.rows:
-        _verify_versions(row.model_dump(mode="json"), "after")
+        assert row.versions == row.score.versions
+        assert row.versions.arris == "0.14.0"
+        assert row.versions.numpy == "2.3.4"
+        assert row.score.reward_version == 1
     assert {row.name: _gym_payload(row.model_dump(mode="json")) for row in table.rows} == {
-        name: _gym_payload(change["after"]) for name, change in changed.items()
+        name: _gym_payload(active.get(name, change["after"])) for name, change in changed.items()
     }

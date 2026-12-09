@@ -658,7 +658,8 @@ REFUSED: dict[str, tuple[Build, Pick, str, float, str]] = {
         "fillet",
         4.5,
         "the blend does not fit its faces: it leaves its face through an edge that is not the "
-        "corner's own, or two blends' contacts on one face cross or swap order",
+        "corner's own, a trim misses or consumes a corner edge, "
+        "or two blends' contacts on one face cross or swap order",
     ),
     "fillet-box>Z-past": (
         _box,
@@ -666,7 +667,8 @@ REFUSED: dict[str, tuple[Build, Pick, str, float, str]] = {
         "fillet",
         4.5,
         "the blend does not fit its faces: it leaves its face through an edge that is not the "
-        "corner's own, or two blends' contacts on one face cross or swap order",
+        "corner's own, a trim misses or consumes a corner edge, "
+        "or two blends' contacts on one face cross or swap order",
     ),
     "chamfer-box|Z-zero": (_box, _vertical, "chamfer", 0.0, "distance must be positive, not 0"),
     "chamfer-box|Z-negative": (
@@ -682,7 +684,8 @@ REFUSED: dict[str, tuple[Build, Pick, str, float, str]] = {
         "chamfer",
         4.5,
         "the blend does not fit its faces: it leaves its face through an edge that is not the "
-        "corner's own, or two blends' contacts on one face cross or swap order",
+        "corner's own, a trim misses or consumes a corner edge, "
+        "or two blends' contacts on one face cross or swap order",
     ),
 }
 

@@ -27,7 +27,7 @@ and shared under its [CC-BY-4.0 licence](https://creativecommons.org/licenses/by
 
 ## The table
 
-`fidelity.json.gz` compares all 17,900 programs under `cq` on arris 0.13.0
+`fidelity.json.gz` compares all 17,900 programs under `cq` on arris 0.14.0
 with the committed oracle rows from CadQuery 2.3.0 and Open CASCADE 7.9.3.0.
 `arris-report.json` and `.md` describe the refusals and arris bugs.
 `reach-report.json` checks the table against the census and `cq.subset()`.
@@ -43,22 +43,23 @@ uv sync --locked --extra corpus
 uv run --locked --extra corpus python tools/cq_corpus.py --corpus benchcad \
   --verdicts "$root/verdicts.json" "$root/loft-replay/verdicts.json" \
     "$root/loft-replay/trim-verdict.json" "$root/shell-replay/verdicts.json" \
+    "$root/loft-replay/wing-verdicts.json" \
   --replay-oracle-rows "$root/oracle.jsonl.gz" \
   --out-dir "$work/out" --work-dir "$work/chunks" --workers 4 --timeout 240
 ```
 
 Reach is 15,656/17,900 (87.5%) and has the same stems as the 0.12.0
-control. Of all 17,900 programs, 12,824 agree and 5,076 disagree. The
-disagreement classes are 352 `arris_bug`, 881 `arris_refusal`, 2
-`by_design`, 2,243 `cq_bug` and 1,598 `occt_wrong`. There are zero
+control. Of all 17,900 programs, 13,106 agree and 4,794 disagree. The
+disagreement classes are 54 `arris_bug`, 592 `arris_refusal`, 2
+`by_design`, 2,243 `cq_bug` and 1,903 `occt_wrong`. There are zero
 unclassified rows, timeouts and in-subset `cq_bug` rows.
 
-Candidate statuses are 14,767 `ok`, 2,243 `unsupported_api`, 882
+Candidate statuses are 15,057 `ok`, 2,243 `unsupported_api`, 592
 `arris_refusal` and 8 `checker_fail`. The table digest is
-`c305ae84738b819ca4c69c17d9cc18de50fdd8216253fede8027c83f40928782`.
+`7369b1772d253a6c15d9545fd0596eead0050c9418e541f0aca5c42d28274263`.
 The oracle reports reproduce byte-for-byte, with uncompressed SHA-256
 `db298f073af368bc5a73f6856134cd0c8bcafa4bb3a9f6a7911de668fd49136b`.
-[arris 0.13.0 comparison](../../../../docs/reports/arris-0.13.0.md#benchcad)
+[arris 0.14.0 comparison](../../../../docs/reports/arris-0.14.0.md#benchcad)
 
 ### arris 0.12.0 control
 
@@ -284,20 +285,22 @@ same BenchCAD CC-BY-4.0 attribution linked above.
 
 ## Verdicts
 
-`verdicts.json` records 1,919 checked verdicts (ADR-0006). The
-[loft replay](loft-replay/README.md) supplies 227 additional verdicts and
-their evidence. The checks in `verdicts.args` use the recorded measure
-and failure stems. Stems in the failure checks take precedence over
-earlier family or stem flags. The repaired retainer caps are listed in
-`retainer-repaired.txt` and agree without verdicts. Regenerate from the
-repository root:
+`verdicts.json` records 1,946 checked verdicts (ADR-0006). The
+[loft replay](loft-replay/README.md) supplies 197 more in `verdicts.json`,
+two trim verdicts and nine wing-nut construction verdicts. The shell
+replay supplies 62 verdicts. The checks in `verdicts.args` use the
+recorded measure and failure stems. Stems in the failure checks take
+precedence over earlier family or stem flags. The repaired retainer caps
+are listed in `retainer-repaired.txt` and agree without verdicts.
+Regenerate from the repository root.
 
 ```sh
 uv run --locked --extra corpus tools/cq_closed_forms.py \
   @tests/fixtures/c2/benchcad/verdicts.args
 ```
 
-The generator checks each verdict against both builds. The form families,
+The generator checks each verdict against both builds with four workers
+and the 240 s execution deadline. The form families,
 deliberate differences and regression fixtures are specified by the
 arguments and `tools/cq_closed_forms.py`. The file includes all 90 rivet
 closed forms and replaces the historic cotter-pin and overlapping-chamfer

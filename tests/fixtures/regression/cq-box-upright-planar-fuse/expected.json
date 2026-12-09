@@ -1,7 +1,6 @@
 {
   "dialect": "cq",
   "status": "ok",
-  "xfail": "arris 0.12.0 refuses the planar fuse at the rear-bottom contact with OpDegenerateError (+f4, +e2, +f8)",
   "measures": {
     "volume": 6,
     "area": 22.94427190999916,

@@ -24,6 +24,5 @@
     "solids": 1,
     "shells": 1,
     "genus": 0
-  },
-  "xfail": "The arris loft's bounds are wider than the closed-form bounds."
+  }
 }

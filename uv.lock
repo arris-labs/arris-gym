@@ -30,15 +30,15 @@ wheels = [
 
 [[package]]
 name = "arris"
-version = "0.13.0"
+version = "0.14.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/36/b3/079476095bad9f071024dba31a5e9613883c0ea7ba99a73b0c319ec72ed3/arris-0.13.0.tar.gz", hash = "sha256:0630b9b25213710f9e36fcda05ca85b417005c266e3c16c3337e156d66684470", size = 3092525, upload-time = "2026-12-03T06:33:17.616Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b0/3a/57f794752e2cf30622838eb38e2396cb4ba3370ce26b2deb6811b04da2c6/arris-0.14.0.tar.gz", hash = "sha256:dad444ab984c929282e6e62aa52f3d2c415df2fe7614a30de10b810dae98630e", size = 3207802, upload-time = "2026-12-09T11:02:58.629Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/37/67/ec714841351c514ac18215895cc40a8034605dc6dcacf64cd54ee794a0bd/arris-0.13.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:27f4367c289f74b0bc397ca03df034c2346f0ce4ef5e587a8466f0be6cc1bc96", size = 4052703, upload-time = "2026-12-03T06:33:08.599Z" },
-    { url = "https://files.pythonhosted.org/packages/22/aa/ca171fbecf57da7b64cfef67d82d6dd2c416442c054f7acbafe52862f5bf/arris-0.13.0-cp310-abi3-macosx_11_0_x86_64.whl", hash = "sha256:15dfd2439bb252277dfce1c08e04b68f31bec389fbc31f4b3887c30f2a61d980", size = 4410952, upload-time = "2026-12-03T06:33:10.33Z" },
-    { url = "https://files.pythonhosted.org/packages/bf/7b/2263d678fe8e51a481b02c15f432801ae1e5894e860119f304bbb08a06df/arris-0.13.0-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:ed915f2b441a78a754f38dadaa223933d273c6d0ecb910898176039cb4f9d14b", size = 4361862, upload-time = "2026-12-03T06:33:12.169Z" },
-    { url = "https://files.pythonhosted.org/packages/0e/79/1dd856751e07c2d78ab62e5a958d5c364d8b12d3bba03377ae1d1de109ab/arris-0.13.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:5e14d0bd06f17dc77f1846fee8e3e792063a53ab9e6f0fc7a96c8c020e235e7f", size = 4569446, upload-time = "2026-12-03T06:33:14.239Z" },
-    { url = "https://files.pythonhosted.org/packages/be/e6/0bb7dbdc954486a31bce08b08959da05904869d7e2ba115693bae75b17c2/arris-0.13.0-cp310-abi3-win_amd64.whl", hash = "sha256:609b568e407cc5b4de74bc93e1c0c263152f31d58c31b343b34e891bbe758009", size = 4217753, upload-time = "2026-12-03T06:33:15.985Z" },
+    { url = "https://files.pythonhosted.org/packages/93/47/355b60f8ae5964a91ced45eccbb62ce76668b500cf4e00563d4bbffa8429/arris-0.14.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:eafd723df1ccdfc5b0aaf59fbb55ec0ccf56681a9d0dd6195aecc2b018ca1a8e", size = 4197607, upload-time = "2026-12-09T11:02:50.893Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/be/e8c2365c86115e78e47d2f41a063a0b33f35b217b5a9cee83583e3fc67f5/arris-0.14.0-cp310-abi3-macosx_11_0_x86_64.whl", hash = "sha256:88c9a8f38b233284bbf0c4aba467dd3177cfb1f7841205328809b649c5cba1e6", size = 4571160, upload-time = "2026-12-09T11:02:52.487Z" },
+    { url = "https://files.pythonhosted.org/packages/ca/b1/0c3877ad47759757a7c7169ddcdcd6f711b7fba083f75acbe6b92ab57283/arris-0.14.0-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:947e8515ee7ada09d104be34c98e3d4ded8fbae73a6afb1395c4d8fa90f97445", size = 4513427, upload-time = "2026-12-09T11:02:53.916Z" },
+    { url = "https://files.pythonhosted.org/packages/1b/05/888eddbf042c79a59ebe4da754798fab58f61521627ab535f3765d9b7804/arris-0.14.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:d443f7dc0e4332bdc5adcc8a97bbb06818d5bcbb91dab6fc4719776c108b6c1b", size = 4726126, upload-time = "2026-12-09T11:02:55.554Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/95/6af7b788f17c9a5196f2345501ec8c5be31432bcfa26678244fd368867bb/arris-0.14.0-cp310-abi3-win_amd64.whl", hash = "sha256:d4472af87ee23348f83b0292b5b3f7fe36acb4cd43c729efe9efb4495b84d437", size = 4366184, upload-time = "2026-12-09T11:02:57.065Z" },
 ]
 
 [[package]]
@@ -69,7 +69,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "arris", specifier = "==0.13.0" },
+    { name = "arris", specifier = "==0.14.0" },
     { name = "huggingface-hub", marker = "extra == 'corpus'", specifier = "==2.4.0" },
     { name = "numpy", specifier = "==2.3.4" },
     { name = "pyarrow", marker = "extra == 'corpus'", specifier = "==26.0.1" },

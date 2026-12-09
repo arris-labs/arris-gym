@@ -35,6 +35,5 @@
         2
       ]
     ]
-  },
-  "xfail": "The tilted cone has conservative bounds wider than the projected caps."
+  }
 }
