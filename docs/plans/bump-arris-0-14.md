@@ -66,7 +66,7 @@ and any change to the evidence for the deferred Luna venturi.
   statuses, checked measures and bounds for both pins in
   `docs/reports/arris-0.14.0.md`. Cover any new failure with a reduced
   fixture before changing an expectation.
-- [ ] Step 2 **[2]** **[CI]** — Measure candidate deadlines on both
+- [x] Step 2 **[2]** **[CI]** — Measure candidate deadlines on both
   architectures at four workers. Use a plan-ref timing job with an isolated
   0.14.0 wheel override until step 3 lands the production pin. Repeat the
   sprocket slice from the 0.13.0 report using `cq_corpus.py --slice`
@@ -128,8 +128,11 @@ and any change to the evidence for the deferred Luna venturi.
 
 ## Open questions
 
-- ⚠ OPEN: Are the existing deadlines adequate on both runners? The
-  agent decides from step 2 timings before full replay.
+- *Settled* — Keep the existing deadlines and four workers for the full
+  replays. The BenchCAD and Terra probes completed on both architectures
+  with positive margins and matching same-pin digests. The full
+  CAD-Recode replay checks its established 30 s deadline.
+  [Two-architecture timing evidence](../reports/arris-0.14.0.md#deadline-probes)
 - ⚠ OPEN: Which fidelity verdicts and score changes does 0.14.0 justify?
   The agent adjudicates per row in step 3 from the pinned oracle and
   reduced evidence. Step 1 records what the wheel changes for Luna.

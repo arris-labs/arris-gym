@@ -126,3 +126,112 @@ tight box within the ADR-0005 bounds tolerance. The volume, area and
 centroid still exceed their agreement thresholds even with that box, and
 `Solid.makeLoft` stays deferred.
 [ADR-0005](../adr/0005-the-agreement-tolerance-is-set-from-a-calibration-set.md)
+
+## Deadline probes
+
+The four-worker probes on x86-64 and aarch64 support keeping the existing
+deadlines for the full replays. The smallest measured wall margins were
+205.99 s at 240 s for BenchCAD execution, 40.07 s at 60 s for C1 scoring,
+and 4.16 s for the program, 4.87 s for the target and 42.41 s for
+four concurrent scores on the Vision2Code Terra record. Terra used 5 s
+for the program and target and 60 s for scoring. CAD-Recode keeps the
+30 s execution deadline from ADR-0030 and is checked in its full replay.
+[ADR-0030](../adr/0030-c2-fidelity-replays-committed-oracle-reports.md) ·
+[ADR-0031](../adr/0031-calibrate-the-benchcad-slice-score-deadline.md)
+
+The successful run used plan-ref commit
+`840bcf3fa632af92c5d4e7654c7eafb2872eb780`. Each job installed the locked
+environment under `RUNNER_TEMP` and replaced only arris with the 0.14.0
+wheel. The probes recorded NumPy 2.3.4 and reward version 1. Both jobs had
+affinity to logical CPUs 0–3. The CPU quota file was unavailable. The
+first submission failed workflow validation before any job started.
+Moving the temporary environment path into the install step resolved the
+invalid job-level reference to the `runner` context.
+[Initial run](https://github.com/arris-labs/arris-gym/actions/runs/48404386859) ·
+[Successful run](https://github.com/arris-labs/arris-gym/actions/runs/48406426889)
+
+| Architecture | CI image label | CPU | Python | glibc |
+|---|---|---|---|---|
+| x86-64 | `ubuntu-latest` | AMD EPYC 9V45, 2 cores × 2 threads | 3.12.16 | 2.43 |
+| aarch64 | `ubuntu-24.04-arm` | ARM Neoverse-V3, 4 cores × 1 thread | 3.12.3 | 2.39 |
+
+The artifacts contain the machine settings, selected stems, JSON timings
+and canonical replay tables. The margins subtract the measured elapsed
+wall time from the corresponding deadline. C2 measures candidate program
+execution and body validation together. The score and Terra timings
+include call overhead.
+[x86-64 job](https://github.com/arris-labs/arris-gym/actions/runs/48406426889/job/148669843781) ·
+[x86-64 artifact](https://github.com/arris-labs/arris-gym/actions/runs/48406426889/artifacts/16333599926) ·
+[aarch64 job](https://github.com/arris-labs/arris-gym/actions/runs/48406426889/job/148669843015) ·
+[aarch64 artifact](https://github.com/arris-labs/arris-gym/actions/runs/48406426889/artifacts/16336373362)
+
+### C2 BenchCAD candidate execution
+
+`cq_corpus.py --slice` selected the same four stems as the 0.13.0 probe
+and used the full pinned oracle and verdict inputs. The primary verdict
+file includes the unselected stem
+`double_simplex_sprocket_009154_s20260505`. The pre-pin controls above
+found no new slow row. All four candidates and oracle reports were
+`ok`, with zero timeouts. The selected oracle rows were identical to the
+0.13.0 control on both architectures.
+[0.13.0 timing export verification](arris-0.13.0.md#timing-export-verification)
+
+| Stem | x86-64 elapsed / margin (s) | aarch64 elapsed / margin (s) | Fidelity |
+|---|---:|---:|---|
+| `double_simplex_sprocket_006913_s20260505` | 3.04 / 236.96 | 2.33 / 237.67 | `occt_wrong` |
+| `double_simplex_sprocket_011623_s20260505` | 32.75 / 207.25 | 34.01 / 205.99 | `occt_wrong` |
+| `double_simplex_sprocket_013358_s20260505` | 32.94 / 207.06 | 33.80 / 206.20 | `occt_wrong` |
+| `lobed_knob_006797_s20260505` | 2.52 / 237.48 | 2.19 / 237.81 | `agree` |
+
+The four fidelity rows match across architectures. Every measured delta
+matches the 0.13.0 timing control. The change from `unclassified` to
+`occt_wrong` for `double_simplex_sprocket_006913_s20260505` reflects the
+independently adjudicated verdict already present in the full 0.13.0
+replay. The other three rows differ from the timing control only in
+`versions.arris`. All four agree with the corresponding rows of the
+committed full replay after updating `versions.arris`.
+[0.13.0 full BenchCAD replay](arris-0.13.0.md#benchcad) ·
+[BenchCAD verdicts](../../tests/fixtures/c2/benchcad/verdicts.json)
+
+### C1 lobed knob score
+
+`rescore_timing_probe.py` built `lobed_knob_006797_s20260505` and read its
+frozen C1 STEP. Its program, candidate, target and STEP digests match the
+0.13.0 control. Each architecture made three rounds at one worker and
+three rounds at four workers. All 15 scores per architecture returned
+`ok`, exact IoU 1.0 and reward 0.9394295282786637. The 0.14.0 score digest
+matches the committed C1 score with only `versions.arris` updated.
+
+| Architecture | One worker elapsed (s) | Minimum margin (s) | Four workers elapsed (s) | Minimum margin (s) |
+|---|---:|---:|---:|---:|
+| x86-64 | 11.28–11.72 | 48.28 | 18.27–19.93 | 40.07 |
+| aarch64 | 14.70–14.79 | 45.21 | 14.80–14.91 | 45.09 |
+
+### Vision2Code matched Terra score
+
+The selected replay and `tools/benchcad/timing.py` used the same
+`lobed_knob_006797_s20260505` official record from the frozen matched Terra
+bundle. The program and target were `ok` with the 512 MiB worker memory
+limit. The timing call and selected replay agree on the program, candidate,
+target and STEP digests and the full score. The serial score and all four
+concurrent scores returned `ok` with the same score digest across both
+architectures. The replay rows and comparison match their 0.13.0 controls
+after updating `versions.arris` and recomputing the derived digests.
+
+| Architecture | Program elapsed / margin (s) | Target elapsed / margin (s) | Serial score elapsed / margin (s) | Four concurrent scores elapsed (s) | Minimum margin (s) |
+|---|---:|---:|---:|---:|---:|
+| x86-64 | 0.84 / 4.16 | 0.13 / 4.87 | 12.11 / 47.89 | 17.43–17.59 | 42.41 |
+| aarch64 | 0.84 / 4.16 | 0.08 / 4.92 | 12.46 / 47.54 | 12.59–12.65 | 47.35 |
+
+### Digests
+
+Each column gives the common digest from both architectures for that pin.
+[0.13.0 control run](https://github.com/arris-labs/arris-gym/actions/runs/47082503916)
+
+| Evidence | arris 0.13.0 | arris 0.14.0 |
+|---|---|---|
+| C2 fidelity slice | `b7ea0e99ee26bddad627b44c098fee918a2e0484c381260b6bdffaa7f5c4962d` | `09136d92877e5e456e990d1e731e7c7a5fb48d1a0fbe260720b4a6b410bce47e` |
+| C1 score | `3ef64ae5a583dbc2144b777739fb8928ef7e4e644f918e3cf6a461cd3c1d481b` | `d1620bb2b8bcb4725cf1f513f6d38ebb3da8d37d993e10ae68176bec4842f13d` |
+| Terra score | `d90150257b44c5de42824d681b394be5d202a94db96d62ed4674c631b91b5423` | `ad226ff1ac587b3126037319568cf5a80da76d7dd1a383ae63776cab3323b721` |
+| Terra Gym table | `c98b564786b743a49e4d868ec89bc222ef9099d661362ace8b13f82f43f71115` | `bf829936f3d54aa79e250792f241572c89a9879596f04751bffcc29c8094c47f` |
+| Terra comparison | `fc9e4a3c95368f18e171133fc9b5ebe97f831867708b57f7feebcf8170eb8811` | `6d561cd220486e7987230e5f33bfe688119707d42076c399a4816f93d9c2b49c` |
