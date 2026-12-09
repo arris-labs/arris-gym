@@ -14,8 +14,6 @@ jobs:
       matrix:
         os: [ubuntu-latest, ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
-    env:
-      UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/arris-014-probe-venv
     defaults:
       run:
         shell: bash
@@ -27,6 +25,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - name: Install the locked environment and override only arris
         run: |
+          export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/arris-014-probe-venv"
+          echo "UV_PROJECT_ENVIRONMENT=$UV_PROJECT_ENVIRONMENT" >> "$GITHUB_ENV"
           uv sync --locked --extra corpus
           uv pip install --python "$UV_PROJECT_ENVIRONMENT/bin/python" --no-deps arris==0.14.0
           "$UV_PROJECT_ENVIRONMENT/bin/python" -c 'from importlib.metadata import version; assert version("arris") == "0.14.0"'
