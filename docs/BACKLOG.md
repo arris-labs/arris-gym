@@ -54,9 +54,6 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
 - `run_census` picks the slice by `if info == benchcad.INFO` instead of a field on the `CORPORA` entry
 - `cylinder` on a solid, a path or a sketch ends `unsupported_api` before its height and radius are checked, so `box(1,1,1).cylinder(-1, 1)` is `unsupported_api` where CadQuery ends `runtime`; check the dimensions first if a corpus program reaches it
 - The `occt_wrong` verdicts for the tee and hook families rest on a closed form checked only against arris and its quadrature; add a limiting case with an elementary answer (branch radius equal to the main radius, a hook with no cylinder overlap) so the check is independent of both kernels
-- Reduce one of the 176 BenchCAD `pull_handle` refusals on arris 0.12.0.
-  They end `OpUnsupportedError` at a plane against a circle and retain
-  class `arris_refusal` under ADR-0006.
 - `cq`'s `polygon(2, d)` ends `runtime` where CadQuery 2.3.0 builds a zero-volume solid its checker passes (`ok`): an in-subset `cq_bug` (ADR-0012), held by `regression/cq-polygon-two-sides` (strict `xfail`); the census cannot see a literal, so the form cannot leave the subset for it alone: build the out-and-back prism in `cq`, and ask arris (`../arris/docs/ideas/`) if the kernel refuses a zero-volume solid (plans/lift-polygon step 2)
 - `faces` with a plane name (`"XY"`, `"YZ"`, `"XZ"`): 332 BenchCAD programs (`circlip` 182, `snap_clip` 150) all unlocked by it; CadQuery's `DirectionSelector` on a diagonal, not one of the knee's 35 items (plans/lift-edges-and-blends, non-goals)
 - `pushPoints` of `Vector` or `Location`, `cboreHole` and `cskHole` with `depth=` or `clean=`, `hole` with a positional depth, `rarray(center=)`, `polarArray(fill=, rotate=)`, `cutBlind(clean=, both=, taper=)` and `cutBlind` up to a face: lifted when a corpus program writes them
@@ -125,7 +122,7 @@ A defect a run measured, one block each:
 - Seen — [ADR-0043](adr/0043-cq-workplane-rotate-turns-the-current-solid-about-a-world-line.md) world-axis rotation controls and retirement review.
 - Reproduce — `uv run --locked pytest tests/test_regression.py -k arris-rotate-axis-norm`.
 - Measured — a direction of length `1e300` yields identity. Lengths `1e-160` and `1e-162` give an invalid body and a zero-axis refusal respectively. The CadQuery adapter rescales these directions.
-- State — [overflow](../tests/fixtures/regression/arris-rotate-axis-norm-overflow/), [subnormal square](../tests/fixtures/regression/arris-rotate-axis-norm-subnormal/) and [square rounded to zero](../tests/fixtures/regression/arris-rotate-axis-norm-underflow/), draft in the arris repository at `docs/ideas/rigid-motion-axis-norm-overflow.md`.
+- State — all three native rotation controls pass on arris 0.14.0. [Overflow](../tests/fixtures/regression/arris-rotate-axis-norm-overflow/), [subnormal square](../tests/fixtures/regression/arris-rotate-axis-norm-subnormal/) and [square rounded to zero](../tests/fixtures/regression/arris-rotate-axis-norm-underflow/), draft in the arris repository at `docs/ideas/rigid-motion-axis-norm-overflow.md`.
 
 ### arris-scale-provenance-lookup
 
@@ -134,7 +131,7 @@ A defect a run measured, one block each:
 - Seen — [ADR-0042](adr/0042-cq-solid-scale-copies-about-the-world-origin.md) placed box control, 2026-12-03.
 - Reproduce — `uv run --locked pytest tests/test_regression.py -k arris-scale-provenance-lookup`.
 - Measured — 9 of 12 edges and 8 of 8 vertices miss in the placed box. The bulk map and face tags are intact.
-- State — [regression/arris-scale-provenance-lookup](../tests/fixtures/regression/arris-scale-provenance-lookup/), filed with arris.
+- State — arris 0.14.0 passes the reduced edge and vertex lookup assertions. [Regression](../tests/fixtures/regression/arris-scale-provenance-lookup/).
 
 ### cq-split-cylinder-cap-chamfer
 
@@ -290,7 +287,7 @@ merging and usable joined boundaries.
 - Reproduce: `uv run --locked pytest --runxfail tests/test_regression.py
   -k "tangent-end-disc or cone-box-rim-point-far-side"`.
 - Measured: `cotter_pin` 159 of 159 (tangent cylinders, the first union; their oracle report is `invalid`), `hinge` 61 of 61, `pull_handle` 176 of 176 (`OpInternalError`), `bucket` 3 at +x (`OpDegenerateError`, "shells would touch along an edge or at a vertex") and 3 at -x (`OpInternalError`, "a hole of f9 lies inside no region"); the oracle's volume and area equal each shrunk fixture's closed form to 1e-9 or better
-- State: on arris 0.12.0, `cq-tangent-cylinders`, `cq-tangent-cylinder-and-box` and `cq-cone-box-rim-point` pass. On arris 0.13.0, `cq-cone-box-rim-point-far-side` passes and `cq-tangent-end-disc` remains a strict `xfail`. The six bucket rows agree with the frozen oracle. The 159 `cotter_pin` rows refuse at the head union and cite `cq-cotter-pin-self-contact` or `cq-cotter-pin-tangent-faces`. The 176 `pull_handle` rows still refuse at a plane against a circle. The C2 consumer report links the pinned rows.
+- State: on arris 0.12.0, `cq-tangent-cylinders`, `cq-tangent-cylinder-and-box` and `cq-cone-box-rim-point` pass. On arris 0.13.0, `cq-cone-box-rim-point-far-side` passes and `cq-tangent-end-disc` remains a strict `xfail`. On arris 0.14.0 the tangent end-disc fixture and the pull-handle cohort build. The six bucket rows agree with the frozen oracle. The 159 `cotter_pin` rows refuse at the head union and cite `cq-cotter-pin-self-contact` or `cq-cotter-pin-tangent-faces`. [Pin report](reports/arris-0.14.0.md#benchcad)
 
 ### fuse-cylinder-bridge-over-tangent-pair
 
@@ -299,7 +296,18 @@ merging and usable joined boundaries.
 - Seen — Matched GPT-6 Luna `lobed_knob_008476_s20260505`, BenchCAD revision `5919f578ab09ec283603a082fab07c7639ab56eb`, explicit-plane control at `6830438`, probed 2026-12-04. [Frozen prediction](../tests/fixtures/benchcad-vision2code/matched/gpt-6-luna/predictions.jsonl).
 - Reproduce — run `a.fuse(b).fuse(c)` in the arris dialect. Each operand is an `arris.build.Solid.cylinder` of radius 0.25 and height 0.74 along +Z. Their base centers are `(0.25, 0, 0)`, `(-0.25, 0, 0)` and `(0, 0.25, 0)` respectively.
 - Measured — `a.fuse(b)` returns two solids. The second fuse raises `OpInternalError` with “kernel bug: one curve entered twice on a face was not found”. The locked CadQuery oracle returns one solid of volume 0.3830973204570559, in agreement with the closed form 0.74 × 0.25² × (2π + 2).
-- State — strict `xfail` for the one-solid result. [Fixture and oracle report](../tests/fixtures/regression/cq-fuse-cylinder-bridge/).
+- State — arris 0.14.0 builds one solid with the closed-form measures. [Fixture and oracle report](../tests/fixtures/regression/cq-fuse-cylinder-bridge/).
+
+### sketch-contact-394-picture
+
+- Where — the default picture tessellation chord after the CAD-Recode
+  validation stem `394` cut on arris 0.14.0.
+- Measured — the checked full body agrees with the pinned oracle, and
+  tessellation reports `MeshFaceError` on face `f13`. The reduced cut
+  draws at its own diagonal and hits the same class of mesh refusal when
+  a detached unit box changes the chord.
+- State — strict xfail in the picture test.
+  [Reduced picture fixture](../tests/fixtures/regression/cq-sketch-contact-394/).
 
 ### spindle-torus-revolve
 - What: arris refuses a revolve of an arc that stays on one side of the axis while its circle crosses it (the outer part of a spindle torus), `OpDegenerateError` "an arc's circle crosses the revolve axis: a spindle torus"; Open CASCADE builds it, V = pi (236 + 225 pi - 225 asin(4/5)) / 3 on the fixtures; the horn-torus finding (a circle that touches the axis) is its neighbour
@@ -333,7 +341,7 @@ merging and usable joined boundaries.
 
 ### box-upright-planar-fuse
 - arris 0.12.0 refuses a planar `fuse` when a box and upright prism overlap on a triangle whose diagonal joins the stock's top face and bottom rear edge. Two newly reached Vision2Code predictions hit `OpDegenerateError` here in the local replay at `6843ec1`.
-- The pinned oracle builds both exact prefixes and the constructed reduction as a solid. The shared reduction is a strict `xfail` in [`regression/cq-box-upright-planar-fuse`](../tests/fixtures/regression/cq-box-upright-planar-fuse/README.md).
+- The pinned oracle builds both exact prefixes and the constructed reduction as a solid. The shared reduction passes on arris 0.14.0 in [`regression/cq-box-upright-planar-fuse`](../tests/fixtures/regression/cq-box-upright-planar-fuse/README.md).
 - Kernel consumer note [fuse box and upright with coincident section endpoints](../../arris/docs/ideas/fuse-box-and-upright-with-coincident-section-endpoints.md).
 
 ### cross-hole-bounds
@@ -343,7 +351,11 @@ merging and usable joined boundaries.
 - Reproduce: `uv run --locked pytest --runxfail tests/test_regression.py -k "cross-hole-bounds or chamfer-slot-bounds"`.
 - Measured: those 5 rows, all in the subset, bounds 5e-4 to 1e-3 past the closed form along the set screw's axis; the oracle's volume 3e-6 to 1e-5 off it where computed (`_004211`, quadrature at 30 digits: arris 1.3e-10, the oracle 7.0e-6)
 - Seen again: plans/lift-edges-and-blends step 7c: 81 `clevis_pin` programs (a cylinder chamfered at both rims, one or two cross holes; bounds 1e-3 to 5e-3 wide, the oracle's volume to 2.2e-5 off) and `spacer_ring_008375` (a chamfered ring slotted to a floor inside its thickness: the slot's walls cut the chamfer's cone in two NURBS hyperbolas, x max 0.037 past the part)
-- State: `regression/cq-cross-hole-bounds` and `regression/cq-chamfer-slot-bounds` remain strict `xfail`. The 0.12.0 replay adds 11 verified `shaft_collar` bounds verdicts. The 0.13.0 replay adds four more where `Model.bounds` overestimates the extent and `Model.tight_bounds` agrees with the independent reference. Filed with arris as `tight-body-bounds`. The C2 consumer report links the current bounds verdicts.
+- State: arris 0.14.0 passes the reduced transverse bore. Two end-drilled
+  shaft collars still have loose bounds where the bore crosses the
+  filleted end. The chamfer-slot fixture also remains a strict xfail.
+  [Filleted collar](../tests/fixtures/regression/cq-cross-hole-through-filleted-rims/) ·
+  [Chamfer slot](../tests/fixtures/regression/cq-chamfer-slot-bounds/).
 
 ### revolved-cone-notch-bounds
 - What: a blind cut clips a conical rim, but the reported X bounds still extend to the uncut rim.

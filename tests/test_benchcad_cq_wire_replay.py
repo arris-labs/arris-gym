@@ -14,6 +14,7 @@ from arris_gym import Dialect, Score
 from arris_gym.rescore import RescoreEntry, RescoreRow, rescore
 from benchcad_replay_cases import (
     FIXTURES,
+    active_pin_changes,
     artifact_rows,
     frozen_inputs,
     inputs_hash,
@@ -204,9 +205,11 @@ def test_replay_rescores_changed_record_offline(pilot: dict[str, bytes]) -> None
         score_timeout=_SCORE_DEADLINE,
     )
     (row,) = table.rows
-    expected = _RECORD[arm]["changed"][name]["after"]
-    # The offline replay also runs after arris-gym's package version changes.
-    exclude: dict[str, Any] = {"versions": {"arris_gym"}, "score": {"versions": {"arris_gym"}}}
+    expected = active_pin_changes(arm).get(name, _RECORD[arm]["changed"][name]["after"])
+    assert row.versions == row.score.versions
+    assert row.versions.arris == "0.14.0"
+    versions = {"arris_gym", "arris"}
+    exclude: dict[str, Any] = {"versions": versions, "score": {"versions": versions}}
     assert _row_bytes(row.model_dump(mode="json", exclude=exclude)) == _row_bytes(
         RescoreRow.model_validate(expected).model_dump(mode="json", exclude=exclude)
     )

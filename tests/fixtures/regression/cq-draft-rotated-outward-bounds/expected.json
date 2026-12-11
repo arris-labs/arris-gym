@@ -24,6 +24,5 @@
         2
       ]
     ]
-  },
-  "xfail": "The rounded draft has conservative bounds wider than the rotated offset sections."
+  }
 }

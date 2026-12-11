@@ -1,0 +1,29 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "xfail": "The reported box extends beyond the untouched extrema after a transverse drill cuts the filleted cap.",
+  "measures": {
+    "volume": 557.3764442099094,
+    "area": 543.084208700708,
+    "centroid": [
+      0.0,
+      0.03616857724889145,
+      0.0
+    ],
+    "bounds": [
+      [
+        -8.0,
+        -2.0,
+        -8.0
+      ],
+      [
+        8.0,
+        2.0,
+        8.0
+      ]
+    ],
+    "shells": 1,
+    "solids": 1,
+    "genus": 1
+  }
+}

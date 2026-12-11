@@ -206,11 +206,6 @@ def test_revolve_meridian_keeps_oblique_azimuth_about_a_world_axis() -> None:
     assert result.measures.face_kinds == (("cone", 2), ("cylinder", 1), ("plane", 2))
 
 
-@pytest.mark.xfail(
-    reason="The native rotation of a cap frame inflates its circular trim bounds.",
-    raises=AssertionError,
-    strict=True,
-)
 def test_revolve_azimuth_has_tight_bounds_matching_the_oracle() -> None:
     result = _control("revolve-azimuth")
     _check_shape(result, _CHAMFERED_VOLUME, _CHAMFERED_AREA, (0, 0, 0), ((-2, -2, -2), (2, 2, 2)))

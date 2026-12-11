@@ -22,3 +22,7 @@ vertex at `(1, 1)` to `(1, 0.9)` or `(0.9, 1.1)` still refuses.
 The existing `cq-sketch-tangent-cut-from-left` and
 `cq-sketch-tangent-cut-from-bottom` fixtures reach the same refusal kind
 while cutting a tangent cylindrical bore.
+
+arris 0.14.0 builds the expected one-solid union. Both frozen phone
+stand predictions also build and receive paired scores.
+[Pin report](../../../../docs/reports/arris-0.14.0.md#vision2code-replay)

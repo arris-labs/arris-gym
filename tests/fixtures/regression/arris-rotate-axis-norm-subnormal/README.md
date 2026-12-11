@@ -12,3 +12,7 @@ The body checker's first violation is
 The Gym adapter regression exercises the rescaled direction.
 [CadQuery regression](../cq-rotate-subnormal-squared-axis/) ·
 [Consumer report](../../../../../arris/docs/ideas/rigid-motion-axis-norm-overflow.md)
+
+On arris 0.14.0 the regression passes with the same axis direction and
+the expected quarter-turn measures.
+[Pin report](../../../../docs/reports/arris-0.14.0.md)

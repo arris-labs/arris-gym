@@ -38,10 +38,10 @@ the subset, including CadQuery STEP export, return `unsupported_api`.
 The library provides execution and scoring for external training loops.
 [Supported forms][forms] · [Changelog][changelog]
 
-In the 2026-12-03 replay on arris 0.13.0, static reach is 15,656 of 17,900
-BenchCAD programs and all 968 CAD-Recode validation programs. Against
-committed CadQuery reports, 12,824 BenchCAD rows and 916 CAD-Recode rows
-agree. Both fidelity digests match on x86-64 and AArch64.
+On arris 0.14.0, static reach is 15,656 of 17,900 BenchCAD programs and
+all 968 CAD-Recode validation programs. Against committed CadQuery
+reports, 13,106 BenchCAD rows and 918 CAD-Recode rows agree in the local
+replay, with zero unclassified rows and timeouts in either corpus.
 [BenchCAD fidelity][benchcad] ·
 [CAD-Recode fidelity][cadrecode]
 

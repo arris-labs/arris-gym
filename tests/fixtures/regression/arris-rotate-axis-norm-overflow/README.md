@@ -10,3 +10,7 @@ rotates correctly. With direction (0, 0, 1e300) the original box
 passes the checker and its placement does not change. The
 [rotation controls](../../workplane-rotate/) show how the adapter
 scales an overflowing finite direction before binding it.
+
+On arris 0.14.0 the regression passes with the same axis direction and
+the expected quarter-turn measures.
+[Pin report](../../../../docs/reports/arris-0.14.0.md)

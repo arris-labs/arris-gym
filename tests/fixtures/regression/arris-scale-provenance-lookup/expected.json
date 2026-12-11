@@ -23,6 +23,5 @@
     ],
     "shells": 1,
     "genus": 0
-  },
-  "xfail": "arris 0.13.0 provenance point lookups miss edge and vertex records exposed by the bulk mapping"
+  }
 }

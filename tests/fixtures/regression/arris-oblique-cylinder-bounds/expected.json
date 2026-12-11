@@ -1,7 +1,6 @@
 {
   "dialect": "arris",
   "status": "ok",
-  "xfail": "Measures.bounds uses the padded Model.bounds box, which overestimates the Y and Z extent of this oblique cylinder",
   "measures": {
     "volume": 18.84955592153876,
     "area": 43.982297150257104,

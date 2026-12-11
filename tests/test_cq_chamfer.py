@@ -407,7 +407,8 @@ REFUSED: dict[str, tuple[str, str]] = {
     "arris-refusal-chamfer-past-the-faces": (
         f'{HEAD}("XY").box(10, 8, 4).edges("|Z").chamfer(4.5){TAIL}',
         "the blend does not fit its faces: it leaves its face through an edge that is not the "
-        "corner's own, or two blends' contacts on one face cross or swap order",
+        "corner's own, a trim misses or consumes a corner edge, "
+        "or two blends' contacts on one face cross or swap order",
     ),
 }
 

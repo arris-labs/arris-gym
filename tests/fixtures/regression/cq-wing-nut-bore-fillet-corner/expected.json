@@ -1,8 +1,28 @@
 {
   "dialect": "cq",
   "status": "ok",
-  "xfail": "The kernel refuses the selected fillet at the corner where the wing meets the bored hub.",
   "measures": {
-    "solids": 1
+    "volume": 961.2192354949308,
+    "area": 928.1899523460119,
+    "centroid": [
+      1.3048845457926748,
+      2.8046035322478125e-16,
+      4.418092714013653
+    ],
+    "bounds": [
+      [
+        -7.0000001,
+        -7.0000001,
+        -1e-07
+      ],
+      [
+        17.505685298777024,
+        7.0000001,
+        15.99575132110361
+      ]
+    ],
+    "solids": 1,
+    "shells": 1,
+    "genus": 1
   }
 }

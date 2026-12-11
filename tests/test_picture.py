@@ -88,5 +88,19 @@ def test_a_body_the_kernel_refuses_is_a_picture_error_with_its_words(
         ag.dump_png(garbage, tmp_path / "bad.png")
 
 
+@pytest.mark.xfail(
+    reason="arris 0.14.0 reports a crossing polygon segment at the picture chord",
+    raises=_picture.PictureError,
+    strict=True,
+)
+def test_a_sketch_cut_at_a_shared_ruling_can_be_drawn(tmp_path: pathlib.Path) -> None:
+    program = fixture_cases.ROOT / "regression/cq-sketch-contact-394/render.py"
+    result = ag.run(program.read_text(encoding="utf-8"), dialect="cq")
+    assert result.status is ag.Status.OK, result.message
+    path = tmp_path / "sketch-contact.png"
+    ag.dump_png(result, path)
+    assert (decode_png(path.read_bytes()) != _render.BACKGROUND).any()
+
+
 def test_the_doctests_of_the_picture_run() -> None:
     assert doctest.testmod(_sandbox).failed == 0

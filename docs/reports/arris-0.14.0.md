@@ -126,3 +126,333 @@ tight box within the ADR-0005 bounds tolerance. The volume, area and
 centroid still exceed their agreement thresholds even with that box, and
 `Solid.makeLoft` stays deferred.
 [ADR-0005](../adr/0005-the-agreement-tolerance-is-set-from-a-calibration-set.md)
+
+## Deadline probes
+
+The four-worker probes on x86-64 and aarch64 support keeping the existing
+deadlines for the full replays. The smallest measured wall margins were
+205.99 s at 240 s for BenchCAD execution, 40.07 s at 60 s for C1 scoring,
+and 4.16 s for the program, 4.87 s for the target and 42.41 s for
+four concurrent scores on the Vision2Code Terra record. Terra used 5 s
+for the program and target and 60 s for scoring. CAD-Recode keeps the
+30 s execution deadline from ADR-0030 and is checked in its full replay.
+[ADR-0030](../adr/0030-c2-fidelity-replays-committed-oracle-reports.md) ·
+[ADR-0031](../adr/0031-calibrate-the-benchcad-slice-score-deadline.md)
+
+The successful run used plan-ref commit
+`840bcf3fa632af92c5d4e7654c7eafb2872eb780`. Each job installed the locked
+environment under `RUNNER_TEMP` and replaced only arris with the 0.14.0
+wheel. The probes recorded NumPy 2.3.4 and reward version 1. Both jobs had
+affinity to logical CPUs 0–3. The CPU quota file was unavailable. The
+first submission failed workflow validation before any job started.
+Moving the temporary environment path into the install step resolved the
+invalid job-level reference to the `runner` context.
+[Initial run](https://github.com/arris-labs/arris-gym/actions/runs/48404386859) ·
+[Successful run](https://github.com/arris-labs/arris-gym/actions/runs/48406426889)
+
+| Architecture | CI image label | CPU | Python | glibc |
+|---|---|---|---|---|
+| x86-64 | `ubuntu-latest` | AMD EPYC 9V45, 2 cores × 2 threads | 3.12.16 | 2.43 |
+| aarch64 | `ubuntu-24.04-arm` | ARM Neoverse-V3, 4 cores × 1 thread | 3.12.3 | 2.39 |
+
+The artifacts contain the machine settings, selected stems, JSON timings
+and canonical replay tables. The margins subtract the measured elapsed
+wall time from the corresponding deadline. C2 measures candidate program
+execution and body validation together. The score and Terra timings
+include call overhead.
+[x86-64 job](https://github.com/arris-labs/arris-gym/actions/runs/48406426889/job/148669843781) ·
+[x86-64 artifact](https://github.com/arris-labs/arris-gym/actions/runs/48406426889/artifacts/16333599926) ·
+[aarch64 job](https://github.com/arris-labs/arris-gym/actions/runs/48406426889/job/148669843015) ·
+[aarch64 artifact](https://github.com/arris-labs/arris-gym/actions/runs/48406426889/artifacts/16336373362)
+
+### C2 BenchCAD candidate execution
+
+`cq_corpus.py --slice` selected the same four stems as the 0.13.0 probe
+and used the full pinned oracle and verdict inputs. The primary verdict
+file includes the unselected stem
+`double_simplex_sprocket_009154_s20260505`. The pre-pin controls above
+found no new slow row. All four candidates and oracle reports were
+`ok`, with zero timeouts. The selected oracle rows were identical to the
+0.13.0 control on both architectures.
+[0.13.0 timing export verification](arris-0.13.0.md#timing-export-verification)
+
+| Stem | x86-64 elapsed / margin (s) | aarch64 elapsed / margin (s) | Fidelity |
+|---|---:|---:|---|
+| `double_simplex_sprocket_006913_s20260505` | 3.04 / 236.96 | 2.33 / 237.67 | `occt_wrong` |
+| `double_simplex_sprocket_011623_s20260505` | 32.75 / 207.25 | 34.01 / 205.99 | `occt_wrong` |
+| `double_simplex_sprocket_013358_s20260505` | 32.94 / 207.06 | 33.80 / 206.20 | `occt_wrong` |
+| `lobed_knob_006797_s20260505` | 2.52 / 237.48 | 2.19 / 237.81 | `agree` |
+
+The four fidelity rows match across architectures. Every measured delta
+matches the 0.13.0 timing control. The change from `unclassified` to
+`occt_wrong` for `double_simplex_sprocket_006913_s20260505` reflects the
+independently adjudicated verdict already present in the full 0.13.0
+replay. The other three rows differ from the timing control only in
+`versions.arris`. All four agree with the corresponding rows of the
+committed full replay after updating `versions.arris`.
+[0.13.0 full BenchCAD replay](arris-0.13.0.md#benchcad) ·
+[BenchCAD verdicts](../../tests/fixtures/c2/benchcad/verdicts.json)
+
+### C1 lobed knob score
+
+`rescore_timing_probe.py` built `lobed_knob_006797_s20260505` and read its
+frozen C1 STEP. Its program, candidate, target and STEP digests match the
+0.13.0 control. Each architecture made three rounds at one worker and
+three rounds at four workers. All 15 scores per architecture returned
+`ok`, exact IoU 1.0 and reward 0.9394295282786637. The 0.14.0 score digest
+matches the committed C1 score with only `versions.arris` updated.
+
+| Architecture | One worker elapsed (s) | Minimum margin (s) | Four workers elapsed (s) | Minimum margin (s) |
+|---|---:|---:|---:|---:|
+| x86-64 | 11.28–11.72 | 48.28 | 18.27–19.93 | 40.07 |
+| aarch64 | 14.70–14.79 | 45.21 | 14.80–14.91 | 45.09 |
+
+### Vision2Code matched Terra score
+
+The selected replay and `tools/benchcad/timing.py` used the same
+`lobed_knob_006797_s20260505` official record from the frozen matched Terra
+bundle. The program and target were `ok` with the 512 MiB worker memory
+limit. The timing call and selected replay agree on the program, candidate,
+target and STEP digests and the full score. The serial score and all four
+concurrent scores returned `ok` with the same score digest across both
+architectures. The replay rows and comparison match their 0.13.0 controls
+after updating `versions.arris` and recomputing the derived digests.
+
+| Architecture | Program elapsed / margin (s) | Target elapsed / margin (s) | Serial score elapsed / margin (s) | Four concurrent scores elapsed (s) | Minimum margin (s) |
+|---|---:|---:|---:|---:|---:|
+| x86-64 | 0.84 / 4.16 | 0.13 / 4.87 | 12.11 / 47.89 | 17.43–17.59 | 42.41 |
+| aarch64 | 0.84 / 4.16 | 0.08 / 4.92 | 12.46 / 47.54 | 12.59–12.65 | 47.35 |
+
+### Digests
+
+Each column gives the common digest from both architectures for that pin.
+[0.13.0 control run](https://github.com/arris-labs/arris-gym/actions/runs/47082503916)
+
+| Evidence | arris 0.13.0 | arris 0.14.0 |
+|---|---|---|
+| C2 fidelity slice | `b7ea0e99ee26bddad627b44c098fee918a2e0484c381260b6bdffaa7f5c4962d` | `09136d92877e5e456e990d1e731e7c7a5fb48d1a0fbe260720b4a6b410bce47e` |
+| C1 score | `3ef64ae5a583dbc2144b777739fb8928ef7e4e644f918e3cf6a461cd3c1d481b` | `d1620bb2b8bcb4725cf1f513f6d38ebb3da8d37d993e10ae68176bec4842f13d` |
+| Terra score | `d90150257b44c5de42824d681b394be5d202a94db96d62ed4674c631b91b5423` | `ad226ff1ac587b3126037319568cf5a80da76d7dd1a383ae63776cab3323b721` |
+| Terra Gym table | `c98b564786b743a49e4d868ec89bc222ef9099d661362ace8b13f82f43f71115` | `bf829936f3d54aa79e250792f241572c89a9879596f04751bffcc29c8094c47f` |
+| Terra comparison | `fc9e4a3c95368f18e171133fc9b5ebe97f831867708b57f7feebcf8170eb8811` | `6d561cd220486e7987230e5f33bfe688119707d42076c399a4816f93d9c2b49c` |
+
+## Fidelity replay
+
+Each replay used four workers on x86-64 and the locked 0.14.0 wheel.
+The oracle reports and their tolerances are the committed inputs.
+
+### C1 slice
+
+All 300 rows still agree, with zero timeouts. A full comparison by stem
+finds 54 changed bounds deltas, all from the venturi family. The largest
+movement is 6.20e−7 on `venturi_tube_008037_s20260505`. The bound error
+drops from 8.20e−7 to 2.00e−7. Every other payload field matches the
+0.13.0 controls. The 0.14.0 release includes tighter bounds for smooth
+lofts with straight generators or rotated caps.
+[arris 0.14.0 notes](https://github.com/arris-labs/arris/blob/v0.14.0/CHANGELOG.md)
+
+| C1 fidelity evidence | arris 0.13.0 | arris 0.14.0 |
+|---|---|---|
+| Table digest | `1d4c45df5c6fe1d78ed31d589a53cbfb79140f00bca0e963310715de4cd27295` | `c72a4fb7c7ef7132c49d0d4dfaaf24ac687012b7d5671ff01eb375d09c1d5dcd` |
+| Pinned oracle digest | `e8879b59d640b3948f0e69abbd4b228414587466cc2dac2c2e2425edfc5065bc` | `e8879b59d640b3948f0e69abbd4b228414587466cc2dac2c2e2425edfc5065bc` |
+
+The reduced tilted drafts, rotated circular caps and straight-ruled
+lofts pass their existing extent assertions. The two shell controls
+build their checked cavity measures, including the case with a sealed
+cavity below the selected opening. The tangent end disc fuses and the
+drafted knob's intersecting flutes match the section integral.
+The kernel reports the blend trim-fit failure as part of its existing
+`OpDegenerateError` message, which the sandbox and fidelity reports
+retain verbatim.
+[Arris 0.14.0 notes](https://github.com/arris-labs/arris/blob/v0.14.0/CHANGELOG.md)
+
+### BenchCAD
+
+The local run uses the 240 s execution deadline and four workers per
+invocation. The run first encountered a stale verdict on a newly
+agreeing row. Two earlier checkpoints were replayed after the verdict
+checks, and the recovered run reached 9,000 rows before a process
+termination. Separate invocations completed disjoint ranges at the
+original checkpoint boundaries. The two ranges with new pull-handle
+verdicts were replayed with the final verdict inputs. The normal corpus
+command assembled the table after verifying the checkpoint inputs.
+
+| BenchCAD fidelity evidence | arris 0.13.0 | arris 0.14.0 |
+|---|---:|---:|
+| Reach | 15,656 / 17,900 | 15,656 / 17,900 |
+| Agree | 12,824 | 13,106 |
+| Disagree | 5,076 | 4,794 |
+| `arris_bug` | 352 | 54 |
+| `arris_refusal` | 881 | 592 |
+| `occt_wrong` | 1,598 | 1,903 |
+| `cq_bug` | 2,243 | 2,243 |
+| `by_design` | 2 | 2 |
+| Unclassified, timeouts, in-subset `cq_bug` | 0 each | 0 each |
+| Table digest | `c305ae84738b819ca4c69c17d9cc18de50fdd8216253fede8027c83f40928782` | `7369b1772d253a6c15d9545fd0596eead0050c9418e541f0aca5c42d28274263` |
+| Pinned oracle digest | `db298f073af368bc5a73f6856134cd0c8bcafa4bb3a9f6a7911de668fd49136b` | `db298f073af368bc5a73f6856134cd0c8bcafa4bb3a9f6a7911de668fd49136b` |
+
+Of the 17,900 rows, 15,453 change only the kernel version and 2,447
+change other fields. All 282 outcome moves are disagreements that now
+agree. Among the rows that still disagree, 269 move from `arris_bug`
+to `occt_wrong`, 36 move from `arris_refusal` to `occt_wrong`, and one
+internal wing-nut refusal moves from `arris_bug` to `arris_refusal`.
+Build statuses gain 290 `ok` results. Where both replays have numeric
+deltas, 1,548 volume, 1,428 area, 1,782 centroid and 689 bounds deltas
+move. The oracle reports, program hashes and licences match exactly.
+
+The local companion runs covering rows 9,000–10,499, 10,500–14,499 and
+14,500–17,899 took 729.56 s, 2,037.85 s and 1,665.84 s. The overlapping
+pull-handle refresh took 555.44 s and final assembly took 22.38 s. The
+longest measured candidate execution among the accepted checkpoints
+was 34.62 s on `double_simplex_sprocket_009154_s20260505`, leaving
+205.38 s before the deadline.
+[BenchCAD fixtures](../../tests/fixtures/c2/benchcad/)
+
+Tighter extents resolve the bounds evidence for 126 clevis pins, 74 shaft
+collars, 56 pistons, one cam and one spacer ring. The original Open
+CASCADE measures still miss the independent reference, so these rows
+move to `occt_wrong`. The construction checks subtract the transverse
+bore's chord strips from the revolved stock, integrate first moments
+and exposed rim and wall sections, then add the exposed bore wall.
+The cam and slotted ring use their existing section integrals. The
+checks hold both replay sides to ADR-0005 with the original oracle
+reports.
+[Upstream bounds replay](https://github.com/arris-labs/arris/blob/v0.14.0/tests/fixtures/query/tight-bounds-cross-hole/README.md) ·
+[Closed-form tool](../../tools/cq_closed_forms.py)
+
+The two filleted end-drilled collars `013346` and `017799` retain
+`arris_bug` with outward gaps of 3.73e−4 and 1.01e−3. Both agree with
+the independent section measures when checked with tight bounds.
+Twenty-two propellers now agree directly, eight have construction
+verdicts and eleven retain a loose-box verdict. For the XZ props,
+the hub loft runs toward the selected +Y cap while the blade
+prisms keep the original drawing frame. Four gussets and two knobs
+now agree directly, and three knobs match their intersecting-flute
+integrals while the pinned oracle still differs.
+[Filleted collar](../../tests/fixtures/regression/cq-cross-hole-through-filleted-rims/) ·
+[Propeller reduction](../../tests/fixtures/regression/cq-two-pitched-blades-bounds/) ·
+[Loft family verdicts](../../tests/fixtures/c2/benchcad/loft-replay/)
+
+The wing-nut fillet repairs bring 105 previously refused programs to
+agreement. Another nine builds match the published independent planar
+contour and cone-branch section integrals. The pinned oracle's volume
+differs in each case. Twelve invalid-oracle controls now give a trim-fit
+refusal naming two edges. The separate `wing_nut_016440_s20260505` also
+gives that typed refusal, replacing its previous internal error.
+[Wing cohort](https://github.com/arris-labs/arris/blob/v0.14.0/tests/fixtures/blend/benchcad-wing-fillet-corner/README.md#oracle-record-and-cohort) ·
+[Invalid wing reduction](../../tests/fixtures/regression/cq-wing-fillet-trim-misses-corner/)
+
+The tangent cylinder fusion restores all 176 pull handles. Of these,
+149 agree directly and 27 have pinned oracle measures outside the
+independent construction limits. Each of those 27 candidates matches
+the source integrals for the two cylinder overlaps and any drilled
+feet. The 27 source hashes and
+the verdicts were checked through the released wheel and the unchanged
+oracle reports. The checked body for `pull_handle_005424_s20260505`
+has seven faces, one shell, one solid and genus zero.
+[Upstream pull-handle integrals](https://github.com/arris-labs/arris/blob/v0.14.0/tests/fixtures/boolean/fuse-pull-handle-cylinder-tangency/README.md#independent-measures) ·
+[Tangent end-disc reduction](../../tests/fixtures/regression/cq-tangent-end-disc/)
+
+### CAD-Recode
+
+Reach is 968/968. Agreements rise from 916 to 918. The 50 disagreements
+are 28 `arris_refusal` and 22 `occt_wrong`, with zero timeouts,
+unclassified rows and in-subset `cq_bug` rows. All 22 independent
+verdicts still validate against both kernels. The compressed and
+uncompressed oracle files match the committed inputs.
+
+Stems `366` and `394` move from tangent contact refusals to `agree`.
+The reduced sketches and their oracle measures identify two fixes
+for cuts along axial joins. Full and reduced measures agree with the
+pinned oracle. One other refusal, `71`, keeps `OpDegenerateError`
+and now names edge `+e49` in a self-contact or nonmanifold-shell report.
+Another 25 rows have volume, area and centroid delta changes, with
+unchanged classes. The 0.14.0 release includes mass and surface
+integration through small trim gaps.
+[366 reduction](../../tests/fixtures/regression/cq-sketch-contact-366/) ·
+[394 reduction](../../tests/fixtures/regression/cq-sketch-contact-394/) ·
+[arris 0.14.0 notes](https://github.com/arris-labs/arris/blob/v0.14.0/CHANGELOG.md)
+
+The full `394` body passes checking and has the oracle's 4 solids,
+19 faces and measures. At the default picture chord, arris tessellation
+reports a crossing on face `f13`. The cut alone draws. A detached unit
+box increases the diagonal and reproduces the failure at the resulting
+chord. The picture check is a strict xfail. Fidelity uses the B-Rep
+measures.
+[Picture regression](../../tests/fixtures/regression/cq-sketch-contact-394/)
+
+| CAD-Recode evidence | arris 0.13.0 | arris 0.14.0 |
+|---|---|---|
+| Table digest | `deb1789fa4e1bfddbc108c3bb58bfb247ee3673221caa9f4637a62e8aa66153d` | `dfa2e37f2eb63916237e5ffa86bc7f62286532b5d9d58a85e451a09abde9716f` |
+| Pinned oracle digest | `8d28ce1199f0b98f0878bdd63789fcfed2ee2e2648178b9a7289b17f2c1f195f` | `8d28ce1199f0b98f0878bdd63789fcfed2ee2e2648178b9a7289b17f2c1f195f` |
+
+## C1 rescore
+
+All 300 self-comparisons score `ok` with exact IoU 1 and zero timeouts.
+`tools/rescore_diff.py` against the 0.13.0 control reports its first
+difference at surface on 54 rows and at versions on the remaining 246.
+The 54 are the same venturi stems as in the fidelity comparison. Surface
+sampling uses the reported body bounds to set the tessellation chord.
+The largest surface and reward changes are 2.20e−11 and 2.97e−12,
+respectively, both on `venturi_tube_004840_s20260505`. Both body digests,
+the frozen inputs and the other score terms match on every row.
+Mean reward over all 300 programs is 0.9645609971924419.
+
+| C1 rescore evidence | arris 0.13.0 | arris 0.14.0 |
+|---|---|---|
+| Table digest | `51725f9290e773ea691a977f590ee48dae4fe0dbf6dec046ce1489bca02f177e` | `ff59d6cc2ec6d4b5e240642948376dff2c05b0047d8b432bcab62bd4259cb154` |
+
+## Vision2Code replay
+
+The eleven-arm replay uses the standalone rotation artifacts from the
+0.13.0 control. A comparison by arm and official ID checks the frozen
+tasks, predictions, source and licence fields, upstream outcomes and
+STEP target hashes. All 720 records are present, including all 310
+upstream-scored records. There are zero Gym timeouts.
+[0.13.0 rotation control](benchcad-vision2code-solid-rotate.md) ·
+[Committed row deltas](../../tests/fixtures/benchcad-vision2code/arris-0.14.0/replay.json)
+
+Three former program refusals become paired scores. The box and upright
+fuse repair gives a new useful pair on each of matched Sol and expansion
+Astra. The cylinder-bridge fuse repair scores matched Luna's lobed knob.
+Its Gym voxel IoU is 0.5395624313561663 and its frozen upstream voxel IoU
+is zero. Useful pairs rise from 276 to 278 and paired scores rise from 297
+to 300. The remaining upstream-scored blockers are seven arris refusals
+and three unsupported calls, including the Luna `Solid.makeLoft` call.
+[Box and upright fixture](../../tests/fixtures/regression/cq-box-upright-planar-fuse/) ·
+[Cylinder bridge fixture](../../tests/fixtures/regression/cq-fuse-cylinder-bridge/) ·
+[Luna prefix](#three-section-luna-prefix)
+
+Another 55 rows change numerical scores with the same bodies and status.
+All are venturi tubes. Tighter extents and trim integration change
+surface and measures terms. Four Terra records also change exact IoU
+by at most 5.63e−14. Field metrics and topology match on all 55.
+The other 662 rows differ only in the kernel version fields.
+
+| Arm | Records | Version only | Other changes | Paired scores | Useful pairs |
+|---|---:|---:|---:|---:|---:|
+| `expansion/gpt-6.1-terra` | 90 | 68 | 22 | 86 → 86 | 80 → 80 |
+| `expansion/gpt-6.2-astra` | 90 | 68 | 22 | 88 → 89 | 87 → 88 |
+| `matched/bonsai` | 30 | 30 | 0 | 10 → 10 | 10 → 10 |
+| `matched/gpt-6-luna` | 30 | 27 | 3 | 22 → 23 | 11 → 11 |
+| `matched/gpt-6.1-terra` | 30 | 26 | 4 | 30 → 30 | 29 → 29 |
+| `matched/gpt-6.2-astra` | 30 | 27 | 3 | 30 → 30 | 29 → 29 |
+| `matched/gpt-6.2-sol` | 30 | 26 | 4 | 29 → 30 | 28 → 29 |
+| `matched/qwen` | 30 | 30 | 0 | 0 → 0 | 0 → 0 |
+| `pilot` | 300 | 300 | 0 | 2 → 2 | 2 → 2 |
+| `qwen-compact` | 30 | 30 | 0 | 0 → 0 | 0 → 0 |
+| `qwen-default` | 30 | 30 | 0 | 0 → 0 | 0 → 0 |
+
+| Arm | 0.14.0 Gym digest | 0.14.0 comparison digest |
+|---|---|---|
+| `expansion/gpt-6.1-terra` | `d4b2dcdb0ef96067115b3ef99a23bb7d969e8bf49e82ff5c4f40b4ee20767450` | `b055ad6b74c636bf372778b0c2ffbd1de18c2b51cc8b004c8c1e7850beb08f22` |
+| `expansion/gpt-6.2-astra` | `5ecd4a464335213989d849f1756e773ea5ab2f559b888276b2ddac774990fc27` | `44228de2b53f73965151b99c34e60346275eecee8efdbc417dd0c1c4cca0547d` |
+| `matched/bonsai` | `555c24a2af713d1b311bc7b6424bab2e31fcd822ca1fd07f9240b615194701e9` | `92e9ed722fda56c11e5b929dc5e37efc3439cd007fd2c0fd347c05436fa6f0ef` |
+| `matched/gpt-6-luna` | `abb19088b3a91327fc64c954cbad6fb3cb46279811b1ad2294dcd26a9de1ae19` | `499de1717a301ab74a824973368ca5e9d2e395318fe99baecdac6aed3f2972f8` |
+| `matched/gpt-6.1-terra` | `88647e3f0177a23008efad2b9e112a86f19cd31a782fff5efaf16e4cfc0603e0` | `78f4f6b0b9b2ac06f6ff7d24a92fefca95a17de0348e4a54abe2555cda474594` |
+| `matched/gpt-6.2-astra` | `17ea0f6dde29e938323846731da2f5ebd9cceec502d1efebf3108eff2dd2eab4` | `e854df095918e35522b0e90e4ea5d04fcec16e29f38b41018a32fe4790b10da5` |
+| `matched/gpt-6.2-sol` | `a698daf3b77e532b5023269aeedf1bc644c24a749ceee6b54812ae03729c63b6` | `6770a3f3ed8331b41452d2924110e36e1e209cda075d4d9575839eac5b078bfe` |
+| `matched/qwen` | `0b3f2ff7b2427afde018fd434d4001fb81418f045365b9607356b9f55154962b` | `57de432d4ea829c3cb0d83742db6be1b92af6f6bfa088ea7d200f63140ec51fe` |
+| `pilot` | `dcafacd34d31dc10d307a8f692f1f7ed1a0ac798f04add45ef5508445b4440df` | `d5b1e8bdf90b9ca6e72aca7f45c956f89e769a6aab8114ac1023a5643bc5a639` |
+| `qwen-compact` | `df37b82a6736a8c3bb3b196ed7560c85079e639b32492b7ebae38eef73f1fa8d` | `61294ae063f23e28c8597003c8d787ff526f78ee6fc5a7ec9084d955f4008f77` |
+| `qwen-default` | `0b3f2ff7b2427afde018fd434d4001fb81418f045365b9607356b9f55154962b` | `57de432d4ea829c3cb0d83742db6be1b92af6f6bfa088ea7d200f63140ec51fe` |

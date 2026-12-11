@@ -120,17 +120,18 @@ import multiprocessing
 import re
 import sys
 import time
-from collections.abc import Callable, Iterator, Sequence
+from bisect import bisect_right
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 from arris_gym.fidelity import VOLUME_REL
 
 if TYPE_CHECKING:
     from arris_gym import ExecResult
-    from arris_gym.fidelity import OracleReport
+    from arris_gym.fidelity import FidelityRow, OracleReport
     from arris_gym.sandbox.outcome import ArrisRefusal
 
 _BOUNDARY_MARK = "SketchBoundaryRecord: "
@@ -174,7 +175,8 @@ NEWTON_STEP_TOL = 1e-16
 
 _BLEND_DOES_NOT_FIT = (
     "degenerate result: the blend does not fit its faces: it leaves its face through an "
-    "edge that is not the corner's own, or two blends' contacts on one face cross or swap order"
+    "edge that is not the corner's own, a trim misses or consumes a corner edge, "
+    "or two blends' contacts on one face cross or swap order"
 )
 
 # What a `--refusal` fixture stands for: the kernel's refusal that a row must show on its
@@ -229,6 +231,7 @@ REFUSAL_CAUSES: dict[str, tuple[str, str, int]] = {
         "which has no corner to blend",
         3,
     ),
+    "cq-wing-fillet-trim-misses-corner": ("OpDegenerateError", _BLEND_DOES_NOT_FIT, 2),
     "cq-wing-nut-bore-fillet-corner": (
         "OpDegenerateError",
         "degenerate result: the corner at the edge's end is one the blend's "
@@ -1588,6 +1591,600 @@ def collar_closed_form(sha256: str) -> dict[str, object]:
             "areas are one- and two-dimensional integrals over the tunnel's cross-section "
             f"(tools/cq_closed_forms.py, collar_measures): {p}"
         ),
+    }
+
+
+_CLEVIS = re.compile(
+    r'^import cadquery as cq\n\nresult = \(\n    cq\.Workplane\("(?P<plane>XY|YZ|XZ)"\)\n'
+    rf"    \.cylinder\({_NUMBER}, {_NUMBER}\)\n"
+    rf'    \.edges\(">Z or <Z"\)\n    \.chamfer\({_NUMBER}\)\n'
+    r"(?P<drills>.+?)\)\n\n# Export\nshow_object\(result\)\n?$",
+    re.S,
+)
+_CLEVIS_DRILL = re.compile(
+    r'    \.cut\(\n        cq\.Workplane\("(XY|YZ|XZ)"\)\n'
+    rf"            \.transformed\(offset=cq\.Vector\(0, 0, {_NUMBER}\), "
+    r"rotate=cq\.Vector\(90, 0, 0\)\)\n"
+    rf"            \.cylinder\({_NUMBER}, {_NUMBER}\)\n    \)\n"
+)
+
+
+def _clevis_drill(outer: float, drill: float) -> tuple[float, float]:
+    """Volume removed and net exterior added by a transverse cylindrical bore."""
+
+    def chord(radius: float, offset: float) -> float:
+        return math.sqrt(max(0.0, radius**2 - offset**2))
+
+    # Slice the intersection perpendicular to both axes. Across that
+    # slice the bore removes a rectangle of the two cylinders' chords.
+    volume = tanh_sinh(lambda x: 4 * chord(outer, x) * chord(drill, x), -drill, drill)
+    # Integrate each cylindrical surface patch over its own angle.
+    wall = tanh_sinh(
+        lambda theta: 2 * drill * chord(outer, drill * math.cos(theta)), 0, 2 * math.pi
+    )
+    angle = math.asin(drill / outer)
+    openings = (
+        4 * outer * tanh_sinh(lambda theta: chord(drill, outer * math.sin(theta)), -angle, angle)
+    )
+    return volume, wall - openings
+
+
+def clevis_closed_form(text: str) -> dict[str, object]:
+    """Measures of one chamfered cylinder drilled in one or two axial sections."""
+    match = _CLEVIS.fullmatch(text)
+    if match is None:
+        raise ValueError("unrecognized clevis pin construction")
+    plane, height, radius, chamfer, drills = match.groups()
+    height, radius, chamfer = map(_num, (height, radius, chamfer))
+    holes = sorted(
+        (_num(z), _num(r), _num(h))
+        for where, z, h, r in _CLEVIS_DRILL.findall(drills)
+        if where == plane
+    )
+    if (
+        len(holes) not in (1, 2)
+        or len(holes) != len(_CLEVIS_DRILL.findall(drills))
+        or _CLEVIS_DRILL.sub("", drills)
+    ):
+        raise ValueError("unrecognized clevis pin drills")
+    if not 0 < chamfer < min(height / 2, radius):
+        raise ValueError("the clevis chamfers consume the barrel")
+    if not all(
+        0 < r < radius and cut_height / 2 > radius and abs(z) + r < height / 2 - chamfer
+        for z, r, cut_height in holes
+    ):
+        raise ValueError("a clevis bore intersects a rim or fails to clear the stock")
+    if len(holes) == 2 and holes[0][0] + holes[0][1] >= holes[1][0] - holes[1][1]:
+        raise ValueError("clevis pin bores overlap")
+    cap = radius - chamfer
+    volume = (
+        math.pi * radius**2 * (height - 2 * chamfer)
+        + 2 * math.pi * chamfer * (radius**2 + radius * cap + cap**2) / 3
+    )
+    area = (
+        2
+        * math.pi
+        * (radius * (height - 2 * chamfer) + cap**2 + (radius + cap) * chamfer * math.sqrt(2))
+    )
+    axial_moment = 0.0
+    for z, bore, _ in holes:
+        removed, added_area = _clevis_drill(radius, bore)
+        volume -= removed
+        axial_moment -= z * removed
+        area += added_area
+    bounds = box_to_global(plane, ((-radius, -radius, -height / 2), (radius, radius, height / 2)))
+    return {
+        "kind": "closed_form",
+        "volume": volume,
+        "area": area,
+        "centroid": to_global(plane, (0, 0, axial_moment / volume)),
+        "bounds": bounds,
+        "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores "
+        "integrated over each drill section and over the stock and drill walls.",
+    }
+
+
+_COLLAR = re.compile(
+    r'^import cadquery as cq\n\nresult = \(\n    cq\.Workplane\("(?P<plane>XY|YZ|XZ)"\)\n'
+    rf"(?:    \.cylinder\({_NUMBER}, {_NUMBER}\)\n|"
+    rf"    \.circle\({_NUMBER}\)\n    \.extrude\({_NUMBER}\)\n)"
+    r'(?:    \.union\(\n        cq\.Workplane\("(?P=plane)"\)\n'
+    rf"            \.transformed\(offset=cq\.Vector\(0, 0, {_NUMBER}\), "
+    r"rotate=cq\.Vector\(0, 0, 0\)\)\n"
+    rf"            \.cylinder\({_NUMBER}, {_NUMBER}\)\n    \)\n)?"
+    r'    \.faces\("([<>][XYZ])"\)\.workplane\(\)\n'
+    rf"(?:    \.hole\({_NUMBER}\)\n|    \.circle\({_NUMBER}\)\n    \.cutThruAll\(\)\n)"
+    r"(?P<blends>.*?)"
+    r"(?P<drills>    \.cut\(.+?)\)\n\n# Export\nshow_object\(result\)\n?$",
+    re.S,
+)
+_COLLAR_RIM = re.compile(rf'    \.edges\("([<>][XYZ])"\)\n    \.(chamfer|fillet)\({_NUMBER}\)\n')
+_COLLAR_DRILL = re.compile(
+    r'    \.cut\(\n        cq\.Workplane\("(XY|YZ|XZ)"\)\n'
+    rf"            \.transformed\(offset=cq\.Vector\(0\.0, 0\.0, {_NUMBER}\), "
+    rf"rotate=cq\.Vector\(90\.0, 0\.0, {_NUMBER}\)\)\n"
+    rf"            \.cylinder\({_NUMBER}, {_NUMBER}\)\n    \)\n"
+)
+
+
+class _RevolvedBand(NamedTuple):
+    """One axial span of an annulus with its straight or blended rims."""
+
+    lo: float
+    hi: float
+    inner: float
+    outer: float
+    blend: str = "none"
+    from_end: int = 0
+
+    def extent_at(self, z: float) -> tuple[float, float]:
+        """Inner and outer radii of the section at axial position z."""
+        if not self.from_end:
+            return self.inner, self.outer
+        size = self.hi - self.lo
+        height = z - self.lo if self.from_end < 0 else self.hi - z
+        if self.blend == "chamfer":
+            setback = size - height
+        else:
+            setback = size - math.sqrt(max(0, (2 * size - height) * height))
+        inner = self.inner + setback if self.inner else 0.0
+        return inner, self.outer - setback
+
+    def z_at(self, t: float) -> tuple[float, float, float]:
+        """Position and axial and meridional derivatives at the unit parameter t."""
+        size = self.hi - self.lo
+        if self.blend == "fillet":
+            s = math.pi / 2 * t
+            advance = 2 * size * math.sin(s / 2) ** 2
+            ds = size * math.pi / 2
+            dz = ds * math.sin(s)
+        else:
+            advance = t * size
+            dz = size
+            ds = dz * (math.sqrt(2) if self.blend == "chamfer" else 1)
+        z = self.hi - advance if self.from_end > 0 else self.lo + advance
+        return z, dz, ds
+
+    def parameter_at(self, z: float) -> float:
+        """Invert the axial coordinate for an integration break."""
+        size = self.hi - self.lo
+        fraction = (self.hi - z if self.from_end > 0 else z - self.lo) / size
+        return (
+            2 * math.asin(math.sqrt(max(0, fraction / 2))) / (math.pi / 2)
+            if self.blend == "fillet"
+            else fraction
+        )
+
+
+def _symmetric_strip_area(r: float, w: float) -> float:
+    """Area of a radius-r disk inside the strip x in [-w, w]."""
+    if r == 0:
+        return 0.0
+    return 2 * (w * math.sqrt(r * r - w * w) + r * r * math.asin(w / r))
+
+
+def _bore_leaves_stock_extrema(
+    bands: Sequence[_RevolvedBand], radius: float, center: float, drill: float
+) -> bool:
+    return any(
+        band.outer == radius
+        and not band.from_end
+        and (band.lo < center - drill or band.hi > center + drill)
+        for band in bands
+    )
+
+
+def _transverse_bore_measures(
+    bands: Sequence[_RevolvedBand],
+    caps: Sequence[tuple[float, tuple[float, float]]],
+    drill_z: float,
+    drill: float,
+) -> tuple[float, float, float]:
+    """Volume, axial first moment and area after a transverse cylindrical cut."""
+
+    def width(z: float) -> float:
+        d = z - drill_z
+        return math.sqrt(max(0.0, drill * drill - d * d))
+
+    volume = moment = area = 0.0
+    for band in bands:
+        edges = [
+            band.parameter_at(z)
+            for z in (drill_z - drill, drill_z + drill)
+            if band.lo < z < band.hi
+        ]
+
+        def terms(t: float, current: _RevolvedBand = band) -> tuple[float, float, float]:
+            z, dz, ds = current.z_at(t)
+            inn, out = current.extent_at(z)
+            w = width(z)
+            section = (
+                math.pi * (out * out - inn * inn)
+                - _symmetric_strip_area(out, w)
+                + _symmetric_strip_area(inn, w)
+            )
+            perimeter = sum(
+                2 * math.pi * radius - 4 * radius * math.asin(w / radius)
+                for radius in (inn, out)
+                if radius
+            )
+            return section * dz, z * section * dz, perimeter * ds
+
+        volume += _pieces(lambda t: terms(t)[0], 0, 1, edges)
+        moment += _pieces(lambda t: terms(t)[1], 0, 1, edges)
+        area += _pieces(lambda t: terms(t)[2], 0, 1, edges)
+    for z, (inn, out) in caps:
+        w = width(z)
+        area += (
+            math.pi * (out * out - inn * inn)
+            - _symmetric_strip_area(out, w)
+            + _symmetric_strip_area(inn, w)
+        )
+    levels = [band.lo for band in bands] + [bands[-1].hi]
+
+    def wall(t: float) -> float:
+        z = drill_z + drill * math.sin(t)
+        i = bisect_right(levels, z) - 1
+        if not 0 <= i < len(bands):
+            return 0.0
+        inn, out = bands[i].extent_at(z)
+        x = drill * math.cos(t)
+        inner_chord = math.sqrt(inn * inn - x * x) if inn else 0.0
+        return 2 * drill * (math.sqrt(out * out - x * x) - inner_chord)
+
+    cuts = [
+        math.asin((z - drill_z) / drill) for z in levels if drill_z - drill < z < drill_z + drill
+    ]
+    area += 2 * _pieces(wall, -math.pi / 2, math.pi / 2, cuts)
+    return volume, moment, area
+
+
+def annular_cross_hole_closed_form(text: str) -> dict[str, object]:
+    """Measures of a bored annulus with optional shoulder, cap blends and transverse drill.
+
+    Each axial slice is an annulus minus the drill's strip. Integrate its
+    area and moment over height and its surviving arcs over the profile.
+    Each horizontal cap or shoulder contributes its exposed annulus.
+    Integrate the drill wall separately along its own cylinder's angle.
+    """
+    match = _COLLAR.fullmatch(text)
+    if match is None:
+        raise ValueError("unrecognized shaft collar construction")
+    (
+        plane,
+        height,
+        outer,
+        circle,
+        depth,
+        center,
+        ext_h,
+        ext_r,
+        face,
+        diam,
+        bore,
+        blend_text,
+        drill_text,
+    ) = match.groups()
+    if height is not None:
+        h, R = _num(height), _num(outer)
+        lo, hi = -h / 2, h / 2
+    else:
+        R, lo, hi = _num(circle), 0.0, _num(depth)
+    q = _num(diam) / 2 if diam is not None else _num(bore)
+    axis = {"XY": "Z", "XZ": "Y", "YZ": "X"}[plane]
+    if face[1] != axis or not 0 < q < R or not lo < hi:
+        raise ValueError("the shaft collar's axial bore is outside the annulus")
+    intervals = [(lo, hi, R)]
+    if center is not None:
+        mid, e, r = _num(center), _num(ext_h), _num(ext_r)
+        if not (
+            q < r < R
+            and lo - PLACEMENT_TOL <= mid - e / 2 <= hi + PLACEMENT_TOL
+            and mid + e / 2 > lo
+        ):
+            raise ValueError("the shaft collar's concentric shoulder is outside its base")
+        # A smaller cylinder entirely inside the base leaves its measures unchanged.
+        if mid + e / 2 > hi + PLACEMENT_TOL:
+            intervals.append((hi, mid + e / 2, r))
+    bands = []
+    ends = {}
+    for selector, mode, size in _COLLAR_RIM.findall(blend_text):
+        side = -1 if (selector[0] == "<") != (plane == "XZ") else 1
+        if selector[1] != axis or side in ends:
+            raise ValueError("the shaft collar has invalid rim blends")
+        ends[side] = (mode, _num(size))
+    if _COLLAR_RIM.sub("", blend_text):
+        raise ValueError("the shaft collar rim blends are not understood")
+    for low, high, r in intervals:
+        if low == lo and -1 in ends:
+            mode, s = ends[-1]
+            if not 0 < s < min(high - low, (r - q) / 2):
+                raise ValueError("the shaft collar's bottom blend consumes its band")
+            bands.append(_RevolvedBand(low, low + s, q, r, mode, -1))
+            low += s
+        upper = None
+        if high == intervals[-1][1] and 1 in ends:
+            mode, s = ends[1]
+            if not 0 < s < min(high - low, (r - q) / 2):
+                raise ValueError("the shaft collar's top blend consumes its band")
+            upper = _RevolvedBand(high - s, high, q, r, mode, 1)
+            high -= s
+        bands.append(_RevolvedBand(low, high, q, r))
+        if upper is not None:
+            bands.append(upper)
+    # The transformed plane's final roll is around the already turned
+    # cylinder axis. Each accepted repeat cuts the same geometric cylinder.
+    holes = [
+        (_num(z), _num(h), _num(r))
+        for where, z, roll, h, r in _COLLAR_DRILL.findall(drill_text)
+        if where == plane and _num(roll) in (0, 120, 180, 240)
+    ]
+    if (
+        not holes
+        or len(holes) != len(_COLLAR_DRILL.findall(drill_text))
+        or _COLLAR_DRILL.sub("", drill_text)
+        or len(set(holes)) != 1
+    ):
+        raise ValueError("unrecognized/repeated unequal shaft collar cross holes")
+    drill_z, drill_length, a = holes[0]
+    if not (0 < a < q and drill_length / 2 > R and lo < drill_z + a and drill_z - a < bands[-1].hi):
+        raise ValueError("cross hole fails to cut both walls or meets the central axis")
+    if not _bore_leaves_stock_extrema(bands, R, drill_z, a):
+        raise ValueError("cross hole may cut the collar's stock extrema")
+
+    caps = [
+        (bands[0].lo, bands[0].extent_at(bands[0].lo)),
+        (bands[-1].hi, bands[-1].extent_at(bands[-1].hi)),
+    ]
+    if len(intervals) == 2:
+        shoulder = intervals[0][1]
+        caps.append((shoulder, (intervals[1][2], R)))
+    volume, moment, area = _transverse_bore_measures(bands, caps, drill_z, a)
+    bounds = box_to_global(plane, ((-R, -R, lo), (R, R, bands[-1].hi)))
+    return {
+        "kind": "closed_form",
+        "volume": volume,
+        "area": area,
+        "centroid": to_global(plane, (0, 0, moment / volume)),
+        "bounds": bounds,
+        "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with "
+        "the transverse bore removed from each section and its cylindrical wall added.",
+    }
+
+
+_PISTON = re.compile(
+    r'^import cadquery as cq\n\nresult = \(\n    cq\.Workplane\("XY"\)\n'
+    rf"    \.moveTo\({_NUMBER}, {_NUMBER}\)\n"
+    rf"(?P<outline>(?:    \.lineTo\({_NUMBER.replace('(', '(?:', 1)}, "
+    rf"{_NUMBER.replace('(', '(?:', 1)}\)\n)+)"
+    r"    \.close\(\)\n    \.revolve\(360, \(0, 0, 0\), \(0, 1, 0\)\)\n"
+    rf"    \.transformed\(offset=cq\.Vector\(0\.0, {_NUMBER}, 0\.0\), "
+    r"rotate=cq\.Vector\(0, 0, 0\)\)\n"
+    rf"    \.circle\({_NUMBER}\)\n    \.cutThruAll\(\)\n"
+    rf'(?:    \.faces\(">Y"\)\n    \.edges\(\)\n    \.(chamfer|fillet)\({_NUMBER}\)\n)?'
+    r"\)\n\n# Export\nshow_object\(result\)\n?$"
+)
+_PISTON_POINT = re.compile(rf"    \.lineTo\({_NUMBER}, {_NUMBER}\)\n")
+
+
+def piston_closed_form(text: str) -> dict[str, object]:
+    """The measures of a stepped full revolution with a transverse through bore."""
+    match = _PISTON.fullmatch(text)
+    if match is None:
+        raise ValueError("unrecognized piston construction")
+    first_radius, first_height, outline, center, drill, mode, size = match.groups()
+    if _PISTON_POINT.sub("", outline):
+        raise ValueError("piston meridian must use two literal coordinates per point")
+    points = [(_num(first_radius), _num(first_height))]
+    points.extend((_num(radius), _num(height)) for radius, height in _PISTON_POINT.findall(outline))
+    if points[0][0] != 0 or points[-1][0] != 0:
+        raise ValueError("piston meridian must start and finish on its axis")
+    if points[0][1] > points[-1][1]:
+        points.reverse()
+    bands = []
+    shoulders = []
+    for (r0, z0), (r1, z1) in itertools.pairwise(points):
+        if r0 == r1 and r0 > 0 and z0 < z1:
+            bands.append(_RevolvedBand(z0, z1, 0.0, r0))
+        elif z0 == z1 and min(r0, r1) >= 0:
+            shoulders.append((z0, (min(r0, r1), max(r0, r1))))
+        else:
+            raise ValueError("piston meridian must follow radial and axial spans")
+    low, high = points[0][1], points[-1][1]
+    if not bands or bands[0].lo != low or bands[-1].hi != high:
+        raise ValueError("the piston meridian has no positive-radius barrel")
+    widest = max(band.outer for band in bands)
+    axial_center, bore = _num(center), _num(drill)
+    # The upper blend replaces the last band edge and shrinks the top cap.
+    if mode is not None:
+        top = bands.pop()
+        blend = _num(size)
+        if not 0 < blend < min(top.hi - top.lo, top.outer):
+            raise ValueError("the piston blend consumes its upper band")
+        if axial_center + bore >= high - blend:
+            raise ValueError("the piston cross bore meets its top rim blend")
+        bands.extend(
+            (
+                _RevolvedBand(top.lo, top.hi - blend, 0.0, top.outer),
+                _RevolvedBand(top.hi - blend, top.hi, 0.0, top.outer, mode, 1),
+            )
+        )
+        shoulders[-1] = (high, (0.0, top.outer - blend))
+    if not (
+        0 < bore < min(band.extent_at(band.lo)[1] for band in bands)
+        and bore < min(band.extent_at(band.hi)[1] for band in bands)
+        and low < axial_center + bore
+        and axial_center - bore < high
+    ):
+        raise ValueError("the piston's cross bore consumes its stock or misses it")
+    if not _bore_leaves_stock_extrema(bands, widest, axial_center, bore):
+        raise ValueError("cross hole may cut the piston's stock extrema")
+    volume, moment, area = _transverse_bore_measures(bands, shoulders, axial_center, bore)
+    return {
+        "kind": "closed_form",
+        "volume": volume,
+        "area": area,
+        "centroid": [0.0, moment / volume, 0.0],
+        "bounds": [[-widest, low, -widest], [widest, high, widest]],
+        "note": (
+            "Axial integrals of the revolved profile, including flat groove shoulders "
+            "and any rim blend, less its transverse through bore (tools/cq_closed_forms.py)."
+        ),
+    }
+
+
+_HANDLE_BODY = re.compile(
+    r"^import cadquery as cq\n\nresult = \(\n    (?P<body>.+)"
+    r"\n\)\n\n# Export\nshow_object\(result\)\n?$",
+    re.S,
+)
+_HANDLE_PRIMITIVE = re.compile(
+    r'cq\.Workplane\("(XY|YZ|XZ)"\)\n +'
+    rf"\.transformed\(offset=cq\.Vector\({_NUMBER}, {_NUMBER}, {_NUMBER}\), "
+    rf"rotate=cq\.Vector\({_NUMBER}, {_NUMBER}, {_NUMBER}\)\)\n +"
+    rf"\.(cylinder|box)\(({_NUMBER}, {_NUMBER}(?:, {_NUMBER})?)\)"
+)
+_HANDLE_FEATURE = re.compile(r"\n    \.(union|cut)\(\n        (.+?)\n    \)", re.S)
+
+
+@dataclass(frozen=True)
+class _HandlePrimitive:
+    plane: str
+    offset: Vec
+    rotation: Vec
+    kind: str
+    dimensions: tuple[float, ...]
+
+
+def _handle_primitive(match: re.Match[str]) -> _HandlePrimitive:
+    plane, x, y, z, rx, ry, rz, kind, _, a, b, c = match.groups()
+    if (kind == "cylinder") != (c is None):
+        raise ValueError("a pull-handle primitive has the wrong dimensions")
+    dimensions = tuple(_num(value) for value in (a, b, c) if value is not None)
+    if min(dimensions) <= 0:
+        raise ValueError("a pull-handle primitive has a nonpositive dimension")
+    return _HandlePrimitive(
+        plane, (_num(x), _num(y), _num(z)), (_num(rx), _num(ry), _num(rz)), kind, dimensions
+    )
+
+
+def pull_handle_closed_form(text: str) -> dict[str, object]:
+    """Measure tangential cylinder joins and optional drilled feet and a coaxial grip."""
+    # Section integrals adapted from arris v0.14.0, tests/fixtures/boolean/
+    # fuse-pull-handle-cylinder-tangency/analytic_handle.py (see LICENSE-MIT).
+    match = _HANDLE_BODY.fullmatch(text)
+    first = _HANDLE_PRIMITIVE.match(match["body"]) if match is not None else None
+    if match is None or first is None:
+        raise ValueError("unrecognized pull-handle construction")
+    left = _handle_primitive(first)
+    tail = match["body"][first.end() :]
+    steps = []
+    for operation, source in _HANDLE_FEATURE.findall(tail):
+        primitive = _HANDLE_PRIMITIVE.fullmatch(source)
+        if primitive is None:
+            raise ValueError("unrecognized pull-handle feature")
+        steps.append((operation, _handle_primitive(primitive)))
+    if _HANDLE_FEATURE.sub("", tail) or len(steps) not in (2, 6, 7):
+        raise ValueError("unrecognized pull-handle feature sequence")
+    (join_right, right), (join_bar, bar), *features = steps
+    if (
+        any(p.plane != left.plane for _, p in steps)
+        or (join_right, join_bar) != ("union", "union")
+        or any(p.kind != "cylinder" for p in (left, right, bar))
+    ):
+        raise ValueError("a pull handle needs three cylinders in one frame")
+    height, radius = left.dimensions
+    length, bar_radius = bar.dimensions
+    center = right.offset[0]
+    if not (
+        right.dimensions == left.dimensions
+        and bar_radius == radius
+        and left.offset[:2] == (-center, 0)
+        and right.offset[:2] == (center, 0)
+        and abs(left.offset[2] - height / 2) <= PLACEMENT_TOL
+        and abs(right.offset[2] - height / 2) <= PLACEMENT_TOL
+        and bar.offset[:2] == (0, 0)
+        and abs(bar.offset[2] - height) <= PLACEMENT_TOL
+        and left.rotation == right.rotation == (0, 0, 0)
+        and bar.rotation == (0, 90, 0)
+        and abs(length - 2 * (center + radius)) <= PLACEMENT_TOL
+        and min(center, height) > radius
+    ):
+        raise ValueError("the pull-handle cylinder joins are not tangent")
+
+    pi = math.pi
+    # At local y each join overlaps a rectangle spanning two cylinder chords.
+    join_volume = 8 * radius**3 / 3
+    join_moment = join_volume * height - 3 * pi * radius**4 / 8
+    volume = pi * radius**2 * (2 * height + length) - 2 * join_volume
+    moment = pi * radius**2 * (height**2 + length * height) - 2 * join_moment
+    area = 2 * pi * radius * (2 * height + length) + 4 * pi * radius**2 - 16 * radius**2
+    x_min, x_max, y_max, z_max = -length / 2, length / 2, radius, height + radius
+    x_moment = 0.0
+    foot_thickness = 0.0
+    for index, foot_center in zip((0, 2), (-center, center), strict=True):
+        if not features:
+            break
+        (union, foot), (cut, bore) = features[index : index + 2]
+        if (union, cut) != ("union", "cut") or foot.kind != "box" or bore.kind != "cylinder":
+            raise ValueError("a pull-handle foot needs a box and a coaxial bore")
+        sx, sy, thickness = foot.dimensions
+        depth, bore_radius = bore.dimensions
+        blind_end = (thickness + depth) / 2
+        if not (
+            foot.offset == bore.offset == (foot_center, 0, thickness / 2)
+            and foot.rotation == bore.rotation == (0, 0, 0)
+            and radius < min(sx, sy) / 2
+            and sx < 2 * center
+            and 0 < bore_radius < radius
+            and thickness < blind_end < height - radius
+        ):
+            raise ValueError("a pull-handle foot or bore overlaps another feature")
+        added = (sx * sy - pi * radius**2) * thickness
+        volume += added
+        x_moment += added * foot_center
+        moment += added * thickness / 2
+        area += (
+            2 * sx * sy
+            - 2 * pi * radius**2
+            + 2 * (sx + sy) * thickness
+            - 2 * pi * radius * thickness
+        )
+        removed = pi * bore_radius**2 * blind_end
+        volume -= removed
+        x_moment -= removed * foot_center
+        moment -= removed * blind_end / 2
+        area += 2 * pi * bore_radius * blind_end
+        x_min, x_max = min(x_min, foot_center - sx / 2), max(x_max, foot_center + sx / 2)
+        y_max = max(y_max, sy / 2)
+        foot_thickness = max(foot_thickness, thickness)
+
+    if len(features) == 5:
+        join, grip = features[4]
+        if join != "union" or grip.kind != "cylinder":
+            raise ValueError("the pull-handle grip needs a cylinder")
+        grip_length, grip_radius = grip.dimensions
+        if not (
+            grip.rotation == bar.rotation
+            and grip.offset == bar.offset
+            and grip_radius > radius
+            and grip_length / 2 < center - radius
+            and height - grip_radius > foot_thickness
+        ):
+            raise ValueError("the pull-handle grip overlaps a foot or upright")
+        added = pi * (grip_radius**2 - radius**2) * grip_length
+        volume += added
+        moment += added * height
+        area += 2 * pi * ((grip_radius - radius) * grip_length + grip_radius**2 - radius**2)
+        y_max, z_max = max(y_max, grip_radius), height + grip_radius
+    return {
+        "kind": "closed_form",
+        "volume": volume,
+        "area": area,
+        "centroid": to_global(left.plane, (x_moment / volume, 0, moment / volume)),
+        "bounds": box_to_global(left.plane, ((x_min, -y_max, 0), (x_max, y_max, z_max))),
+        "note": "Analytic cylinder intersections, feet, bores and grip from the published "
+        "arris 0.14.0 pull-handle construction.",
     }
 
 
@@ -4927,6 +5524,10 @@ FORM_FAMILIES = (
     *_PART_FAMILIES,
     "bellows_",
     "cam_",
+    "clevis_pin_",
+    "piston_",
+    "pull_handle_",
+    "shaft_collar_",
     "spacer_ring_",
     "double_simplex_sprocket_",
     "sprocket_",
@@ -5000,6 +5601,7 @@ _RELEASED_COLLARS: dict[str, tuple[float, float, int, float, float, float]] = {
 }
 _RELEASED_IBEAM = "43d8d2d196e153b092830e29ff34d359bc56b72036f535690114248b81f3b91d"
 _CROSS_HOLE_FIXTURE = "tests/fixtures/regression/cq-cross-hole-bounds"
+_FILLETED_CROSS_HOLE_FIXTURE = "tests/fixtures/regression/cq-cross-hole-through-filleted-rims"
 
 
 def _released_collar_form(sha256: str) -> dict[str, object]:
@@ -5066,6 +5668,14 @@ def closed_form_for(stem: str, text: str, sha256: str) -> dict[str, object] | No
         return bellows_closed_form(text)
     if stem.startswith("cam_"):
         return cam_closed_form(text)
+    if stem.startswith("clevis_pin_"):
+        return clevis_closed_form(text)
+    if stem.startswith("piston_"):
+        return piston_closed_form(text)
+    if stem.startswith("pull_handle_"):
+        return pull_handle_closed_form(text)
+    if stem.startswith("shaft_collar_"):
+        return annular_cross_hole_closed_form(text)
     if stem.startswith("spacer_ring_"):
         return slotted_ring_closed_form(text)
     if stem.startswith("double_simplex_sprocket_"):
@@ -5145,7 +5755,7 @@ def verdicts_for(
             if entry.row.deltas is not None and entry.row.deltas.bounds > BOUNDS_ABS:
                 out[entry.name] = {
                     "disagreement": "arris_bug",
-                    "evidence": {"kind": "fixture", "path": _CROSS_HOLE_FIXTURE},
+                    "evidence": {"kind": "fixture", "path": _FILLETED_CROSS_HOLE_FIXTURE},
                 }
             else:
                 jobs.append((entry.name, corpus_texts[entry.name], sha))
@@ -5159,6 +5769,13 @@ def verdicts_for(
             }
         elif entry.name in bugs or family in bugs:
             fixture = bugs[entry.name if entry.name in bugs else family]
+            if (
+                fixture == _CROSS_HOLE_FIXTURE
+                and entry.row.deltas is not None
+                and entry.row.deltas.bounds <= BOUNDS_ABS
+            ):
+                jobs.append((entry.name, corpus_texts[entry.name], sha))
+                continue
             out[entry.name] = {
                 "disagreement": "arris_bug",
                 "evidence": {"kind": "fixture", "path": fixture},
@@ -5621,7 +6238,10 @@ def check_bug_cause(
 ) -> None:
     """Raise `ValueError` unless the row shows the cause of its `--arris-bug` `fixture`."""
     name = Path(fixture).name
-    if fixture == _CROSS_HOLE_FIXTURE and result.program_sha256 in _RELEASED_COLLARS:
+    if (
+        fixture in (_CROSS_HOLE_FIXTURE, _FILLETED_CROSS_HOLE_FIXTURE)
+        and result.program_sha256 in _RELEASED_COLLARS
+    ):
         _check_released_collar_bounds(result, report)
         return
     if measure_program is not None:
@@ -5634,7 +6254,7 @@ def check_bug_cause(
             _check_clipped_rim(result, report, measure_program)
         elif name == "cq-cross-hole-bounds":
             _check_mid_collar(result, report, measure_program)
-        elif name == "cq-turned-blade-prism-bounds":
+        elif name in ("cq-turned-blade-prism-bounds", "cq-two-pitched-blades-bounds"):
             _check_propeller_bounds(result, report, measure_program)
         elif name == "cq-mirrored-gusset-chamfer-bounds":
             check_bounds_cause(result, report, fixture)
@@ -5678,6 +6298,7 @@ def sketch_boundary_forms(
     subdivisions: tuple[int, int] | None = None,
     workers: int = WORKERS,
     canonical_zero: bool = False,
+    timeout: float | None = None,
 ) -> list[dict[str, object]]:
     """Integrate the planar and cylindrical faces of a part's boundary.
 
@@ -5698,7 +6319,11 @@ def sketch_boundary_forms(
     probe = (oracle_run.ORACLE / "sketch_boundary.py").read_text(encoding="utf-8")
     optional = f", subdivisions={subdivisions!r}" if subdivisions is not None else ""
     suffix = f"\n{probe}\nreport_sketch_boundary(r, {nodes!r}, blends={blends!r}{optional})\n"
-    reports = oracle_run.run_many([text + suffix for text in texts], workers=workers)
+    reports = oracle_run.run_many(
+        [text + suffix for text in texts],
+        timeout=oracle_run.DEFAULT_TIMEOUT if timeout is None else timeout,
+        workers=workers,
+    )
     forms = []
     for report in reports:
         if report.status is not OracleStatus.RUNTIME or not report.message.startswith(
@@ -5750,7 +6375,7 @@ _MEASURE_FIXTURES = {
     "bellows": "tests/fixtures/regression/cq-revolved-cone-notches-bounds",
     "gusseted_bracket": "tests/fixtures/regression/cq-mirrored-gusset-chamfer-bounds",
     "shaft_collar": "tests/fixtures/regression/cq-cross-hole-bounds",
-    "propeller": "tests/fixtures/regression/cq-turned-blade-prism-bounds",
+    "propeller": "tests/fixtures/regression/cq-two-pitched-blades-bounds",
 }
 
 
@@ -6504,7 +7129,15 @@ def propeller_closed_form(text: str) -> dict[str, object]:
     first, last = -depth / 2, depth / 2
     peak = last + rise * min(1.0, (base - bore) / (base - tip))
     cap = max(tip, bore)
-    bands = (_DraftBand(first, last, radius, radius), _DraftBand(last, peak, base, cap))
+    cylinder = _DraftBand(first, last, radius, radius)
+    if hub[1] == "XZ":
+        # The selected +Y cap is opposite the XZ sketch's normal. The blades
+        # stay in the original sketch coordinates, so the loft runs toward -z.
+        bands = (_DraftBand(-peak, first, cap, base), cylinder)
+        risers = ((-peak, 0.0, cap), (first, base, radius), (last, radius, 0.0))
+    else:
+        bands = (cylinder, _DraftBand(last, peak, base, cap))
+        risers = ((first, 0.0, radius), (last, radius, base), (peak, cap, 0.0))
     stations = sorted(set(_propeller_stations(blades, bands, bore)))
     vscale = radius * radius * depth
     mscale = vscale * math.dist(*bounds)
@@ -6515,10 +7148,7 @@ def propeller_closed_form(text: str) -> dict[str, object]:
         outer, inner = (r, bore) if r > bore else (0.0, 0.0)
         return _propeller_section(z, outer, inner, 1.0, blades)[0]
 
-    caps = math.fsum(
-        abs(section_area(z, a) - section_area(z, b))
-        for z, a, b in ((first, 0.0, radius), (last, radius, base), (peak, cap, 0.0))
-    )
+    caps = math.fsum(abs(section_area(z, a) - section_area(z, b)) for z, a, b in risers)
     note = (
         "The placed blade prisms and bored hub are clipped in axial sections. "
         "Green's theorem on exposed lines and circular arcs gives the section areas and "
@@ -6797,14 +7427,31 @@ def shell_closed_form(text: str) -> dict[str, object]:
 
 
 def _measure_replay_verdicts(
-    stems: Sequence[str], texts: dict[str, str]
+    stems: Sequence[str],
+    texts: dict[str, str],
+    rows: Mapping[str, FidelityRow],
+    *,
+    workers: int,
+    timeout: float,
 ) -> dict[str, dict[str, object]]:
-    """Derive evidence for each explicitly named 0.12.0 measure disagreement."""
+    """Derive evidence for each explicitly named measure disagreement."""
+    from arris_gym.fidelity import BOUNDS_ABS
+
     verdicts: dict[str, dict[str, object]] = {}
     torus = []
     for stem in stems:
         family = re.sub(r"_\d+_s\d+$", "", stem)
-        if family in _MEASURE_FIXTURES:
+        row = rows.get(stem)
+        if (
+            family == "shaft_collar"
+            and row is not None
+            and row.deltas is not None
+            and row.deltas.bounds <= BOUNDS_ABS
+        ):
+            form = closed_form_for(stem, texts[stem], row.program_sha256)
+            assert form is not None
+            verdicts[stem] = {"disagreement": "occt_wrong", "evidence": form}
+        elif family in _MEASURE_FIXTURES:
             verdicts[stem] = {
                 "disagreement": "arris_bug",
                 "evidence": {"kind": "fixture", "path": _MEASURE_FIXTURES[family]},
@@ -6825,7 +7472,10 @@ def _measure_replay_verdicts(
             raise ValueError(f"no measure replay evidence for {stem}")
     if torus:
         forms = sketch_boundary_forms(
-            [texts[stem] + "\nr = result\n" for stem in torus], blends=True
+            [texts[stem] + "\nr = result\n" for stem in torus],
+            blends=True,
+            workers=workers,
+            timeout=timeout,
         )
         for stem, form in zip(torus, forms, strict=True):
             verdicts[stem] = {"disagreement": "occt_wrong", "evidence": form}
@@ -6839,6 +7489,7 @@ _FAILURE_REPLAY_ENTITIES = {
     "cq-cotter-pin-self-contact": ("v", "v"),
     "cq-cotter-pin-tangent-faces": ("f", "f"),
     "cq-fillets-overlap-on-a-face": ("e", "e", "f"),
+    "cq-wing-fillet-trim-misses-corner": ("e", "e"),
     "cq-wing-nut-bore-fillet-corner": ("e", "e", "v"),
 }
 
@@ -6865,17 +7516,27 @@ def _failure_replay_verdict(
             raise ValueError("the row lacks the retainer plate's self-intersecting loops")
         disagreement = "arris_bug"
     elif slug == _WING_INTERNAL_FIXTURE:
+        refusal = result.refusal
+        if result.status is not Status.ARRIS_REFUSAL or report.status is not OracleStatus.INVALID:
+            raise ValueError("the row must pair an arris refusal with an invalid oracle shape")
         if (
-            result.status is not Status.ARRIS_REFUSAL
-            or report.status is not OracleStatus.INVALID
-            or result.refusal is None
-            or result.refusal.kind != "OpInternalError"
-            or result.refusal.message
-            != "kernel bug: the corner edge through the trim point was not found"
-            or result.refusal.entities
+            refusal is not None
+            and refusal.kind == "OpDegenerateError"
+            and refusal.message.startswith(_BLEND_DOES_NOT_FIT)
+            and len(refusal.entities) == 2
+            and all(re.fullmatch(r"\+e\d+", entity) for entity in refusal.entities)
         ):
+            disagreement = "arris_refusal"
+        elif (
+            refusal is not None
+            and refusal.kind == "OpInternalError"
+            and refusal.message
+            == "kernel bug: the corner edge through the trim point was not found"
+            and not refusal.entities
+        ):
+            disagreement = "arris_bug"
+        else:
             raise ValueError("the row lacks the wing fillet's missing trim edge failure")
-        disagreement = "arris_bug"
     else:
         if slug not in _FAILURE_REPLAY_ENTITIES:
             raise ValueError(f"no failure replay check for fixture {slug!r}")
@@ -6912,6 +7573,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, fromfile_prefix_chars="@")
     parser.add_argument("--corpus", choices=("benchcad", "cadrecode"), default="benchcad")
     parser.add_argument("--table", type=Path, help="a fidelity.json.gz")
+    parser.add_argument("--workers", type=int, default=WORKERS, help="replay and boundary workers")
+    parser.add_argument(
+        "--timeout", type=float, default=TIMEOUT, help="replay and boundary deadline"
+    )
     parser.add_argument(
         "--measure-replay",
         type=Path,
@@ -7000,6 +7665,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="class a stem by_design by this doc anchor (a vertex blend's corner patch)",
     )
     args = parser.parse_args(argv)
+    if args.workers < 1 or not math.isfinite(args.timeout) or args.timeout <= 0:
+        parser.error("--workers and --timeout must be positive, with a finite deadline")
     boundary_subdivisions = None
     if args.boundary_subdivisions is not None:
         coarse, fine = args.boundary_subdivisions
@@ -7077,8 +7744,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error(f"unknown measure replay stems: {sorted(checked_measures - texts.keys())}")
     if unknown_failures := failures.keys() - texts.keys():
         parser.error(f"unknown failure replay stems: {sorted(unknown_failures)}")
+    measure_rows = {}
+    if measure_stems and args.table is not None:
+        table = FidelityTable.model_validate_json(gzip.decompress(args.table.read_bytes()))
+        measure_rows = {
+            entry.name: entry.row for entry in table.entries if entry.name in measure_stems
+        }
     try:
-        verdicts.update(_measure_replay_verdicts(sorted(measure_stems), texts))
+        verdicts.update(
+            _measure_replay_verdicts(
+                sorted(measure_stems),
+                texts,
+                measure_rows,
+                workers=args.workers,
+                timeout=args.timeout,
+            )
+        )
         for stem in sorted(propeller_stems):
             verdicts[stem] = {
                 "disagreement": "occt_wrong",
@@ -7105,6 +7786,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 blends=blends,
                 subdivisions=boundary_subdivisions,
                 canonical_zero=canonical_zero,
+                workers=args.workers,
+                timeout=args.timeout,
             )
             for stem, boundary_form in zip(stems, forms, strict=True):
                 verdicts[stem] = {"disagreement": "occt_wrong", "evidence": boundary_form}
@@ -7127,7 +7810,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             and (entry.row.outcome is FidelityOutcome.UNCLASSIFIED or entry.row.verdict is not None)
         ]
         forms = sketch_boundary_forms(
-            [texts[stem] for stem in sketch_stems], subdivisions=boundary_subdivisions
+            [texts[stem] for stem in sketch_stems],
+            subdivisions=boundary_subdivisions,
+            workers=args.workers,
+            timeout=args.timeout,
         )
         for stem, boundary_form in zip(sketch_stems, forms, strict=True):
             verdicts[stem] = {"disagreement": "occt_wrong", "evidence": boundary_form}
@@ -7138,7 +7824,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     stems = sorted(verdicts.keys() | failures.keys())
     with ag.Sandbox() as sandbox:
         results = sandbox.run_many(
-            [texts[s] for s in stems], dialect="cq", timeout=TIMEOUT, workers=WORKERS
+            [texts[s] for s in stems], dialect="cq", timeout=args.timeout, workers=args.workers
         )
     refused = []
     not_its_cause = []
@@ -7166,7 +7852,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                     or compare(result, report).outcome is not FidelityOutcome.UNCLASSIFIED
                 ):
                     raise ValueError(
-                        "the row lacks an unclassified measure gap with matching solids"
+                        "the row lacks an unclassified measure gap with matching solids "
+                        f"(candidate {result.status.value}, oracle {report.status.value})"
                     )
                 if verdicts[stem]["disagreement"] == "arris_bug" and isinstance(evidence, dict):
                     check_bug_cause(

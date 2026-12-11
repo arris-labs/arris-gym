@@ -17,6 +17,7 @@ from arris_gym.rescore import RescoreEntry, rescore
 from arris_gym.sandbox import Dialect
 from benchcad_replay_cases import (
     FIXTURES,
+    active_pin_changes,
     artifact_rows,
     frozen_inputs,
     inputs_hash,
@@ -152,6 +153,7 @@ def test_box_centering_scores_each_changed_program_offline(
         for row in table.rows
     }
     assert actual.keys() == changed.keys()
+    active = active_pin_changes(arm)
     for name, old in changed.items():
         message = old["score"]["message"]
         if message == _PLANE:
@@ -165,7 +167,8 @@ def test_box_centering_scores_each_changed_program_offline(
             assert name == "phone_stand_004478_s20260505"
             _check_rotated_phone_stand(predictions[name]["program"])
         else:
-            assert actual[name] == old
+            expected = _changed_row(active[name], inputs[name][2]) if name in active else old
+            assert actual[name] == expected
             continue
         row = actual[name]
         assert row["program_sha256"] == old["program_sha256"]

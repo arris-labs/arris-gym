@@ -23,6 +23,5 @@
     ],
     "shells": 1,
     "genus": 0
-  },
-  "xfail": "The two swept semicircles have conservative bounds beyond the radius."
+  }
 }

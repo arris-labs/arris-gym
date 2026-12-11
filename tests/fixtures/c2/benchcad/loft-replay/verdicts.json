@@ -1,32 +1,4 @@
 {
- "gusseted_bracket_000041_s20260507": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-mirrored-gusset-chamfer-bounds"
-  }
- },
- "gusseted_bracket_009604_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-mirrored-gusset-chamfer-bounds"
-  }
- },
- "gusseted_bracket_016486_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-mirrored-gusset-chamfer-bounds"
-  }
- },
- "gusseted_bracket_019565_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-mirrored-gusset-chamfer-bounds"
-  }
- },
  "i_beam_000007_s20260505": {
   "disagreement": "occt_wrong",
   "evidence": {
@@ -1016,10 +988,29 @@
   }
  },
  "knob_000910_s20260506": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-draft-knob-flute-measures"
+   "area": 335.3250589630278,
+   "bounds": [
+    [
+     0.0,
+     -4.02,
+     -4.02
+    ],
+    [
+     10.824897748180906,
+     4.02,
+     4.02
+    ]
+   ],
+   "centroid": [
+    2.290168106389681,
+    -1.3343692778069586e-16,
+    1.9793316666591692e-17
+   ],
+   "kind": "closed_form",
+   "note": "Coaxial frusta cut by a concentric bore and intersecting parallel flutes. Integrate Green's theorem on the exposed circular arcs of each section for its area and moments. Exposed arcs give the lateral areas, and section differences give the flat caps (tools/cq_closed_forms.py).",
+   "volume": 122.54030275945607
   }
  },
  "knob_000952_s20260506": {
@@ -1725,10 +1716,29 @@
   }
  },
  "knob_001502_s20260506": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-draft-knob-flute-measures"
+   "area": 355.28848357346527,
+   "bounds": [
+    [
+     -4.15,
+     -4.15,
+     0.0
+    ],
+    [
+     4.15,
+     4.15,
+     11.157066218618322
+    ]
+   ],
+   "centroid": [
+    -1.2275316644547711e-16,
+    -1.4531099430893224e-18,
+    2.3461053835908143
+   ],
+   "kind": "closed_form",
+   "note": "Coaxial frusta cut by a concentric bore and intersecting parallel flutes. Integrate Green's theorem on the exposed circular arcs of each section for its area and moments. Exposed arcs give the lateral areas, and section differences give the flat caps (tools/cq_closed_forms.py).",
+   "volume": 132.07893426511953
   }
  },
  "knob_001541_s20260506": {
@@ -2197,32 +2207,6 @@
    "kind": "closed_form",
    "note": "Coaxial frusta with disjoint parallel flute cuts. Integrate each circular lens and its first moments along the draft axis. The two lens arcs give the stock surface removed and cutter wall exposed. At caps use the lens areas. The cuts preserve every stock extreme (tools/cq_closed_forms.py).",
    "volume": 41404.85940892753
-  }
- },
- "knob_002035_s20260506": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "area": 875.7454669052169,
-   "bounds": [
-    [
-     0.0,
-     -6.71,
-     -6.71
-    ],
-    [
-     16.93176137185305,
-     6.71,
-     6.71
-    ]
-   ],
-   "centroid": [
-    3.2704787905293697,
-    -1.7161039427825893e-16,
-    4.904938563472578e-17
-   ],
-   "kind": "closed_form",
-   "note": "Coaxial frusta cut by a concentric bore and intersecting parallel flutes. Integrate Green's theorem on the exposed circular arcs of each section for its area and moments. Exposed arcs give the lateral areas, and section differences give the flat caps (tools/cq_closed_forms.py).",
-   "volume": 405.86783438616186
   }
  },
  "knob_002057_s20260506": {
@@ -3162,10 +3146,29 @@
   }
  },
  "knob_004904_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-draft-knob-flute-measures"
+   "area": 912.497722434265,
+   "bounds": [
+    [
+     0.0,
+     -6.78,
+     -6.78
+    ],
+    [
+     17.0890763580507,
+     6.78,
+     6.78
+    ]
+   ],
+   "centroid": [
+    3.4564471057362085,
+    -1.9792464643925756e-16,
+    -2.68858412788957e-17
+   ],
+   "kind": "closed_form",
+   "note": "Coaxial frusta cut by a concentric bore and intersecting parallel flutes. Integrate Green's theorem on the exposed circular arcs of each section for its area and moments. Exposed arcs give the lateral areas, and section differences give the flat caps (tools/cq_closed_forms.py).",
+   "volume": 421.6058785769573
   }
  },
  "knob_004936_s20260505": {
@@ -3400,32 +3403,6 @@
    "kind": "closed_form",
    "note": "Coaxial frusta with disjoint parallel flute cuts. Integrate each circular lens and its first moments along the draft axis. The two lens arcs give the stock surface removed and cutter wall exposed. At caps use the lens areas. The cuts preserve every stock extreme (tools/cq_closed_forms.py).",
    "volume": 122358.8866090527
-  }
- },
- "knob_006103_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "area": 577.8768800433022,
-   "bounds": [
-    [
-     0.0,
-     -5.37,
-     -5.37
-    ],
-    [
-     14.30148461623039,
-     5.37,
-     5.37
-    ]
-   ],
-   "centroid": [
-    2.822443427521244,
-    -2.2477469710011656e-17,
-    8.197373102588222e-17
-   ],
-   "kind": "closed_form",
-   "note": "Coaxial frusta cut by a concentric bore and intersecting parallel flutes. Integrate Green's theorem on the exposed circular arcs of each section for its area and moments. Exposed arcs give the lateral areas, and section differences give the flat caps (tools/cq_closed_forms.py).",
-   "volume": 235.7017096287031
   }
  },
  "knob_006309_s20260505": {
@@ -3922,32 +3899,18 @@
    "volume": 1867.1121452757363
   }
  },
- "propeller_000111_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
  "propeller_000368_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
- "propeller_000571_s20260507": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "path": "tests/fixtures/regression/cq-two-pitched-blades-bounds"
   }
  },
  "propeller_000607_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "path": "tests/fixtures/regression/cq-two-pitched-blades-bounds"
   }
  },
  "propeller_001153_s20260505": {
@@ -3976,32 +3939,44 @@
    "volume": 32325.87276
   }
  },
- "propeller_001170_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
  "propeller_002138_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "path": "tests/fixtures/regression/cq-two-pitched-blades-bounds"
   }
  },
  "propeller_002251_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "path": "tests/fixtures/regression/cq-two-pitched-blades-bounds"
   }
  },
  "propeller_002397_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "area": 16274.79336519,
+   "bounds": [
+    [
+     -42.730826507717644,
+     -18.171058808815612,
+     -67.98212817167462
+    ],
+    [
+     78.499,
+     14.664002167926407,
+     69.9920729680424
+    ]
+   ],
+   "centroid": [
+    -0.0,
+    -3.79646041,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "The placed blade prisms and bored hub are clipped in axial sections. Green's theorem on exposed lines and circular arcs gives the section areas and moments. The arc and segment lengths with face slant factors give the lateral areas. Both quadratures agree (tools/cq_closed_forms.py).",
+   "volume": 55047.96934177
   }
  },
  "propeller_002511_s20260505": {
@@ -4030,13 +4005,6 @@
    "volume": 32397.20805649
   }
  },
- "propeller_003334_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
  "propeller_004461_s20260505": {
   "disagreement": "occt_wrong",
   "evidence": {
@@ -4063,25 +4031,11 @@
    "volume": 3946.630137306
   }
  },
- "propeller_005615_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
- "propeller_005824_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
  "propeller_006027_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "path": "tests/fixtures/regression/cq-two-pitched-blades-bounds"
   }
  },
  "propeller_006224_s20260505": {
@@ -4110,53 +4064,25 @@
    "volume": 6393.546422
   }
  },
- "propeller_006740_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
- "propeller_007476_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
  "propeller_007771_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "path": "tests/fixtures/regression/cq-two-pitched-blades-bounds"
   }
  },
  "propeller_008183_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
- "propeller_009713_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "path": "tests/fixtures/regression/cq-two-pitched-blades-bounds"
   }
  },
  "propeller_009952_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
- "propeller_010178_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "path": "tests/fixtures/regression/cq-two-pitched-blades-bounds"
   }
  },
  "propeller_010599_s20260505": {
@@ -4189,49 +4115,66 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "path": "tests/fixtures/regression/cq-two-pitched-blades-bounds"
   }
  },
  "propeller_011622_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
- "propeller_012254_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "area": 2309.630016251,
+   "bounds": [
+    [
+     -14.264997463193117,
+     -9.43483022208249,
+     -22.60845919119655
+    ],
+    [
+     26.106,
+     10.005,
+     23.308206252828242
+    ]
+   ],
+   "centroid": [
+    -0.0,
+    -0.38600139,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "The placed blade prisms and bored hub are clipped in axial sections. Green's theorem on exposed lines and circular arcs gives the section areas and moments. The arc and segment lengths with face slant factors give the lateral areas. Both quadratures agree (tools/cq_closed_forms.py).",
+   "volume": 5219.357679911
   }
  },
  "propeller_012667_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
- "propeller_012692_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
- "propeller_012763_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "area": 11042.26214346,
+   "bounds": [
+    [
+     -32.76196052145543,
+     -19.17351994070615,
+     -53.59398211319997
+    ],
+    [
+     61.885000000000005,
+     17.874385453131076,
+     54.64444813504216
+    ]
+   ],
+   "centroid": [
+    -0.0,
+    -4.35780612,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "The placed blade prisms and bored hub are clipped in axial sections. Green's theorem on exposed lines and circular arcs gives the section areas and moments. The arc and segment lengths with face slant factors give the lateral areas. Both quadratures agree (tools/cq_closed_forms.py).",
+   "volume": 32927.43530462
   }
  },
  "propeller_012866_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "path": "tests/fixtures/regression/cq-two-pitched-blades-bounds"
   }
  },
  "propeller_012902_s20260505": {
@@ -4313,59 +4256,81 @@
   }
  },
  "propeller_013320_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "area": 5825.940495244,
+   "bounds": [
+    [
+     -24.81867649158903,
+     -40.491017753941414,
+     -5.51
+    ],
+    [
+     46.754999999999995,
+     41.323081389310104,
+     10.869468212618475
+    ]
+   ],
+   "centroid": [
+    -0.0,
+    0.0,
+    3.62722238
+   ],
+   "kind": "closed_form",
+   "note": "The placed blade prisms and bored hub are clipped in axial sections. Green's theorem on exposed lines and circular arcs gives the section areas and moments. The arc and segment lengths with face slant factors give the lateral areas. Both quadratures agree (tools/cq_closed_forms.py).",
+   "volume": 12299.3013563
   }
  },
  "propeller_014427_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
- "propeller_014472_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
- "propeller_014638_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
- "propeller_015126_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "area": 3371.99351108,
+   "bounds": [
+    [
+     -4.545,
+     -21.75463071897576,
+     -37.07368151060802
+    ],
+    [
+     8.565,
+     42.809,
+     37.275829575460236
+    ]
+   ],
+   "centroid": [
+    2.2080728,
+    -0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "The placed blade prisms and bored hub are clipped in axial sections. Green's theorem on exposed lines and circular arcs gives the section areas and moments. The arc and segment lengths with face slant factors give the lateral areas. Both quadratures agree (tools/cq_closed_forms.py).",
+   "volume": 5034.115726307
   }
  },
  "propeller_015552_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
- "propeller_016859_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
- "propeller_016935_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "area": 1714.28383602,
+   "bounds": [
+    [
+     -11.833703644087958,
+     -8.001779458152603,
+     -17.64353555130036
+    ],
+    [
+     20.372999999999998,
+     6.895,
+     18.265957081169397
+    ]
+   ],
+   "centroid": [
+    -0.0,
+    -1.14620964,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "The placed blade prisms and bored hub are clipped in axial sections. Green's theorem on exposed lines and circular arcs gives the section areas and moments. The arc and segment lengths with face slant factors give the lateral areas. Both quadratures agree (tools/cq_closed_forms.py).",
+   "volume": 2638.604923983
   }
  },
  "propeller_017084_s20260505": {
@@ -4394,13 +4359,6 @@
    "volume": 8001.124313
   }
  },
- "propeller_017159_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
  "propeller_017174_s20260505": {
   "disagreement": "occt_wrong",
   "evidence": {
@@ -4427,18 +4385,30 @@
    "volume": 10442.3292
   }
  },
- "propeller_017179_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
  "propeller_017265_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "area": 3843.545030503,
+   "bounds": [
+    [
+     -17.602574423474795,
+     -8.070155890812304,
+     -29.01358307758625
+    ],
+    [
+     33.501999999999995,
+     7.439174022698613,
+     29.458902845827456
+    ]
+   ],
+   "centroid": [
+    -0.0,
+    -1.84896756,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "The placed blade prisms and bored hub are clipped in axial sections. Green's theorem on exposed lines and circular arcs gives the section areas and moments. The arc and segment lengths with face slant factors give the lateral areas. Both quadratures agree (tools/cq_closed_forms.py).",
+   "volume": 7893.856493411
   }
  },
  "propeller_017418_s20260505": {
@@ -4493,20 +4463,6 @@
    "volume": 22025.94766164
   }
  },
- "propeller_017780_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
- "propeller_017962_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
-  }
- },
  "propeller_018350_s20260505": {
   "disagreement": "occt_wrong",
   "evidence": {
@@ -4534,10 +4490,29 @@
   }
  },
  "propeller_018603_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "area": 8892.257968584,
+   "bounds": [
+    [
+     -32.15771033901586,
+     -52.46208691045371,
+     -5.715
+    ],
+    [
+     60.578,
+     53.54098732772195,
+     13.105157603798098
+    ]
+   ],
+   "centroid": [
+    -0.0,
+    0.0,
+    3.77650194
+   ],
+   "kind": "closed_form",
+   "note": "The placed blade prisms and bored hub are clipped in axial sections. Green's theorem on exposed lines and circular arcs gives the section areas and moments. The arc and segment lengths with face slant factors give the lateral areas. Both quadratures agree (tools/cq_closed_forms.py).",
+   "volume": 20906.48926176
   }
  },
  "propeller_019164_s20260505": {
@@ -4596,81 +4571,81 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-turned-blade-prism-bounds"
+   "path": "tests/fixtures/regression/cq-two-pitched-blades-bounds"
   }
  },
  "wing_nut_000078_s20260505": {
   "disagreement": "arris_refusal",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-wing-nut-bore-fillet-corner"
+   "path": "tests/fixtures/regression/cq-wing-fillet-trim-misses-corner"
   }
  },
  "wing_nut_000668_s20260505": {
   "disagreement": "arris_refusal",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-wing-nut-bore-fillet-corner"
+   "path": "tests/fixtures/regression/cq-wing-fillet-trim-misses-corner"
   }
  },
  "wing_nut_000812_s20260505": {
   "disagreement": "arris_refusal",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-wing-nut-bore-fillet-corner"
+   "path": "tests/fixtures/regression/cq-wing-fillet-trim-misses-corner"
   }
  },
  "wing_nut_004009_s20260505": {
   "disagreement": "arris_refusal",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-wing-nut-bore-fillet-corner"
+   "path": "tests/fixtures/regression/cq-wing-fillet-trim-misses-corner"
   }
  },
  "wing_nut_005641_s20260505": {
   "disagreement": "arris_refusal",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-wing-nut-bore-fillet-corner"
+   "path": "tests/fixtures/regression/cq-wing-fillet-trim-misses-corner"
   }
  },
  "wing_nut_007196_s20260505": {
   "disagreement": "arris_refusal",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-wing-nut-bore-fillet-corner"
+   "path": "tests/fixtures/regression/cq-wing-fillet-trim-misses-corner"
   }
  },
  "wing_nut_007942_s20260505": {
   "disagreement": "arris_refusal",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-wing-nut-bore-fillet-corner"
+   "path": "tests/fixtures/regression/cq-wing-fillet-trim-misses-corner"
   }
  },
  "wing_nut_014761_s20260505": {
   "disagreement": "arris_refusal",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-wing-nut-bore-fillet-corner"
+   "path": "tests/fixtures/regression/cq-wing-fillet-trim-misses-corner"
   }
  },
  "wing_nut_015269_s20260505": {
   "disagreement": "arris_refusal",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-wing-nut-bore-fillet-corner"
+   "path": "tests/fixtures/regression/cq-wing-fillet-trim-misses-corner"
   }
  },
  "wing_nut_016023_s20260505": {
   "disagreement": "arris_refusal",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-wing-nut-bore-fillet-corner"
+   "path": "tests/fixtures/regression/cq-wing-fillet-trim-misses-corner"
   }
  },
  "wing_nut_016440_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "arris_refusal",
   "evidence": {
    "kind": "fixture",
    "path": "tests/fixtures/regression/cq-wing-fillet-missing-trim-edge"
@@ -4680,14 +4655,14 @@
   "disagreement": "arris_refusal",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-wing-nut-bore-fillet-corner"
+   "path": "tests/fixtures/regression/cq-wing-fillet-trim-misses-corner"
   }
  },
  "wing_nut_018848_s20260505": {
   "disagreement": "arris_refusal",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-wing-nut-bore-fillet-corner"
+   "path": "tests/fixtures/regression/cq-wing-fillet-trim-misses-corner"
   }
  }
 }

@@ -1,7 +1,6 @@
 {
   "dialect": "cq",
   "status": "ok",
-  "xfail": "arris 0.12.0 refuses with OpUnsupportedError: no closed form for +f4 (plane surface) against +e1 (circle curve)",
   "measures": {
     "volume": 44.45722313718023,
     "area": 95.67255756846318,

@@ -368,3 +368,20 @@ none of their code is carried over, and the module cites each step.
   turn `polarArray` gives each point. Confirmed on the oracle by the `seam-*`
   constructions of `tests/fixtures/edges/` and `tests/fixtures/cq/ok-chamfer-corpus-*`;
   ADR-0020's amendment.
+
+The arris 0.14.0 pin replay uses the standalone rotation programs, STEP
+targets and upstream grades. Its reduced CAD-Recode fixtures for stems
+`366` and `394` retain the validation corpus's CC-BY-NC-4.0 licence.
+The pinned CadQuery 2.3.0 and Open CASCADE 7.9.3.0 environment supplies
+the independent measures.
+[Pin report](docs/reports/arris-0.14.0.md) ·
+[CAD-Recode data attribution](tests/fixtures/c2/cadrecode/)
+
+The BenchCAD construction checks derive the clevis pin, shaft collar and
+piston measures from the frozen source programs. The pull-handle checks
+adapt the upstream released section integrals. The wing-nut
+construction verdicts are the published arris 0.14.0 record. Gym validates
+those independent measures with the published wheel and the committed
+oracle reports.
+[Published pull-handle integrals](https://github.com/arris-labs/arris/blob/v0.14.0/tests/fixtures/boolean/fuse-pull-handle-cylinder-tangency/analytic_handle.py) ·
+[Published wing-nut evidence](https://github.com/arris-labs/arris/blob/v0.14.0/tests/fixtures/blend/benchcad-wing-fillet-corner/wing-verdicts.json)

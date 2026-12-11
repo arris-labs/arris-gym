@@ -13,3 +13,9 @@ The two positive-area lens overlaps each have area
 `r² × (π/2 − 1)`, where `r = 0.25`. There is no triple overlap of positive
 area. The union has volume `0.74 × r² × (2π + 2)`. Its bounds come from the
 extrema of the three cylinders.
+
+On arris 0.14.0 the two fuses build one solid with the closed-form volume
+and bounds. Its exterior area is twice the union section area plus the
+height times the exposed perimeter, 4πr. The centroid's Y coordinate is
+from the recorded oracle, and symmetry gives X = 0 and Z = 0.37.
+[Pin report](../../../../docs/reports/arris-0.14.0.md)

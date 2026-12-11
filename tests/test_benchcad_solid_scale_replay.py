@@ -14,6 +14,7 @@ from arris_gym.rescore import RescoreEntry, rescore
 from arris_gym.sandbox import Dialect
 from benchcad_replay_cases import (
     FIXTURES,
+    active_pin_changes,
     artifact_rows,
     frozen_inputs,
     inputs_hash,
@@ -201,11 +202,18 @@ def test_scores_each_changed_program_offline(arm: str, pilot: dict[str, bytes]) 
         score_timeout=60,
     )
     assert len(table.rows) == len(changed)
+    active = active_pin_changes(arm)
     for row in table.rows:
-        expected = changed[row.name]["after"]
+        expected = active.get(row.name, changed[row.name]["after"])
         actual = row.model_dump(mode="json")
-        _verify_versions(actual)
-        # A Gym release may change its version string while the wheel pins stay fixed.
-        versions = {**actual["versions"], "arris_gym": expected["versions"]["arris_gym"]}
+        assert row.versions == row.score.versions
+        assert row.versions.arris == "0.14.0"
+        assert row.versions.numpy == "2.3.4"
+        assert row.score.reward_version == 1
+        versions = {
+            **actual["versions"],
+            "arris": expected["versions"]["arris"],
+            "arris_gym": expected["versions"]["arris_gym"],
+        }
         actual["versions"] = actual["score"]["versions"] = versions
         assert json.dumps(actual, sort_keys=True) == json.dumps(expected, sort_keys=True)

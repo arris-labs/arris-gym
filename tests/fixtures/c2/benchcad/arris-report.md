@@ -1,38 +1,42 @@
 # arris report
 
-Over 17900 programs: 881 arris refusals, 352 arris bugs.
+Over 17900 programs: 592 arris refusals, 54 arris bugs.
 
 Licences: ` "CC-BY-4.0" `.
-arris ` "0.13.0" `; numpy ` "2.3.4" `; oracle cadquery ` "2.3.0" `, OCP ` "7.9.3.0" `, Python ` "3.12.3" `.
+arris ` "0.14.0" `; numpy ` "2.3.4" `; oracle cadquery ` "2.3.0" `, OCP ` "7.9.3.0" `, Python ` "3.12.3" `.
 
 ## Refusals
 
-### ` "OpDegenerateError" ` (666)
+### ` "OpDegenerateError" ` (553)
 
 - 1x ` "degenerate result: a result shell or lump would touch itself, or the contact cannot be split into manifold shells (+e388, +e400, +f230, +f239)" `
 - 2x ` "degenerate result: a result shell or lump would touch itself, or the contact cannot be split into manifold shells (+e8)" `
 - 121x ` "degenerate result: a result shell or lump would touch itself, or the contact cannot be split into manifold shells (+v4, +v5)" `
-- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e11, +e4, +f12)" `
-- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e13, +e4, +f12)" `
-- 5x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e15, +f41)" `
-- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e15, +f51)" `
-- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e15, +f61)" `
-- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e15, +f71)" `
-- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e15, +f81)" `
-- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e198, +e193, +f74)" `
-- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e200, +e193, +f74)" `
-- 3x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e200, +e193, +f75)" `
-- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e202, +e193, +f75)" `
-- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e22, +f40)" `
-- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e22, +f60)" `
-- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e22, +f70)" `
-- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e22, +f80)" `
-- 3x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e24, +e12)" `
-- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e3, +e4, +f2)" `
-- 9x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e53, +e58)" `
-- 6x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e53, +e60)" `
-- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e74, +e67, +f50)" `
-- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, or two blends' contacts on one face cross or swap order (+e8, +e0, +f6)" `
+- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e11, +e4, +f12)" `
+- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e13, +e4, +f12)" `
+- 5x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e15, +f41)" `
+- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e15, +f51)" `
+- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e15, +f61)" `
+- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e15, +f71)" `
+- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e15, +f81)" `
+- 7x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e17, +e29)" `
+- 4x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e19, +e27)" `
+- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e198, +e193, +f74)" `
+- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e200, +e193, +f74)" `
+- 3x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e200, +e193, +f75)" `
+- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e202, +e193, +f75)" `
+- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e22, +f40)" `
+- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e22, +f60)" `
+- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e22, +f70)" `
+- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e22, +f80)" `
+- 3x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e24, +e12)" `
+- 2x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e3, +e4, +f2)" `
+- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e38, +e24)" `
+- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e38, +e26)" `
+- 9x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e53, +e58)" `
+- 6x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e53, +e60)" `
+- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e74, +e67, +f50)" `
+- 1x ` "degenerate result: the blend does not fit its faces: it leaves its face through an edge that is not the corner's own, a trim misses or consumes a corner edge, or two blends' contacts on one face cross or swap order (+e8, +e0, +f6)" `
 - 1x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e120, +e135, +v80)" `
 - 1x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e18, +e50, +v12)" `
 - 5x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e22, +e27, +v16)" `
@@ -41,24 +45,14 @@ arris ` "0.13.0" `; numpy ` "2.3.4" `; oracle cadquery ` "2.3.0" `, OCP ` "7.9.3
 - 17x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e22, +e34, +v16)" `
 - 4x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e26, +e18, +v12)" `
 - 14x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e28, +e18, +v12)" `
-- 2x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e29, +e30, +v0)" `
-- 10x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e29, +e30, +v18)" `
 - 2x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e31, +e18, +v12)" `
-- 14x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e31, +e32, +v18)" `
 - 4x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e33, +e18, +v12)" `
-- 4x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e33, +e34, +v18)" `
 - 2x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e34, +e18, +v12)" `
-- 7x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e35, +e36, +v0)" `
-- 29x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e35, +e36, +v18)" `
-- 45x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e36, +e37, +v18)" `
 - 1x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e44, +e29, +v21)" `
 - 71x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e47, +e79, +e48, +v33)" `
 - 2x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e50, +e22, +v16)" `
 - 1x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e54, +e35, +v25)" `
-- 2x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e67, +e68, +v0)" `
-- 1x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e69, +e70, +v0)" `
 - 1x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e73, +e47, +v33)" `
-- 12x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e74, +e75, +v0)" `
 - 30x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e76, +e39, +e40, +v25)" `
 - 1x ` "degenerate result: the corner at the edge's end is one the blend's closed forms do not cover (+e96, +e78, +v48)" `
 - 61x ` "degenerate result: the edge's faces meet at a tangent dihedral, which has no corner to blend (+e15, +f20, +f21)" `
@@ -68,7 +62,7 @@ arris ` "0.13.0" `; numpy ` "2.3.4" `; oracle cadquery ` "2.3.0" `, OCP ` "7.9.3
 - 83x ` "degenerate result: the profile crosses the revolve axis" `
 - 38x ` "degenerate result: two faces of one lump of the result meet at a tangent contact (+f2, +f5)" `
 
-### ` "OpUnsupportedError" ` (193)
+### ` "OpUnsupportedError" ` (17)
 
 - 2x ` "no closed form for +f11 (cylinder surface) against +f14 (cylinder surface)" `
 - 4x ` "no closed form for +f11 (cylinder surface) against +f28 (cylinder surface)" `
@@ -79,7 +73,6 @@ arris ` "0.13.0" `; numpy ` "2.3.4" `; oracle cadquery ` "2.3.0" `, OCP ` "7.9.3
 - 3x ` "no closed form for +f26 (cylinder surface) against +f12 (cylinder surface)" `
 - 1x ` "no closed form for +f316 (plane surface) against +e386 (line curve)" `
 - 1x ` "no closed form for +f375 (plane surface) against +e450 (line curve)" `
-- 176x ` "no closed form for +f6 (plane surface) against +e1 (circle curve)" `
 
 ### ` "SketchError" ` (22)
 
@@ -147,315 +140,17 @@ arris ` "0.13.0" `; numpy ` "2.3.4" `; oracle cadquery ` "2.3.0" `, OCP ` "7.9.3
 - ` "bellows_019562_s20260505" ` (d8a8c11f28284c8aa15a3f8e486a1c8c28a8a28d94849fddc6c01dc5123e1dab): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-revolved-cone-notches-bounds" `
 - ` "bellows_019711_s20260505" ` (6149039efc6b405d8c494d0a92ec967722bbf153059c925b3891f568deef659b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-revolved-cone-notches-bounds" `
 - ` "bellows_019961_s20260505" ` (dcbf7fbc176bf9d485aa2a7e4877cb326c447c2ba002649cd879b573c16e246e): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-revolved-cone-notches-bounds" `
-- ` "cam_001007_s20260505" ` (6e19f6f8112ace5710b4c57dce677a6540ea2b3904a19ce82714ed4558704dad): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-keyway-through-filleted-rim-bounds" `
-- ` "clevis_pin_000209_s20260507" ` (bdcb1f751246b206dbc1a46ddd68bfacb084b6fb655032711a9acda7f8dfad34): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_000237_s20260505" ` (aa11948ee6f64c73aeabf256accaa62c55d706054873d2822b2275956cd0dc76): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_000273_s20260507" ` (afaa44b0006094365493c1db006daabc4f534515d3e304d2aa276a5c3ef11ed1): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_000290_s20260505" ` (9f5317505bb93aaf036c2cd1f60bc05975d0da3ca6be21fb097d293b1727c2a2): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_000329_s20260505" ` (e64d08b61174251b3bd9c205337f1c0c5300b2bffe9dbda2191ff226e9c2f383): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_000420_s20260505" ` (57cf29091b4a6f6f7818f069bad59507fb7d874da0c4b828cc684860c02fa971): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_000494_s20260505" ` (7caaca089da4957b74f5f30fb93c70908a817a53c9d5871bcecad12dc89ab79a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_000593_s20260507" ` (7b234bddcc30c4879c9ef8bd3d8439a9f3fb68b87df9145061ae347542756c3c): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_000928_s20260505" ` (e7d8136950cccdef871061e2bc5df042ff817e66fe4b20c5de3e5b2359f5172f): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_000969_s20260505" ` (689d60c1ddaf0c5d1246dc13a0719b4ac71abba4d9e1cebf0eda3cd67c0a88b3): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_001058_s20260505" ` (6361ad635b254606e7f2c1284749bb98e4b37233204f5316bb70dae5f97afc5e): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_001165_s20260505" ` (89b3ee76866b48e8bc24eb5141225057e95ff8ed416d8bb6ae99f95484979bc2): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_001268_s20260505" ` (bc73b6bf465ae47a6df635684c0d74674d4ee7aa613453945eaa56db320289e6): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_001558_s20260505" ` (8ea6ed33a5764a53dc8e79af84a00532b30ac232b99ca50da3114ec0a7f9c9ab): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_001896_s20260505" ` (5ef797c43babf85a7b026babb2ccb01d99d314c685ebe73c59100df77af6b17d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_001916_s20260505" ` (b9ff44d7af4d4302f318f83cfe5e0def090a4d7de44d160970b57fb20e17713b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_002586_s20260505" ` (4e87643bd863df4f6a9d7f52929767857e259c6b8f9c18a4dc1610df74e4ab64): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_002885_s20260505" ` (4df38873ec668e21941945a8676b077af889fc5377a62164c9fd93dd56a12f0d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_003108_s20260505" ` (c36fec85c31a979e3c48d4549eb013a80d1a546dcaae9852ee73bbfa5a102711): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_003186_s20260505" ` (2279c6f07daf46b2313203b8be5c22536d39538b08ec7eeee06d7ff187767950): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_003302_s20260505" ` (685ef276d3d8acc9dc9c580b7d661b1f180273b9b089540b3f657dd6164edcd7): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_003332_s20260505" ` (0e371e9875b41031c0d52f76e60df7a30a66becbfcb1b9c8c027556ae1962185): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_003411_s20260505" ` (9b75a52d63fc09f7983c17bcce7094a2b21bb461db1e515597b9a07759d70302): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_003501_s20260505" ` (f96e2827b2a00eb767098b70587a1633831d5bba6ceb967a5b0436a424cdba08): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_003919_s20260505" ` (b2b73e5bc75d3b6e8436a7d580cabd987e0a225cb4930c0e61e1fb7026485cf7): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_004074_s20260505" ` (e425822c2b79bdbb65e99e8cf9abd440ccb9d4c0730b3ded0ca9b5410d5ced30): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_004162_s20260505" ` (8faeb8aceab3ae2023918ca277627d622d990a7e06a9b9544101e30dea097f1c): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_004196_s20260505" ` (bdd0c7c440f30dc16dda86448da70ee9950564c5c01caff1d98c030e2669cdaf): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_004343_s20260505" ` (eda5c47b31cde3a99e39ee0d69d0a0cbcd2c2a73376667220b1ab57aed790109): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_004704_s20260505" ` (844cdf1d9af906a1a3e8ca6dc9faa60f169a9c78f094eea14b6a4ea79e50a649): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_004789_s20260505" ` (76c5c075b3a1ac95ae74a05af6b683cfab64b0a3b4d5ac1fee1d91d45e30d1d3): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_004829_s20260505" ` (64b3e8146097140015c790ac68f2157bde84cb81300c79a8d896c9d89c9611d7): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_004954_s20260505" ` (24c9b3021bb1218cf8d88fd895795f9b7a4baada0971022ccd4770c9c24af520): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_004955_s20260505" ` (fcde22675d8532f2cdd6843252f4e685f60b497bfff3b6fcc3c0f6eea8ed8930): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_005249_s20260505" ` (b4c729acf00c509b5733fd7d68755d1b74310f3e7b1e129ddca89e69c7348272): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_005783_s20260505" ` (503917ad7c1e711fc693f6019af85147055ad33b5690b0ae7065efd9ba420ccf): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_005802_s20260505" ` (b5afd7748f7efa4a7365afccd7c543a1e49d03082fed5d9a1a9e67685f9cbcc4): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_005864_s20260505" ` (06649f8d040e530a48098988265f9a29afa6129d33478091265ad3e4f8c730bc): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_005866_s20260505" ` (34cde1cc01736b58a7e1c89cffbb33236187910f1d7e20c02ecd27b5b4dae430): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_005927_s20260505" ` (ed4f9168492c580b6eef31132fe2b10eaeae93576d0c01ba28e5c70a9b3b9734): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_006005_s20260505" ` (0805476be46104c3750d52062e24d67a26cc540491b224e1bacd780ccf2b15db): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_006109_s20260505" ` (74706e9863e6ae7b1635f99132a528d95b6d2867722a761fb92d867cb544a0db): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_006114_s20260505" ` (21da78dc273644efd63ae58179055f920dd90196939709465f90ba31dc151d9f): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_006148_s20260505" ` (04c8f9c418787614d48ea2c9474be233f0cdd26e7ece927247912ccf0fe1d688): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_006357_s20260505" ` (617e13cd0912041277a7e04663805744dc9aa0c045f56e6b447bf647f0e1a38b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_006619_s20260505" ` (cc22d5e44125d16239db54ed26e748704c5cdd8055bc630374cff6bbee2ee3c0): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_006656_s20260505" ` (21dc5b4ea89f624a2ba2776c312d434cb285d3b1572f64d0a25f924a60164163): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_006842_s20260505" ` (b3d22091e1b4d6b380c0084f1e9c89885ccfd0c5b8dfcda5196771b1c491dfcf): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_006965_s20260505" ` (438d63ccbc17b7f699ba283917c1c0c7cdbb8583534fe87b17eea30e0b26c93e): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_006973_s20260505" ` (0b99990d13807014222e50acc308111fcb015761bfd79ff4ef334cbdc7d989c6): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_007103_s20260505" ` (3fb5437d7a0fa71a71194f293b12e9cd5279294d54a6a31141b8360e90582a16): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_007221_s20260505" ` (63e899a97eb1d527f564f002783c3baa5df6c74f4fab5141f2b663a459a7abc9): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_007345_s20260505" ` (e5d1b295a650690a4582a2bc989cda1185e357a5df43ff10fe1cb408edda42c7): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_007358_s20260505" ` (4be6b1672cc9f8095e63ca111935ee8aaee0e8863fe3a3b3d2064096c81b6e3a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_007460_s20260505" ` (a9c0580f2a96861a3ab707d50dc7ca4048c016621fe802cd0316c4a857271b7d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_007597_s20260505" ` (aec53db987e77e5bce004491a985797596ccbb89fd4d5b37ae5a7873d9893d93): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_007662_s20260505" ` (c0f3824cb19158a4a4f5b97cb4a7196656f4125b2f7c3f021bf27d85ded7da27): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_007685_s20260505" ` (48655b6c2b967f94681e15f00e78511116b0431f61bfe6d2769958818624a7c1): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_007718_s20260505" ` (ad52505b26dc1f2c72120c0a5339332bd454b696da9546a44243a8b05d50aa87): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_007755_s20260505" ` (4b2812980f2e635b48988206f5c0bbf0af1890474f42c48abe409224bb1153cd): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_008121_s20260505" ` (981ac56ce893e0cd1266846e08d60d98485cbaa3d88bce1557dc98029cc57515): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_008150_s20260505" ` (72175d61ee952f315f67c4b7a4db7888b4077eeee6494cc2370f2c803c996c5b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_008438_s20260505" ` (00a29aef508ec994e75ada8d8b89289e7ff53d8799150c1df1b0c8ac67955075): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_008502_s20260505" ` (05b5aabdbf28ac7c0526d95b442995965ae9b34aa23483155ac43bea5e5495da): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_008505_s20260505" ` (f8a3213596dd843cc1e0a0b2199d19a9c5bea5f1eac83ce0a0b8f0984e7ef0c7): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_008533_s20260505" ` (9549665c6caf1a34f1f9ed5a984121226fc1e96e6f1a8f92faf5582f78bc26e5): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_008680_s20260505" ` (6ac64e54bacec88be665c299afb29e30991ba39e735abd696473297e8ca5b3c6): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_008805_s20260505" ` (bf83b4c69586eea1df36ca4a7b4e5ddf852c1ed4ef900573890969aa05eae7f2): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_008979_s20260505" ` (0fda817af362ed700d51b0ade86c337ad63f03e4b64950c8015a77e85515a604): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_009621_s20260505" ` (9526b8a1796561e565fc471193849c9d23000d9f70e79e63e66d762905b7a68d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_009638_s20260505" ` (26fccd604c751e3a80aaf4c07c148d19e7c1785f4e8d7e1dd8bda5b123866fb0): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_009726_s20260505" ` (dcccefc6604135193bb53b57c1a1811e042a8e5360b2b80571ba01423cbd31f9): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_009733_s20260505" ` (7d705b0b97b658ed999519356a1ff2b65982114c3958e5a57191877e454ac413): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_009902_s20260505" ` (6dc254f124fa3d8f4176baac2851f48f64887ca9150c670909e1e0dcb4669d8b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_010028_s20260505" ` (c0f974f7586dc0477a0c9bf8ec4bb4cd3e9e9b50ec05c436f7420e00f7630a2c): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_010648_s20260505" ` (94d98efb05890025007b1abb6eae0b9cf5ed7b68a29ffcce427c93d0bb5b8b7c): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_010818_s20260505" ` (8a3273885efc65c718df967cfd441d3b77613fb4dbc3684350215c3ac2b7a7fc): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_011075_s20260505" ` (ca56af7459df5a27fae41c4d225af512db40e0501582387fb8bb77df92f8a7c2): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_011090_s20260505" ` (a4535a9c1b9eb2b3a282ecdbe7f59da91028c22d3bf42d15316c24bd49d2bd13): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_011418_s20260505" ` (71135b75e4e721597f32110cf0b19575bceab00e14850c29cecc761148b04a3a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_011548_s20260505" ` (1eb34fa9590c103c09ac0aeb2b9343972f852a315e93cce8026d0791e7c437ce): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_011676_s20260505" ` (46c010d98289750c8a530d3c8279d83cb0c512ac5c218362b8d7083605891069): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_011956_s20260505" ` (34ea2e464910396a067ac6d71c6469f45bcca81320f4b6cf8af443dcb57d00cb): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_012083_s20260505" ` (246b0e4d5a20deb898db0aef6b669a2304fbb03a7e693b114ccb98c9c5c7cfe6): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_012168_s20260505" ` (5212f38f70f7eab40a7e179b714a969d2369338981a5127212e2ef013b69cc7a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_012211_s20260505" ` (6ff9f19d187f30a9aebf5a2eaff907abfbae3c1dc53e3652dfdec14f8a2b35d8): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_012217_s20260505" ` (1073a7f0353a4ea8402c20fbb0afd798dc9cce95a43e8bd172431018f4a9f7f7): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_012350_s20260505" ` (6f552766e0fee614bcb71bd65e4ca23b342ed2b2ef33e6d7b52f48c4028153eb): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_012458_s20260505" ` (72339432cbea7d7c055314774b7f17564c9c4503f9a2883ca4068f45cc8bf533): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_012463_s20260505" ` (ad8f4ae39b235a2ff4a848556a2685e23eca03840d4077c4d29b6e7cf3097fdd): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_012767_s20260505" ` (67e45f34f68b0e60394cdc6a734ae8cc373cd011dd66a964ec4b7d2e09391c95): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_012913_s20260505" ` (b7fddb4c6c3a2b3c742c9e4152043ba6760736349072a09b1e6457177b962ae1): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_012990_s20260505" ` (ed5b06a895f8896e675110258e2f7a420d42e1d298ea281dcf4a46b1d8e06db1): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_013336_s20260505" ` (940aaf5c7181decc94028c4198b775e549f20dd66ba50d10be60c2ade67c1634): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_013348_s20260505" ` (c6ab05f46ca73cbfceb0ba43c715d98c9c65123d78cecb2e0e08d6cc257ac792): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_013393_s20260505" ` (463806e0535b5ea70417986b27a0d52bb415f43b28791a0c81181a4c3ef7385b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_013536_s20260505" ` (6e938ac69eee2220b9e82387f76cf9c0b7216e755dced84c6c3e10ec62945297): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_013824_s20260505" ` (02aed81b69b838192f0d0b8dec17bca75ff1ada32e04e0949c208465cb515c46): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_014400_s20260505" ` (92da80a8c3ce9311014aee27a8ca5e81914e46896bb981f3da8a74bed8da3d61): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_014540_s20260505" ` (adb64a2359e234354a99dbe2b421af187ec0cd6bc36cb3d64816f843d3c117eb): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_014637_s20260505" ` (6dd839c139948740aab828e8e6305dfe2863b24e92170084165ef46ababe8d07): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_015118_s20260505" ` (3a511e691eec3e7b90686b9515739f17f2b89f7d7b4a3a84381cef0d287681bd): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_015236_s20260505" ` (677226de25383b69b0fb473db4ca02273a2fcee1b12e6fef8c57633578d410d0): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_015244_s20260505" ` (87a6eb3a6af7236ace55984eaac71811e67ab02551b9b447c0ce666c16f6e55d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_015544_s20260505" ` (bd3f60ca0ce47f625cc56bd52a0b9e32138892c2a48dfe3fb4cd94e02804e0d5): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_015960_s20260505" ` (41d53f8f4c512f8de1f323355a0f77e51c4d07323b9776107075378721290eda): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_016025_s20260505" ` (8746ecbef75a8d79eb66b297f99b9ebe1a0abe7ab529472f7216659b97e136af): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_016140_s20260505" ` (c577bb2641b53ffcdefc821a93c3b88b7d6ed94c6a3cf8e7e585ecc0fbabc595): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_016228_s20260505" ` (d9638cfb2e0633970a697308035c4053c84a7b80ccc4e747780083501aaacfec): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_016280_s20260505" ` (f23aeb5e43a19399bdeda979cc6f7c698e8505e8f4bd45677900838080387ea8): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_016528_s20260505" ` (505c0ff6b533f4993820f1f5c264254082de9b8e2e1c466a9b2fd2576e4e099d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_016692_s20260505" ` (3e612e59e753344fa4e3f2a9d57601ed9267159f2e1a2c2f1e5414d8108f5c79): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_017723_s20260505" ` (b8aab9d5952f5e432806c98ddce7d484ac12b95839d267c8bf6d52ee87958429): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_017745_s20260505" ` (3c47e705ff94f206870f74defed7f0630e24076d4feb366fcf7d284f67a9d360): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_017804_s20260505" ` (5a861e756b932eff1147c3802e456ff901af94a9516b27cf6bd3513273c5bd6c): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_017901_s20260505" ` (cd2785142d73693892fa72f857ab960e0480023d99390ea0313ad7cf80896716): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_018122_s20260505" ` (55635cec933325bd341ad04f5d62f7f930bcac9c829f6e5f2984bea86efaeba2): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_018290_s20260505" ` (778d9c037e4ed19ebce2da236dae2b296a1253b22894d7582f5df2f849d88cd6): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_018710_s20260505" ` (37afdf883da607784c7e989f89c4250228f512870a7b31550ed45432cd5cd16f): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_018834_s20260505" ` (9bd39177b86633c48839ae70870d3a2333c218b0e8c86f02a0f9e1d70168360d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_019049_s20260505" ` (08f7070e14cc1b100cae699f418e8c2f8784168a1e457965b23f1207712bcd5b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_019250_s20260505" ` (be0c7762ed775520d105d52522add9c3aa97b7b55c0b605fd56f32fbdef574a6): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_019300_s20260505" ` (ed93ec762ebbc2c0843db743a1e35bb589c78df1d157fc660ba90e75414729bc): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_019359_s20260505" ` (9b5cb2698ccd16dbc192a00b6555d264c14354efc256b2f56cf86520bbb2ba88): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_019624_s20260505" ` (c751dd19f4da443a05d54e22144d5f0b2ea514f04829395289032a6e8d35af1a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "clevis_pin_019708_s20260505" ` (fc373b7795411077acc98e72932f6f27e86f20b5bd858be26fce1dab0ec1829d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "gusseted_bracket_000041_s20260507" ` (541eed1e3f67a17f54e96e678ebc87f011c498bbb19f21a05d5703263e205c2a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-mirrored-gusset-chamfer-bounds" `
-- ` "gusseted_bracket_009604_s20260505" ` (d30f7f4bcb2acba81bc5a626e59c1d0e69897f194fd8b441a003920af2d0df67): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-mirrored-gusset-chamfer-bounds" `
-- ` "gusseted_bracket_016486_s20260505" ` (5e61336b943e8fc41fa4d4e4b0454c7ee6bd97c65510ac85370e0394c59401f0): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-mirrored-gusset-chamfer-bounds" `
-- ` "gusseted_bracket_019565_s20260505" ` (fd1339a7f3c536430780804a0209362a05e5d803ce1a9227cfe0e083c8b16a44): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-mirrored-gusset-chamfer-bounds" `
-- ` "knob_000910_s20260506" ` (3bb93f8c3ad0cfd0f659dc1b7e30ddb86d4aae597b02d0e896975a89b38d3609): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-draft-knob-flute-measures" `
-- ` "knob_001502_s20260506" ` (fc5694150718d03fb899430862e057e517088f763c95ba081e1ac9abb9b4ba58): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-draft-knob-flute-measures" `
-- ` "knob_002035_s20260506" ` (63417f2e320549f7d7f8b8e4d9ed977d400a2b012df1f337b7f72a1795bd09fc): arris ok, oracle ok, fixture none
-- ` "knob_004904_s20260505" ` (30b67b660993804ffd548d2999aa08e89e8d484fba77791575860d75237fdccc): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-draft-knob-flute-measures" `
-- ` "knob_006103_s20260505" ` (0f150badfc25cf1ef33de0c0e84b8fb3902b37024a061247a008242e3a266720): arris ok, oracle ok, fixture none
-- ` "piston_000251_s20260505" ` (e1c11c68c85cccc865b2d7b71c6eefd2652a35f228a19816568f3759ea1e5bf1): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_000267_s20260505" ` (b851675078ef3a9a33c94baa63eeee791cafc7138458a587b2cced206b84ce83): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_000326_s20260507" ` (65ae4ec8653e7109299df06b1701fec265eecddc872d2da3f43461d0a89647d0): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_001312_s20260505" ` (ef1172edfee1bd966d5dcc5920bd8d483cc80ec801543b1fa1a7774798a467a8): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_001603_s20260505" ` (5c5c2a932f764c7b02f12717f9b1745429db544befd4f24f68b293189bd6701a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_001671_s20260505" ` (b08a9aaa66eadf7659ec941bce0ff413679824b7e92ccb42a0f0d14e5727fe55): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_001786_s20260505" ` (cc0f8c4cda349a55e38c10ca52d0c680c30ebcf0479921bcfac2e23ce73b499c): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_002104_s20260505" ` (092bbfaf8fce59c29d64084a2d3e2950a94db794c7d3cb5a194578c7ff3cbcfa): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_002107_s20260505" ` (96997bed81955585e83e5ae17824d73c76ea260a52690a326444f5312b879ee5): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_002343_s20260505" ` (3c906c6a3df1c4e0c7cadffcc3b9437f4461097f1914a918f4e4b4dc9f47d5f4): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_002469_s20260505" ` (401f6c8f293763d0a184b3a510688a44874922ff4045de12d798a0f4e96f3231): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_002572_s20260505" ` (9d6217670bc54f812c10b6bf2702831cfc7fc5de041ee258d4e16534ead72f01): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_002697_s20260505" ` (f4baadfc814a981d64db0990d5ed801631d5b363bc7cc42ed5976f4719c7fb89): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_002794_s20260505" ` (925294d9099a93f42d96b50e7ca040b3c02ed0e420e123c1bb68cc37c70e4135): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_003524_s20260505" ` (fba95c183ae1cece92be8a5d37bfa831ebed0252a3cfc02b288166e929c891de): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_003613_s20260505" ` (63379f0586ecfa472ca17a386e957930970d18572ad2670d83e1a273e957da6d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_004049_s20260505" ` (cf539c9a6cba5c88e50de65703a452c85d44e27168b582a0866aaf335a279b78): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_004066_s20260505" ` (82af9160dbb011206a5d164f337ded307b51c6abce8efa07589d116fb458de96): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_004677_s20260505" ` (2f7341f6d4540741e14c689256462447158119e2058697dc002a5835cfe047ab): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_004937_s20260505" ` (b45fe64433febd7115e5172b244cf44aaf505ae14765d56b9348d3c61af7e888): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_005026_s20260505" ` (528471aa12790a813265b103b2d8dad42450866f55a7d29ec34122727577616c): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_005585_s20260505" ` (d85216e307b2f63fcc37771a9b994aee98b5c8a2f3d92daae97468b345959d49): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_006171_s20260505" ` (0b750ed6a62e2800e05d9d958cc1593fe5802f9e4e903c0727d0cd4bfda20aa6): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_006296_s20260505" ` (4c473c87cf43002be5c88703d8f0cb6a84e8af6b66a7cd969c32f06185dd2254): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_006429_s20260505" ` (de2d297da30b0ea9fb83750e9279a1652f3fc72de826adfdd6aa3f8cfdf1bddf): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_006481_s20260505" ` (8d9681ad008ea00aadf35a1d70c5d99776ff995674de417f05790400d282ef97): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_006643_s20260505" ` (9048eab8ac7dba2e8ae5915a0e2143c5b683f3e34549d4e8eb31475c28b28636): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_007217_s20260505" ` (fa7cf2dba574ee31f159efc9eed4a86e4788c0c0d3512f74ead343f167414652): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_007440_s20260505" ` (c941fdb4551c6d11993f0e0e75566dab7171f6050ae8931ef41add370ad5f638): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_008743_s20260505" ` (9bd0623661a5cd42e36cd893fa2c06f692e60f83792f2e36ed52150aba87f102): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_008980_s20260505" ` (4ffe311ca968e8b19da5d9d7ecd1f801e68c724d02ba60fcc97e3d3e39911c20): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_009379_s20260505" ` (5f0a1e1c177c60074bba28306550bd60b3d6f6062252074d3c90f8cc2ed4d70b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_009492_s20260505" ` (44101e016b207ac573598208ca5a3e678452ed9b2e94b1a632bf292b73b75ad0): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_009683_s20260505" ` (c36377d41f6fd02792eb7303e8b7810a70271e4b025f7603aaef97c8ada15fe6): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_009781_s20260505" ` (de215f6cbb797414efb709df3de6a74dd516f0318aef1edeabae96e1dac2ca23): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_010198_s20260505" ` (b42c5b3316c1c80c6cdead08d2d698f9288b2093f1eeb06585b39ac789190dc6): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_010478_s20260505" ` (ec3ca25e444594b1da1e31ba79946cf0bd9a06f2c0295945fc76e4f663035723): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_012382_s20260505" ` (bf307a27aafbdf9b764224e70256ac1c390215b771fae8c23382809fc46b51e4): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_013243_s20260505" ` (3a646db21b5c4cde07959589302fa0fb7ca2b0d041a715fd7b845c243884ce3b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_013568_s20260505" ` (e5470864ee7165892ddce77504db6444452999e5098f2907651890631878e44f): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_013598_s20260505" ` (05cad856513991683edaa5d5b53841f3ff83b67a9b7c68c32dfecc9be88c510c): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_013806_s20260505" ` (6ca74b0315e6cae2a1d5d197eed59f399a71d92003ddca5eddbe90516e4d720c): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_013841_s20260505" ` (09cc35006cb6dc34e67030c4319a3d274ddbc9e11e3b44f50f70ab22129b462b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_014183_s20260505" ` (9e56ce60f14a62ae7402855c52a99e1af7f5faa4b4edab9d491e965a181ee6e1): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_015191_s20260505" ` (3d7a56e3e373c74ed7f17beb01b0ca06cd49e2eaab55de11ce1e60b44944cdbf): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_015217_s20260505" ` (45060274833d0035874e84769827f6b78c2a3a9c72b6a8fa39e6789728f5303e): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_015262_s20260505" ` (6cdc1de5f74c1a7a07addf2f5fe80ef11adfa90ca636e2ad858cd653579a5346): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_015426_s20260505" ` (456727f57e1a04b8d9adfb56d9d5b0343abc8eb9ad07f047ce5ddc3aa3e2aec7): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_015622_s20260505" ` (5770a864eb186ea8bddcc0a54a38285d7c21f6f8257567dddb4532bc4f98281b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_015943_s20260505" ` (d29e3997c3d9f649367593c7014195694635b9ddbbb1117edd576b6e650a5323): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_017065_s20260505" ` (ab124ac5712a22197a48487c09eab474b46c03d87c6bbe85d647ade3f81c3047): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_017915_s20260505" ` (4ff18ecf235d19830bbf1923eeeecb5f6003c97899dc14c3d7964ffdcba4971a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_018658_s20260505" ` (3463427e070e79fb9a799df508a7046abaca670b9801b280ca2e26ffd2fea5ee): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_018928_s20260505" ` (afcba857e77df5572fb03e74efedff511d55a149a902958114d0e67dde80a682): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_019012_s20260505" ` (f9b5cd6899a216d7bef54251de47112381da9d5bce7bb5861c4bb966ec142643): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "piston_019707_s20260505" ` (9b27277ab83d94cedca23b6fffbb6cf5ce562df3f6313cfa9735ddb770ed0f27): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds" `
-- ` "propeller_000111_s20260505" ` (13481a1103bf7983ed441b283c798985184096e514d743d279cf6cc8189aef45): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_000368_s20260505" ` (323607fa90b52b201731afd50978ac6d79c13971c73bf148f47f2dd747be9ed4): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_000571_s20260507" ` (7ecf6cf6d0ac9888b6b7b7d13b823e3a4cf30d0f96645c111b4d764e4cd0ec3d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_000607_s20260505" ` (c9937ff3db783ea2c0297225e64eba199a30145cb155949ce65face2bf2f0206): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_001170_s20260505" ` (2665bc8eb98e19cd795d778fd9718491691ea3e72e8e4a4e6caa819c681b5189): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_002138_s20260505" ` (86357e2437367a2dd9abab3c99d1a2ed5364139e376c9c831047207f718b4919): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_002251_s20260505" ` (5bd260375f084d285941394c76a6a0502cc0e3aba721bcba19a064a6367276b8): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_002397_s20260505" ` (651ff6389e392d9f4e31979fb089f435c9faf8a78d13b3d9866bc04c2ac64b2c): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_003334_s20260505" ` (0943b4da6d1edd95e222a4651ce4fb0d28eefccea5412b6e82cb6d4cd8385a8f): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_005615_s20260505" ` (4b16e6e33dfb9bc677493583eeca0788d6f42c03b67eac6c3784e0b7fb785f34): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_005824_s20260505" ` (567c04071f1541399c70c0f1cebb798956ab60ce639e0b54abd5c64e38329077): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_006027_s20260505" ` (db57585a64de8555efb2b42b87a6c2f670e7c45c6c2efde1435ab73662d3979b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_006740_s20260505" ` (13b3a0f356c278c81bb9db81aff8f54be8dd38ab09772821eb67642e31bcb315): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_007476_s20260505" ` (f00c23e58ca95e8b0c9cdeac11bff5a22f5669abef42020ba30058bacb7069b8): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_007771_s20260505" ` (a78fbc4f4fd48e6dee5081510cee59a163feef4fe95a5c196177ba9c8687f077): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_008183_s20260505" ` (6169ca3d076c7b4eb0026057526079d0cc3796da3a3afadafd48c6abbf614563): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_009713_s20260505" ` (5b8073d7d4a7e7b8eae48dd368f81108bae8a9c7582e2896949e0ab01fa01cab): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_009952_s20260505" ` (d429bdf6807df52f6439295499a8f4dd807b9d81c3dd6bc863a1468e361d6613): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_010178_s20260505" ` (7114f8b9d19e80731e4c2995545a71b077b653f4200c0cbee5b575fdbb908c05): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_011139_s20260505" ` (c8388b826e88d12abed9341105172c87604a5b4fb8003c09188676cccf750266): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_011622_s20260505" ` (3ba02509fa3c9c6dd2dba4aaba88f9b78cf7ff4744b4b736b1b291449a45f6b9): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_012254_s20260505" ` (283e91e407ddc9e70357a6389f68ac3ab976ef7c235fc857892aca809b83c27f): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_012667_s20260505" ` (dc4ea2034caa8d72ef755de3bdbc8c1bef6149976c16af250cb33cc5f00286ea): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_012692_s20260505" ` (8aa446781ae13363548bb4cd53bd7468dff7fadc430b521c304f240996f33e4a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_012763_s20260505" ` (a2ee819a24d31b485ac3e1641b6140c2f03f46622a1ec2c853e99846389ede54): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_012866_s20260505" ` (fcd7d9b54740f24230fe90aa61b9084f6f7b7889b4103a6c8ce4a1ecaec0f29a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_013320_s20260505" ` (74aa4bec68e2a7b8524b0c6a745dc91853f6bb287cc7afc6b435d4bb8b851035): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_014427_s20260505" ` (2cd80a47d1173cfdd0c036bfe8603d5097924ac6d5de87e576cf6b9426a52c11): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_014472_s20260505" ` (d94dd29d57c074bc422f0552db31e1e160abe0d544df354f2d369dfd37209eb1): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_014638_s20260505" ` (2ee081190c17c872eb42e2f640fa7b5c2f457574f7042ec97d15f6f7a1fe40fe): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_015126_s20260505" ` (4085e02babe3a9de726edbb06fdc157dd0f6e821fe4dff6dc2f225f701ee9e6b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_015552_s20260505" ` (39a9b40f16d7ab65a4eb420f6a2d1cf0cf170a2beeb56134901ed0c17a49bc67): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_016859_s20260505" ` (0073d62000a7b4fb159e825d43e80ec069fbae7be5ca490958fea99c77b53e4b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_016935_s20260505" ` (6c1b736bf989a3cc2f66aeae81ea58500473ccd779d359dc07974f96598f4e06): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_017159_s20260505" ` (43b3f3cb1e94c98c0662def20fd3ba43136df81217813beb8966bc1fc23e66e3): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_017179_s20260505" ` (03340e42cb7a3cf5a7550d2068aa40a6b8625f34aa17f7bd31422fb86272c1c8): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_017265_s20260505" ` (b57d0d492c636e8d74a6b1cc6d4d9f4e58b8ef698adc3024ce1a503815edbfbe): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_017780_s20260505" ` (87e9f502ec009439488e9f0f035e9da2805cde272125889834add79a57538a39): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_017962_s20260505" ` (dc855bdfedbd679da66b06e1c97e89c619079b79d23de483a2d9f6af943d93e9): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_018603_s20260505" ` (b6395457931eb99ce6014e3025153d4dffc5bd589295418de3e6bf05fb637164): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "propeller_019949_s20260505" ` (e384f567488f33ca0acc723b9e25ee9c455c1d8f0507e0b7b87c5a25dab3a3e5): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-turned-blade-prism-bounds" `
-- ` "shaft_collar_000067_s20260507" ` (ed1e4b4337aa6b15d14813a3ec99f25dc4fa3e306346a952a50fcbebcc4e0023): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_000245_s20260507" ` (a27731729582c45ccd4c8dbc0ea4794477424fc645a4e8fbbecbee3e593d7431): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_000264_s20260507" ` (7e8b162a72593f1325a203eb057a464d936078a9d7c3300dcf44096a52afd6f3): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_000485_s20260505" ` (fa6950af2d3503d4b7265ea55c7caf91ceefab2a7007c0c07a2bbcad7d920b58): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_000553_s20260505" ` (f4a10aa10ba6d07b0941542e05e91e9e13b0dbc457b66c4971fb6e73b565b02c): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_000562_s20260505" ` (24f08493060e1ee0449f0ab50e35d948b154bac1b5a7aca17c7984f3557822f8): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_000692_s20260505" ` (0ba26a9916f291295e25e2ef7d0bc55bcc2d4230daed328d8860f877cda80ef6): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_000733_s20260505" ` (81a8f01bf092fad2ae8b226e123833938a6727948ffff8b38e1fa9336d0c013d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_000946_s20260505" ` (07dae15950be28bb36b9775489486bf26efdbaf59f368a9cb8e4a7142bebb69c): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_000958_s20260505" ` (788f47d74b4e561d022530c2ba1684f34f80d1704458b1cea428cb52a971116b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_001358_s20260505" ` (5f3b177aeac7cc772ef431a349d3dc7961653441101b11255a8540b2cd68d022): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_001545_s20260505" ` (d5f9deae6f61ef0597232f99c169cfd2465626ca41914c9b45f4b6cf0660c42e): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_001788_s20260505" ` (2979feeafb33b42a8067a61721e9170a92569803af84337492876423b343bd33): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_001810_s20260505" ` (7be5b128e447fc1b9331e4e180d7fb0c6523727b7729b976c7d758e67f252020): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_002066_s20260505" ` (4a72cf3cab5439f4f1b26a9190f9ec0b72f65db073c08661ea7e28abd5c4fef0): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_003177_s20260505" ` (5d98a020936fbcda78e79532c2ded5e7d5f7696c505bbff356a05a5cb675ff22): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_004211_s20260505" ` (e9bb5462cfde8560583ea701d365c9df2927e3ecc9b9a7449485ee8119d29500): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_004395_s20260505" ` (534948dc67ae076b67018e540d437df07419c42cfd60e29477846cb60d99aed0): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_004399_s20260505" ` (37d28b9220fbbdd7be73b45c3504546c803aa94e356c5bf900f5d0107676cb3a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_004549_s20260505" ` (0881e244292508082a30f497e504bc621e5b1697d2a3ab5b07808d10cd6e5cce): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_004597_s20260505" ` (3bf5bec05f5b318d8c4f5f4ef4721c4de2ed1bdb5cd0aed5b601e4586d226123): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_004903_s20260505" ` (97e4bace0234e6c67316fa1aa641db261b471e5902a76ec42451a698cc1c4b37): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_005222_s20260505" ` (2de38a513698d060fdb8c5f028118c2851aa06171f2468e61789a16b8de26ef1): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_005240_s20260505" ` (d5a9ff05f83d9e34c5f9e8a4f4910d1268868cbd9b8bc616b1a7104243406322): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_005870_s20260505" ` (1ad9907feacbed6942929ed4d3f441c121f9e95bc8012add0964a9e0da233a63): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_005873_s20260505" ` (20ec57fd001786ab9485f212974593aa94e3c256f6e7ed2c7679bedf6b498ab9): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_005937_s20260505" ` (eb99d2c98709ad61a9d0cb29407bd386d2e97152c28747fa1a9bb8eaf79b49f5): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_006352_s20260505" ` (24e771f1a21fa48286f486d36f266673bab0c0a5ef1b76bb63da75de3f6216f7): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_006514_s20260505" ` (4c2785006c8ddd71ce328014bb707426a77a0cd1f0ddf484e1db6cf58c04d538): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_006823_s20260505" ` (6f9e50ed8de1972a7ae252d2bdf6def60e7fb3358f97be7fa52e22c5e5d93c2b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_007178_s20260505" ` (98afac8e4d889218f2787b77848cce77a66ee39603034e6f7414de1cf936cd05): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_007404_s20260505" ` (bcc03ec8c5653b9ad6269e36f22deec42340d5ff06f6a29ea77c66fa9d489f04): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_007521_s20260505" ` (24def1f179bff529c68754cc398dd712a4fb96ef8f023f5eb388de02c186a5fd): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_007583_s20260505" ` (3fef34e70c2eb8bb88e5567cba99588f79dd7da4b6a6c23d2e592f77b991969d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_007960_s20260505" ` (4f1938f031ac8811ad09730c6d0758f3cfb402004b0c0ba334d389fee8fb2506): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_008009_s20260505" ` (6ba8ea325c2d98404492edeea3a791f5872abc8d9a20e4129d31c4561d7888ba): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_009094_s20260505" ` (fb87a547b793d17a3c430da7535312c122cd5a6768cecafef89cd4d0d0c8b164): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_009336_s20260505" ` (118dccc93617a2df85c4f58c16ea09b2899f27e2162d02beea078b8b94ed3d00): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_009682_s20260505" ` (feac73df45168179ff0b735bbc8d026cef38311bc2b4dcaa0ca65cf3bac52659): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_009826_s20260505" ` (7409f3a6d441e7294ab0a08dd4fa4bf0e0337cd6b0418cb311c5ce1c326892a0): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_009931_s20260505" ` (d555f631942f40bd190546e407f9889c0724ac8d1fafbc14656be395f50ab5c0): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_010491_s20260505" ` (425dce309ec9140908acc73ac8be4ffc293a58a0b24baf3bef69913c67359a9f): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_010861_s20260505" ` (a72d35c5813f8190d60a79881f97c3c025a4316d22baa6877c46466de55c21dd): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_011055_s20260505" ` (81ff30b832093aaf5142d83adb78ac888e811377c82e4e75812167a7b802f9af): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_011081_s20260505" ` (59f486c3837d6be6e04fbb059aa033e4cd06dedb3e2bd0e3f7482e9ed1799977): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_011457_s20260505" ` (75ba951239e30f5f749c722a0be2753106403b15ff027467bac113e2a36f92d7): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_011746_s20260505" ` (53a8c5a0adb8b885d3e62f56a1a80074dbe6ef1eb5ea058a83351cb4b82385d3): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_011811_s20260505" ` (75f60d6413a1c94681a3a9c923fad088783032c78b5ecc8e3b9f35d3ebabf1a1): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_012079_s20260505" ` (c312bf5da7be54367c4b5896a43f6d3179cf0fcda688465404aeab765aef278f): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_012114_s20260505" ` (927fa29dbd8c5960cf86e09435dcca1831028b9190f171c7ad84029d471c0489): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_012293_s20260505" ` (6151aff49480fba5251830d43b40b8970837b9bc7eaf3bc89cc914a01277d67a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_012846_s20260505" ` (23254a075730fe7413b54a37fa4a8974d5fbb59d39a49e72e515286ea9c9a129): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_013246_s20260505" ` (7f2c1be6c1bedacb87688e8f792db4fd8f91b0ba8f81ce0cd4b811223aee7017): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_013346_s20260505" ` (84cccb23a634161d0e2662a50449104aadf3fdf5171a25d1f1a85b9430c3a373): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_013412_s20260505" ` (8c8ffafd68a312e1d5600f33f9d429144e4d7dcadc2ac61d19770c4f9f966b0d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_013475_s20260505" ` (d9a75c0052270faba75da7a2e761d0fe1b1a7d70e58a85b8147cccbc2ba6cf44): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_013634_s20260505" ` (a9bdc9e29c0424b6caf0afa0b0a0ef5465e50740c9b1f7ebcb0965fe73995bef): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_014211_s20260505" ` (d48e57e0a68c3271760ee4f2fc914de78e49303debcf0c3972c57bac8809bb3e): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_014554_s20260505" ` (ae215a346d869291dc7eabaff11d264ffa2e12fc549641a46cf95961a6ff85f6): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_014810_s20260505" ` (24340b9820c31ea35106e51fdf11cf0f9c550802a9ee1344d317dc5f2bbc5e54): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_014949_s20260505" ` (b01a4ab45699813d3068a74cc52d5983e403f14555ee6f7a51176e88e3fe1577): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_015251_s20260505" ` (43dc0e90cde636d870790a7e90556c9181c015382cb444c02ccd5fbc1d3c83c7): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_015684_s20260505" ` (61551f3ccb768b96f30205e648aa2dd095c3f1884b4344ad8d9843b9dc756b55): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_016133_s20260505" ` (f4d137e0e4b46b7060fda5292f4104d868b6b7813862a95d12fb8a72fd624a8f): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_017136_s20260505" ` (f59673b5232eae2679afc924f7b95f67d63385be185f84b1ff68713637fa5e9e): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_017295_s20260505" ` (1a7b9fc88de6a8ae15bc85f281dc8d5c6581d21874fe977f9dcc1bdef71f659a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_017310_s20260505" ` (846c82692ecfa40ae6b6bfba75a60d8cf9f5246ee27ae8f09e67531d07145bb2): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_017335_s20260505" ` (1be979cbcdd097953f3fba37a9764f6d202a15dceab56ffe6f5ae7f62cff4c15): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_017642_s20260505" ` (095d2d81df605c28530b30fa43a252b584874a68ffaebe6552f8bf14b36abfa0): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_017799_s20260505" ` (77b69c67bc9bb6ec6730f7e9e4c7d270ba89986b564c130be68a22833c013a51): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_017997_s20260505" ` (8d490a591ea6f317ae58b5b3fdc1f41c271ea7de045a70ea11ac751a4a017f6e): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_018360_s20260505" ` (9d15be405c400c56907ff739b627fd9e189c157e159ca4a99311a125395bf35d): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_018630_s20260505" ` (0a50ff25e5c8667b613c2beeeef835d066f88a37314b30f51e8af9af6b7130af): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_018712_s20260505" ` (8d85ef93908ec10649bed8efbab2c7779cc8bd2c7e4489a055388a4c80998675): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_018986_s20260505" ` (877864780beb334959c3973700500dff7df40b5c4ed10e84af0c83366c68dfd3): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "shaft_collar_019663_s20260505" ` (2cb656f3385df34d348eab331335b6c002dd30baeaa49cab1a9003bfdddf8f39): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-bounds" `
-- ` "spacer_ring_002522_s20260505" ` (36934565be5dd19f52902aa9400dc24c0b294f5cdbc3fdf91dec49998e47e58e): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-slot-into-rounded-rim-bounds" `
+- ` "propeller_000368_s20260505" ` (323607fa90b52b201731afd50978ac6d79c13971c73bf148f47f2dd747be9ed4): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-two-pitched-blades-bounds" `
+- ` "propeller_000607_s20260505" ` (c9937ff3db783ea2c0297225e64eba199a30145cb155949ce65face2bf2f0206): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-two-pitched-blades-bounds" `
+- ` "propeller_002138_s20260505" ` (86357e2437367a2dd9abab3c99d1a2ed5364139e376c9c831047207f718b4919): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-two-pitched-blades-bounds" `
+- ` "propeller_002251_s20260505" ` (5bd260375f084d285941394c76a6a0502cc0e3aba721bcba19a064a6367276b8): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-two-pitched-blades-bounds" `
+- ` "propeller_006027_s20260505" ` (db57585a64de8555efb2b42b87a6c2f670e7c45c6c2efde1435ab73662d3979b): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-two-pitched-blades-bounds" `
+- ` "propeller_007771_s20260505" ` (a78fbc4f4fd48e6dee5081510cee59a163feef4fe95a5c196177ba9c8687f077): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-two-pitched-blades-bounds" `
+- ` "propeller_008183_s20260505" ` (6169ca3d076c7b4eb0026057526079d0cc3796da3a3afadafd48c6abbf614563): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-two-pitched-blades-bounds" `
+- ` "propeller_009952_s20260505" ` (d429bdf6807df52f6439295499a8f4dd807b9d81c3dd6bc863a1468e361d6613): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-two-pitched-blades-bounds" `
+- ` "propeller_011139_s20260505" ` (c8388b826e88d12abed9341105172c87604a5b4fb8003c09188676cccf750266): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-two-pitched-blades-bounds" `
+- ` "propeller_012866_s20260505" ` (fcd7d9b54740f24230fe90aa61b9084f6f7b7889b4103a6c8ce4a1ecaec0f29a): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-two-pitched-blades-bounds" `
+- ` "propeller_019949_s20260505" ` (e384f567488f33ca0acc723b9e25ee9c455c1d8f0507e0b7b87c5a25dab3a3e5): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-two-pitched-blades-bounds" `
+- ` "shaft_collar_013346_s20260505" ` (84cccb23a634161d0e2662a50449104aadf3fdf5171a25d1f1a85b9430c3a373): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-through-filleted-rims" `
+- ` "shaft_collar_017799_s20260505" ` (77b69c67bc9bb6ec6730f7e9e4c7d270ba89986b564c130be68a22833c013a51): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-cross-hole-through-filleted-rims" `
 - ` "spacer_ring_008375_s20260505" ` (79b37131fd10903ea3a2d766382a1f23c806c96b390cc7c71c3ef420edb41dc9): arris ok, oracle ok, fixture ` "tests/fixtures/regression/cq-chamfer-slot-bounds" `
-- ` "wing_nut_016440_s20260505" ` (1e72e2276e54704706a6c8dad4a1b119f858fa5372f5b50edb3926e9e75955b4): arris arris_refusal, oracle invalid, fixture ` "tests/fixtures/regression/cq-wing-fillet-missing-trim-edge" `

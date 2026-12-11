@@ -56,19 +56,21 @@ uv run --locked --extra corpus python tools/cq_slice.py --workers 4 --out-dir DI
 ```
 
 The corpus comes from the Hugging Face cache or the network. The sandbox
-uses the defaults of 30 s and 512 MiB. Digests for arris 0.13.0:
+uses the defaults of 30 s and 512 MiB. Digests for arris 0.14.0:
 
-- Fidelity table `1d4c45df5c6fe1d78ed31d589a53cbfb79140f00bca0e963310715de4cd27295`.
+- Fidelity table `c72a4fb7c7ef7132c49d0d4dfaaf24ac687012b7d5671ff01eb375d09c1d5dcd`.
 - The 300 oracle reports' digests (`OracleReport.digest()`, one per line,
   in stem order) `e8879b59d640b3948f0e69abbd4b228414587466cc2dac2c2e2425edfc5065bc`.
 - `arris-report.json` SHA-256
-  `6e9658b7654736f61daaba1f42a8efab82f823e20e29ca42ca01759bcab605a0`.
+  `4af44f48244ce4100c60e64e5c68d59f3653832cdcc5a7c7d95c45ff2b68fd7b`.
 - `arris-report.md` SHA-256
-  `5ce50986e2c6e40ce4b73a59943a8e6c3a53c48ba6b3fcffe9b18db0796b74ba`.
+  `4a9180534f2413a537a871eaa23605ca9632fa01baac1080803c770fc0b1589e`.
 
 All 300 programs build and agree with the oracle under ADR-0005 with
-zero timeouts. Every row differs from the 0.12.0 control only in the
-recorded software versions. The 0.12.0 fidelity digest was
+zero timeouts. On 0.14.0, tighter bounds change the deltas of 54
+venturi rows by at most 6.20e−7. The remaining 246 rows differ from
+the 0.13.0 control only in their recorded kernel version. The 0.13.0
+rows differed from the 0.12.0 control only in their software versions. The 0.12.0 fidelity digest was
 `34c28fcc2fcef4ae2635fadd4d3975d06b3c0f14fe6ef46c7b2030bec3979a22`.
 
 On 0.12.0 the 100 `lobed_knob` programs first completed their chained
@@ -111,12 +113,12 @@ uv run --locked --extra corpus arris-gym rescore benchcad \
 uv run --locked python tools/rescore_diff.py tests/fixtures/c1/rescore.json rescore-out/rescore.json
 ```
 
-At arris 0.13.0 the table digest is
-`51725f9290e773ea691a977f590ee48dae4fe0dbf6dec046ce1489bca02f177e`.
-`tools/rescore_diff.py` against the 0.12.0 control reports versions for
-all 300 rows. The program and STEP hashes, both body digests, statuses,
-IoU routes and every score match.
-[Pin replay report](../../../docs/reports/arris-0.13.0.md#c1-rescore)
+At arris 0.14.0 the table digest is
+`ff59d6cc2ec6d4b5e240642948376dff2c05b0047d8b432bcab62bd4259cb154`.
+Relative to 0.13.0, the surface term and reward change on 54 rows with
+tighter venturi bounds. The program and STEP hashes, both body digests,
+statuses, IoU routes, and remaining score terms match on every row.
+[Pin replay report](../../../docs/reports/arris-0.14.0.md#c1-rescore)
 
 On arris 0.12.0, both jobs at `6a4538f` matched the earlier digest
 `7653aec26a1f12111b53e4ec7587b926431eb68a9628a3b95443a3107ba23551`.

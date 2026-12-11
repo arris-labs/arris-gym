@@ -160,3 +160,9 @@ def unpaired_blockers(
         for record_id, gym in rows.items()
         if inputs[record_id][2]["outcome"] == "scored" and not paired(gym, inputs[record_id][2])
     )
+
+
+def active_pin_changes(arm: str) -> dict[str, dict[str, Any]]:
+    """Read the re-scored rows with payload changes at the active kernel pin."""
+    record = json.loads((FIXTURES / "arris-0.14.0/replay.json").read_bytes())
+    return {name: change["after"] for name, change in record[arm]["changed"].items()}

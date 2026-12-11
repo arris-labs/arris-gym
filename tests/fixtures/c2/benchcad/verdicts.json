@@ -1003,10 +1003,29 @@
   }
  },
  "cam_001007_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-keyway-through-filleted-rim-bounds"
+   "area": 8071.332696262048,
+   "bounds": [
+    [
+     -23.867,
+     -26.93,
+     -26.572
+    ],
+    [
+     23.879,
+     0.0,
+     28.136
+    ]
+   ],
+   "centroid": [
+    0.3266859630488614,
+    -9.282658127032018,
+    0.4918689700635692
+   ],
+   "kind": "closed_form",
+   "note": "Cross sections of the mitred polygon base and annular boss, less the bore and keyway; integration through each rim blend (tools/cq_closed_forms.py).",
+   "volume": 36768.676846135524
   }
  },
  "cam_001249_s20260505": {
@@ -1877,885 +1896,3279 @@
   }
  },
  "clevis_pin_000209_s20260507": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4498.764563843328,
+   "bounds": [
+    [
+     -7.435,
+     -41.81,
+     -7.435
+    ],
+    [
+     7.435,
+     41.81,
+     7.435
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 14162.446667408705
   }
  },
  "clevis_pin_000237_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4606.218787238973,
+   "bounds": [
+    [
+     -7.295,
+     -45.59,
+     -7.295
+    ],
+    [
+     7.295,
+     45.59,
+     7.295
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.358018257671338,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 15056.202537586474
   }
  },
  "clevis_pin_000273_s20260507": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 3173.2151477365323,
+   "bounds": [
+    [
+     -5.075,
+     -5.075,
+     -45.68
+    ],
+    [
+     5.075,
+     5.075,
+     45.68
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 7259.271197979987
   }
  },
  "clevis_pin_000290_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 5489.144726677107,
+   "bounds": [
+    [
+     -31.49,
+     -11.245,
+     -11.245
+    ],
+    [
+     31.49,
+     11.245,
+     11.245
+    ]
+   ],
+   "centroid": [
+    0.44248806644105915,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 24379.895057029036
   }
  },
  "clevis_pin_000329_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 11632.86139077361,
+   "bounds": [
+    [
+     -7.08,
+     -126.42,
+     -7.08
+    ],
+    [
+     7.08,
+     126.42,
+     7.08
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.2966018922531768,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 39657.21798579612
   }
  },
  "clevis_pin_000420_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 9203.395325871325,
+   "bounds": [
+    [
+     -10.3,
+     -10.3,
+     -64.37
+    ],
+    [
+     10.3,
+     10.3,
+     64.37
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.5206262987391226
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 42415.852840839616
   }
  },
  "clevis_pin_000494_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 707.5614946302886,
+   "bounds": [
+    [
+     -4.27,
+     -10.67,
+     -4.27
+    ],
+    [
+     4.27,
+     10.67,
+     4.27
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.12009130269783,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 1174.0728290976494
   }
  },
  "clevis_pin_000593_s20260507": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2112.4852809780255,
+   "bounds": [
+    [
+     -2.99,
+     -53.86,
+     -2.99
+    ],
+    [
+     2.99,
+     53.86,
+     2.99
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 2999.793662697869
   }
  },
  "clevis_pin_000928_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 35180.613980039314,
+   "bounds": [
+    [
+     -12.13,
+     -220.59,
+     -12.13
+    ],
+    [
+     12.13,
+     220.59,
+     12.13
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 202694.02634150514
   }
  },
  "clevis_pin_000969_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 5274.229486538678,
+   "bounds": [
+    [
+     -28.84,
+     -11.535,
+     -11.535
+    ],
+    [
+     28.84,
+     11.535,
+     11.535
+    ]
+   ],
+   "centroid": [
+    0.4303438406816487,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 23419.578940617044
   }
  },
  "clevis_pin_001058_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 3318.7191241922865,
+   "bounds": [
+    [
+     -47.605,
+     -5.195,
+     -5.195
+    ],
+    [
+     47.605,
+     5.195,
+     5.195
+    ]
+   ],
+   "centroid": [
+    0.28438618195097304,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 7987.037495987247
   }
  },
  "clevis_pin_001165_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 9467.908852852845,
+   "bounds": [
+    [
+     -12.05,
+     -54.775,
+     -12.05
+    ],
+    [
+     12.05,
+     54.775,
+     12.05
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.47833345325537385,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 49319.56182083743
   }
  },
  "clevis_pin_001268_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 18296.708436411824,
+   "bounds": [
+    [
+     -9.35,
+     -9.35,
+     -149.61
+    ],
+    [
+     9.35,
+     9.35,
+     149.61
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.45879522356614366
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 81810.23062329169
   }
  },
  "clevis_pin_001558_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 7610.134854907318,
+   "bounds": [
+    [
+     -9.92,
+     -9.92,
+     -54.56
+    ],
+    [
+     9.92,
+     9.92,
+     54.56
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.4861599636417076
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 33295.36870622842
   }
  },
  "clevis_pin_001896_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 694.110699968213,
+   "bounds": [
+    [
+     -18.93,
+     -2.63,
+     -2.63
+    ],
+    [
+     18.93,
+     2.63,
+     2.63
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 805.3483156434979
   }
  },
  "clevis_pin_001916_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 3351.8307537776454,
+   "bounds": [
+    [
+     -9.675,
+     -9.675,
+     -21.5
+    ],
+    [
+     9.675,
+     9.675,
+     21.5
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.2384129792548256
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 12298.753963305926
   }
  },
  "clevis_pin_002586_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 3234.763022245065,
+   "bounds": [
+    [
+     -4.435,
+     -4.435,
+     -55.43
+    ],
+    [
+     4.435,
+     4.435,
+     55.43
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.2277130798668773
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 6795.679177950703
   }
  },
  "clevis_pin_002885_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2326.618000151005,
+   "bounds": [
+    [
+     -6.345,
+     -23.8,
+     -6.345
+    ],
+    [
+     6.345,
+     23.8,
+     6.345
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 5752.337652082866
   }
  },
  "clevis_pin_003108_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 6558.6821608193395,
+   "bounds": [
+    [
+     -10.5,
+     -42.95,
+     -10.5
+    ],
+    [
+     10.5,
+     42.95,
+     10.5
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.3808235608617283,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 29321.79361189944
   }
  },
  "clevis_pin_003186_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 9958.620596795556,
+   "bounds": [
+    [
+     -52.135,
+     -12.51,
+     -12.51
+    ],
+    [
+     52.135,
+     12.51,
+     12.51
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 49500.995083803304
   }
  },
  "clevis_pin_003302_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 7177.828944935294,
+   "bounds": [
+    [
+     -45.265,
+     -10.865,
+     -10.865
+    ],
+    [
+     45.265,
+     10.865,
+     10.865
+    ]
+   ],
+   "centroid": [
+    0.5212714153641481,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 32969.265223189854
   }
  },
  "clevis_pin_003332_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4759.883011281522,
+   "bounds": [
+    [
+     -6.735,
+     -6.735,
+     -50.525
+    ],
+    [
+     6.735,
+     6.735,
+     50.525
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 14079.57194068714
   }
  },
  "clevis_pin_003411_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 25862.164732926496,
+   "bounds": [
+    [
+     -150.665,
+     -12.915,
+     -12.915
+    ],
+    [
+     150.665,
+     12.915,
+     12.915
+    ]
+   ],
+   "centroid": [
+    0.7228169645224573,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 156883.14981007445
   }
  },
  "clevis_pin_003501_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1285.413461686329,
+   "bounds": [
+    [
+     -3.62,
+     -25.345,
+     -3.62
+    ],
+    [
+     3.62,
+     25.345,
+     3.62
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 2038.8671189781637
   }
  },
  "clevis_pin_003919_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 17364.0564180683,
+   "bounds": [
+    [
+     -107.665,
+     -11.965,
+     -11.965
+    ],
+    [
+     107.665,
+     11.965,
+     11.965
+    ]
+   ],
+   "centroid": [
+    0.6223301364115291,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 96074.13214004779
   }
  },
  "clevis_pin_004074_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1706.1659349527565,
+   "bounds": [
+    [
+     -3.355,
+     -37.77,
+     -3.355
+    ],
+    [
+     3.355,
+     37.77,
+     3.355
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 2632.8876169863092
   }
  },
  "clevis_pin_004162_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2291.987225084394,
+   "bounds": [
+    [
+     -5.43,
+     -5.43,
+     -30.395
+    ],
+    [
+     5.43,
+     5.43,
+     30.395
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.26288071078276404
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 5530.977631623893
   }
  },
  "clevis_pin_004196_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 15140.951997378883,
+   "bounds": [
+    [
+     -89.84,
+     -11.98,
+     -11.98
+    ],
+    [
+     89.84,
+     11.98,
+     11.98
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 79465.30858454146
   }
  },
  "clevis_pin_004343_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4322.1174005026105,
+   "bounds": [
+    [
+     -10.695,
+     -10.695,
+     -24.96
+    ],
+    [
+     10.695,
+     10.695,
+     24.96
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.3320611575199582
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 17360.755993845898
   }
  },
  "clevis_pin_004704_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 3062.716702750593,
+   "bounds": [
+    [
+     -6.97,
+     -6.97,
+     -29.05
+    ],
+    [
+     6.97,
+     6.97,
+     29.05
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 8511.347299352461
   }
  },
  "clevis_pin_004789_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2031.0285892245013,
+   "bounds": [
+    [
+     -6.68,
+     -6.68,
+     -20.035
+    ],
+    [
+     6.68,
+     6.68,
+     20.035
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.29174865266050914
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 5436.588149190159
   }
  },
  "clevis_pin_004829_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 11534.293992930501,
+   "bounds": [
+    [
+     -6.67,
+     -133.355,
+     -6.67
+    ],
+    [
+     6.67,
+     133.355,
+     6.67
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.31461829191374663,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 37134.04816069151
   }
  },
  "clevis_pin_004954_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1083.3617978839472,
+   "bounds": [
+    [
+     -15.925,
+     -4.425,
+     -4.425
+    ],
+    [
+     15.925,
+     4.425,
+     4.425
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 1871.765431253753
   }
  },
  "clevis_pin_004955_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2120.5514713672733,
+   "bounds": [
+    [
+     -4.25,
+     -4.25,
+     -37.2
+    ],
+    [
+     4.25,
+     4.25,
+     37.2
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.2174183273381478
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 4173.774024318002
   }
  },
  "clevis_pin_005249_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 6288.677660772829,
+   "bounds": [
+    [
+     -5.795,
+     -82.815,
+     -5.795
+    ],
+    [
+     5.795,
+     82.815,
+     5.795
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.22942657882554407,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 17386.74807134176
   }
  },
  "clevis_pin_005783_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 10742.433259205325,
+   "bounds": [
+    [
+     -8.535,
+     -8.535,
+     -94.81
+    ],
+    [
+     8.535,
+     8.535,
+     94.81
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.33174733157568886
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 43157.15276040694
   }
  },
  "clevis_pin_005802_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 17396.35842048101,
+   "bounds": [
+    [
+     -11.845,
+     -106.585,
+     -11.845
+    ],
+    [
+     11.845,
+     106.585,
+     11.845
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 92566.58779514894
   }
  },
  "clevis_pin_005864_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1704.15135505225,
+   "bounds": [
+    [
+     -3.46,
+     -36.33,
+     -3.46
+    ],
+    [
+     3.46,
+     36.33,
+     3.46
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 2686.2054809254614
   }
  },
  "clevis_pin_005866_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 780.838228745262,
+   "bounds": [
+    [
+     -2.88,
+     -19.195,
+     -2.88
+    ],
+    [
+     2.88,
+     19.195,
+     2.88
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 973.4093083251789
   }
  },
  "clevis_pin_005927_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 3586.4844069123005,
+   "bounds": [
+    [
+     -6.535,
+     -38.125,
+     -6.535
+    ],
+    [
+     6.535,
+     38.125,
+     6.535
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 9936.240181247458
   }
  },
  "clevis_pin_006005_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 12977.599605344056,
+   "bounds": [
+    [
+     -9.85,
+     -98.51,
+     -9.85
+    ],
+    [
+     9.85,
+     98.51,
+     9.85
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.39541475627838524,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 59695.596167339085
   }
  },
  "clevis_pin_006109_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1974.4876790802164,
+   "bounds": [
+    [
+     -7.025,
+     -7.025,
+     -18.07
+    ],
+    [
+     7.025,
+     7.025,
+     18.07
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.1880504631460077
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 5448.127431671741
   }
  },
  "clevis_pin_006114_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4873.414681523555,
+   "bounds": [
+    [
+     -6.775,
+     -6.775,
+     -52.92
+    ],
+    [
+     6.775,
+     6.775,
+     52.92
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.324549194683241
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 15111.435203331628
   }
  },
  "clevis_pin_006148_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 6505.589244063995,
+   "bounds": [
+    [
+     -35.755,
+     -11.35,
+     -11.35
+    ],
+    [
+     35.755,
+     11.35,
+     11.35
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 27709.771466242433
   }
  },
  "clevis_pin_006357_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 7080.166809874424,
+   "bounds": [
+    [
+     -11.11,
+     -11.11,
+     -41.15
+    ],
+    [
+     11.11,
+     11.11,
+     41.15
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 30937.8385046882
   }
  },
  "clevis_pin_006619_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 6968.021695325727,
+   "bounds": [
+    [
+     -67.25,
+     -7.685,
+     -7.685
+    ],
+    [
+     67.25,
+     7.685,
+     7.685
+    ]
+   ],
+   "centroid": [
+    0.3801801196214016,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 24735.883385602614
   }
  },
  "clevis_pin_006656_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 49019.39364440952,
+   "bounds": [
+    [
+     -19.85,
+     -19.85,
+     -178.66
+    ],
+    [
+     19.85,
+     19.85,
+     178.66
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 436090.6913108674
   }
  },
  "clevis_pin_006842_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 25097.682023275254,
+   "bounds": [
+    [
+     -12.535,
+     -148.54,
+     -12.535
+    ],
+    [
+     12.535,
+     148.54,
+     12.535
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 145241.71280875293
   }
  },
  "clevis_pin_006965_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2275.1093228994528,
+   "bounds": [
+    [
+     -4.625,
+     -4.625,
+     -36.425
+    ],
+    [
+     4.625,
+     4.625,
+     36.425
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.23970714904448068
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 4833.65500267983
   }
  },
  "clevis_pin_006973_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 569.483168104638,
+   "bounds": [
+    [
+     -3.685,
+     -3.685,
+     -10.13
+    ],
+    [
+     3.685,
+     3.685,
+     10.13
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.09639629854494175
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 833.0261407651496
   }
  },
  "clevis_pin_007103_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 9611.918421852191,
+   "bounds": [
+    [
+     -8.39,
+     -83.885,
+     -8.39
+    ],
+    [
+     8.39,
+     83.885,
+     8.39
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 36606.14936710993
   }
  },
  "clevis_pin_007221_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 6999.432981135245,
+   "bounds": [
+    [
+     -49.63,
+     -9.925,
+     -9.925
+    ],
+    [
+     49.63,
+     9.925,
+     9.925
+    ]
+   ],
+   "centroid": [
+    0.47292590077919006,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 30277.838088802426
   }
  },
  "clevis_pin_007345_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 14887.370881428178,
+   "bounds": [
+    [
+     -9.49,
+     -9.49,
+     -118.63
+    ],
+    [
+     9.49,
+     9.49,
+     118.63
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.46810491306197444
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 66742.7817216507
   }
  },
  "clevis_pin_007358_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 5267.667981433641,
+   "bounds": [
+    [
+     -54.34,
+     -6.955,
+     -6.955
+    ],
+    [
+     54.34,
+     6.955,
+     6.955
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 16221.357952973354
   }
  },
  "clevis_pin_007460_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 25363.895964714415,
+   "bounds": [
+    [
+     -13.405,
+     -139.025,
+     -13.405
+    ],
+    [
+     13.405,
+     139.025,
+     13.405
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 155246.79315986554
   }
  },
  "clevis_pin_007597_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2054.9194551106593,
+   "bounds": [
+    [
+     -5.56,
+     -5.56,
+     -25.95
+    ],
+    [
+     5.56,
+     5.56,
+     25.95
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.27765869996876963
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 4935.545553842784
   }
  },
  "clevis_pin_007662_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4046.894306519335,
+   "bounds": [
+    [
+     -3.955,
+     -3.955,
+     -79.095
+    ],
+    [
+     3.955,
+     3.955,
+     79.095
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.1971022630807822
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 7734.954890793938
   }
  },
  "clevis_pin_007685_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 5888.308248441304,
+   "bounds": [
+    [
+     -6.175,
+     -6.175,
+     -72.04
+    ],
+    [
+     6.175,
+     6.175,
+     72.04
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.35282130339771706
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 17116.548363262522
   }
  },
  "clevis_pin_007718_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 5420.658785527729,
+   "bounds": [
+    [
+     -8.755,
+     -43.78,
+     -8.755
+    ],
+    [
+     8.755,
+     43.78,
+     8.755
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.32548479184408813,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 20828.06792915484
   }
  },
  "clevis_pin_007755_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4607.377339900239,
+   "bounds": [
+    [
+     -6.2,
+     -55.35,
+     -6.2
+    ],
+    [
+     6.2,
+     55.35,
+     6.2
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.2503711987091665,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 13261.577010213683
   }
  },
  "clevis_pin_008121_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 5251.612423486487,
+   "bounds": [
+    [
+     -9.13,
+     -9.13,
+     -39.945
+    ],
+    [
+     9.13,
+     9.13,
+     39.945
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.43295459055238317
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 20552.464411596207
   }
  },
  "clevis_pin_008150_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 31599.005165716044,
+   "bounds": [
+    [
+     -20.645,
+     -20.645,
+     -103.235
+    ],
+    [
+     20.645,
+     20.645,
+     103.235
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 269474.22745933046
   }
  },
  "clevis_pin_008438_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 6676.668931714237,
+   "bounds": [
+    [
+     -42.74,
+     -10.685,
+     -10.685
+    ],
+    [
+     42.74,
+     10.685,
+     10.685
+    ]
+   ],
+   "centroid": [
+    0.4847705218726766,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 30110.247604754506
   }
  },
  "clevis_pin_008502_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 11444.882740296878,
+   "bounds": [
+    [
+     -68.64,
+     -11.585,
+     -11.585
+    ],
+    [
+     68.64,
+     11.585,
+     11.585
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 56772.3414139101
   }
  },
  "clevis_pin_008505_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2446.393168365762,
+   "bounds": [
+    [
+     -40.56,
+     -4.505,
+     -4.505
+    ],
+    [
+     40.56,
+     4.505,
+     4.505
+    ]
+   ],
+   "centroid": [
+    0.21929640628998134,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 5115.162031446323
   }
  },
  "clevis_pin_008533_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2865.777557579818,
+   "bounds": [
+    [
+     -37.85,
+     -5.405,
+     -5.405
+    ],
+    [
+     37.85,
+     5.405,
+     5.405
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 6787.85066607354
   }
  },
  "clevis_pin_008680_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 19483.25564725464,
+   "bounds": [
+    [
+     -11.535,
+     -11.535,
+     -126.865
+    ],
+    [
+     11.535,
+     11.535,
+     126.865
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.5956149665356759
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 105370.13732254632
   }
  },
  "clevis_pin_008805_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2331.903051523363,
+   "bounds": [
+    [
+     -7.69,
+     -7.69,
+     -19.225
+    ],
+    [
+     7.69,
+     7.69,
+     19.225
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.23545044968796525
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 6923.904122679147
   }
  },
  "clevis_pin_008979_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2757.7703974097985,
+   "bounds": [
+    [
+     -7.955,
+     -22.725,
+     -7.955
+    ],
+    [
+     7.955,
+     22.725,
+     7.955
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.25624645877476737,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 8809.421391601962
   }
  },
  "clevis_pin_009621_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 18403.195455255343,
+   "bounds": [
+    [
+     -8.82,
+     -160.365,
+     -8.82
+    ],
+    [
+     8.82,
+     160.365,
+     8.82
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.3409863682327753,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 78128.1295318956
   }
  },
  "clevis_pin_009638_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 10785.696294515239,
+   "bounds": [
+    [
+     -68.635,
+     -10.98,
+     -10.98
+    ],
+    [
+     68.635,
+     10.98,
+     10.98
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 50879.06567240637
   }
  },
  "clevis_pin_009726_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4940.455065828818,
+   "bounds": [
+    [
+     -8.64,
+     -38.405,
+     -8.64
+    ],
+    [
+     8.64,
+     38.405,
+     8.64
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 17567.439698894435
   }
  },
  "clevis_pin_009733_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 6638.847796927893,
+   "bounds": [
+    [
+     -48.38,
+     -9.675,
+     -9.675
+    ],
+    [
+     48.38,
+     9.675,
+     9.675
+    ]
+   ],
+   "centroid": [
+    0.3678246114158333,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 28116.32823165287
   }
  },
  "clevis_pin_009902_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 19163.552368315726,
+   "bounds": [
+    [
+     -21.18,
+     -21.18,
+     -52.955
+    ],
+    [
+     21.18,
+     21.18,
+     52.955
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 141707.9063287119
   }
  },
  "clevis_pin_010028_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 22731.50509849623,
+   "bounds": [
+    [
+     -9.65,
+     -180.955,
+     -9.65
+    ],
+    [
+     9.65,
+     180.955,
+     9.65
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.49796634784496846,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 105453.8608781716
   }
  },
  "clevis_pin_010648_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 6830.017181777119,
+   "bounds": [
+    [
+     -41.57,
+     -11.085,
+     -11.085
+    ],
+    [
+     41.57,
+     11.085,
+     11.085
+    ]
+   ],
+   "centroid": [
+    0.5124974351008591,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 31452.55949965076
   }
  },
  "clevis_pin_010818_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 18114.988182913523,
+   "bounds": [
+    [
+     -103.07,
+     -12.65,
+     -12.65
+    ],
+    [
+     103.07,
+     12.65,
+     12.65
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 102189.4255470257
   }
  },
  "clevis_pin_011075_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 19514.734273183993,
+   "bounds": [
+    [
+     -12.505,
+     -113.665,
+     -12.505
+    ],
+    [
+     12.505,
+     113.665,
+     12.505
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 110321.4116430798
   }
  },
  "clevis_pin_011090_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 7516.476040996671,
+   "bounds": [
+    [
+     -74.23,
+     -7.425,
+     -7.425
+    ],
+    [
+     74.23,
+     7.425,
+     7.425
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 25355.763877818605
   }
  },
  "clevis_pin_011418_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 3241.689017535641,
+   "bounds": [
+    [
+     -7.105,
+     -7.105,
+     -31.96
+    ],
+    [
+     7.105,
+     7.105,
+     31.96
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.2695072051727308
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 9976.636617066411
   }
  },
  "clevis_pin_011548_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 5054.821480502316,
+   "bounds": [
+    [
+     -44.325,
+     -7.88,
+     -7.88
+    ],
+    [
+     44.325,
+     7.88,
+     7.88
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 16866.574586973806
   }
  },
  "clevis_pin_011676_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1445.8665952849124,
+   "bounds": [
+    [
+     -5.13,
+     -5.13,
+     -19.23
+    ],
+    [
+     5.13,
+     5.13,
+     19.23
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.21734010956706573
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 3097.8013228377636
   }
  },
  "clevis_pin_011956_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2867.7547572401836,
+   "bounds": [
+    [
+     -5.945,
+     -34.685,
+     -5.945
+    ],
+    [
+     5.945,
+     34.685,
+     5.945
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.32762299616633417,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 7574.808969175512
   }
  },
  "clevis_pin_012083_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 6134.563753885747,
+   "bounds": [
+    [
+     -9.305,
+     -9.305,
+     -46.525
+    ],
+    [
+     9.305,
+     9.305,
+     46.525
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.45954644184819793
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 24921.444332177845
   }
  },
  "clevis_pin_012168_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 33400.04230961542,
+   "bounds": [
+    [
+     -12.315,
+     -205.22,
+     -12.315
+    ],
+    [
+     12.315,
+     205.22,
+     12.315
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 194221.88780630796
   }
  },
  "clevis_pin_012211_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 10006.936743791164,
+   "bounds": [
+    [
+     -6.625,
+     -6.625,
+     -115.975
+    ],
+    [
+     6.625,
+     6.625,
+     115.975
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.31252886045430406
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 31842.16843567292
   }
  },
  "clevis_pin_012217_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 7172.541893069945,
+   "bounds": [
+    [
+     -12.235,
+     -35.69,
+     -12.235
+    ],
+    [
+     12.235,
+     35.69,
+     12.235
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 31920.430241963855
   }
  },
  "clevis_pin_012350_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 28727.51506583793,
+   "bounds": [
+    [
+     -17.12,
+     -118.875,
+     -17.12
+    ],
+    [
+     17.12,
+     118.875,
+     17.12
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 215725.52939697623
   }
  },
  "clevis_pin_012458_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 7700.610720720792,
+   "bounds": [
+    [
+     -12.66,
+     -37.505,
+     -12.66
+    ],
+    [
+     12.66,
+     37.505,
+     12.66
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 36320.88330564978
   }
  },
  "clevis_pin_012463_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 8493.32838730527,
+   "bounds": [
+    [
+     -10.775,
+     -10.775,
+     -53.875
+    ],
+    [
+     10.775,
+     10.775,
+     53.875
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 38435.111660469964
   }
  },
  "clevis_pin_012767_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1408.7933528660483,
+   "bounds": [
+    [
+     -21.975,
+     -4.395,
+     -4.395
+    ],
+    [
+     21.975,
+     4.395,
+     4.395
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 2580.764116515769
   }
  },
  "clevis_pin_012913_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 7401.449331178453,
+   "bounds": [
+    [
+     -7.45,
+     -74.5,
+     -7.45
+    ],
+    [
+     7.45,
+     74.5,
+     7.45
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.31705026691955746,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 25795.289515050896
   }
  },
  "clevis_pin_012990_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 9143.679293081137,
+   "bounds": [
+    [
+     -6.825,
+     -102.365,
+     -6.825
+    ],
+    [
+     6.825,
+     102.365,
+     6.825
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.3989793800775627,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 29766.24736610282
   }
  },
  "clevis_pin_013336_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 8130.744816191426,
+   "bounds": [
+    [
+     -6.295,
+     -98.935,
+     -6.295
+    ],
+    [
+     6.295,
+     98.935,
+     6.295
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.25563073552597887,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 24521.239051564244
   }
  },
  "clevis_pin_013348_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 5808.480598066624,
+   "bounds": [
+    [
+     -11.225,
+     -31.43,
+     -11.225
+    ],
+    [
+     11.225,
+     31.43,
+     11.225
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 23696.027312150494
   }
  },
  "clevis_pin_013393_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 21442.608603222165,
+   "bounds": [
+    [
+     -151.085,
+     -10.79,
+     -10.79
+    ],
+    [
+     151.085,
+     10.79,
+     10.79
+    ]
+   ],
+   "centroid": [
+    0.5488867940880515,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 109954.05317672549
   }
  },
  "clevis_pin_013536_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 6823.574729527412,
+   "bounds": [
+    [
+     -5.685,
+     -5.685,
+     -90.95
+    ],
+    [
+     5.685,
+     5.685,
+     90.95
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 18282.767922170533
   }
  },
  "clevis_pin_013824_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 46007.049835272155,
+   "bounds": [
+    [
+     -270.43,
+     -12.98,
+     -12.98
+    ],
+    [
+     270.43,
+     12.98,
+     12.98
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 284308.26344806363
   }
  },
  "clevis_pin_014400_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 19671.0501488158,
+   "bounds": [
+    [
+     -164.905,
+     -9.16,
+     -9.16
+    ],
+    [
+     164.905,
+     9.16,
+     9.16
+    ]
+   ],
+   "centroid": [
+    0.44577166059151296,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 86590.473123918
   }
  },
  "clevis_pin_014540_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 16117.067025307748,
+   "bounds": [
+    [
+     -9.4,
+     -9.4,
+     -130.545
+    ],
+    [
+     9.4,
+     9.4,
+     130.545
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.37500957743911434
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 72158.35758265936
   }
  },
  "clevis_pin_014637_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4795.021896265611,
+   "bounds": [
+    [
+     -10.41,
+     -10.41,
+     -27.325
+    ],
+    [
+     10.41,
+     10.41,
+     27.325
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 17587.363409314326
   }
  },
  "clevis_pin_015118_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2390.2739074150472,
+   "bounds": [
+    [
+     -2.805,
+     -2.805,
+     -65.49
+    ],
+    [
+     2.805,
+     2.805,
+     65.49
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 3212.7728552289122
   }
  },
  "clevis_pin_015236_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 3189.6749575464883,
+   "bounds": [
+    [
+     -3.3,
+     -74.265,
+     -3.3
+    ],
+    [
+     3.3,
+     74.265,
+     3.3
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 5045.067629140122
   }
  },
  "clevis_pin_015244_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 30400.400204722813,
+   "bounds": [
+    [
+     -11.975,
+     -11.975,
+     -191.62
+    ],
+    [
+     11.975,
+     11.975,
+     191.62
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 171208.13410035905
   }
  },
  "clevis_pin_015544_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 9491.674963020343,
+   "bounds": [
+    [
+     -41.69,
+     -13.895,
+     -13.895
+    ],
+    [
+     41.69,
+     13.895,
+     13.895
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 48124.97987024304
   }
  },
  "clevis_pin_015960_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1334.7102493550663,
+   "bounds": [
+    [
+     -19.245,
+     -4.81,
+     -4.81
+    ],
+    [
+     19.245,
+     4.81,
+     4.81
+    ]
+   ],
+   "centroid": [
+    0.19541276360010443,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 2728.07895134559
   }
  },
  "clevis_pin_016025_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 718.9236470046611,
+   "bounds": [
+    [
+     -2.5,
+     -2.5,
+     -20.82
+    ],
+    [
+     2.5,
+     2.5,
+     20.82
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 800.1653759589226
   }
  },
  "clevis_pin_016140_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 42529.68387766162,
+   "bounds": [
+    [
+     -259.075,
+     -12.665,
+     -12.665
+    ],
+    [
+     259.075,
+     12.665,
+     12.665
+    ]
+   ],
+   "centroid": [
+    0.53919723240168,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 260347.54576930264
   }
  },
  "clevis_pin_016228_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 66857.163875591,
+   "bounds": [
+    [
+     -18.995,
+     -18.995,
+     -263.835
+    ],
+    [
+     18.995,
+     18.995,
+     263.835
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 593767.4592855659
   }
  },
  "clevis_pin_016280_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1042.1855912941546,
+   "bounds": [
+    [
+     -14.355,
+     -4.595,
+     -4.595
+    ],
+    [
+     14.355,
+     4.595,
+     4.595
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 1805.8146427416048
   }
  },
  "clevis_pin_016528_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 598.4921454974941,
+   "bounds": [
+    [
+     -3.66,
+     -3.66,
+     -10.07
+    ],
+    [
+     3.66,
+     3.66,
+     10.07
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 797.9188156924256
   }
  },
  "clevis_pin_016692_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 71704.57303306942,
+   "bounds": [
+    [
+     -258.36,
+     -20.67,
+     -20.67
+    ],
+    [
+     258.36,
+     20.67,
+     20.67
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 687944.5055060392
   }
  },
  "clevis_pin_017723_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 5610.721762690348,
+   "bounds": [
+    [
+     -4.445,
+     -4.445,
+     -97.83
+    ],
+    [
+     4.445,
+     4.445,
+     97.83
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.2141317497001211
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 12090.155661305047
   }
  },
  "clevis_pin_017745_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1841.7475311771427,
+   "bounds": [
+    [
+     -4.13,
+     -4.13,
+     -33.055
+    ],
+    [
+     4.13,
+     4.13,
+     33.055
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.19751374715159226
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 3498.302393775425
   }
  },
  "clevis_pin_017804_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1932.6175590601504,
+   "bounds": [
+    [
+     -5.925,
+     -5.925,
+     -21.155
+    ],
+    [
+     5.925,
+     5.925,
+     21.155
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 4504.853344318789
   }
  },
  "clevis_pin_017901_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2190.897119311655,
+   "bounds": [
+    [
+     -3.62,
+     -45.25,
+     -3.62
+    ],
+    [
+     3.62,
+     45.25,
+     3.62
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 3677.792539280004
   }
  },
  "clevis_pin_018122_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 7007.365214736924,
+   "bounds": [
+    [
+     -8.86,
+     -55.385,
+     -8.86
+    ],
+    [
+     8.86,
+     55.385,
+     8.86
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 26709.733582896304
   }
  },
  "clevis_pin_018290_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 41655.72369393013,
+   "bounds": [
+    [
+     -154.395,
+     -19.3,
+     -19.3
+    ],
+    [
+     154.395,
+     19.3,
+     19.3
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 355638.00200343336
   }
  },
  "clevis_pin_018710_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 10580.885591768536,
+   "bounds": [
+    [
+     -12.875,
+     -53.655,
+     -12.875
+    ],
+    [
+     12.875,
+     53.655,
+     12.875
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 53933.24270698643
   }
  },
  "clevis_pin_018834_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 11111.304081393753,
+   "bounds": [
+    [
+     -9.64,
+     -85.68,
+     -9.64
+    ],
+    [
+     9.64,
+     85.68,
+     9.64
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.386599976161287,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 49685.58181739252
   }
  },
  "clevis_pin_019049_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 17426.652130843024,
+   "bounds": [
+    [
+     -78.525,
+     -15.145,
+     -15.145
+    ],
+    [
+     78.525,
+     15.145,
+     15.145
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 110690.34174317098
   }
  },
  "clevis_pin_019250_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1917.6151505839314,
+   "bounds": [
+    [
+     -26.125,
+     -5.225,
+     -5.225
+    ],
+    [
+     26.125,
+     5.225,
+     5.225
+    ]
+   ],
+   "centroid": [
+    0.2415058540407066,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 4392.725984442497
   }
  },
  "clevis_pin_019300_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 19896.7301597577,
+   "bounds": [
+    [
+     -10.32,
+     -144.46,
+     -10.32
+    ],
+    [
+     10.32,
+     144.46,
+     10.32
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 95745.98164977464
   }
  },
  "clevis_pin_019359_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 896.8988654317891,
+   "bounds": [
+    [
+     -13.89,
+     -4.34,
+     -4.34
+    ],
+    [
+     13.89,
+     4.34,
+     4.34
+    ]
+   ],
+   "centroid": [
+    0.13777501573378945,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 1592.7379380215623
   }
  },
  "clevis_pin_019624_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2069.477844436664,
+   "bounds": [
+    [
+     -6.275,
+     -6.275,
+     -22.41
+    ],
+    [
+     6.275,
+     6.275,
+     22.41
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.1990662940950901
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 5433.267633889917
   }
  },
  "clevis_pin_019708_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4136.376669440626,
+   "bounds": [
+    [
+     -44.8,
+     -6.72,
+     -6.72
+    ],
+    [
+     44.8,
+     6.72,
+     6.72
+    ]
+   ],
+   "centroid": [
+    0.39385663392102477,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Cylindrical barrel and two rim frusta, with non-overlapping transverse bores integrated over each drill section and over the stock and drill walls.",
+   "volume": 12527.391029388786
   }
  },
  "connecting_rod_000131_s20260507": {
@@ -23584,395 +25997,2161 @@
   }
  },
  "piston_000251_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 21911.682940942545,
+   "bounds": [
+    [
+     -26.2,
+     0.0,
+     -26.2
+    ],
+    [
+     26.2,
+     90.97,
+     26.2
+    ]
+   ],
+   "centroid": [
+    0.0,
+    45.59015990915691,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 190995.4095331796
   }
  },
  "piston_000267_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 25365.571478996175,
+   "bounds": [
+    [
+     -28.07,
+     0.0,
+     -28.07
+    ],
+    [
+     28.07,
+     94.59,
+     28.07
+    ]
+   ],
+   "centroid": [
+    0.0,
+    47.4905715370299,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 226998.62076310482
   }
  },
  "piston_000326_s20260507": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 90097.89408512841,
+   "bounds": [
+    [
+     -70.51,
+     0.0,
+     -70.51
+    ],
+    [
+     70.51,
+     91.09,
+     70.51
+    ]
+   ],
+   "centroid": [
+    0.0,
+    47.672967295425536,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 1267012.497099464
   }
  },
  "piston_001312_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 31545.985167071194,
+   "bounds": [
+    [
+     -44.73,
+     0.0,
+     -44.73
+    ],
+    [
+     44.73,
+     56.7,
+     44.73
+    ]
+   ],
+   "centroid": [
+    0.0,
+    28.600505023540144,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 346927.2857805202
   }
  },
  "piston_001603_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 45667.77782731464,
+   "bounds": [
+    [
+     -40.66,
+     0.0,
+     -40.66
+    ],
+    [
+     40.66,
+     114.25,
+     40.66
+    ]
+   ],
+   "centroid": [
+    0.0,
+    57.38833873454609,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 578714.7458511434
   }
  },
  "piston_001671_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 31875.273928547573,
+   "bounds": [
+    [
+     -34.27,
+     0.0,
+     -34.27
+    ],
+    [
+     34.27,
+     89.07,
+     34.27
+    ]
+   ],
+   "centroid": [
+    0.0,
+    45.19986725969638,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 314184.78149529843
   }
  },
  "piston_001786_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 19258.161631637886,
+   "bounds": [
+    [
+     -26.33,
+     0.0,
+     -26.33
+    ],
+    [
+     26.33,
+     72.65,
+     26.33
+    ]
+   ],
+   "centroid": [
+    0.0,
+    36.42050518276199,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 151107.73698255012
   }
  },
  "piston_002104_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 32295.30317690478,
+   "bounds": [
+    [
+     -40.26,
+     0.0,
+     -40.26
+    ],
+    [
+     40.26,
+     62.83,
+     40.26
+    ]
+   ],
+   "centroid": [
+    0.0,
+    33.26717014013968,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 287411.1240861181
   }
  },
  "piston_002107_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 26468.91558587592,
+   "bounds": [
+    [
+     -26.88,
+     0.0,
+     -26.88
+    ],
+    [
+     26.88,
+     115.19,
+     26.88
+    ]
+   ],
+   "centroid": [
+    0.0,
+    57.50941142147575,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 257334.42850733886
   }
  },
  "piston_002343_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 36702.66174369214,
+   "bounds": [
+    [
+     -40.99,
+     0.0,
+     -40.99
+    ],
+    [
+     40.99,
+     80.56,
+     40.99
+    ]
+   ],
+   "centroid": [
+    0.0,
+    41.31844063439073,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 394277.9030323735
   }
  },
  "piston_002469_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 25420.87264862325,
+   "bounds": [
+    [
+     -24.9,
+     0.0,
+     -24.9
+    ],
+    [
+     24.9,
+     120.86,
+     24.9
+    ]
+   ],
+   "centroid": [
+    0.0,
+    60.27024287766621,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 231530.1863967143
   }
  },
  "piston_002572_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 9590.269000384738,
+   "bounds": [
+    [
+     -18.53,
+     0.0,
+     -18.53
+    ],
+    [
+     18.53,
+     56.87,
+     18.53
+    ]
+   ],
+   "centroid": [
+    0.0,
+    29.02110449744318,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 59208.81265471066
   }
  },
  "piston_002697_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 57476.38028750836,
+   "bounds": [
+    [
+     -45.3,
+     0.0,
+     -45.3
+    ],
+    [
+     45.3,
+     125.79,
+     45.3
+    ]
+   ],
+   "centroid": [
+    0.0,
+    65.03677905571357,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 764271.032576373
   }
  },
  "piston_002794_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 31958.779779014963,
+   "bounds": [
+    [
+     -37.97,
+     0.0,
+     -37.97
+    ],
+    [
+     37.97,
+     82.19,
+     37.97
+    ]
+   ],
+   "centroid": [
+    0.0,
+    41.63518780959127,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 362223.2010845239
   }
  },
  "piston_003524_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 9260.688196378405,
+   "bounds": [
+    [
+     -19.51,
+     0.0,
+     -19.51
+    ],
+    [
+     19.51,
+     40.58,
+     19.51
+    ]
+   ],
+   "centroid": [
+    0.0,
+    20.066679559143314,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 45937.607573322704
   }
  },
  "piston_003613_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 44780.26675833924,
+   "bounds": [
+    [
+     -48.68,
+     0.0,
+     -48.68
+    ],
+    [
+     48.68,
+     72.79,
+     48.68
+    ]
+   ],
+   "centroid": [
+    0.0,
+    36.31452835291997,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 517546.3836714793
   }
  },
  "piston_004049_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 65173.65661849679,
+   "bounds": [
+    [
+     -61.51,
+     0.0,
+     -61.51
+    ],
+    [
+     61.51,
+     79.46,
+     61.51
+    ]
+   ],
+   "centroid": [
+    0.0,
+    39.92680917692414,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 908467.1602665662
   }
  },
  "piston_004066_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 80228.67425397366,
+   "bounds": [
+    [
+     -59.56,
+     0.0,
+     -59.56
+    ],
+    [
+     59.56,
+     119.01,
+     59.56
+    ]
+   ],
+   "centroid": [
+    0.0,
+    60.41260749702427,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 1238988.4806286155
   }
  },
  "piston_004677_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 72178.40697884193,
+   "bounds": [
+    [
+     -54.5,
+     0.0,
+     -54.5
+    ],
+    [
+     54.5,
+     127.63,
+     54.5
+    ]
+   ],
+   "centroid": [
+    0.0,
+    63.65783680208815,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 1160629.0893079785
   }
  },
  "piston_004937_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 59955.719899054515,
+   "bounds": [
+    [
+     -63.33,
+     0.0,
+     -63.33
+    ],
+    [
+     63.33,
+     56.64,
+     63.33
+    ]
+   ],
+   "centroid": [
+    0.0,
+    28.214688611989565,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 666315.3257468443
   }
  },
  "piston_005026_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 32209.617762342143,
+   "bounds": [
+    [
+     -36.81,
+     0.0,
+     -36.81
+    ],
+    [
+     36.81,
+     87.25,
+     36.81
+    ]
+   ],
+   "centroid": [
+    0.0,
+    44.928234543823685,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 351658.9167027184
   }
  },
  "piston_005585_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 33878.210879889135,
+   "bounds": [
+    [
+     -30.75,
+     0.0,
+     -30.75
+    ],
+    [
+     30.75,
+     124.75,
+     30.75
+    ]
+   ],
+   "centroid": [
+    0.0,
+    62.532849255698316,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 357818.5387635596
   }
  },
  "piston_006171_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 105320.59694790187,
+   "bounds": [
+    [
+     -73.1,
+     0.0,
+     -73.1
+    ],
+    [
+     73.1,
+     112.86,
+     73.1
+    ]
+   ],
+   "centroid": [
+    0.0,
+    58.40077213998449,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 1737795.5893453585
   }
  },
  "piston_006296_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 78052.58862863989,
+   "bounds": [
+    [
+     -70.09,
+     0.0,
+     -70.09
+    ],
+    [
+     70.09,
+     68.91,
+     70.09
+    ]
+   ],
+   "centroid": [
+    0.0,
+    34.98839409748945,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 986728.8970718309
   }
  },
  "piston_006429_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 42568.49984072502,
+   "bounds": [
+    [
+     -45.64,
+     0.0,
+     -45.64
+    ],
+    [
+     45.64,
+     80.71,
+     45.64
+    ]
+   ],
+   "centroid": [
+    0.0,
+    40.5668751429208,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 510226.56548292964
   }
  },
  "piston_006481_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 16589.40788742944,
+   "bounds": [
+    [
+     -32.83,
+     0.0,
+     -32.83
+    ],
+    [
+     32.83,
+     38.51,
+     32.83
+    ]
+   ],
+   "centroid": [
+    0.0,
+    19.60588788455022,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 124842.207500642
   }
  },
  "piston_006643_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 63511.27223061823,
+   "bounds": [
+    [
+     -64.7,
+     0.0,
+     -64.7
+    ],
+    [
+     64.7,
+     48.84,
+     64.7
+    ]
+   ],
+   "centroid": [
+    0.0,
+    24.877974107837215,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 582037.2763650215
   }
  },
  "piston_007217_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 59340.78922975653,
+   "bounds": [
+    [
+     -54.15,
+     0.0,
+     -54.15
+    ],
+    [
+     54.15,
+     77.74,
+     54.15
+    ]
+   ],
+   "centroid": [
+    0.0,
+    40.04936703902644,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 642055.8620296333
   }
  },
  "piston_007440_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 56688.91436821768,
+   "bounds": [
+    [
+     -57.43,
+     0.0,
+     -57.43
+    ],
+    [
+     57.43,
+     82.53,
+     57.43
+    ]
+   ],
+   "centroid": [
+    0.0,
+    41.65253927006793,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 834858.7289989928
   }
  },
  "piston_008743_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 29640.769456750575,
+   "bounds": [
+    [
+     -36.21,
+     0.0,
+     -36.21
+    ],
+    [
+     36.21,
+     78.88,
+     36.21
+    ]
+   ],
+   "centroid": [
+    0.0,
+    39.81600393083699,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 311804.12274815014
   }
  },
  "piston_008980_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 10819.070288386125,
+   "bounds": [
+    [
+     -20.47,
+     0.0,
+     -20.47
+    ],
+    [
+     20.47,
+     49.34,
+     20.47
+    ]
+   ],
+   "centroid": [
+    0.0,
+    24.750714971205166,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 60964.57168643689
   }
  },
  "piston_009379_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 80857.91157118695,
+   "bounds": [
+    [
+     -66.81,
+     0.0,
+     -66.81
+    ],
+    [
+     66.81,
+     101.66,
+     66.81
+    ]
+   ],
+   "centroid": [
+    0.0,
+    52.19784856451215,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 1359749.6742304116
   }
  },
  "piston_009492_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 11211.21837224014,
+   "bounds": [
+    [
+     -17.47,
+     0.0,
+     -17.47
+    ],
+    [
+     17.47,
+     80.33,
+     17.47
+    ]
+   ],
+   "centroid": [
+    0.0,
+    40.304508288236256,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 76424.62569933182
   }
  },
  "piston_009683_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 33711.15506642531,
+   "bounds": [
+    [
+     -41.53,
+     0.0,
+     -41.53
+    ],
+    [
+     41.53,
+     69.47,
+     41.53
+    ]
+   ],
+   "centroid": [
+    0.0,
+    35.18286116196545,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 361539.94653284043
   }
  },
  "piston_009781_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 23041.526421265353,
+   "bounds": [
+    [
+     -32.66,
+     0.0,
+     -32.66
+    ],
+    [
+     32.66,
+     65.31,
+     32.66
+    ]
+   ],
+   "centroid": [
+    0.0,
+    33.4679650142047,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 209587.24016559578
   }
  },
  "piston_010198_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 64805.75062113346,
+   "bounds": [
+    [
+     -57.92,
+     0.0,
+     -57.92
+    ],
+    [
+     57.92,
+     87.72,
+     57.92
+    ]
+   ],
+   "centroid": [
+    0.0,
+    44.63936745909044,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 870504.8697942286
   }
  },
  "piston_010478_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 67014.66238041545,
+   "bounds": [
+    [
+     -60.34,
+     0.0,
+     -60.34
+    ],
+    [
+     60.34,
+     82.33,
+     60.34
+    ]
+   ],
+   "centroid": [
+    0.0,
+    42.76572827345022,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 843264.4107582084
   }
  },
  "piston_012382_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 14878.779188970235,
+   "bounds": [
+    [
+     -18.14,
+     0.0,
+     -18.14
+    ],
+    [
+     18.14,
+     100.39,
+     18.14
+    ]
+   ],
+   "centroid": [
+    0.0,
+    50.542314429814816,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 101048.31613845644
   }
  },
  "piston_013243_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 27844.419078995503,
+   "bounds": [
+    [
+     -35.5,
+     0.0,
+     -35.5
+    ],
+    [
+     35.5,
+     67.55,
+     35.5
+    ]
+   ],
+   "centroid": [
+    0.0,
+    34.36537193671997,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 252107.41107101354
   }
  },
  "piston_013568_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 62688.826435943876,
+   "bounds": [
+    [
+     -46.91,
+     0.0,
+     -46.91
+    ],
+    [
+     46.91,
+     135.84,
+     46.91
+    ]
+   ],
+   "centroid": [
+    0.0,
+    68.64067719419188,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 887854.2260038017
   }
  },
  "piston_013598_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 51610.27118465574,
+   "bounds": [
+    [
+     -57.05,
+     0.0,
+     -57.05
+    ],
+    [
+     57.05,
+     59.41,
+     57.05
+    ]
+   ],
+   "centroid": [
+    0.0,
+    31.18299389071079,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 551282.4683160349
   }
  },
  "piston_013806_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 71576.90140533936,
+   "bounds": [
+    [
+     -59.39,
+     0.0,
+     -59.39
+    ],
+    [
+     59.39,
+     97.37,
+     59.39
+    ]
+   ],
+   "centroid": [
+    0.0,
+    49.23807691765699,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 1025874.5393794363
   }
  },
  "piston_013841_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 23532.893058665497,
+   "bounds": [
+    [
+     -26.06,
+     0.0,
+     -26.06
+    ],
+    [
+     26.06,
+     98.8,
+     26.06
+    ]
+   ],
+   "centroid": [
+    0.0,
+    49.47226603592435,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 204617.56606400252
   }
  },
  "piston_014183_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 11010.457597331948,
+   "bounds": [
+    [
+     -17.64,
+     0.0,
+     -17.64
+    ],
+    [
+     17.64,
+     77.25,
+     17.64
+    ]
+   ],
+   "centroid": [
+    0.0,
+    38.77666878701614,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 74718.8935516458
   }
  },
  "piston_015191_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 34968.83781477271,
+   "bounds": [
+    [
+     -47.69,
+     0.0,
+     -47.69
+    ],
+    [
+     47.69,
+     46.05,
+     47.69
+    ]
+   ],
+   "centroid": [
+    0.0,
+    23.32364785275984,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 308675.32923707645
   }
  },
  "piston_015217_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 37675.68144228786,
+   "bounds": [
+    [
+     -41.7,
+     0.0,
+     -41.7
+    ],
+    [
+     41.7,
+     78.26,
+     41.7
+    ]
+   ],
+   "centroid": [
+    0.0,
+    39.27907111599424,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 413530.9690068621
   }
  },
  "piston_015262_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 35672.930576803185,
+   "bounds": [
+    [
+     -35.55,
+     0.0,
+     -35.55
+    ],
+    [
+     35.55,
+     108.85,
+     35.55
+    ]
+   ],
+   "centroid": [
+    0.0,
+    54.70401954887247,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 422896.5470353619
   }
  },
  "piston_015426_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 75318.97377704752,
+   "bounds": [
+    [
+     -56.5,
+     0.0,
+     -56.5
+    ],
+    [
+     56.5,
+     113.29,
+     56.5
+    ]
+   ],
+   "centroid": [
+    0.0,
+    58.26774541835804,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 1037234.7481678291
   }
  },
  "piston_015622_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 40421.30617418031,
+   "bounds": [
+    [
+     -50.14,
+     0.0,
+     -50.14
+    ],
+    [
+     50.14,
+     57.83,
+     50.14
+    ]
+   ],
+   "centroid": [
+    0.0,
+    30.25369944022875,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 421344.36302233866
   }
  },
  "piston_015943_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 81529.65742310259,
+   "bounds": [
+    [
+     -67.63,
+     0.0,
+     -67.63
+    ],
+    [
+     67.63,
+     78.57,
+     67.63
+    ]
+   ],
+   "centroid": [
+    0.0,
+    41.55434375685975,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 975915.1633544612
   }
  },
  "piston_017065_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 50013.71673335038,
+   "bounds": [
+    [
+     -54.19,
+     0.0,
+     -54.19
+    ],
+    [
+     54.19,
+     64.51,
+     54.19
+    ]
+   ],
+   "centroid": [
+    0.0,
+    33.076537009671235,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 529546.158050281
   }
  },
  "piston_017915_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 21345.131930864005,
+   "bounds": [
+    [
+     -29.17,
+     0.0,
+     -29.17
+    ],
+    [
+     29.17,
+     65.76,
+     29.17
+    ]
+   ],
+   "centroid": [
+    0.0,
+    33.89907190838725,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 163430.58758646986
   }
  },
  "piston_018658_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 28954.637711822692,
+   "bounds": [
+    [
+     -38.42,
+     0.0,
+     -38.42
+    ],
+    [
+     38.42,
+     61.51,
+     38.42
+    ]
+   ],
+   "centroid": [
+    0.0,
+    30.74095647413304,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 273652.79176274646
   }
  },
  "piston_018928_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 51373.43055645028,
+   "bounds": [
+    [
+     -43.45,
+     0.0,
+     -43.45
+    ],
+    [
+     43.45,
+     125.4,
+     43.45
+    ]
+   ],
+   "centroid": [
+    0.0,
+    63.35441336185146,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 719077.9526667447
   }
  },
  "piston_019012_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 18614.563423780615,
+   "bounds": [
+    [
+     -23.11,
+     0.0,
+     -23.11
+    ],
+    [
+     23.11,
+     94.9,
+     23.11
+    ]
+   ],
+   "centroid": [
+    0.0,
+    47.7089192665324,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 156424.865447052
   }
  },
  "piston_019707_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-through-side-bore-cylinder-bounds"
+   "area": 50828.38508417888,
+   "bounds": [
+    [
+     -49.1,
+     0.0,
+     -49.1
+    ],
+    [
+     49.1,
+     85.83,
+     49.1
+    ]
+   ],
+   "centroid": [
+    0.0,
+    43.070540814977896,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the revolved profile, including flat groove shoulders and any rim blend, less its transverse through bore (tools/cq_closed_forms.py).",
+   "volume": 623411.4950233874
+  }
+ },
+ "pull_handle_000437_s20260507": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 4528.658261117289,
+   "bounds": [
+    [
+     -54.45,
+     -32.2,
+     -4.45
+    ],
+    [
+     54.45,
+     0.0,
+     4.45
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -22.935001239732912,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 9757.572939800502
+  }
+ },
+ "pull_handle_000739_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 4836.22018190373,
+   "bounds": [
+    [
+     -54.45,
+     -37.7,
+     -4.45
+    ],
+    [
+     54.45,
+     0.0,
+     4.45
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -26.75169661971319,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 10441.898213550332
+  }
+ },
+ "pull_handle_001780_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 5983.958136319667,
+   "bounds": [
+    [
+     -64.55,
+     -45.9,
+     -4.55
+    ],
+    [
+     64.55,
+     0.0,
+     4.55
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -33.04770928016012,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 13272.841814070996
+  }
+ },
+ "pull_handle_003294_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 4381.448718459266,
+   "bounds": [
+    [
+     -54.25,
+     -33.2,
+     -4.25
+    ],
+    [
+     54.25,
+     0.0,
+     4.25
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -23.77014166054351,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 9032.954212962817
+  }
+ },
+ "pull_handle_004200_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 27792.303079245314,
+   "bounds": [
+    [
+     -121.6,
+     -68.5,
+     -21.6
+    ],
+    [
+     121.6,
+     0.0,
+     21.6
+    ]
+   ],
+   "centroid": [
+    1.3504543682655785e-16,
+    -35.92440361945541,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 107755.69741801963
+  }
+ },
+ "pull_handle_005106_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 8969.4386446056,
+   "bounds": [
+    [
+     -62.75,
+     -12.75,
+     0.0
+    ],
+    [
+     62.75,
+     12.75,
+     38.300000000000004
+    ]
+   ],
+   "centroid": [
+    5.391148709937762e-16,
+    0.0,
+    19.10736925934431
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 20244.176164454446
+  }
+ },
+ "pull_handle_005424_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 4727.079210658542,
+   "bounds": [
+    [
+     -45.0,
+     -5.0,
+     0.0
+    ],
+    [
+     45.0,
+     5.0,
+     36.6
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    24.82922919323261
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 11365.633196582241
+  }
+ },
+ "pull_handle_006311_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 11554.469277549999,
+   "bounds": [
+    [
+     -73.9,
+     -13.9,
+     0.0
+    ],
+    [
+     73.9,
+     13.9,
+     49.099999999999994
+    ]
+   ],
+   "centroid": [
+    1.9000834557108033e-16,
+    0.0,
+    25.30716176922145
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 28719.623836712843
+  }
+ },
+ "pull_handle_007813_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 17885.95738304128,
+   "bounds": [
+    [
+     -96.6,
+     -66.9,
+     -16.6
+    ],
+    [
+     96.6,
+     0.0,
+     16.6
+    ]
+   ],
+   "centroid": [
+    -6.767434278306287e-16,
+    -35.76484449478488,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 53757.13538517296
+  }
+ },
+ "pull_handle_008090_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 3745.1324036119604,
+   "bounds": [
+    [
+     -44.0,
+     -4.0,
+     0.0
+    ],
+    [
+     44.0,
+     4.0,
+     35.6
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    24.768311242195438
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 7258.807614231094
+  }
+ },
+ "pull_handle_009562_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 4587.352940013287,
+   "bounds": [
+    [
+     0.0,
+     -44.95,
+     -4.95
+    ],
+    [
+     35.1,
+     44.95,
+     4.95
+    ]
+   ],
+   "centroid": [
+    23.86885147014558,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 10915.060473986503
+  }
+ },
+ "pull_handle_009644_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 7653.8898359857085,
+   "bounds": [
+    [
+     -61.1,
+     -42.0,
+     -11.1
+    ],
+    [
+     61.1,
+     0.0,
+     11.1
+    ]
+   ],
+   "centroid": [
+    4.171009969935983e-16,
+    -22.0530975917671,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 15263.600322940994
+  }
+ },
+ "pull_handle_010928_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 4420.6551685445675,
+   "bounds": [
+    [
+     -44.8,
+     -4.8,
+     0.0
+    ],
+    [
+     44.8,
+     4.8,
+     34.6
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    23.62664176612613
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 10209.614375015357
+  }
+ },
+ "pull_handle_011033_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 5188.518382077289,
+   "bounds": [
+    [
+     -54.45,
+     -4.45,
+     0.0
+    ],
+    [
+     54.45,
+     4.45,
+     44.0
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    30.963744903114204
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 11225.761708936501
+  }
+ },
+ "pull_handle_011821_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 6739.8359360139275,
+   "bounds": [
+    [
+     -65.45,
+     -5.45,
+     0.0
+    ],
+    [
+     65.45,
+     5.45,
+     39.900000000000006
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    28.338537836854385
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 17780.61586082485
+  }
+ },
+ "pull_handle_012363_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 5582.285159692556,
+   "bounds": [
+    [
+     0.0,
+     -64.7,
+     -4.7
+    ],
+    [
+     35.800000000000004,
+     64.7,
+     4.7
+    ]
+   ],
+   "centroid": [
+    25.922801676469437,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 12742.892310463534
+  }
+ },
+ "pull_handle_015019_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 5761.046557833924,
+   "bounds": [
+    [
+     0.0,
+     -54.9,
+     -4.9
+    ],
+    [
+     44.9,
+     54.9,
+     4.9
+    ]
+   ],
+   "centroid": [
+    31.28289943771302,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 13689.08426515541
+  }
+ },
+ "pull_handle_015258_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 10986.30045626948,
+   "bounds": [
+    [
+     -73.5,
+     -47.1,
+     -13.5
+    ],
+    [
+     73.5,
+     0.0,
+     13.5
+    ]
+   ],
+   "centroid": [
+    2.738292853805534e-16,
+    -24.50071400577206,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 26571.14487981695
+  }
+ },
+ "pull_handle_015318_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 9685.856808165334,
+   "bounds": [
+    [
+     -67.1,
+     -50.5,
+     -7.1
+    ],
+    [
+     67.1,
+     0.0,
+     7.1
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -34.56639409239455,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 33090.399865842315
+  }
+ },
+ "pull_handle_015499_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 4597.2749752381205,
+   "bounds": [
+    [
+     -44.9,
+     -4.9,
+     0.0
+    ],
+    [
+     44.9,
+     4.9,
+     36.0
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    24.49370420577007
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 10837.84388779569
+  }
+ },
+ "pull_handle_015791_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 11004.127585037457,
+   "bounds": [
+    [
+     0.0,
+     -64.5,
+     -14.5
+    ],
+    [
+     42.099999999999994,
+     64.5,
+     14.5
+    ]
+   ],
+   "centroid": [
+    20.13344081266532,
+    -6.472137038465168e-17,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 28104.927209285728
+  }
+ },
+ "pull_handle_016796_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 6447.091725311873,
+   "bounds": [
+    [
+     0.0,
+     -64.55,
+     -4.55
+    ],
+    [
+     54.0,
+     64.55,
+     4.55
+    ]
+   ],
+   "centroid": [
+    38.41938770567374,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 14326.470729028266
+  }
+ },
+ "pull_handle_017965_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 4738.704618468133,
+   "bounds": [
+    [
+     0.0,
+     -54.15,
+     -4.15
+    ],
+    [
+     42.0,
+     54.15,
+     4.15
+    ]
+   ],
+   "centroid": [
+    29.827012791596598,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 9574.327290333507
+  }
+ },
+ "pull_handle_018158_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 4399.235708673366,
+   "bounds": [
+    [
+     -54.2,
+     -34.5,
+     -4.2
+    ],
+    [
+     54.2,
+     0.0,
+     4.2
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -24.709953723883768,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 8970.454355175747
+  }
+ },
+ "pull_handle_018804_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 8212.640626886521,
+   "bounds": [
+    [
+     -62.1,
+     -35.8,
+     -12.1
+    ],
+    [
+     62.1,
+     0.0,
+     12.1
+    ]
+   ],
+   "centroid": [
+    -1.030626814739778e-16,
+    -18.139629657044722,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 17649.35064303689
+  }
+ },
+ "pull_handle_019345_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 4646.535148046409,
+   "bounds": [
+    [
+     -44.9,
+     -4.9,
+     0.0
+    ],
+    [
+     44.9,
+     4.9,
+     36.8
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    25.019547301557733
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 10958.531311175997
+  }
+ },
+ "pull_handle_019829_s20260505": {
+  "disagreement": "occt_wrong",
+  "evidence": {
+   "area": 8252.237572788421,
+   "bounds": [
+    [
+     -71.1,
+     -42.7,
+     -11.1
+    ],
+    [
+     71.1,
+     0.0,
+     11.1
+    ]
+   ],
+   "centroid": [
+    4.38444767678212e-16,
+    -23.61660130234105,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Analytic cylinder intersections, feet, bores and grip from the published arris 0.14.0 pull-handle construction.",
+   "volume": 16594.92403732703
   }
  },
  "rect_frame_003884_s20260505": {
@@ -26368,45 +30547,159 @@
   }
  },
  "shaft_collar_000067_s20260507": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 7674.005521884812,
+   "bounds": [
+    [
+     -24.255,
+     -22.785,
+     -24.255
+    ],
+    [
+     24.255,
+     -0.0,
+     24.255
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -10.8140072018931,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 23176.481191999956
   }
  },
  "shaft_collar_000245_s20260507": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4479.332348434189,
+   "bounds": [
+    [
+     -16.035,
+     -15.735,
+     -16.035
+    ],
+    [
+     16.035,
+     7.015,
+     16.035
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -2.850827104954544,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 9321.089772850499
   }
  },
  "shaft_collar_000264_s20260507": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 19375.97150832568,
+   "bounds": [
+    [
+     0.0,
+     -47.285,
+     -47.285
+    ],
+    [
+     21.28,
+     47.285,
+     47.285
+    ]
+   ],
+   "centroid": [
+    10.639999999999997,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 90163.99844663215
   }
  },
  "shaft_collar_000485_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 12117.405548958772,
+   "bounds": [
+    [
+     -30.295,
+     -20.085,
+     -30.295
+    ],
+    [
+     30.295,
+     8.655,
+     30.295
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -4.4204030037628,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 42843.528401988
   }
  },
  "shaft_collar_000553_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1683.6622336224723,
+   "bounds": [
+    [
+     0.0,
+     -11.57,
+     -11.57
+    ],
+    [
+     9.92,
+     11.57,
+     11.57
+    ]
+   ],
+   "centroid": [
+    5.040401554447267,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 2739.2851448970346
   }
  },
  "shaft_collar_000562_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 6405.063434340304,
+   "bounds": [
+    [
+     -25.795,
+     -25.795,
+     0.0
+    ],
+    [
+     25.795,
+     25.795,
+     14.74
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    7.3109369272052485
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 18457.9595904912
   }
  },
  "shaft_collar_000653_s20260505": {
@@ -26417,73 +30710,263 @@
   }
  },
  "shaft_collar_000692_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1477.4480993001584,
+   "bounds": [
+    [
+     0.0,
+     -10.505,
+     -10.505
+    ],
+    [
+     10.09,
+     10.505,
+     10.505
+    ]
+   ],
+   "centroid": [
+    5.181207610550027,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 2156.6004750267502
   }
  },
  "shaft_collar_000733_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 6615.817200298609,
+   "bounds": [
+    [
+     -23.61,
+     -18.89,
+     -23.61
+    ],
+    [
+     23.61,
+     -0.0,
+     23.61
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -9.555039231823354,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 19814.69279579978
   }
  },
  "shaft_collar_000946_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2840.285233588689,
+   "bounds": [
+    [
+     0.0,
+     -15.7,
+     -15.7
+    ],
+    [
+     12.21,
+     15.7,
+     15.7
+    ]
+   ],
+   "centroid": [
+    6.104999999999998,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 5813.587638948963
   }
  },
  "shaft_collar_000958_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 18557.075715176987,
+   "bounds": [
+    [
+     -9.28,
+     -52.74,
+     -52.74
+    ],
+    [
+     9.28,
+     52.74,
+     52.74
+    ]
+   ],
+   "centroid": [
+    -0.07626611488750254,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 77447.51398667193
   }
  },
  "shaft_collar_001358_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 24474.771309506486,
+   "bounds": [
+    [
+     -47.945,
+     -21.92,
+     -47.945
+    ],
+    [
+     47.945,
+     10.79,
+     47.945
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -4.092862238184575,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 126150.79856820668
   }
  },
  "shaft_collar_001545_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 3844.8701933764287,
+   "bounds": [
+    [
+     -18.3,
+     -14.23,
+     -18.3
+    ],
+    [
+     18.3,
+     -0.0,
+     18.3
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -7.1149999999999975,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 9203.974717254388
   }
  },
  "shaft_collar_001788_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 3865.3505658976937,
+   "bounds": [
+    [
+     -17.33,
+     -15.16,
+     -17.33
+    ],
+    [
+     17.33,
+     -0.0,
+     17.33
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -7.570461063948715,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 8658.37405021316
   }
  },
  "shaft_collar_001810_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4766.452840915783,
+   "bounds": [
+    [
+     -20.84,
+     -20.84,
+     -7.41
+    ],
+    [
+     20.84,
+     20.84,
+     7.41
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    -0.016979817362417653
+   ],
+   "kind": "closed_form",
+   "note": "Independent integration of the drilled filleted annular stock in arris v0.13.0 tests/fixtures/regression/benchcad-shaft-collars.md#independent-integration-of-the-source-geometry.",
+   "volume": 12351.796059596294
   }
  },
  "shaft_collar_002066_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 11233.291753114787,
+   "bounds": [
+    [
+     -26.175,
+     -26.175,
+     -9.305
+    ],
+    [
+     26.175,
+     26.175,
+     24.625
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    5.529425520487907
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 36575.154166531
   }
  },
  "shaft_collar_003177_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 27139.482878600596,
+   "bounds": [
+    [
+     0.0,
+     -62.975,
+     -62.975
+    ],
+    [
+     22.49,
+     62.975,
+     62.975
+    ]
+   ],
+   "centroid": [
+    11.282413614268789,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 136684.21824389775
   }
  },
  "shaft_collar_003243_s20260505": {
@@ -26539,45 +31022,159 @@
   }
  },
  "shaft_collar_004211_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2975.2262276992305,
+   "bounds": [
+    [
+     -14.575,
+     -13.99,
+     -14.575
+    ],
+    [
+     14.575,
+     -0.0,
+     14.575
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -6.995000000000002,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 5920.317788315462
   }
  },
  "shaft_collar_004395_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 7569.148790645704,
+   "bounds": [
+    [
+     -26.98,
+     -19.19,
+     -26.98
+    ],
+    [
+     26.98,
+     -0.0,
+     26.98
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -9.595000000000002,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 23606.443960707373
   }
  },
  "shaft_collar_004399_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 9054.432821819333,
+   "bounds": [
+    [
+     -7.365,
+     -32.735,
+     -32.735
+    ],
+    [
+     7.365,
+     32.735,
+     32.735
+    ]
+   ],
+   "centroid": [
+    -0.02076497544511082,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 30123.265381510617
   }
  },
  "shaft_collar_004549_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4071.4818206278533,
+   "bounds": [
+    [
+     -15.49,
+     -14.305,
+     -15.49
+    ],
+    [
+     15.49,
+     6.775,
+     15.49
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -3.1360613845159326,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 8357.54571173243
   }
  },
  "shaft_collar_004597_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 30839.31182582042,
+   "bounds": [
+    [
+     0.0,
+     -66.875,
+     -66.875
+    ],
+    [
+     23.54,
+     66.875,
+     66.875
+    ]
+   ],
+   "centroid": [
+    11.762289971687826,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 158400.70033705005
   }
  },
  "shaft_collar_004903_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 5201.976226406593,
+   "bounds": [
+    [
+     -18.195,
+     -15.92,
+     -18.195
+    ],
+    [
+     18.195,
+     6.47,
+     18.195
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -3.601858061116492,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 11790.184006204192
   }
  },
  "shaft_collar_004924_s20260505": {
@@ -26607,115 +31204,419 @@
   }
  },
  "shaft_collar_005222_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 19457.21850611803,
+   "bounds": [
+    [
+     0.0,
+     -53.41,
+     -53.41
+    ],
+    [
+     18.8,
+     53.41,
+     53.41
+    ]
+   ],
+   "centroid": [
+    9.399999999999999,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 80988.32683116359
   }
  },
  "shaft_collar_005240_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2878.3948283366817,
+   "bounds": [
+    [
+     0.0,
+     -13.2,
+     -13.2
+    ],
+    [
+     16.66,
+     13.2,
+     13.2
+    ]
+   ],
+   "centroid": [
+    7.762991596798293,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 5855.7536066813
   }
  },
  "shaft_collar_005870_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 5295.714846224135,
+   "bounds": [
+    [
+     -20.96,
+     -16.77,
+     -20.96
+    ],
+    [
+     20.96,
+     -0.0,
+     20.96
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -8.401945653260114,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 14020.845373782304
   }
  },
  "shaft_collar_005873_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 7855.518578895595,
+   "bounds": [
+    [
+     0.0,
+     -26.715,
+     -26.715
+    ],
+    [
+     19.0,
+     26.715,
+     26.715
+    ]
+   ],
+   "centroid": [
+    9.48798138488185,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 23522.95496762663
   }
  },
  "shaft_collar_005937_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2160.8624712788833,
+   "bounds": [
+    [
+     -13.035,
+     -11.41,
+     -13.035
+    ],
+    [
+     13.035,
+     -0.0,
+     13.035
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -5.6180019629268685,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 4064.659567159023
   }
  },
  "shaft_collar_006352_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4944.745442605772,
+   "bounds": [
+    [
+     0.0,
+     -21.15,
+     -21.15
+    ],
+    [
+     15.04,
+     21.15,
+     21.15
+    ]
+   ],
+   "centroid": [
+    7.5718779373554055,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 12773.991341004807
   }
  },
  "shaft_collar_006514_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1513.7215757897661,
+   "bounds": [
+    [
+     0.0,
+     -11.33,
+     -11.33
+    ],
+    [
+     9.71,
+     11.33,
+     11.33
+    ]
+   ],
+   "centroid": [
+    4.855,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 2451.081433946711
   }
  },
  "shaft_collar_006823_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 18743.649426825505,
+   "bounds": [
+    [
+     -47.12,
+     -10.6,
+     -47.12
+    ],
+    [
+     47.12,
+     10.6,
+     47.12
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.011353486760433419,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 90009.70938523208
   }
  },
  "shaft_collar_007178_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1581.866320642624,
+   "bounds": [
+    [
+     0.0,
+     -10.65,
+     -10.65
+    ],
+    [
+     10.22,
+     10.65,
+     10.65
+    ]
+   ],
+   "centroid": [
+    5.104733164733353,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 2475.367559906454
   }
  },
  "shaft_collar_007404_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 10295.550965007475,
+   "bounds": [
+    [
+     -29.59,
+     -29.59,
+     -8.455
+    ],
+    [
+     29.59,
+     29.59,
+     15.565
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    2.4474062717215315
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 35683.08938088201
   }
  },
  "shaft_collar_007521_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 5679.789691107057,
+   "bounds": [
+    [
+     -6.95,
+     -24.325,
+     -24.325
+    ],
+    [
+     6.95,
+     24.325,
+     24.325
+    ]
+   ],
+   "centroid": [
+    -0.018901165643964046,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 15672.770620921196
   }
  },
  "shaft_collar_007583_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 6441.6838886255555,
+   "bounds": [
+    [
+     -24.245,
+     -8.62,
+     -24.245
+    ],
+    [
+     24.245,
+     8.62,
+     24.245
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.014953864068035614,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 17651.852350915262
   }
  },
  "shaft_collar_007960_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 26278.623107179053,
+   "bounds": [
+    [
+     -11.94,
+     -59.7,
+     -59.7
+    ],
+    [
+     11.94,
+     59.7,
+     59.7
+    ]
+   ],
+   "centroid": [
+    0.012244173453989362,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 135843.65759139613
   }
  },
  "shaft_collar_008009_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 19403.717558501223,
+   "bounds": [
+    [
+     -47.93,
+     -47.93,
+     0.0
+    ],
+    [
+     47.93,
+     47.93,
+     21.57
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    10.850356570459473
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 93523.89648284973
   }
  },
  "shaft_collar_009094_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 5152.328161738292,
+   "bounds": [
+    [
+     -22.215,
+     -15.8,
+     -22.215
+    ],
+    [
+     22.215,
+     -0.0,
+     22.215
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -7.9,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 13267.250485684008
   }
  },
  "shaft_collar_009336_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 7544.708770189899,
+   "bounds": [
+    [
+     -28.195,
+     -16.11,
+     -28.195
+    ],
+    [
+     28.195,
+     -0.0,
+     28.195
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -8.055000000000005,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 24279.067670932967
   }
  },
  "shaft_collar_009380_s20260505": {
@@ -26726,38 +31627,133 @@
   }
  },
  "shaft_collar_009682_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4734.113700364167,
+   "bounds": [
+    [
+     -20.945,
+     -14.89,
+     -20.945
+    ],
+    [
+     20.945,
+     -0.0,
+     20.945
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -7.445000000000002,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 12321.005094832048
   }
  },
  "shaft_collar_009826_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 14786.477308582836,
+   "bounds": [
+    [
+     -42.73,
+     -19.23,
+     -42.73
+    ],
+    [
+     42.73,
+     -0.0,
+     42.73
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -9.594376368659788,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 57860.26595708107
   }
  },
  "shaft_collar_009931_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 6289.570783866374,
+   "bounds": [
+    [
+     -9.285,
+     -23.21,
+     -23.21
+    ],
+    [
+     9.285,
+     23.21,
+     23.21
+    ]
+   ],
+   "centroid": [
+    0.05997521062832167,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 18928.639169544953
   }
  },
  "shaft_collar_010491_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4179.46739484492,
+   "bounds": [
+    [
+     -7.035,
+     -19.78,
+     -19.78
+    ],
+    [
+     7.035,
+     19.78,
+     19.78
+    ]
+   ],
+   "centroid": [
+    0.03049394573913582,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 9511.59246901194
   }
  },
  "shaft_collar_010861_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1615.1865828393418,
+   "bounds": [
+    [
+     -11.0,
+     -10.56,
+     -11.0
+    ],
+    [
+     11.0,
+     -0.0,
+     11.0
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -5.445484810657058,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 2461.7479629343643
   }
  },
  "shaft_collar_010921_s20260505": {
@@ -26787,143 +31783,504 @@
   }
  },
  "shaft_collar_011055_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4050.645976569087,
+   "bounds": [
+    [
+     -19.08,
+     -19.08,
+     0.0
+    ],
+    [
+     19.08,
+     19.08,
+     13.57
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    6.784999999999994
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 8580.52007518936
   }
  },
  "shaft_collar_011081_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 8611.577876982523,
+   "bounds": [
+    [
+     -29.86,
+     -29.86,
+     0.0
+    ],
+    [
+     29.86,
+     29.86,
+     17.06
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    8.529999999999998
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 28861.33340025731
   }
  },
  "shaft_collar_011457_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4236.285599367312,
+   "bounds": [
+    [
+     -18.2,
+     -18.2,
+     -7.96
+    ],
+    [
+     18.2,
+     18.2,
+     7.96
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    -0.022692889342820793
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 10064.680650652608
   }
  },
  "shaft_collar_011746_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 3424.457314511447,
+   "bounds": [
+    [
+     -14.88,
+     -16.64,
+     -14.88
+    ],
+    [
+     14.88,
+     -0.0,
+     14.88
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -7.9134823457795775,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 6942.488532585955
   }
  },
  "shaft_collar_011811_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2206.3193981007826,
+   "bounds": [
+    [
+     -11.51,
+     -10.025,
+     -11.51
+    ],
+    [
+     11.51,
+     4.935,
+     11.51
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -1.6060038696355003,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 3517.9522653740796
   }
  },
  "shaft_collar_012079_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 8503.266765132315,
+   "bounds": [
+    [
+     -29.84,
+     -29.84,
+     0.0
+    ],
+    [
+     29.84,
+     29.84,
+     17.05
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    8.607751561200816
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 28673.47296182156
   }
  },
  "shaft_collar_012114_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2434.3723865990532,
+   "bounds": [
+    [
+     -14.615,
+     -11.37,
+     -14.615
+    ],
+    [
+     14.615,
+     -0.0,
+     14.615
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -5.9041816658666795,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 4557.7654185680285
   }
  },
  "shaft_collar_012293_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 12328.31452931453,
+   "bounds": [
+    [
+     -8.45,
+     -29.585,
+     -29.585
+    ],
+    [
+     21.94,
+     29.585,
+     29.585
+    ]
+   ],
+   "centroid": [
+    5.3303830161009005,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 42633.36977385758
   }
  },
  "shaft_collar_012846_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 11521.004660823115,
+   "bounds": [
+    [
+     -34.485,
+     -34.485,
+     0.0
+    ],
+    [
+     34.485,
+     34.485,
+     19.71
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    9.878115919997654
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 43605.476837955524
   }
  },
  "shaft_collar_013246_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 17509.803905767254,
+   "bounds": [
+    [
+     -9.78,
+     -48.895,
+     -48.895
+    ],
+    [
+     9.78,
+     48.895,
+     48.895
+    ]
+   ],
+   "centroid": [
+    -0.08944639915589021,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 74203.2081061413
   }
  },
  "shaft_collar_013346_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "path": "tests/fixtures/regression/cq-cross-hole-through-filleted-rims"
   }
  },
  "shaft_collar_013412_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 5360.055411205977,
+   "bounds": [
+    [
+     0.0,
+     -21.315,
+     -21.315
+    ],
+    [
+     16.58,
+     21.315,
+     21.315
+    ]
+   ],
+   "centroid": [
+    8.247304694668172,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 14661.878733051202
   }
  },
  "shaft_collar_013475_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2273.517739294364,
+   "bounds": [
+    [
+     0.0,
+     -13.5,
+     -13.5
+    ],
+    [
+     11.81,
+     13.5,
+     13.5
+    ]
+   ],
+   "centroid": [
+    5.905,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 4499.062753315453
   }
  },
  "shaft_collar_013634_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1221.6551880286236,
+   "bounds": [
+    [
+     0.0,
+     -9.17,
+     -9.17
+    ],
+    [
+     9.17,
+     9.17,
+     9.17
+    ]
+   ],
+   "centroid": [
+    4.575089731780887,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 1775.007941748193
   }
  },
  "shaft_collar_014211_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 991.1011502949032,
+   "bounds": [
+    [
+     0.0,
+     -8.7,
+     -8.7
+    ],
+    [
+     8.7,
+     8.7,
+     8.7
+    ]
+   ],
+   "centroid": [
+    4.350000000000001,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 1408.779277086384
   }
  },
  "shaft_collar_014554_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 14407.268943538229,
+   "bounds": [
+    [
+     -44.23,
+     -8.845,
+     -44.23
+    ],
+    [
+     44.23,
+     8.845,
+     44.23
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -0.02178188055336524,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 55225.03557762113
   }
  },
  "shaft_collar_014810_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 3953.469842315379,
+   "bounds": [
+    [
+     -17.24,
+     -17.24,
+     0.0
+    ],
+    [
+     17.24,
+     17.24,
+     17.025
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    7.883394079801299
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 8913.54342327704
   }
  },
  "shaft_collar_014949_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1693.1827064359466,
+   "bounds": [
+    [
+     0.0,
+     -11.48,
+     -11.48
+    ],
+    [
+     9.84,
+     11.48,
+     11.48
+    ]
+   ],
+   "centroid": [
+    4.909651869354426,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 2715.031044273364
   }
  },
  "shaft_collar_015251_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 4424.441811440442,
+   "bounds": [
+    [
+     -18.63,
+     -16.3,
+     -18.63
+    ],
+    [
+     18.63,
+     -0.0,
+     18.63
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -8.265730310630891,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 11900.102596888186
   }
  },
  "shaft_collar_015684_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1945.1520789519434,
+   "bounds": [
+    [
+     -11.845,
+     -11.845,
+     0.0
+    ],
+    [
+     11.845,
+     11.845,
+     11.37
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    5.667299831882442
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 3395.8268675033933
   }
  },
  "shaft_collar_015728_s20260505": {
@@ -26953,10 +32310,29 @@
   }
  },
  "shaft_collar_016133_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2044.8872907060497,
+   "bounds": [
+    [
+     -5.52,
+     -12.885,
+     -12.885
+    ],
+    [
+     5.52,
+     12.885,
+     12.885
+    ]
+   ],
+   "centroid": [
+    -0.01874379946119095,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Independent integration of the drilled filleted annular stock in arris v0.13.0 tests/fixtures/regression/benchcad-shaft-collars.md#independent-integration-of-the-source-geometry.",
+   "volume": 3843.003704982203
   }
  },
  "shaft_collar_016155_s20260505": {
@@ -26993,24 +32369,81 @@
   }
  },
  "shaft_collar_017136_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 23214.80845086883,
+   "bounds": [
+    [
+     -46.655,
+     -21.195,
+     -46.655
+    ],
+    [
+     46.655,
+     10.495,
+     46.655
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -3.8718588907454765,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 115590.80239085312
   }
  },
  "shaft_collar_017295_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 1525.5081012946475,
+   "bounds": [
+    [
+     -9.155,
+     -9.155,
+     -4.995
+    ],
+    [
+     9.155,
+     9.155,
+     8.575
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    0.9246013566583291
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 2137.4954784276474
   }
  },
  "shaft_collar_017310_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 19309.330294704407,
+   "bounds": [
+    [
+     -45.38,
+     -45.38,
+     0.0
+    ],
+    [
+     45.38,
+     45.38,
+     24.119999999999997
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    11.500684523782922
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 89156.43993817858
   }
  },
  "shaft_collar_017314_s20260505": {
@@ -27021,45 +32454,140 @@
   }
  },
  "shaft_collar_017335_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2848.7546571461703,
+   "bounds": [
+    [
+     -14.795,
+     -14.795,
+     0.0
+    ],
+    [
+     14.795,
+     14.795,
+     12.68
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    6.340000000000005
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 5827.5490910720355
   }
  },
  "shaft_collar_017642_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 3749.808184887887,
+   "bounds": [
+    [
+     -16.86,
+     -16.86,
+     0.0
+    ],
+    [
+     16.86,
+     16.86,
+     14.75
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    7.375000000000002
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 8951.029262830765
   }
  },
  "shaft_collar_017799_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "path": "tests/fixtures/regression/cq-cross-hole-through-filleted-rims"
   }
  },
  "shaft_collar_017997_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 2503.214176412483,
+   "bounds": [
+    [
+     -14.02,
+     -14.02,
+     -6.01
+    ],
+    [
+     14.02,
+     14.02,
+     6.01
+    ]
+   ],
+   "centroid": [
+    0.0,
+    0.0,
+    -0.023293402466652888
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 4978.85075241021
   }
  },
  "shaft_collar_018360_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 12218.921633351778,
+   "bounds": [
+    [
+     -9.155,
+     -32.045,
+     -32.045
+    ],
+    [
+     17.095,
+     32.045,
+     32.045
+    ]
+   ],
+   "centroid": [
+    2.9454856962921068,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 45010.134241623215
   }
  },
  "shaft_collar_018630_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 7839.636484556917,
+   "bounds": [
+    [
+     -9.505,
+     -26.735,
+     -26.735
+    ],
+    [
+     9.505,
+     26.735,
+     26.735
+    ]
+   ],
+   "centroid": [
+    0.0005845948595148228,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 26021.604440752475
   }
  },
  "shaft_collar_018706_s20260505": {
@@ -27089,24 +32617,81 @@
   }
  },
  "shaft_collar_018712_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 11771.034305140134,
+   "bounds": [
+    [
+     0.0,
+     -34.475,
+     -34.475
+    ],
+    [
+     21.28,
+     34.475,
+     34.475
+    ]
+   ],
+   "centroid": [
+    10.402037918606288,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 45632.03891879416
   }
  },
  "shaft_collar_018986_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 10551.821654580819,
+   "bounds": [
+    [
+     -33.46,
+     -18.16,
+     -33.46
+    ],
+    [
+     33.46,
+     -0.0,
+     33.46
+    ]
+   ],
+   "centroid": [
+    0.0,
+    -8.591234744563824,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 36347.49145374439
   }
  },
  "shaft_collar_019663_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-cross-hole-bounds"
+   "area": 9552.156734877299,
+   "bounds": [
+    [
+     0.0,
+     -31.055,
+     -31.055
+    ],
+    [
+     17.75,
+     31.055,
+     31.055
+    ]
+   ],
+   "centroid": [
+    8.874999999999996,
+    0.0,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "Axial integrals of the cylindrical annulus, shoulder and rim blends, with the transverse bore removed from each section and its cylindrical wall added.",
+   "volume": 32509.94434982483
   }
  },
  "slotted_plate_000070_s20260507": {
@@ -27194,10 +32779,29 @@
   }
  },
  "spacer_ring_002522_s20260505": {
-  "disagreement": "arris_bug",
+  "disagreement": "occt_wrong",
   "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-slot-into-rounded-rim-bounds"
+   "area": 6952.748328475249,
+   "bounds": [
+    [
+     0.0,
+     -52.41,
+     -52.41
+    ],
+    [
+     1.57,
+     52.39509137314296,
+     52.41
+    ]
+   ],
+   "centroid": [
+    0.7859732708001721,
+    -0.3290675564901109,
+    0.0
+   ],
+   "kind": "closed_form",
+   "note": "a ring, bored and filleted at its four rim circles, cut across its wall by a box (the strip |z| < w, radially through, axially from the bottom face to the box's top): each measure is a one-dimensional integral over the radius of the column the cut takes (g(rho) over the strip's arc 2 rho asin(w / rho)), its walls and its floor (tools/cq_closed_forms.py, slotted_ring_measures): SlottedRing(big=52.41, small=41.925, h=1.57, f=0.42, bottom=0.0, w=1.25, hi=1.285, y0=36.182, y1=58.152)",
+   "volume": 4800.181744016352
   }
  },
  "spacer_ring_008375_s20260505": {

@@ -3,17 +3,19 @@
 The stem lists and verdicts are derived from [BenchCAD](https://huggingface.co/datasets/BenchCAD/BenchCAD)
 `code_gen` revision `5919f578ab09ec283603a082fab07c7639ab56eb` and
 shared under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
-The replay uses arris 0.12.0 and the existing pinned oracle rows.
+The original replay used arris 0.12.0 and the pinned oracle rows.
 
-Regenerate the checked verdicts from the repository root.
+Regenerate the active component verdicts from the repository root.
 
 ```sh
 root=tests/fixtures/c2/benchcad
 work=$(mktemp -d .scratch/loft-verdicts.XXXXXX)
 uv run --locked --extra corpus tools/cq_closed_forms.py \
+  --workers 4 --timeout 240 \
   --oracle-rows "$root/oracle.jsonl.gz" --out "$work/verdicts.json" \
   @"$root/loft-replay/verdicts.args"
 uv run --locked --extra corpus tools/cq_closed_forms.py \
+  --workers 4 --timeout 240 \
   --oracle-rows "$root/oracle.jsonl.gz" --out "$work/trim-verdict.json" \
   @"$root/loft-replay/trim-verdict.args"
 cmp "$work/verdicts.json" "$root/loft-replay/verdicts.json"
@@ -92,3 +94,21 @@ and 736 disagreements, with zero unclassified rows and zero timeouts.
 The 1,176 in-subset rows include zero `cq_bug` rows. Every oracle row
 matched its pinned report. The table digest is
 `eebe8e17988287db6e6000202b74e52a439b7db638915a8291c3445a86b39a96`.
+
+
+### arris 0.14.0 verdicts
+
+The active `verdicts.json` contains 197 verdicts. The pin retires the
+verdicts for four gussets, 22 propellers and two knobs that
+now agree. Independent geometry resolves three knob and eight propeller
+measure gaps. The remaining loose propeller bounds have a two-blade
+regression. The 13 wing-nut programs with invalid oracle bodies return
+typed trim-fit refusals.
+[Two-blade union](../../../regression/cq-two-pitched-blades-bounds/) ·
+[Wing reduction](../../../regression/cq-wing-fillet-trim-misses-corner/)
+
+`wing-verdicts.json` is the published arris 0.14.0 construction record
+for the nine former refusals with a remaining measure gap. The candidate
+replays each of the nine with the frozen oracle and the released wheel.
+[Upstream section integrals](https://github.com/arris-labs/arris/blob/v0.14.0/tests/fixtures/blend/benchcad-wing-fillet-corner/README.md#oracle-record-and-cohort) ·
+[Pin report](../../../../../docs/reports/arris-0.14.0.md#benchcad)

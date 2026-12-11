@@ -1,0 +1,29 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "xfail": "The reported box takes the extent of the untrimmed support outside the placed blade union.",
+  "measures": {
+    "volume": 29800.14549409,
+    "area": 7974.722185784,
+    "centroid": [
+      1.35495335,
+      -2.47051665,
+      2.49584499
+    ],
+    "bounds": [
+      [
+        -33.75741918928666,
+        -54.73107346836893,
+        -7.63
+      ],
+      [
+        63.198,
+        21.06,
+        16.79
+      ]
+    ],
+    "shells": 1,
+    "solids": 1,
+    "genus": 0
+  }
+}

@@ -54,7 +54,7 @@ jobs:
           verdicts=("$root/verdicts.json")
           if [[ "$CORPUS" == benchcad ]]; then
             verdicts+=("$root/loft-replay/verdicts.json" "$root/loft-replay/trim-verdict.json"
-                       "$root/shell-replay/verdicts.json")
+                       "$root/shell-replay/verdicts.json" "$root/loft-replay/wing-verdicts.json")
           fi
           uv run --locked --extra corpus python tools/cq_corpus.py --corpus "$CORPUS" \
             --verdicts "${verdicts[@]}" --replay-oracle-rows "$root/oracle.jsonl.gz" \

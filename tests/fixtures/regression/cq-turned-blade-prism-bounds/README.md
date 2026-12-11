@@ -16,3 +16,7 @@ arris 0.12.0 agrees on the volume, area and centroid. It reports X min
 near −6.373461 and Z max near 8.705258. The six vertices give −4 and
 7.334940. `oracle.json` records this program under CadQuery 2.3.0 and
 Open CASCADE 7.9.3.0, with all measures matching the construction.
+
+The isolated prism passes on arris 0.14.0. With two pitched blades and
+an intersecting hub, some source programs still report a loose box.
+[Reduced union](../cq-two-pitched-blades-bounds/)

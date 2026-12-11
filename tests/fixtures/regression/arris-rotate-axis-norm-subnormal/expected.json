@@ -31,6 +31,5 @@
         6
       ]
     ]
-  },
-  "xfail": "Native motion with a subnormal squared axis length produces an invalid body."
+  }
 }

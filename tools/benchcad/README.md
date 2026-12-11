@@ -801,3 +801,20 @@ one paired score with zero normalized voxel IoU from both graders.
 The other 719 Gym rows match the control field for field.
 [Replay and CI artifacts](../../docs/reports/benchcad-vision2code-solid-rotate.md) ·
 [Replay fixture](../../tests/fixtures/benchcad-vision2code/solid-rotate/replay.json)
+
+
+### arris 0.14.0 replay
+
+Run the eleven-arm [replay sequence](#translation-replay) with the locked
+arris 0.14.0 wheel. Use the verified standalone rotation artifacts from
+0.13.0 as the control. Supply both roots to compare every Gym row by arm,
+official ID and program hash. The test verifies both sets of digests and
+reconciles all changes against the frozen inputs.
+
+```sh
+BENCHCAD_ARRIS_0_14_0_BEFORE="$control" \
+  BENCHCAD_ARRIS_0_14_0_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_arris_0_14_0_replay.py
+```
+
+[Pin replay report](../../docs/reports/arris-0.14.0.md#vision2code-replay)
