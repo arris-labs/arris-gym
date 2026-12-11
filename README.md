@@ -40,8 +40,8 @@ The library provides execution and scoring for external training loops.
 
 On arris 0.14.0, static reach is 15,656 of 17,900 BenchCAD programs and
 all 968 CAD-Recode validation programs. Against committed CadQuery
-reports, 13,106 BenchCAD rows and 918 CAD-Recode rows agree in the local
-replay, with zero unclassified rows and timeouts in either corpus.
+reports, 13,106 BenchCAD rows and 918 CAD-Recode rows agree on both
+x86-64 and aarch64, with zero unclassified rows and timeouts in either corpus.
 [BenchCAD fidelity][benchcad] ·
 [CAD-Recode fidelity][cadrecode]
 

@@ -283,7 +283,7 @@ The 720 arm records reproduce on both CI architectures with 297 paired
 scores, 276 useful pairs and zero Gym timeouts. C1 and C2 reproduce.
 [Standalone rotation replay](reports/benchcad-vision2code-solid-rotate.md)
 
-The local arris 0.14.0 replay has 13,106 BenchCAD and 918 CAD-Recode
+On x86-64 and aarch64, arris 0.14.0 has 13,106 BenchCAD and 918 CAD-Recode
 agreements. The same 720 arm records yield 300 paired scores, 278 useful
 pairs and zero Gym timeouts. The reduced Matched Luna
 venturi still exceeds the agreement thresholds with explicit loft section

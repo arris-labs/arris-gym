@@ -1402,7 +1402,8 @@ against the same oracle bytes. The two BenchCAD vertex-blend verdicts
 remain `by_design` under ADR-0025.
 [Pin report](reports/arris-0.13.0.md#fidelity-replay)
 
-The 0.14.0 local replay retains all 300 C1 agreements. BenchCAD has
+The local 0.14.0 replay retains all 300 C1 agreements. On both CI
+architectures, the full fidelity tables match the local digests. BenchCAD has
 13,106 agreements at reach 15,656/17,900. CAD-Recode has 918 agreements
 at reach 968/968. Both full corpora have zero unclassified rows,
 timeouts and in-subset `cq_bug` rows.
@@ -1470,7 +1471,7 @@ on x86-64 and aarch64 (ADR-0031).
 - **Measured on the slice (arris 0.14.0, reward 1).** All 300 rows
   retain exact IoU 1 and score `ok`. On 54 venturis, tighter bounds
   change the surface term and reward with the same body digests.
-  The local table digest is `ff59d6cc…154`.
+  On x86-64 and aarch64 the table digest is `ff59d6cc…154`.
   [Pin report](reports/arris-0.14.0.md#c1-rescore)
 - `tools/rescore_diff.py A B` names the rows two tables differ at and the first
   stage each differs at.
@@ -1657,8 +1658,9 @@ remain unpaired. Ten stop at a kernel refusal and three at an unsupported
 form.
 [Standalone rotation replay](reports/benchcad-vision2code-solid-rotate.md)
 
-The arris 0.14.0 replay keeps the 720 frozen inputs. The local run
-has 300 paired scores, 278 useful pairs and zero Gym timeouts.
+The arris 0.14.0 replay keeps the 720 frozen inputs. Both CI
+architectures reproduce all eleven digest pairs, with 300 paired scores,
+278 useful pairs and zero Gym timeouts.
 Three refused fuses build on the new pin. Seven of the 310
 upstream-scored records still stop at a refusal and three at an
 unsupported form. Reward version 1 applies to the new results.

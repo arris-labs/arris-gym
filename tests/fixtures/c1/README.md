@@ -118,6 +118,7 @@ At arris 0.14.0 the table digest is
 Relative to 0.13.0, the surface term and reward change on 54 rows with
 tighter venturi bounds. The program and STEP hashes, both body digests,
 statuses, IoU routes, and remaining score terms match on every row.
+[CI verification](../../../docs/reports/arris-0.14.0.md#cross-architecture-verification) ·
 [Pin replay report](../../../docs/reports/arris-0.14.0.md#c1-rescore)
 
 On arris 0.12.0, both jobs at `6a4538f` matched the earlier digest

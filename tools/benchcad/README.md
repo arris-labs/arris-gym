@@ -817,4 +817,5 @@ BENCHCAD_ARRIS_0_14_0_BEFORE="$control" \
   uv run --locked --offline pytest tests/test_benchcad_arris_0_14_0_replay.py
 ```
 
+[CI verification](../../docs/reports/arris-0.14.0.md#cross-architecture-verification) ·
 [Pin replay report](../../docs/reports/arris-0.14.0.md#vision2code-replay)

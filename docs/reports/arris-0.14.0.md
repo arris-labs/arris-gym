@@ -456,3 +456,38 @@ The other 662 rows differ only in the kernel version fields.
 | `pilot` | `dcafacd34d31dc10d307a8f692f1f7ed1a0ac798f04add45ef5508445b4440df` | `d5b1e8bdf90b9ca6e72aca7f45c956f89e769a6aab8114ac1023a5643bc5a639` |
 | `qwen-compact` | `df37b82a6736a8c3bb3b196ed7560c85079e639b32492b7ebae38eef73f1fa8d` | `61294ae063f23e28c8597003c8d787ff526f78ee6fc5a7ec9084d955f4008f77` |
 | `qwen-default` | `0b3f2ff7b2427afde018fd434d4001fb81418f045365b9607356b9f55154962b` | `57de432d4ea829c3cb0d83742db6be1b92af6f6bfa088ea7d200f63140ec51fe` |
+
+## Cross-architecture verification
+
+All ten jobs passed at [`b3d5724b45499b9d61db0397cb8677995da469ff`](https://github.com/arris-labs/arris-gym/commit/b3d5724b45499b9d61db0397cb8677995da469ff)
+on `plan/bump-arris-0-14`. Its tree differs from the pin at `dd7df8d`
+only by the Vision2Code replay workflow. Both runners used four replay
+workers and the deadlines from the [probes](#deadline-probes).
+
+- Both [C1 tables](#c1-rescore) matched the committed table under
+  `tools/rescore_diff.py`. The rescore took 572.73 s on x86-64 and
+  330.65 s on aarch64.
+- `tools/check_fidelity_replay.py` verified both [BenchCAD](#benchcad)
+  and [CAD-Recode](#cad-recode) tables, oracle rows and reports on each
+  architecture. Neither corpus had a timeout, unclassified row or
+  in-subset `cq_bug`.
+- All eleven [Vision2Code digest pairs](#vision2code-replay) matched
+  the local run on each architecture. The replay tests checked each
+  downloaded arm against the frozen inputs and committed evidence.
+
+Times below cover entire jobs. The SHA-256 values identify the downloaded
+ZIP archives, which include runner-specific evidence. Each matched its
+GitHub artifact digest. The gate produces no archive.
+
+| Job | Architecture | Duration | Archive SHA-256 |
+|---|---|---:|---|
+| [BenchCAD](https://github.com/arris-labs/arris-gym/actions/runs/48895085359/job/150371388706) | x86-64 | 40m 14s | `089707317bce51186bbc36ee9dcb2049280edb6eadd8e4d49ddd76883650e570` |
+| [BenchCAD](https://github.com/arris-labs/arris-gym/actions/runs/48895085359/job/150371388711) | aarch64 | 37m 24s | `6197521420b973f5f285f9e3279e03b93e6b60d1a5871867d7d0a29d79e1d97a` |
+| [C1 rescore](https://github.com/arris-labs/arris-gym/actions/runs/48895086229/job/150371376422) | x86-64 | 9m 44s | `d8b5c0af50950f1b5bc73c34bf7bd75682b618c45d58b28351198be166c79d48` |
+| [C1 rescore](https://github.com/arris-labs/arris-gym/actions/runs/48895086229/job/150371376100) | aarch64 | 5m 42s | `88d424776c3ee03ef41a585942855a5cb2c2a06063893ae12f1f6015dca153bd` |
+| [CAD-Recode](https://github.com/arris-labs/arris-gym/actions/runs/48895085359/job/150371388447) | x86-64 | 2m 18s | `7be55cc4731c64b941281535930803e0beb93f4de480f77f6aec96f3e6186013` |
+| [CAD-Recode](https://github.com/arris-labs/arris-gym/actions/runs/48895085359/job/150371388772) | aarch64 | 1m 24s | `cfda95c3e00d07e54cbffb6c1a10e863884b4e30fcebdbe528550c62ee451941` |
+| [Gate](https://github.com/arris-labs/arris-gym/actions/runs/48895086229/job/150371376297) | x86-64 | 15m 04s | — |
+| [Gate](https://github.com/arris-labs/arris-gym/actions/runs/48895086229/job/150371376298) | aarch64 | 15m 01s | — |
+| [Vision2Code](https://github.com/arris-labs/arris-gym/actions/runs/48895086535/job/150371377126) | x86-64 | 5m 21s | `27a04ffb2552f40b0b3fcdbbc63225163eb4c66115424685c36061bce3afec71` |
+| [Vision2Code](https://github.com/arris-labs/arris-gym/actions/runs/48895086535/job/150371376411) | aarch64 | 3m 59s | `b07bde3a96d8316fea2381883abc31ad1d788c6b944cae203f27a918baf7b574` |

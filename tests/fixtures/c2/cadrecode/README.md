@@ -85,6 +85,7 @@ The table digest is
 `dfa2e37f2eb63916237e5ffa86bc7f62286532b5d9d58a85e451a09abde9716f`.
 The oracle reports reproduce byte-for-byte, with uncompressed SHA-256
 `8d28ce1199f0b98f0878bdd63789fcfed2ee2e2648178b9a7289b17f2c1f195f`.
+[CI verification](../../../../docs/reports/arris-0.14.0.md#cross-architecture-verification) ·
 [arris 0.14.0 comparison](../../../../docs/reports/arris-0.14.0.md#cad-recode)
 
 ### arris 0.12.0 control

@@ -374,6 +374,7 @@ targets and upstream grades. Its reduced CAD-Recode fixtures for stems
 `366` and `394` retain the validation corpus's CC-BY-NC-4.0 licence.
 The pinned CadQuery 2.3.0 and Open CASCADE 7.9.3.0 environment supplies
 the independent measures.
+[CI verification](docs/reports/arris-0.14.0.md#cross-architecture-verification) ·
 [Pin report](docs/reports/arris-0.14.0.md) ·
 [CAD-Recode data attribution](tests/fixtures/c2/cadrecode/)
 

@@ -59,6 +59,7 @@ Candidate statuses are 15,057 `ok`, 2,243 `unsupported_api`, 592
 `7369b1772d253a6c15d9545fd0596eead0050c9418e541f0aca5c42d28274263`.
 The oracle reports reproduce byte-for-byte, with uncompressed SHA-256
 `db298f073af368bc5a73f6856134cd0c8bcafa4bb3a9f6a7911de668fd49136b`.
+[CI verification](../../../../docs/reports/arris-0.14.0.md#cross-architecture-verification) ·
 [arris 0.14.0 comparison](../../../../docs/reports/arris-0.14.0.md#benchcad)
 
 ### arris 0.12.0 control

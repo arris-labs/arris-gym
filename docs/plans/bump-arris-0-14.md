@@ -83,7 +83,7 @@ and any change to the evidence for the deferred Luna venturi.
   C2 verdicts and record the per-corpus and per-arm changes and new
   digests. Land the pin, active expectations, fixtures for behavior
   changes, and Unreleased bullet together after `tools/gate.sh` passes.
-- [ ] Step 4 **[2]** **[CI]** **[conductor-run]** — Verify the final SHA
+- [x] Step 4 **[2]** **[CI]** **[conductor-run]** — Verify the final SHA
   on both runners with the gate and full replays. Compare canonical C1
   and C2 digests and all eleven Gym and comparison digest pairs with
   local evidence. Record job links, SHA, timings and artifact digests
