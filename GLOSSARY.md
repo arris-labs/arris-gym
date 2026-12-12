@@ -47,6 +47,10 @@ something else: a Python exception.
 **Target**:
 The body a result is scored against; in the re-scored table, the oracle's
 STEP of the same program read by a step worker (ADR-0011).
+A **compound target** is one checked body representing every separate
+material piece of a single part in the frozen STEP, each in its original
+position. A sealed cavity adds an inner shell and no material piece
+(ADR-0016). ADR-0011 currently limits STEP input to one solid.
 _Avoid_: gold
 
 **Candidate**:
@@ -109,8 +113,8 @@ _Avoid_: scorer process, evaluator
 
 **Step worker**:
 The worker that reads a STEP text into a fresh model with `read_step` and
-writes the one solid's body bytes, which a body worker then checks and
-measures; a STEP from the oracle is a hostile program's output (ADR-0011).
+writes the bytes of one body. A body worker then checks and measures it.
+A STEP from the oracle is a hostile program's output (ADR-0011).
 _Avoid_: STEP reader, importer
 
 **Exec spec**:

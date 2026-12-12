@@ -1,6 +1,6 @@
 # Idea: Compound STEP targets for BenchCAD
 
-- Status: Open
+- Status: Accepted (A)
 - Raised: 2026-12-12
 - Prompt (verbatim from the human): "compound STEP targets for BenchCAD"
 
@@ -110,3 +110,7 @@ A or B needs an ADR amending ADR-0011 and ADR-0032, including how failed
 preflight rows count under ADR-0034. No later questions.
 
 ## Decision
+
+- **Q1 (2026-12-12)** “yes”. Accept A. Admit verified, separated pieces
+  as one target by default across callers, subject to the export and
+  replay checks above. The single-solid rule remains in effect until then.
