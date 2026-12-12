@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 from arris_gym.census import benchcad
+from arris_gym.sandbox._run import DEFAULT_TIMEOUT, check_timeout
 from arris_gym.sandbox._target import step_sha256
 from arris_gym.sandbox._zygote import ENVIRONMENT
 
@@ -137,6 +138,15 @@ def _capture_geometry(out: Path) -> None:
     )
 
 
+def _parse_timeout(value: str) -> float:
+    timeout = float(value)
+    try:
+        check_timeout(timeout)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(str(exc)) from exc
+    return timeout
+
+
 def _main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -161,6 +171,13 @@ def _main() -> None:
     replay.add_argument("--bundle", type=Path, required=True)
     replay.add_argument("--out", type=Path, required=True)
     replay.add_argument("--stem", action="append", help="restrict to these manifest IDs")
+    replay.add_argument(
+        "--target-timeout",
+        type=_parse_timeout,
+        default=DEFAULT_TIMEOUT,
+        metavar="SECONDS",
+        help="shared deadline for both workers per target (default: %(default)s seconds)",
+    )
     args = parser.parse_args()
     if args.command == "geometry":
         _capture_geometry(args.out)
@@ -172,7 +189,9 @@ def _main() -> None:
         with open_upstream(args.upstream) as upstream:
             _audit_capture(upstream, args.bundle, args.out)
     elif args.command == "replay":
-        _replay_compounds(args.bundle, args.out, _C2_ORACLE.parent, args.stem)
+        _replay_compounds(
+            args.bundle, args.out, _C2_ORACLE.parent, args.stem, target_timeout=args.target_timeout
+        )
     else:
         with open_upstream(args.upstream) as upstream:
             _capture_controls(upstream, args.out)

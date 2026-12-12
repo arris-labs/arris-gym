@@ -16,6 +16,7 @@ from pydantic import model_validator
 
 from arris_gym.rescore import RescoreRow
 from arris_gym.sandbox import Measures, Sandbox, Status, TargetResult, Versions
+from arris_gym.sandbox._run import DEFAULT_TIMEOUT, check_timeout
 from benchcad._bundle import UpstreamGrade, _Frozen, _json, _sha, _Sha256
 from benchcad._comparison import _grade_pairs, _PairScores
 from benchcad._compound_audit import _CaptureAudit, _FaceTraces, _OrdinaryGrade
@@ -155,6 +156,8 @@ def _preflight(
     capture: _CompoundRow,
     faces: _FaceTraces | None,
     ordinary: _OrdinaryGrade | None,
+    *,
+    target_timeout: float,
 ) -> tuple[_ReplayRow, dict[str, str | tuple[str, ...]]]:
     record_id = capture.reference.record_id
     target = None
@@ -170,7 +173,7 @@ def _preflight(
             messages["export"] = str(exc)
         else:
             export_check = "verified"
-            result = sandbox.read_target(step.decode())
+            result = sandbox.read_target(step.decode(), timeout=target_timeout)
             target = _target(result, capture.export)
             if result.message:
                 messages["target"] = result.message
@@ -265,8 +268,16 @@ def _summary(
     )
 
 
-def _replay_compounds(bundle: Path, out: Path, c2: Path, stems: list[str] | None = None) -> None:
+def _replay_compounds(
+    bundle: Path,
+    out: Path,
+    c2: Path,
+    stems: list[str] | None = None,
+    *,
+    target_timeout: float = DEFAULT_TIMEOUT,
+) -> None:
     """Check all selected frozen IDs with one worker and write preflight and timing records."""
+    check_timeout(target_timeout)
     raw = (bundle / "manifest.json").read_bytes()
     manifest = _CompoundManifest.model_validate_json(raw)
     manifest_sha256 = _sha(raw)
@@ -303,6 +314,7 @@ def _replay_compounds(bundle: Path, out: Path, c2: Path, stems: list[str] | None
                 capture,
                 audit.existing_face_traces.get(stem) if audit else None,
                 audit.ordinary_jobs.get(stem) if audit else None,
+                target_timeout=target_timeout,
             )
             diagnostics[stem] = {"seconds": time.monotonic() - started, "messages": messages}
             rows.append(row)
@@ -326,7 +338,12 @@ def _replay_compounds(bundle: Path, out: Path, c2: Path, stems: list[str] | None
     )
     (out / "diagnostics.json").write_text(
         json.dumps(
-            {"machine": platform.machine(), "workers": 1, "jobs": diagnostics},
+            {
+                "machine": platform.machine(),
+                "workers": 1,
+                "target_timeout": target_timeout,
+                "jobs": diagnostics,
+            },
             indent=2,
             sort_keys=True,
             allow_nan=False,

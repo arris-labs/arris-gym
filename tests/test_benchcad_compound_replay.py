@@ -5,6 +5,7 @@ from __future__ import annotations
 import gzip
 import json
 import os
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -12,13 +13,13 @@ import pytest
 
 from arris_gym.rescore import RescoreEntry, rescore
 from arris_gym.reward import IouRoute
-from arris_gym.sandbox import Dialect, Sandbox, Status
+from arris_gym.sandbox import Dialect, Sandbox, Status, TargetResult
 from benchcad._bundle import UpstreamGrade, _json, _sha
 from benchcad._compound_capture import _CompoundManifest, _CompoundRow, _export_hashes, _Render
 from benchcad._compound_geometry import _native_step
 from benchcad._compound_replay import _replay_compounds, _ReplayRecord, _summary
 from benchcad._compound_upstream import _GradeFailure, _MeshTrace, _ScoreTrace
-from benchcad.compound_targets import _C2_ORACLE, _CONTROLS
+from benchcad.compound_targets import _C2_ORACLE, _CONTROLS, _main
 
 _BUNDLE = _CONTROLS.parent
 _REGRESSION = _BUNDLE.parent / "regression" / "compound-omission-iou"
@@ -141,6 +142,7 @@ def test_replay_preflights_every_id_without_model_dispatch(
     assert report.summary.paired_scored.gym_reward is None
     timing = json.loads((out / "diagnostics.json").read_bytes())
     assert timing["workers"] == 1
+    assert timing["target_timeout"] == 5.0
     assert timing["jobs"].keys() == rows.keys()
 
     # Supply observed grades for every ID that would have a pair absent preflight.
@@ -171,6 +173,79 @@ result = first.fuse(second)
     assert pairs.records == pairs.useful == 1
     assert pairs.upstream_iou == pairs.gym_original_iou == pairs.gym_voxel_iou == 1.0
     assert pairs.gym_reward == full.score.reward
+
+
+def test_replay_cli_applies_target_deadline_and_records_it_in_diagnostics(
+    preflight_bundle: tuple[Path, dict[str, str]],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The override reaches the sandbox, while equal outcomes retain their replay digest."""
+    bundle, ids = preflight_bundle
+    stem = ids["eligible"]
+    baseline = tmp_path / "baseline"
+    _replay_compounds(bundle, baseline, _C2_ORACLE.parent, [stem])
+
+    read_target = Sandbox.read_target
+    deadlines = []
+
+    def observe(sandbox: Sandbox, step: str, *, timeout: float) -> TargetResult:
+        deadlines.append(timeout)
+        return read_target(sandbox, step, timeout=timeout)
+
+    out = tmp_path / "override"
+    monkeypatch.setattr(Sandbox, "read_target", observe)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "compound_targets.py",
+            "replay",
+            "--bundle",
+            str(bundle),
+            "--out",
+            str(out),
+            "--stem",
+            stem,
+            "--target-timeout",
+            "180.5",
+        ],
+    )
+    _main()
+    assert deadlines == [180.5]
+    timing = json.loads((out / "diagnostics.json").read_bytes())
+    assert timing["target_timeout"] == 180.5
+    assert timing["workers"] == 1
+    assert (out / "replay.json").read_bytes() == (baseline / "replay.json").read_bytes()
+
+
+@pytest.mark.parametrize("timeout", ["0", "-1", "inf", "-inf", "nan"])
+def test_replay_cli_rejects_nonpositive_and_nonfinite_deadlines(
+    timeout: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Invalid deadlines fail before reading a bundle or opening the output directory."""
+    out = tmp_path / "output"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "compound_targets.py",
+            "replay",
+            "--bundle",
+            str(tmp_path),
+            "--out",
+            str(out),
+            f"--target-timeout={timeout}",
+        ],
+    )
+    with pytest.raises(SystemExit) as exc:
+        _main()
+    assert exc.value.code == 2
+    assert "timeout must be a positive finite number of seconds" in capsys.readouterr().err
+    assert not out.exists()
 
 
 def test_compound_rescore_uses_volume_and_keeps_stage_precedence() -> None:

@@ -111,9 +111,10 @@ uv run --locked --offline python tools/benchcad/compound_targets.py replay \
   --bundle tests/fixtures/benchcad-compound-targets --out .scratch/compound-targets/replay
 ```
 
-`diagnostics.json` holds the machine, elapsed seconds per ID and worker
-messages. Repeat `--stem ID` to time selected IDs with the same single
-worker and sandbox defaults as the full replay.
+`diagnostics.json` holds the machine, target deadline, elapsed seconds per
+ID and worker messages. Repeat `--stem ID` to time selected IDs with one
+replay worker. `--target-timeout SECONDS` sets the positive, finite deadline
+shared by the step and body workers for each target. It defaults to 5 s.
 
 Compare a fresh full replay against the pinned x86-64 artifact.
 [Frozen replay and timing cases](../../tests/fixtures/benchcad-compound-targets/README.md#frozen-gym-replay)

@@ -55,13 +55,15 @@ changes to `cq`, the pinned wheel or existing frozen comparisons.
   `F=tests/fixtures/benchcad-compound-targets` and
   `R=.scratch/compound-targets`. Separate timings and machine details from
   canonical rows. Keep only the attributed excerpt and evidence in git.
-  Follow ADR-0032 for export limits. Retain the sandbox defaults and use
-  a single replay worker for both timing and comparison.
+  Follow ADR-0032 for export limits. Keep the library default deadline at
+  5 s and use a single replay worker for both timing and comparison.
 - `probe geometry --out FILE` regenerates the canonical observations from
   the frozen STEP controls and constructed cases using isolated workers.
 - `probe replay --bundle DIR --out DIR` checks the frozen exports and
   reports preflight, eligibility and separate timings. Repeat `--stem ID`
-  to time a subset with the same single worker and sandbox defaults.
+  to time a subset. Pass `--target-timeout SECONDS` to set the positive,
+  finite deadline shared by the step and body workers for each target.
+  The diagnostics record the effective deadline alongside wall times.
 
 ## Steps
 
@@ -115,11 +117,19 @@ Grade determines tier per `.agents/tiers.md`.
   --out "$R/replay"`. Pin family and outcome counts, body hashes, target
   statuses, measures and canonical digest in `$F/replay.json`. Test totals
   and deliberate row corruption. Identify slow cases for CI timing.
-- [ ] Step 9 **[3] [CI]** — Add plan-ref offline replay on both CI architectures.
-  Time slow cases at the intended concurrency before the full matrix.
-  Compare step 8 evidence and C1 CI results. Record runs, machine data,
-  timing, failures and equal digests in `docs/reports/benchcad-compound-step-targets.md`.
-  Resolve any divergence before landing.
+- [ ] Step 9 **[3] [CI]** — Calibrate the benchmark replay deadline on the
+  plan ref with one worker per CI architecture. Measure slow cases from
+  every observed timeout family and representative borderline cases with
+  a 600 s probe deadline. The local `worm_screw_016605_s20260505` probe
+  took 139.4 s, which leaves little margin under a 180 s deadline on a slower
+  machine. Use the measured completions on both architectures
+  to choose a replay deadline with headroom. Investigate any case still
+  reaching the probe deadline before choosing the replay setting. Re-run
+  all 827 IDs, regenerate the frozen replay, and require equality of every
+  row and the digest on both architectures against the regenerated pin.
+  Record runs, machine data, timing, failures, deadline and equal digests
+  in `docs/reports/benchcad-compound-step-targets.md`. Compare C1 CI results
+  against the existing single-solid pin. Resolve any divergence before landing.
   Progress at `411c77c`: C1 passed on both architectures. Both full compound
   replays verified 827 exports and failed the pinned digest comparison.
   [CI runs and diagnosis](../reports/benchcad-compound-step-targets.md)
@@ -135,8 +145,9 @@ Grade determines tier per `.agents/tiers.md`.
   Duplicate boxes give `runtime` and no body.
   A valid candidate against a rejected target gets `target`, reward −1.
   A failed candidate still gets `program` when the target fails too.
-- Step 8 reproduces on both machines with all 827 IDs, at least one real
-  compound admitted, no unexplained loss of pieces and matching digests.
+- The calibrated replay reproduces on both machines against the regenerated
+  pin with all 827 IDs, at least one real compound admitted, no unexplained
+  loss of pieces and matching digests.
   C1 retains 300 exact IoUs of 1 and `tests/fixtures/c1/rescore.json` digest.
 
 ## Docs to update on completion
@@ -147,12 +158,13 @@ Grade determines tier per `.agents/tiers.md`.
 
 ## Open questions
 
-- ⚠ OPEN: The full replays at the default shared deadline changed 33 local
+- Settled, benchmark replay deadline: full replays at the default changed 33 local
   `ok` targets to `timeout` on CI x86-64 and 28 on aarch64. Deadlines
   expired in both worker types. The pair check dominates the sampled
-  impellers and gears. Tested work caps that stop it early refuse saved
-  successful targets. Resolve the kernel cost under the existing checks
-  and deadline before repeating full replay verification.
+  impellers and gears. The human approved calibrating a longer deadline
+  for this benchmark's replay and regenerating its pin. Keep the geometry
+  checks, one worker, both worker stages under one deadline, and every row.
+  Keep the original default-deadline regression and the library's 5 s default.
   [Timing regression](../../tests/fixtures/regression/compound-impeller-check-deadline/) ·
   [CI evidence](../reports/benchcad-compound-step-targets.md)
 - Settled, omission IoU: the human approved accepting the pinned
