@@ -111,7 +111,7 @@ Grade determines tier per `.agents/tiers.md`.
   Report counts over all selected IDs, including failures before inference.
   Keep existing manifests intact. No changes to paid dispatch.
   Test `rescore` stage precedence, reward and omission controls below.
-- [ ] Step 8 **[2] [conductor-run]** — Run `probe replay --bundle "$F"
+- [x] Step 8 **[2] [conductor-run]** — Run `probe replay --bundle "$F"
   --out "$R/replay"`. Pin family and outcome counts, body hashes, target
   statuses, measures and canonical digest in `$F/replay.json`. Test totals
   and deliberate row corruption. Identify slow cases for CI timing.
@@ -126,8 +126,10 @@ Grade determines tier per `.agents/tiers.md`.
 - `tools/gate.sh` including target, rescore, preflight and property tests.
   Two unit cubes at [0,1] and [3,4] along x with y,z in [0,1] give
   `ok`, two pieces, volume 2, area 12, centroid (2,0.5,0.5).
-  Exact IoU is 1 for both and 0.5 for one. The cavity control has two
-  pieces and three shells. Duplicate boxes give `runtime` and no body.
+  At the arris 0.14.0 pin exact-route IoU is 1 for both and
+  `0.49999999999999994` for either omission. The strict regression asserts
+  the closed form 0.5. The cavity control has two pieces and three shells.
+  Duplicate boxes give `runtime` and no body.
   A valid candidate against a rejected target gets `target`, reward −1.
   A failed candidate still gets `program` when the target fails too.
 - Step 8 reproduces on both machines with all 827 IDs, at least one real
@@ -142,9 +144,14 @@ Grade determines tier per `.agents/tiers.md`.
 
 ## Open questions
 
-- ⚠ OPEN: Exact-route IoU for either omitted unit cube is
-  `0.49999999999999994` on arris 0.14.0. Both cubes together give 1.
-  The strict regression retains the 0.5 acceptance assertion.
+- ⚠ OPEN: With one replay worker and the default deadline,
+  `impeller_007795_s20260505` changed from `ok` in the full x86-64 replay
+  to a body worker `timeout` in the six-ID timing replay. Step 9 tests the
+  borderline and timeout cases on both CI architectures.
+  [Timing regression](../../tests/fixtures/regression/compound-impeller-check-deadline/)
+- Settled, omission IoU: the human approved accepting the pinned
+  exact-route result for both one-cube omissions while keeping the
+  strict regression against the closed form.
   [Omission regression](../../tests/fixtures/regression/compound-omission-iou/)
 - Settled, C2 capture: all 827 exports are frozen. The ordinary upstream
   render fails for seven IDs before complete mesh evidence, and the grade

@@ -203,6 +203,16 @@ merging and usable joined boundaries.
 - State — The strict regression asserts 0.5 for both candidates.
   [Omission regression](../tests/fixtures/regression/compound-omission-iou/)
 
+### compound-impeller-check-deadline
+
+- What — The body worker for `impeller_007795_s20260505` hit the default
+  deadline on a timing replay after succeeding in the full replay.
+- Seen — Step 8 of the compound STEP targets plan, BenchCAD code_gen
+  revision `5919f578ab09ec283603a082fab07c7639ab56eb`, at `fe6a5ea`.
+- State — The strict regression compares the saved replays. The plan
+  tracks verification on x86-64 and aarch64.
+  [Timing regression](../tests/fixtures/regression/compound-impeller-check-deadline/)
+
 ### benchcad-voxelization-lobed-cap
 
 - What: the pinned upstream scorer catches a voxelization `MemoryError` and returns zero for a lobed solid.

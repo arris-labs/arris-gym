@@ -133,3 +133,45 @@ volume by more than the piece rounding budget in 122 traces, with a
 maximum relative residual of 0.000353. The original C2 measures are a
 separate computation on the pre-export shape. For the frozen STEP, the
 trace verifies transferred pieces and world-space triangle attribution.
+
+## Frozen Gym replay
+
+`replay.json` records the x86-64 run of all 827 IDs at `fe6a5ea` with
+one worker, the pinned arris 0.14.0 wheel and the sandbox defaults.
+Its canonical digest is
+`d16918adef8134376041db8fcf796e286c36bf2ee7fa21d0d7c892d1ed8ec9c9`.
+Each row has the input references and hashes, the target status and
+any body hash and checked measures, and the upstream preflight checks.
+[Replay command](../../../tools/benchcad/README.md#compound-step-controls)
+
+| Gym target status | IDs |
+|---|---:|
+| `ok` | 70 |
+| `arris_refusal` | 306 |
+| `runtime` | 366 |
+| `timeout` | 85 |
+
+All 70 checked targets have a known piece count equal to the C2
+reference. Of those, 68 also pass upstream preflight and are eligible.
+Upstream preflight fails for 184 of the 827 verified exports. The full
+replay took 841.4 seconds summed over the sequential preflight jobs.
+
+### Timing cases
+
+Use the following IDs as repeated `--stem ID` options for the CI
+timing check. The first run is the full replay. The second run selects
+the six IDs and verifies the same frozen bytes with the same defaults.
+Times are wall-clock seconds per preflight job, including caller work.
+
+| Official record ID | Full replay | Six-ID replay |
+|---|---:|---:|
+| `impeller_001396_s20260505` | 4.976 (`ok`) | 5.102 (`ok`) |
+| `impeller_007795_s20260505` | 4.846 (`ok`) | 5.008 (`timeout`) |
+| `impeller_008657_s20260505` | 4.792 (`ok`) | 4.749 (`ok`) |
+| `impeller_014951_s20260505` | 5.014 (`timeout`) | 5.013 (`timeout`) |
+| `spur_gear_000005_s20260507` | 4.645 (`ok`) | 4.575 (`ok`) |
+| `spur_gear_000825_s20260505` | 5.022 (`timeout`) | 5.021 (`timeout`) |
+
+The body worker reached the deadline for the borderline impeller in
+the repeat. The two timeout controls retained their statuses.
+[Timing regression](../regression/compound-impeller-check-deadline/)

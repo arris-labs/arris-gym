@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -12,15 +13,19 @@ import pytest
 from arris_gym.rescore import RescoreEntry, rescore
 from arris_gym.reward import IouRoute
 from arris_gym.sandbox import Dialect, Sandbox, Status
-from benchcad._bundle import UpstreamGrade
+from benchcad._bundle import UpstreamGrade, _json, _sha
 from benchcad._compound_capture import _CompoundManifest, _CompoundRow, _export_hashes, _Render
 from benchcad._compound_geometry import _native_step
-from benchcad._compound_replay import _Replay, _replay_compounds, _summary
+from benchcad._compound_replay import _replay_compounds, _ReplayRecord, _summary
 from benchcad._compound_upstream import _GradeFailure, _MeshTrace, _ScoreTrace
 from benchcad.compound_targets import _C2_ORACLE, _CONTROLS
 
 _BUNDLE = _CONTROLS.parent
 _REGRESSION = _BUNDLE.parent / "regression" / "compound-omission-iou"
+_DEADLINE = _BUNDLE.parent / "regression" / "compound-impeller-check-deadline"
+_GRIDFINITY = "gridfinity_bin_003403_s20260505"
+_BORDERLINE_IMPELLER = "impeller_007795_s20260505"
+_REPLAY_DIGEST = "d16918adef8134376041db8fcf796e286c36bf2ee7fa21d0d7c892d1ed8ec9c9"
 _CUBES = """import cadquery as cq
 first = cq.Solid.makeBox(1, 1, 1, cq.Vector(0, 0, 0))
 second = cq.Solid.makeBox(1, 1, 1, cq.Vector(3, 0, 0))
@@ -119,9 +124,7 @@ def test_replay_preflights_every_id_without_model_dispatch(
         guards.setattr(Sandbox, "run_many", unexpected)
         out = tmp_path / "output"
         _replay_compounds(bundle, out, _C2_ORACLE.parent)
-    payload = json.loads((out / "replay.json").read_bytes())
-    payload.pop("digest")
-    report = _Replay.model_validate_json(json.dumps(payload))
+    report = _ReplayRecord.model_validate_json((out / "replay.json").read_bytes())
     rows = {row.reference.record_id: row for row in report.rows}
     assert sorted(rows) == sorted(ids.values())
     assert report.summary.records == 6
@@ -225,3 +228,112 @@ def test_replay_checks_each_step_hash(
     assert payload["summary"]["export"] == {"invalid": 1}
     assert payload["summary"]["target"] == {"unavailable": 1}
     assert payload["summary"]["eligible"] == []
+
+
+@pytest.fixture(scope="module")
+def frozen_replay() -> _ReplayRecord:
+    return _ReplayRecord.model_validate_json((_BUNDLE / "replay.json").read_bytes())
+
+
+def test_frozen_replay_pins_every_selected_id(frozen_replay: _ReplayRecord) -> None:
+    manifest_bytes = (_BUNDLE / "manifest.json").read_bytes()
+    manifest = _CompoundManifest.model_validate_json(manifest_bytes)
+    assert frozen_replay.digest == _REPLAY_DIGEST
+    assert frozen_replay.manifest_sha256 == _sha(manifest_bytes)
+    assert frozen_replay.audit_sha256 == _sha((_BUNDLE / "capture-audit.json").read_bytes())
+    assert [(row.reference, row.export) for row in frozen_replay.rows] == [
+        (row.reference, row.export) for row in manifest.rows
+    ]
+    summary = frozen_replay.summary
+    assert summary.records == 827
+    assert summary.families == {
+        "ball_knob": 231,
+        "bucket": 58,
+        "dog_bone": 2,
+        "flat_link": 4,
+        "gridfinity_bin": 1,
+        "hinge": 220,
+        "hollow_tube": 6,
+        "impeller": 74,
+        "knob": 11,
+        "spur_gear": 9,
+        "torsion_spring": 125,
+        "torus_link": 80,
+        "worm_screw": 6,
+    }
+    assert summary.export == {"verified": 827}
+    assert summary.target == {"ok": 70, "arris_refusal": 306, "runtime": 366, "timeout": 85}
+    assert summary.target_piece_count == {"passed": 70, "unavailable": 757}
+    assert summary.render == {"passed": 820, "failed": 7}
+    assert summary.mesh == {"complete": 820, "unavailable": 7}
+    assert summary.upstream_self_grade == {"passed": 643, "failed": 184}
+    assert summary.eligible_records == len(summary.eligible) == 68
+    assert summary.paired_scored.records == 0
+    assert summary.paired_scored.gym_reward is None
+
+    gridfinity = next(row for row in frozen_replay.rows if row.reference.record_id == _GRIDFINITY)
+    assert gridfinity.reference.record_id in summary.eligible
+    assert gridfinity.target is not None
+    assert gridfinity.target.measures is not None
+    assert gridfinity.target.measures.solids == gridfinity.target.measures.shells == 2
+    assert gridfinity.target.body_sha256 == (
+        "926a76c7cb747ac208b1fef3f16f1e35630b6cc31f49c54033ff4b467fbe9b98"
+    )
+
+
+@pytest.mark.parametrize("field", ["body_sha256", "measures", "status"])
+def test_frozen_replay_rejects_row_corruption(frozen_replay: _ReplayRecord, field: str) -> None:
+    artifact = frozen_replay.model_dump(mode="json")
+    row = next(row for row in artifact["rows"] if row["target"]["status"] == "ok")
+    match field:
+        case "body_sha256":
+            row["target"][field] = "0" * 64
+        case "measures":
+            row["target"][field]["volume"] += 1
+        case "status":
+            row["target"][field] = "runtime"
+    with pytest.raises(ValueError, match="compound replay digest differs"):
+        _ReplayRecord.model_validate_json(json.dumps(artifact))
+
+
+def test_frozen_replay_reconciles_totals_even_if_redigested(frozen_replay: _ReplayRecord) -> None:
+    payload = frozen_replay.model_dump(mode="json", exclude={"digest"})
+    payload["rows"].pop()
+    tampered = {**payload, "digest": _sha(_json(payload).encode("utf-8"))}
+    with pytest.raises(ValueError, match="compound replay IDs or totals differ"):
+        _ReplayRecord.model_validate_json(json.dumps(tampered))
+
+
+def test_fresh_replay_matches_pin(frozen_replay: _ReplayRecord) -> None:
+    path = os.environ.get("BENCHCAD_COMPOUND_REPLAY")
+    if path is None:
+        pytest.skip("set BENCHCAD_COMPOUND_REPLAY to a fresh replay directory")
+    artifact = Path(path) / "replay.json"
+    fresh = _ReplayRecord.model_validate_json(artifact.read_bytes())
+    expected_ids = [row.reference.record_id for row in frozen_replay.rows]
+    assert [row.reference.record_id for row in fresh.rows] == expected_ids
+    changed = [
+        before.reference.record_id
+        for before, after in zip(frozen_replay.rows, fresh.rows, strict=True)
+        if before != after
+    ]
+    assert not changed, f"changed compound replay rows: {', '.join(changed)}"
+    assert fresh.digest == frozen_replay.digest
+    assert artifact.read_bytes() == (_BUNDLE / "replay.json").read_bytes()
+
+
+@pytest.mark.xfail(
+    reason="the single-worker repeat reached the body worker deadline for one impeller",
+    raises=AssertionError,
+    strict=True,
+)
+def test_borderline_impeller_replay_is_stable(frozen_replay: _ReplayRecord) -> None:
+    """The same frozen export should deliver the same checked target in both replays."""
+    repeat = _ReplayRecord.model_validate_json((_DEADLINE / "replay.json").read_bytes())
+    assert repeat.manifest_sha256 == frozen_replay.manifest_sha256
+    expected = next(
+        row for row in frozen_replay.rows if row.reference.record_id == _BORDERLINE_IMPELLER
+    )
+    observed = next(row for row in repeat.rows if row.reference.record_id == _BORDERLINE_IMPELLER)
+    assert observed.export == expected.export
+    assert observed == expected

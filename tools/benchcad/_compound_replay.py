@@ -10,7 +10,9 @@ import zlib
 from collections import Counter
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Literal
+from typing import Literal, Self
+
+from pydantic import model_validator
 
 from arris_gym.rescore import RescoreRow
 from arris_gym.sandbox import Measures, Sandbox, Status, TargetResult, Versions
@@ -224,6 +226,20 @@ class _Replay(_Frozen):
     audit_sha256: _Sha256 | None
     rows: tuple[_ReplayRow, ...]
     summary: _Summary
+
+
+class _ReplayRecord(_Replay):
+    digest: _Sha256
+
+    @model_validator(mode="after")
+    def _checked_record(self) -> Self:
+        payload = self.model_dump(mode="json", exclude={"digest"})
+        if self.digest != _sha(_json(payload).encode("utf-8")):
+            raise ValueError("compound replay digest differs")
+        ids = [row.reference.record_id for row in self.rows]
+        if not ids or ids != sorted(set(ids)) or self.summary != _summary(self.rows):
+            raise ValueError("compound replay IDs or totals differ")
+        return self
 
 
 def _summary(

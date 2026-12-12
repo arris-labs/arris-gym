@@ -115,6 +115,14 @@ uv run --locked --offline python tools/benchcad/compound_targets.py replay \
 messages. Repeat `--stem ID` to time selected IDs with the same single
 worker and sandbox defaults as the full replay.
 
+Compare a fresh full replay against the pinned x86-64 artifact.
+[Frozen replay and timing cases](../../tests/fixtures/benchcad-compound-targets/README.md#frozen-gym-replay)
+
+```sh
+BENCHCAD_COMPOUND_REPLAY=.scratch/compound-targets/replay \
+  uv run --locked --offline pytest tests/test_benchcad_compound_replay.py -k fresh_replay
+```
+
 ## One-shot generation
 
 Use a bundle with the frozen manifest and `targets/ID.step` and
