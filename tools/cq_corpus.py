@@ -27,6 +27,12 @@ draw them again.
 oracle. It requires one answered report per selected stem, from the same
 program SHA-256, family, licence and revision. A replay with `--slice`
 accepts the full corpus's verdict files and applies verdicts to selected stems.
+Use `--diagnose-verdicts` with pinned replay to list every rejected verdict on
+stderr. A rejection saves the unjudged row in the work directory, exits 4 after
+the scan and leaves canonical outputs untouched. Resume without the flag after
+reviewing verdicts. A changed verdict or installed version reruns the affected
+rows. Changed programs or pinned reports require a fresh work directory.
+
 `--timings FILE` appends one JSON line per new candidate execution, including
 timeout retries, outside the canonical outputs. Each row records the corpus
 source, licence and revision, and the candidate dialect.
@@ -60,6 +66,7 @@ from arris_gym.fidelity import (
     program_sha256,
     reach_report,
 )
+from arris_gym.sandbox._run import current_versions
 
 C2 = pathlib.Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "c2"
 # The sandbox's own deadline for a program, as `cq_slice.py` has it.
@@ -74,6 +81,7 @@ ORACLE_TIMEOUT = 240.0
 CHUNK = 500
 # Exit status of a run that spent its `--budget`: run it again to resume.
 RESUME = 3
+STALE_VERDICTS = 4
 # The program `oracle_versions` runs to learn which oracle this run uses.
 PROBE = 'import cadquery as cq\n\nresult = cq.Workplane("XY").box(1, 1, 1)\n'
 
@@ -215,6 +223,7 @@ def run_programs(
     verdicts: dict[str, Verdict],
     known: Mapping[str, OracleReport],
     replay: Mapping[str, OracleReport] | None = None,
+    rejected: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Run `part` under cq and return the entries and oracle rows for a chunk.
 
@@ -257,7 +266,16 @@ def run_programs(
     for program, result, report in zip(part, results, reports, strict=True):
         if result.program_sha256 != report.program_sha256:
             raise ValueError(f"{program.stem}: the oracle ran another program")
-        row = compare(result, report, verdicts.get(program.stem))
+        verdict = verdicts.get(program.stem)
+        if rejected is not None:
+            rejected.pop(program.stem, None)  # A timeout retry replaces the first attempt.
+        try:
+            row = compare(result, report, verdict)
+        except ValueError as error:
+            if rejected is None or verdict is None:
+                raise
+            row = compare(result, report)
+            rejected[program.stem] = str(error)
         entries.append(TableEntry(name=program.stem, source=source, licence=licence, row=row))
     return {
         "entries": [e.model_dump(mode="json") for e in entries],
@@ -265,17 +283,26 @@ def run_programs(
     }
 
 
-def retry_timeouts(
+def refresh_chunk(
     part: Sequence[CorpusProgram],
     data: dict[str, Any],
     rerun: Callable[[Sequence[CorpusProgram]], dict[str, Any]],
+    verdicts: Mapping[str, Verdict],
+    *,
+    cached: bool,
 ) -> tuple[dict[str, Any], bool]:
-    """`data` (a saved chunk's body) with each timed-out program's entry and oracle row rerun.
-
-    A timeout is the one outcome a slower machine changes, so it is never cached: every
-    other saved row is kept as it is. Returns the body and whether any program was rerun.
-    """
-    again = [i for i, e in enumerate(data["entries"]) if TableEntry.model_validate(e).row.timed_out]
+    """Retry timeouts and rerun cached rows whose version or verdict has changed."""
+    again = []
+    versions = current_versions()
+    for i, (program, raw) in enumerate(zip(part, data["entries"], strict=True)):
+        entry = TableEntry.model_validate(raw)
+        row = entry.row
+        if entry.name != program.stem or row.program_sha256 != program_sha256(program.text):
+            raise ValueError(f"{program.stem}: saved program differs, use a fresh work dir")
+        if row.timed_out or (
+            cached and (row.versions != versions or row.verdict != verdicts.get(program.stem))
+        ):
+            again.append(i)
     if not again:
         return data, False
     fresh = rerun([part[i] for i in again])
@@ -317,7 +344,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         type=pathlib.Path,
         help="require pinned reports from oracle.jsonl.gz for every selected stem",
     )
+    parser.add_argument(
+        "--diagnose-verdicts",
+        action="store_true",
+        help="report all rejected verdicts in pinned replay (exit 4, no reports on rejection)",
+    )
     args = parser.parse_args(argv)
+    if args.diagnose_verdicts and args.replay_oracle_rows is None:
+        parser.error("--diagnose-verdicts requires --replay-oracle-rows")
 
     corpus_programs, source, licence, revision = load(args.corpus)
     programs = corpus_programs
@@ -337,6 +371,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     elif args.replay_oracle_rows is not None:
         replay = _read_replay(args.replay_oracle_rows, programs, licence, revision)
         print(f"replaying {len(replay)} oracle rows of {args.replay_oracle_rows}", file=sys.stderr)
+    rejected: dict[str, str] = {}
     run_part = partial(
         run_programs,
         args=args,
@@ -344,6 +379,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         verdicts=verdicts,
         known=known,
         replay=replay,
+        rejected=rejected if args.diagnose_verdicts else None,
     )
     work = args.work_dir or out_dir / ".work"
     work.mkdir(parents=True, exist_ok=True)
@@ -364,7 +400,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             size = args.chunk
             chunk = work / f"chunk-{start:06d}-{size}.json.gz"
         part = programs[start : start + size]
-        if not chunk.is_file():
+        cached = chunk.is_file()
+        if not cached:
             if args.budget is not None and time.monotonic() - started > args.budget:
                 done = len(list(work.glob("chunk-*.json.gz")))
                 print(f"budget spent: {done} chunks done; run again to resume", file=sys.stderr)
@@ -375,15 +412,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             part, [replay[p.stem] for p in part], licence, revision
         ):
             raise ValueError(f"{chunk} does not match the pinned oracle rows: remove the work dir")
-        data, rerun = retry_timeouts(part, data, run_part)
+        data, rerun = refresh_chunk(part, data, run_part, verdicts, cached=cached)
         if rerun:
             chunk.write_bytes(gz(json.dumps(data, sort_keys=True)))
         saved = [TableEntry.model_validate(e) for e in data["entries"]]
-        if [e.name for e in saved] != [p.stem for p in part]:
-            raise ValueError(f"{chunk} is not the chunk of these programs: remove the work dir")
         entries.extend(saved)
         oracle_rows.extend(data["oracle"])
         start += len(part)
+    if rejected:
+        for stem, reason in rejected.items():
+            print(f"{stem}: rejected verdict: {reason}", file=sys.stderr)
+        return STALE_VERDICTS
     table = fidelity_table(entries)
     reach = reach_report(table, [census_program(p) for p in programs], subset())
     arris = arris_rows(table)

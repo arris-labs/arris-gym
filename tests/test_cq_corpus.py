@@ -1,6 +1,6 @@
-"""`tools/cq_corpus.py`'s resume (plans/fidelity-target step 5): a saved chunk is kept
-except for its timed-out rows, which are run again (a timeout is never cached). With
-`--oracle-rows`, the oracle runs only the programs no saved row of its versions answers."""
+"""Corpus resume validates inputs and retries timeouts and changed verdicts.
+Pinned replay can diagnose rejected verdicts without accepting them.
+With `--oracle-rows`, the oracle runs only the programs no saved row of its versions answers."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ from arris_gym.fidelity import (
     program_sha256,
 )
 from arris_gym.sandbox._zygote import BACKSTOP
-from test_fidelity_table import entries
+from test_fidelity_table import ROOT, entries
 
 
 def test_a_resume_reruns_only_the_timed_out_rows() -> None:
@@ -34,20 +34,26 @@ def test_a_resume_reruns_only_the_timed_out_rows() -> None:
     stale["row"] = {**good[1]["row"], "oracle_status": "timeout", "oracle_versions": None}
     oracle: list[dict[str, Any]] = [{"stem": "a"}, {"stem": "stale"}]
     data = {"entries": [good[0], stale], "oracle": oracle}
-    part = [CorpusProgram(stem=e.name, family="f", text="") for e in chosen]
+    part = [
+        CorpusProgram(stem=e.name, family="f", text=(ROOT / e.name / "program.py").read_text())
+        for e in chosen
+    ]
+    verdicts = {e.name: e.row.verdict for e in chosen if e.row.verdict is not None}
     seen: list[str] = []
 
     def rerun(ps: Sequence[CorpusProgram]) -> dict[str, Any]:
         seen.extend(p.stem for p in ps)
         return {"entries": [good[1]], "oracle": [{"stem": "fresh"}]}
 
-    body, again = cq_corpus.retry_timeouts(part, data, rerun)
+    body, again = cq_corpus.refresh_chunk(part, data, rerun, verdicts, cached=True)
     assert again
     assert seen == [chosen[1].name]
     assert body["entries"] == good
     assert body["oracle"] == [{"stem": "a"}, {"stem": "fresh"}]
     # No timeout, no rerun: the saved body is returned as it is.
-    body, again = cq_corpus.retry_timeouts(part, {"entries": good, "oracle": oracle}, rerun)
+    body, again = cq_corpus.refresh_chunk(
+        part, {"entries": good, "oracle": oracle}, rerun, verdicts, cached=True
+    )
     assert not again
     assert body["entries"] == good
 
@@ -220,6 +226,13 @@ def test_replay_slice_uses_the_corpus_verdicts(
     assert cq_corpus.main(command) == 0
     assert timings.read_text(encoding="utf-8") == timing_text
 
+    # Removing a verdict invalidates its old classification, even in a saved chunk.
+    verdicts.write_text(json.dumps({"b": verdict}), encoding="utf-8")
+    assert cq_corpus.main(command) == 0
+    table = FidelityTable.from_json(gzip.decompress(table_path.read_bytes()).decode("utf-8"))
+    assert table.entries[0].row.verdict is None
+    assert len(timings.read_text(encoding="utf-8").splitlines()) == 2
+
     verdicts.write_text(json.dumps({"a": verdict, "unknown": verdict}), encoding="utf-8")
     with pytest.raises(ValueError, match=r"verdicts for stems outside the run: .*unknown"):
         cq_corpus.main(command)
@@ -279,3 +292,50 @@ def test_the_oracle_deadline_is_a_measured_multiple_and_inside_a_zygotes_lifetim
     assert cq_corpus.ORACLE_TIMEOUT == 240.0
     assert (int(4 * slowest // 30) + 1) * 30 == cq_corpus.ORACLE_TIMEOUT
     assert cq_corpus.ORACLE_TIMEOUT + BACKSTOP < oracle_run.ZYGOTE_LIFETIME
+
+
+def test_diagnostics_collect_stale_verdicts_across_chunks_without_accepting_them(
+    replay_input: tuple[list[dict[str, object]], list[str], pathlib.Path],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rows, argv, path = replay_input
+    path.write_bytes(cq_corpus.gz(oracle_run.rows_text(rows)))
+    verdicts = path.parent / "verdicts.json"
+    verdict = {
+        "disagreement": "by_design",
+        "evidence": {"kind": "doc", "anchor": "docs/ARCHITECTURE.md#outcomes"},
+    }
+    verdicts.write_text(json.dumps({"a": verdict, "c": verdict}), encoding="utf-8")
+    command = [*argv, "--chunk", "1", "--verdicts", str(verdicts)]
+    assert cq_corpus.main([*command, "--diagnose-verdicts"]) == 4
+    errors = capsys.readouterr().err
+    assert "a: rejected verdict: a verdict on a row that agrees" in errors
+    assert "c: rejected verdict: a verdict on a row that agrees" in errors
+    table = path.parent / "out" / "fidelity.json.gz"
+    assert not table.exists()
+    with pytest.raises(ValueError, match="a verdict on a row that agrees"):
+        cq_corpus.main(command)
+    assert not table.exists()
+    verdicts.write_text("{}", encoding="utf-8")
+    assert cq_corpus.main(command) == 0
+    assert table.exists()
+
+
+def test_resume_checks_saved_program_and_reruns_only_changed_wheel_rows(
+    replay_input: tuple[list[dict[str, object]], list[str], pathlib.Path],
+) -> None:
+    rows, argv, path = replay_input
+    path.write_bytes(cq_corpus.gz(oracle_run.rows_text(rows)))
+    assert cq_corpus.main(argv) == 0
+    (chunk,) = (path.parent / "out" / ".work").glob("chunk-*.json.gz")
+    data = json.loads(gzip.decompress(chunk.read_bytes()))
+    data["entries"][1]["row"]["versions"]["arris"] = "0.13.0"
+    chunk.write_bytes(cq_corpus.gz(json.dumps(data)))
+    timings = path.parent / "timings.jsonl"
+    assert cq_corpus.main([*argv, "--timings", str(timings)]) == 0
+    assert [json.loads(line)["stem"] for line in timings.read_text().splitlines()] == ["b"]
+    data = json.loads(gzip.decompress(chunk.read_bytes()))
+    data["entries"][1]["row"]["program_sha256"] = "0" * 64
+    chunk.write_bytes(cq_corpus.gz(json.dumps(data)))
+    with pytest.raises(ValueError, match="b: saved program differs"):
+        cq_corpus.main(argv)
