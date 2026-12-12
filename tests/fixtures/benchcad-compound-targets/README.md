@@ -38,9 +38,20 @@ in units of `residual_unit` and displays measures to nine decimal
 places. Tight bounds are recorded separately for comparison with the
 constructed dimensions and the upstream world bounds. The kernel's
 padded bounds grow by twice its model tolerance at the faces of the
-tested axis-aligned boxes. These observations measure the controls.
-Admission tolerances still depend on the replay evidence.
+tested axis-aligned boxes. ADR-0048 sets the admission bounds using
+these observations and the two real exports below.
 [Compound centroid background](../../../docs/adr/0016-a-cq-compound-is-one-solid-whose-body-holds-a-shell-per-piece.md)
+
+The geometry command also reads two exports from the cohort using
+their manifest hashes. `gridfinity_bin_003403_s20260505` has two pieces
+under one identity root. Its combined readback has the same two pieces
+and two shells, with the volume residual at most 6.4 × 10⁻¹¹ mm³.
+Its upstream meshes attribute all 44 triangles to the two pieces and
+its self-IoU is 1. `hollow_tube_013566_s20260505` has two separated
+pieces whose combined volume drifts from their sum before serialization.
+The checked readback reproduces that value.
+[Admission decision](../../../docs/adr/0048-admit-verified-compound-step-targets.md) ·
+[Volume regression](../regression/step-compound-volume/)
 
 The [sphere](../regression/step-sphere-vertex-loop/README.md) and
 [hinge tangent pairs](../regression/step-hinge-tangency/README.md) have
@@ -110,9 +121,10 @@ tessellator encounters a face with no triangulation. The ordinary grade
 returns 0.0 on these same bytes. Independently, the grade observer fails
 while pairing the imports and tessellations because the upstream grade
 catches the tessellation exception. The audit records both job results
-and verifies that both solids transfer from each STEP before tessellation. Keep these
-seven IDs in the denominator and exclude them from render and grade
-eligibility. [Tessellation regression](../regression/benchcad-compound-tessellation/README.md)
+and verifies that both solids transfer from each STEP before tessellation.
+Keep these seven IDs and the 177 voxelization failures in the denominator.
+They fail upstream preflight and are ineligible for dispatch.
+[Tessellation regression](../regression/benchcad-compound-tessellation/README.md)
 
 Across the 820 complete traces, 11 upstream union bounds differ from the
 C2 bounds by one unit at the trace's sixth decimal place. The sum of

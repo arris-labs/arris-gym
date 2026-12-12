@@ -31,6 +31,7 @@ _DECIMAL_PLACES = 9
 _RESIDUAL_UNIT = 1e-12
 _LOCAL = {"source": "arris-gym", "licence": "MIT OR Apache-2.0"}
 _NATIVE = ("two-cubes", "touching", "overlap", "duplicate", "bounds-overlap", "sealed-cavity")
+_COHORT_CASES = {"gridfinity_bin_003403_s20260505", "hollow_tube_013566_s20260505"}
 
 
 def _native_step(case: str) -> str:
@@ -280,6 +281,21 @@ def _capture(root: Path, output: Path) -> None:
             rows[case] = _case(zygote, case, _frozen(hinge / f"{name}.step.gz")) | {
                 "provenance": derivation,
             }
+        manifest = json.loads((root / "manifest.json").read_bytes())
+        for entry in manifest["rows"]:
+            reference = entry["reference"]
+            case = reference["record_id"]
+            if case not in _COHORT_CASES:
+                continue
+            row = _case(zygote, case, _frozen(root / "exports" / f"{case}.step.gz"))
+            if any(row[key] != entry["export"][key] for key in ("file_sha256", "step_sha256")):
+                raise ValueError(f"{case} STEP hashes disagree with the manifest")
+            provenance = {
+                key: reference[key] for key in ("source", "revision", "licence", "program_sha256")
+            }
+            rows[case] = row | {"provenance": provenance}
+        if missing := _COHORT_CASES.difference(rows):
+            raise ValueError(f"the manifest lacks the geometry controls {sorted(missing)}")
     finally:
         zygote.close()
     report = {

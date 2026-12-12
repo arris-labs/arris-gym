@@ -186,6 +186,14 @@ merging and usable joined boundaries.
 - Measured: the locked oracle builds one solid of volume 171.7319378918923 and area 244.75. The native fuse and the `cq` program give the same `OpUnsupportedError`. Moving the prism to the centre clears the refusal in the original 40 × 40 slab.
 - State: strict regression [cq-polygon-on-slab-fuse](../tests/fixtures/regression/cq-polygon-on-slab-fuse/). Filed with arris in `../arris/docs/ideas/fuse-offset-hexagonal-prism-on-slab.md`.
 
+### step-compound-volume
+
+- Fix volume additivity when the pinned wheel combines the two separated
+  chamfered plates from the BenchCAD export `hollow_tube_013566_s20260505`
+  at revision `5919f578ab09ec283603a082fab07c7639ab56eb`. The residual
+  appears before body serialization, and ADR-0048 keeps the target
+  ineligible. [Strict regression](../tests/fixtures/regression/step-compound-volume/)
+
 ### benchcad-voxelization-lobed-cap
 
 - What: the pinned upstream scorer catches a voxelization `MemoryError` and returns zero for a lobed solid.

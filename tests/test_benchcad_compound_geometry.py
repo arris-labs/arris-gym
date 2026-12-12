@@ -12,9 +12,14 @@ import pytest
 from benchcad.compound_targets import _BALL_KNOB, _CONTROLS, _HINGE, _capture_geometry
 
 _GEOMETRY = _CONTROLS.parent / "geometry.json"
+_COHORT = _CONTROLS.parent / "manifest.json"
+_GRIDFINITY = "gridfinity_bin_003403_s20260505"
+_HOLLOW_TUBE = "hollow_tube_013566_s20260505"
 _IDENTITY = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
 # Half the last displayed digit, plus one float rounding at that magnitude.
 _DISPLAY_ERROR = 0.50001e-9
+# The relative bound for volume and area in ADR-0048.
+_PRESERVATION_REL = 1e-12
 
 
 @pytest.fixture(scope="module")
@@ -240,6 +245,64 @@ def test_real_exports_keep_their_world_layout_and_report_each_refusal(
     assert sorted(bounds) == sorted(want)
     assert len(hinge["pairs"]) == 6
     assert hinge["combined"] is None
+
+
+def test_frozen_gridfinity_preserves_both_pieces_in_both_graders(geometry: dict[str, Any]) -> None:
+    manifest = json.loads(_COHORT.read_bytes())
+    entry = next(row for row in manifest["rows"] if row["reference"]["record_id"] == _GRIDFINITY)
+    observed = geometry["cases"][_GRIDFINITY]
+    assert {key: observed[key] for key in entry["export"]} == entry["export"]
+    assert not entry["failures"]
+    assert entry["grade"]["failure"] is None
+    assert entry["grade"]["iou"] == 1
+    (root,) = observed["products"]
+    assert root["placement"] == _IDENTITY
+    assert root["solids"] == []
+    assert [leaf["solids"] for leaf in root["children"]] == [[0], [1]]
+    for leaf in root["children"]:
+        assert leaf["placement"] == _IDENTITY
+        assert leaf["placement_refusal"] is None
+        assert leaf["children"] == []
+    assert [(solid["file_id"], solid["instance"]) for solid in observed["solids"]] == [
+        (37, 0),
+        (796, 0),
+    ]
+    assert all(solid["refusal"] is None for solid in observed["solids"])
+    render = entry["render"]["mesh"]
+    assert len(entry["grade"]["meshes"]) == 2
+    for mesh in [render, *entry["grade"]["meshes"]]:
+        assert mesh["unmatched_triangles"] == 0
+        assert [piece["matched_triangles"] for piece in mesh["pieces"]] == [32, 12]
+        assert [piece["triangles"] for piece in mesh["pieces"]] == [32, 12]
+        assert [piece["bounds"] for piece in mesh["pieces"]] == [
+            solid["geometry"]["tight_bounds"] for solid in observed["solids"]
+        ]
+    assert [pair["kind"] for pair in observed["pairs"]] == ["apart"]
+    assert observed["readback_equal"] is True
+    body = observed["body_worker"]
+    assert body["status"] == "ok"
+    assert body["violations"] == []
+    measures = body["measures"]
+    assert (measures["solids"], measures["shells"]) == (2, 2)
+    components = [solid["geometry"]["measures"] for solid in observed["solids"]]
+    residuals = observed["residual_ceiling_units"]
+    for key in ("volume", "area"):
+        expected = math.fsum(component[key] for component in components)
+        assert residuals[key] * geometry["residual_unit"] <= _PRESERVATION_REL * expected
+    assert residuals["centroid"] == residuals["bounds"] == 1
+
+
+@pytest.mark.xfail(
+    reason="the wheel changes the integrated volume when combining the exported chamfered plates",
+    raises=AssertionError,
+)
+def test_step_combination_preserves_the_hollow_tube_plate_volume(
+    geometry: dict[str, Any],
+) -> None:
+    combined = geometry["cases"][_HOLLOW_TUBE]["combined"]["measures"]
+    # Two equal plates, each with four 0.52 mm corner chamfers along X.
+    closed_form = 2 * 135.26 * (31.21 * 13.525 - 2 * 0.52**2)
+    assert combined["volume"] == pytest.approx(closed_form, rel=_PRESERVATION_REL, abs=0)
 
 
 @pytest.mark.xfail(

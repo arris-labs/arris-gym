@@ -64,3 +64,4 @@ training cycle starts from.
 | [0045](0045-cq-solid-cones-revolve-a-world-space-profile.md) | `cq.Solid` cones revolve a world-space profile | accepted |
 | [0046](0046-cq-solid-clean-unifies-edge-selection-when-wrapped.md) | `cq.Solid.clean` unifies edge selection when wrapped | accepted |
 | [0047](0047-cq-standalone-polygon-wires-are-closed-in-xz.md) | `cq` standalone polygon wires are closed in XZ | accepted |
+| [0048](0048-admit-verified-compound-step-targets.md) | Admit verified compound STEP targets | accepted |

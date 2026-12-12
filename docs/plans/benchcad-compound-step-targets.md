@@ -89,7 +89,7 @@ Grade determines tier per `.agents/tiers.md`.
   attribution and manifest under `$F`. Test 827 unique IDs in 13 families
   from 17,568 oracle successes, 674 fidelity agreements. Report failures
   separately from missing evidence. Stop admission if preservation fails.
-- [ ] Step 5 **[3]** — Record the placement, validation, failure precedence
+- [x] Step 5 **[3]** — Record the placement, validation, failure precedence
   and preflight rules in the ADR and index. Check each rule against
   steps 1–4, including a rejected control and a real eligible export.
   Keep strict admission if the evidence requires benchmark metadata or
@@ -100,9 +100,11 @@ Grade determines tier per `.agents/tiers.md`.
   for generated separated boxes and arbitrary STEP text. Update docstrings,
   count messages and `CHANGELOG.md` Unreleased in this commit.
 - [ ] Step 7 **[2]** — Add offline `probe replay` and all-ID preflight
-  reporting. Emit an eligibility list that excludes failed IDs. Test a cohort with
-  missing export, rejected target and render failure with no dispatch,
-  no invented grades and no failed ID in paired means (ADR-0034).
+  reporting. Emit an eligibility list that excludes failed export, target,
+  render or upstream grade checks and missing mesh evidence (ADR-0048).
+  Test a cohort with missing export, rejected target, failed render and
+  failed upstream grade with no dispatch, no invented grades and no failed
+  ID in paired means (ADR-0034).
   Report counts over all selected IDs, including failures before inference.
   Keep existing manifests intact. No changes to paid dispatch.
   Test `rescore` stage precedence, reward and omission controls below.
@@ -143,7 +145,15 @@ Grade determines tier per `.agents/tiers.md`.
   BenchCAD model dispatch. The existing face triangulations establish
   triangle attribution for the two worm screws whose pieces remesh
   differently. See [capture evidence](../../tests/fixtures/benchcad-compound-targets/README.md#frozen-c2-cohort).
-- ⚠ OPEN: Which product layouts and upstream paths preserve every piece?
-  Agent settles from steps 1–4 in step 5. No opt-in fallback without review.
-- ⚠ OPEN: Which numeric checks survive serialization? Agent measures any
-  new tolerances in step 2 and records the rationale in step 5.
+- Settled, placement and preflight: one identity root and unique product
+  and solid uses establish a shared frame. Descendant placements accept
+  identity and translations, which the wheel already applies. The Gridfinity
+  export passes the geometry checks and upstream self-grade from its
+  frozen bytes. All 184 upstream failures stay in preflight and outside
+  dispatch eligibility. [ADR-0048](../adr/0048-admit-verified-compound-step-targets.md)
+- Settled, preservation: compare the component sums, weighted centroid,
+  padded union bounds, and exact material and shell counts with both the
+  combined body and its independent readback. The strict relative factor
+  is `1e-12`, with a unit floor on coordinates. The hollow tube volume
+  discrepancy appears before serialization and stays a rejected target
+  with a strict regression. [ADR-0048](../adr/0048-admit-verified-compound-step-targets.md)
