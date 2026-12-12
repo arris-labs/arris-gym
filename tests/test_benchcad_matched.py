@@ -8,10 +8,12 @@ import json
 import shutil
 import tarfile
 from collections import Counter
+from importlib.metadata import version
 from pathlib import Path
 
 import pytest
 
+from benchcad._bundle import _json
 from benchcad._matched import _EXPANSION, _MATCHED, _PILOT, _prepare_matched
 from benchcad._replay import _replay
 
@@ -61,7 +63,17 @@ def test_matched_local_arm_replays(matched: Path, tmp_path: Path, arm: str) -> N
     (arris_version,) = {row["gym"]["versions"]["arris"] for row in rows}
     expected, scored = _EXPECTED[arm]
     digest, paired = expected[arris_version]
-    assert report["digest"] == digest
+    # Check the emitted report first, then compare with the frozen report
+    # at its original package version. Keep kernel and reward versions pinned.
+    emitted = report.pop("digest")
+    assert hashlib.sha256(_json(report).encode()).hexdigest() == emitted
+    installed = version("arris-gym")
+    for row in rows:
+        gym = row["gym"]
+        for versions in (gym["versions"], gym["score"]["versions"]):
+            assert versions["arris_gym"] == installed
+            versions["arris_gym"] = "0.3.1.dev0"
+    assert hashlib.sha256(_json(report).encode()).hexdigest() == digest
     assert report["aggregates"]["upstream_outcomes"]["scored"] == scored
     assert report["aggregates"]["paired_scored"]["records"] == paired
 

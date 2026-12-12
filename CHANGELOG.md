@@ -5,6 +5,8 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+## 0.4.0 — 2026-12-12
+
 - Set the shared deadline for program execution and body validation with
   `rescore(..., program_timeout=seconds)` or `arris-gym rescore benchcad
   --program-timeout SECONDS`. The default remains 5 seconds. Expiry counts
