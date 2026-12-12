@@ -117,7 +117,10 @@ question, a second miss). Reporting after one step and waiting for another
    live calls. For pending live runs, recover the approved budget, prior
    reservations, required proxy and credential source from the handoff. Keep
    credential values out of prompts and hand-backs. Pause at an action that
-   still needs the human.
+   still needs the human. When pausing for external approval, record the
+   prepared commit, worktree, completed checks and remaining authorization
+   in the active plan. On resumption, inspect that commit before preparing
+   another.
 2. Group the steps in order into **batches**: up to 3 consecutive steps
    whose tier is 1 or 2 share one subagent (one context), on the highest
    tier among them. A tier-3 step is always a batch of its own and ends the
