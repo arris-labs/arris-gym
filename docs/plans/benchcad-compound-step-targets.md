@@ -63,7 +63,7 @@ changes to `cq`, the pinned wheel or existing frozen comparisons.
 within a design. **[3]** unproven algorithm, isolation or semantic decision.
 Grade determines tier per `.agents/tiers.md`.
 
-- [ ] Step 1 **[3]** — Prove upstream preservation with isolated export,
+- [x] Step 1 **[3]** — Prove upstream preservation with isolated export,
   render and grade controls. Trace pieces at both mesh inputs. Compare
   two separated unequal boxes with each piece omitted in turn and a
   translated occurrence. Check world bounds before normalization and

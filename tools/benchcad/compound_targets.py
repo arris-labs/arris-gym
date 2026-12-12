@@ -1,0 +1,176 @@
+"""Capture controls for BenchCAD's compound STEP export, render and grade paths."""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import sys
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field, TypeAdapter
+
+from arris_gym.census import benchcad
+from arris_gym.sandbox._target import step_sha256
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from benchcad._bundle import _ORACLE_LOCK, _UPSTREAM_COMMIT, _Frozen, _sha
+from benchcad.vision2code import Upstream, open_upstream
+
+_FIXTURES = Path(__file__).resolve().parents[2] / "tests/fixtures"
+_CONTROLS = _FIXTURES / "benchcad-compound-targets/controls"
+_C2_ORACLE = _FIXTURES / "c2/benchcad/oracle.jsonl.gz"
+_BALL_KNOB = "ball_knob_000027_s20260506"
+_HINGE = "hinge_000013_s20260506"
+_REAL = (_BALL_KNOB, _HINGE)
+_PROGRAMS = ("boxes", "box-large", "box-occurrence", "box-small", *_REAL)
+_SCORE_PAIRS = {
+    "both": ("boxes", "boxes"),
+    "omit-large": ("boxes", "box-small"),
+    "omit-small": ("boxes", "box-large"),
+    "placed": ("boxes", "box-occurrence"),
+    _BALL_KNOB: (_BALL_KNOB, _BALL_KNOB),
+    _HINGE: (_HINGE, _HINGE),
+}
+
+type _Point = tuple[float, float, float]
+type _Bounds = tuple[_Point, _Point]
+
+
+class _PieceTrace(_Frozen):
+    bounds: _Bounds
+    volume: float
+    triangles: int = Field(ge=0)
+    matched_triangles: int = Field(ge=0)
+
+
+class _MeshTrace(_Frozen):
+    input: Literal["target.step", "candidate.step"]
+    imported_roots: int = Field(ge=1)
+    mesh_bounds: _Bounds
+    triangles: int = Field(gt=0)
+    unmatched_triangles: int = Field(ge=0)
+    pieces: tuple[_PieceTrace, ...]
+
+
+class _GradeFailure(_Frozen):
+    stage: Literal["voxelization"]
+    type: str
+
+
+class _ScoreTrace(_Frozen):
+    iou: float = Field(ge=0, le=1)
+    meshes: tuple[_MeshTrace, ...]
+    failure: _GradeFailure | None
+
+
+_RENDER_MESH = TypeAdapter(tuple[_MeshTrace])
+
+
+def _trace_render(upstream: Upstream, step: bytes) -> tuple[_MeshTrace, bytes]:
+    trace, _, png = upstream._call("trace-render", **{"target.step": step}).partition(b"\n")
+    (mesh,) = _RENDER_MESH.validate_json(trace)
+    return mesh, png
+
+
+def _trace_score(upstream: Upstream, target: bytes, candidate: bytes) -> _ScoreTrace:
+    payload = upstream._call("trace-score", **{"target.step": target, "candidate.step": candidate})
+    return _ScoreTrace.model_validate_json(payload)
+
+
+def _oracle_controls() -> dict[str, dict[str, str | int]]:
+    expected: dict[str, dict[str, str | int]] = {}
+    with gzip.open(_C2_ORACLE, "rt", encoding="utf-8") as rows:
+        for line in rows:
+            row = json.loads(line)
+            stem = row["stem"]
+            if stem in _REAL:
+                report = row["report"]
+                if (
+                    row["revision"] != benchcad.REVISION
+                    or row["licence"] != benchcad.LICENCE
+                    or report["status"] != "ok"
+                    or stem in expected
+                ):
+                    raise ValueError(f"C2 oracle row differs at {stem}")
+                expected[stem] = {
+                    "family": row["family"],
+                    "licence": row["licence"],
+                    "revision": row["revision"],
+                    "source": benchcad.REPO,
+                    "program_sha256": report["program_sha256"],
+                    "oracle_step_sha256": report["step_sha256"],
+                    "oracle_pieces": report["measures"]["solids"],
+                }
+    if sorted(expected) != sorted(_REAL):
+        raise ValueError("the C2 oracle lacks the selected compound controls")
+    return expected
+
+
+def _capture_controls(upstream: Upstream, out: Path) -> None:
+    expected = _oracle_controls()
+    programs = {name: (_CONTROLS / f"{name}.py").read_bytes() for name in _PROGRAMS}
+    for stem, reference in expected.items():
+        if _sha(programs[stem]) != reference["program_sha256"]:
+            raise ValueError(f"C2 oracle program hash differs at {stem}")
+    out.mkdir(parents=True)
+
+    exports: dict[str, bytes] = {}
+    observations = {}
+    for name, program in programs.items():
+        step = upstream.export(program)
+        mesh, png = _trace_render(upstream, step)
+        exports[name] = step
+        (out / f"{name}.step.gz").write_bytes(gzip.compress(step, mtime=0))
+        (out / f"{name}.png").write_bytes(png)
+        observations[name] = {
+            "provenance": expected.get(
+                name,
+                {
+                    "source": "arris-gym",
+                    "licence": "MIT OR Apache-2.0",
+                    "program_sha256": _sha(program),
+                },
+            ),
+            "file_sha256": _sha(step),
+            "step_sha256": step_sha256(step.decode()),
+            "render_sha256": _sha(png),
+            "render_mesh": mesh.model_dump(mode="json"),
+        }
+
+    scores = {
+        name: {
+            "target": target,
+            "candidate": candidate,
+            **_trace_score(upstream, exports[target], exports[candidate]).model_dump(mode="json"),
+        }
+        for name, (target, candidate) in _SCORE_PAIRS.items()
+    }
+    evidence = {
+        "upstream_commit": _UPSTREAM_COMMIT,
+        "oracle_lock_sha256": _sha(_ORACLE_LOCK.read_bytes()),
+        "exports": observations,
+        "scores": scores,
+    }
+    (out / "evidence.json").write_text(
+        json.dumps(evidence, sort_keys=True, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+
+
+def _main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    controls = commands.add_parser("controls", help="capture the six compound STEP controls")
+    controls.add_argument("--upstream", type=Path, required=True)
+    controls.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    with open_upstream(args.upstream) as upstream:
+        _capture_controls(upstream, args.out)
+
+
+if __name__ == "__main__":
+    _main()

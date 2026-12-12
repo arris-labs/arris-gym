@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import sys
+from collections import Counter
 from importlib.metadata import distributions
 from pathlib import Path
 from types import SimpleNamespace
@@ -15,6 +16,109 @@ _TARGET = _INPUT / "target.step"
 _CANDIDATE = _INPUT / "candidate.step"
 # Precision of regrade_codegen's per-record IoU at the pinned upstream commit.
 _IOU_DIGITS = 4
+# Store controls to six decimal places after matching the full coordinates.
+_CONTROL_DIGITS = 6
+
+
+def _coordinates(values):
+    return [round(float(value), _CONTROL_DIGITS) or 0.0 for value in values]
+
+
+def _triangle_counts(vertices, faces):
+    points = [tuple(vertex.toTuple()) for vertex in vertices]
+    return Counter(tuple(sorted(points[index] for index in face)) for face in faces)
+
+
+def _trace_mesh(path, imported, raw, tessellate):
+    import numpy as np
+    from OCP.Bnd import Bnd_Box
+    from OCP.BRepBndLib import BRepBndLib
+
+    vertices, triangles, args, kwargs = raw
+    points = np.array([vertex.toTuple() for vertex in vertices])
+    remaining = _triangle_counts(vertices, triangles)
+    # Include every transferred solid, even if the helper selected only one root.
+    parts = []
+    for solid in imported.solids().vals():
+        bounds = Bnd_Box()
+        BRepBndLib.AddOptimal_s(solid.wrapped, bounds, False, False)
+        parts.append((bounds.Get(), solid.Volume(), solid))
+    pieces = []
+    for bounds, volume, solid in sorted(parts, key=lambda part: part[:2]):
+        piece_vertices, piece_triangles = tessellate(solid, *args, **kwargs)
+        expected = _triangle_counts(piece_vertices, piece_triangles)
+        matched = sum((remaining & expected).values())
+        remaining -= expected
+        pieces.append(
+            {
+                "bounds": [_coordinates(bounds[:3]), _coordinates(bounds[3:])],
+                "volume": round(volume, _CONTROL_DIGITS),
+                "triangles": len(piece_triangles),
+                "matched_triangles": matched,
+            }
+        )
+    return {
+        "input": path.name,
+        "imported_roots": len(imported.vals()),
+        "mesh_bounds": [_coordinates(points.min(axis=0)), _coordinates(points.max(axis=0))],
+        "triangles": len(triangles),
+        "unmatched_triangles": remaining.total(),
+        "pieces": pieces,
+    }
+
+
+def _trace_step(operation, helpers):
+    from unittest.mock import patch
+
+    import cadquery as cq
+    import trimesh
+
+    imports = []
+    meshes = []
+    grade_failure = None
+    import_step = cq.importers.importStep
+    tessellate = cq.Shape.tessellate
+    voxelized = trimesh.Trimesh.voxelized
+
+    def observe_import(filename):
+        workplane = import_step(filename)
+        imports.append((Path(filename), workplane))
+        return workplane
+
+    def observe_tessellation(solid, *args, **kwargs):
+        vertices, triangles = tessellate(solid, *args, **kwargs)
+        meshes.append((vertices, triangles, args, kwargs))
+        return vertices, triangles
+
+    def observe_voxelization(mesh, *args, **kwargs):
+        nonlocal grade_failure
+        try:
+            return voxelized(mesh, *args, **kwargs)
+        except MemoryError as exc:
+            grade_failure = {"stage": "voxelization", "type": type(exc).__name__}
+            raise
+
+    # Observe the actual pinned tessellations. Check piece membership after
+    # rendering or scoring, so the observer cannot change the meshed shape.
+    with (
+        patch.object(cq.importers, "importStep", observe_import),
+        patch.object(cq.Shape, "tessellate", observe_tessellation),
+        patch.object(trimesh.Trimesh, "voxelized", observe_voxelization),
+    ):
+        if operation == "trace-render":
+            png = helpers.views().composite_for_step(_TARGET, Path("/tmp/target.png"))
+        else:
+            iou = helpers.iou().iou_step_vs_step(_TARGET, _CANDIDATE)
+    traces = [
+        _trace_mesh(path, workplane, mesh, tessellate)
+        for (path, workplane), mesh in zip(imports, meshes, strict=True)
+    ]
+    if operation == "trace-render":
+        return json.dumps(traces, allow_nan=False).encode() + b"\n" + png.read_bytes()
+    return json.dumps(
+        {"iou": round(iou, _IOU_DIGITS), "meshes": traces, "failure": grade_failure},
+        allow_nan=False,
+    ).encode()
 
 
 def _regrade(regrade, exec_cq, raw: str, code: str | None) -> float:
@@ -79,6 +183,8 @@ def _run(operation: str) -> bytes:
         case "render":
             png = _taskmods.views().composite_for_step(_TARGET, Path("/tmp/target.png"))
             return png.read_bytes()
+        case "trace-render" | "trace-score":
+            return _trace_step(operation, _taskmods)
         case "prompt":
             sys.path.insert(0, "/upstream")
             from Vision2Code.pipeline.prompt import build

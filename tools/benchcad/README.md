@@ -30,6 +30,27 @@ are the frozen captured bytes and the upstream IoU record. Fresh capture
 generates fresh STEP headers. Use the frozen files when checking the
 recorded full-file hashes.
 
+## Compound STEP controls
+
+Capture the six controls from their pinned program bytes using the same
+isolated export, render and grade jobs. Use a new destination. The
+evidence records per-piece triangle attribution in the actual render and
+grade mesh inputs, along with world bounds before normalization.
+[Control provenance and results](../../tests/fixtures/benchcad-compound-targets/controls/README.md)
+
+```sh
+uv run --locked --offline python tools/benchcad/compound_targets.py controls \
+  --upstream .scratch/benchcad-upstream --out .scratch/compound-targets/controls
+BENCHCAD_CHECKOUT=.scratch/benchcad-upstream \
+  uv run --locked --offline pytest tests/test_benchcad_compound_targets.py \
+  -m 'oracle or not oracle'
+```
+
+The live tests compare the new exports' STEP data-section hashes and
+replay both mesh input paths on the frozen exports. Full-file STEP hashes
+include their captured headers. The capture records PNG hashes for its
+software EGL environment.
+
 ## One-shot generation
 
 Use a bundle with the frozen manifest and `targets/ID.step` and

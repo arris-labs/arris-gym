@@ -1,0 +1,1133 @@
+{
+  "exports": {
+    "ball_knob_000027_s20260506": {
+      "file_sha256": "81a9b0fdc6618c3e9b02eeb22b2ebc114ce889ad94900ca029ea78df519daaf4",
+      "provenance": {
+        "family": "ball_knob",
+        "licence": "CC-BY-4.0",
+        "oracle_pieces": 2,
+        "oracle_step_sha256": "c3c307f315a33ae686791b28276d08d1a2f94008478965aea940f841a84fff40",
+        "program_sha256": "57179f6c9344d555a0da739827f7c29eb252865614d4f273fab1fabe3d8867f8",
+        "revision": "5919f578ab09ec283603a082fab07c7639ab56eb",
+        "source": "BenchCAD/BenchCAD"
+      },
+      "render_mesh": {
+        "imported_roots": 1,
+        "input": "target.step",
+        "mesh_bounds": [
+          [
+            -11.263135,
+            -11.27,
+            -11.263135
+          ],
+          [
+            11.266497,
+            54.09,
+            11.263135
+          ]
+        ],
+        "pieces": [
+          {
+            "bounds": [
+              [
+                -11.27,
+                -11.27,
+                -11.27
+              ],
+              [
+                11.27,
+                11.27,
+                11.27
+              ]
+            ],
+            "matched_triangles": 8002,
+            "triangles": 8002,
+            "volume": 5995.982511
+          },
+          {
+            "bounds": [
+              [
+                -4.28,
+                11.27,
+                -4.28
+              ],
+              [
+                4.28,
+                54.09,
+                4.28
+              ]
+            ],
+            "matched_triangles": 500,
+            "triangles": 500,
+            "volume": 2464.246076
+          }
+        ],
+        "triangles": 8502,
+        "unmatched_triangles": 0
+      },
+      "render_sha256": "0dd139f029a9231d1e24344d3b0e2b26ae8e79ee11cd6f99f208cbca43c4820b",
+      "step_sha256": "26887f5507720af54013c48b1566cf108b8471b88932ae6c097be02407f7f58c"
+    },
+    "box-large": {
+      "file_sha256": "be59fa874b43aa6bcc33895e8ce581ef87f5060a84ab7fe8d5a4142a3b8c664c",
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "program_sha256": "ca18f9870858169b4c4b96e33677cfb1480d54ed3d85c35304b3313642691123",
+        "source": "arris-gym"
+      },
+      "render_mesh": {
+        "imported_roots": 1,
+        "input": "target.step",
+        "mesh_bounds": [
+          [
+            4.0,
+            0.0,
+            0.0
+          ],
+          [
+            7.0,
+            2.0,
+            2.0
+          ]
+        ],
+        "pieces": [
+          {
+            "bounds": [
+              [
+                4.0,
+                0.0,
+                0.0
+              ],
+              [
+                7.0,
+                2.0,
+                2.0
+              ]
+            ],
+            "matched_triangles": 12,
+            "triangles": 12,
+            "volume": 12.0
+          }
+        ],
+        "triangles": 12,
+        "unmatched_triangles": 0
+      },
+      "render_sha256": "f4b5d2a92a29fd40c91554c3c278f40feb47d8889a626a49f30f3264ba93ae94",
+      "step_sha256": "edf752f38e753c9d0ec5221b70f56dfea8eb4633781e4ea32eda7e1fb7e23124"
+    },
+    "box-occurrence": {
+      "file_sha256": "4f18f54e6b138a5ee191e70cb90e8b2897caab40d51d8551ed473c43dc70ce4b",
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "program_sha256": "b61425a01741820d0feceb06eb7bf335bf2c5105fecedb158fe421667a5b3fd9",
+        "source": "arris-gym"
+      },
+      "render_mesh": {
+        "imported_roots": 1,
+        "input": "target.step",
+        "mesh_bounds": [
+          [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          [
+            7.0,
+            1.0,
+            5.0
+          ]
+        ],
+        "pieces": [
+          {
+            "bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "matched_triangles": 12,
+            "triangles": 12,
+            "volume": 1.0
+          },
+          {
+            "bounds": [
+              [
+                4.0,
+                -2.0,
+                3.0
+              ],
+              [
+                7.0,
+                0.0,
+                5.0
+              ]
+            ],
+            "matched_triangles": 12,
+            "triangles": 12,
+            "volume": 12.0
+          }
+        ],
+        "triangles": 24,
+        "unmatched_triangles": 0
+      },
+      "render_sha256": "2b9a74dabf72f9fc96bebbdc89963b1e3a026df7d81a01b66977fd93371e9dc4",
+      "step_sha256": "3134f8c70648321d772f811a6f44666d6da8bd93dd7fd21035f41b6b1b0c8694"
+    },
+    "box-small": {
+      "file_sha256": "ae6e5cd4d42d2c212c103f7a6ad9a77ba37690f67f10ebe5a92d3ccdbc92bed0",
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "program_sha256": "5b04371a6950f9def0c89543d525863995a6e593bb4b3ddd35f0df557a30c7e5",
+        "source": "arris-gym"
+      },
+      "render_mesh": {
+        "imported_roots": 1,
+        "input": "target.step",
+        "mesh_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "pieces": [
+          {
+            "bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "matched_triangles": 12,
+            "triangles": 12,
+            "volume": 1.0
+          }
+        ],
+        "triangles": 12,
+        "unmatched_triangles": 0
+      },
+      "render_sha256": "9d2f9c319e6ffeef8d7edc017606d9044da319e9321a4a2192aa8f8b920a0976",
+      "step_sha256": "3f49d81278084ff6d751764d983cc6e76a37a0661473ae82e562e58b909f75fe"
+    },
+    "boxes": {
+      "file_sha256": "9f688f4d68b900d8c911e3ffe1f887ebece98f7a461ba2e6f9a4e074e5ec5281",
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "program_sha256": "00623df3e9802f2f4da61f74254d02a80a116db96d76d48930ca302890233e7c",
+        "source": "arris-gym"
+      },
+      "render_mesh": {
+        "imported_roots": 1,
+        "input": "target.step",
+        "mesh_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            7.0,
+            2.0,
+            2.0
+          ]
+        ],
+        "pieces": [
+          {
+            "bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "matched_triangles": 12,
+            "triangles": 12,
+            "volume": 1.0
+          },
+          {
+            "bounds": [
+              [
+                4.0,
+                0.0,
+                0.0
+              ],
+              [
+                7.0,
+                2.0,
+                2.0
+              ]
+            ],
+            "matched_triangles": 12,
+            "triangles": 12,
+            "volume": 12.0
+          }
+        ],
+        "triangles": 24,
+        "unmatched_triangles": 0
+      },
+      "render_sha256": "5547f8260003c58dfc8582051262c22c7e8689d0207cdeebc6c8d2883c5aea33",
+      "step_sha256": "41dfc40853194b03fd8325222c201d6e3e58aafe29fd61f59ed782a9889751be"
+    },
+    "hinge_000013_s20260506": {
+      "file_sha256": "344248573c8357cff5b4bcd7da4e8bf3b82d61d21ddb04f90228415395afcaba",
+      "provenance": {
+        "family": "hinge",
+        "licence": "CC-BY-4.0",
+        "oracle_pieces": 4,
+        "oracle_step_sha256": "a0d74c4e25c3ab21fd9f3be8cc7a16ee207ea4dd64f1675598f4f15ae4d2b7d5",
+        "program_sha256": "b068164a7cfcad4005bdf73b571dc4d123384bab29570c20b2695c8d44ecf834",
+        "revision": "5919f578ab09ec283603a082fab07c7639ab56eb",
+        "source": "BenchCAD/BenchCAD"
+      },
+      "render_mesh": {
+        "imported_roots": 1,
+        "input": "target.step",
+        "mesh_bounds": [
+          [
+            -23.235,
+            -5.228374,
+            -40.665
+          ],
+          [
+            33.695,
+            5.228374,
+            40.665
+          ]
+        ],
+        "pieces": [
+          {
+            "bounds": [
+              [
+                -23.235,
+                -1.45,
+                -40.665
+              ],
+              [
+                23.235,
+                1.45,
+                40.665
+              ]
+            ],
+            "matched_triangles": 1028,
+            "triangles": 1028,
+            "volume": 10915.361262
+          },
+          {
+            "bounds": [
+              [
+                23.235,
+                -5.23,
+                -37.763
+              ],
+              [
+                33.695,
+                5.23,
+                -14.523
+              ]
+            ],
+            "matched_triangles": 1008,
+            "triangles": 1008,
+            "volume": 1497.789003
+          },
+          {
+            "bounds": [
+              [
+                23.235,
+                -5.23,
+                -11.621
+              ],
+              [
+                33.695,
+                5.23,
+                11.619
+              ]
+            ],
+            "matched_triangles": 1008,
+            "triangles": 1008,
+            "volume": 1497.789003
+          },
+          {
+            "bounds": [
+              [
+                23.235,
+                -5.23,
+                14.521
+              ],
+              [
+                33.695,
+                5.23,
+                37.761
+              ]
+            ],
+            "matched_triangles": 1008,
+            "triangles": 1008,
+            "volume": 1497.789003
+          }
+        ],
+        "triangles": 4052,
+        "unmatched_triangles": 0
+      },
+      "render_sha256": "f999a6594d3dcc18912d03fa4490273b18764030065963ac49811b94676d3640",
+      "step_sha256": "3a2d61e24214ba056949cab855450dd8322d8dcd4407ad81d8d8b826ede40dc9"
+    }
+  },
+  "oracle_lock_sha256": "761df055d6b5e6868ad5601e8bc5164e8d805cc00aab4a7ca2a8bc4a52d6cef7",
+  "scores": {
+    "ball_knob_000027_s20260506": {
+      "candidate": "ball_knob_000027_s20260506",
+      "failure": null,
+      "iou": 1.0,
+      "meshes": [
+        {
+          "imported_roots": 1,
+          "input": "target.step",
+          "mesh_bounds": [
+            [
+              -11.263135,
+              -11.27,
+              -11.263135
+            ],
+            [
+              11.266497,
+              54.09,
+              11.263135
+            ]
+          ],
+          "pieces": [
+            {
+              "bounds": [
+                [
+                  -11.27,
+                  -11.27,
+                  -11.27
+                ],
+                [
+                  11.27,
+                  11.27,
+                  11.27
+                ]
+              ],
+              "matched_triangles": 8002,
+              "triangles": 8002,
+              "volume": 5995.982511
+            },
+            {
+              "bounds": [
+                [
+                  -4.28,
+                  11.27,
+                  -4.28
+                ],
+                [
+                  4.28,
+                  54.09,
+                  4.28
+                ]
+              ],
+              "matched_triangles": 500,
+              "triangles": 500,
+              "volume": 2464.246076
+            }
+          ],
+          "triangles": 8502,
+          "unmatched_triangles": 0
+        },
+        {
+          "imported_roots": 1,
+          "input": "candidate.step",
+          "mesh_bounds": [
+            [
+              -11.263135,
+              -11.27,
+              -11.263135
+            ],
+            [
+              11.266497,
+              54.09,
+              11.263135
+            ]
+          ],
+          "pieces": [
+            {
+              "bounds": [
+                [
+                  -11.27,
+                  -11.27,
+                  -11.27
+                ],
+                [
+                  11.27,
+                  11.27,
+                  11.27
+                ]
+              ],
+              "matched_triangles": 8002,
+              "triangles": 8002,
+              "volume": 5995.982511
+            },
+            {
+              "bounds": [
+                [
+                  -4.28,
+                  11.27,
+                  -4.28
+                ],
+                [
+                  4.28,
+                  54.09,
+                  4.28
+                ]
+              ],
+              "matched_triangles": 500,
+              "triangles": 500,
+              "volume": 2464.246076
+            }
+          ],
+          "triangles": 8502,
+          "unmatched_triangles": 0
+        }
+      ],
+      "target": "ball_knob_000027_s20260506"
+    },
+    "both": {
+      "candidate": "boxes",
+      "failure": null,
+      "iou": 1.0,
+      "meshes": [
+        {
+          "imported_roots": 1,
+          "input": "target.step",
+          "mesh_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              2.0,
+              2.0
+            ]
+          ],
+          "pieces": [
+            {
+              "bounds": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "matched_triangles": 12,
+              "triangles": 12,
+              "volume": 1.0
+            },
+            {
+              "bounds": [
+                [
+                  4.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  7.0,
+                  2.0,
+                  2.0
+                ]
+              ],
+              "matched_triangles": 12,
+              "triangles": 12,
+              "volume": 12.0
+            }
+          ],
+          "triangles": 24,
+          "unmatched_triangles": 0
+        },
+        {
+          "imported_roots": 1,
+          "input": "candidate.step",
+          "mesh_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              2.0,
+              2.0
+            ]
+          ],
+          "pieces": [
+            {
+              "bounds": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "matched_triangles": 12,
+              "triangles": 12,
+              "volume": 1.0
+            },
+            {
+              "bounds": [
+                [
+                  4.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  7.0,
+                  2.0,
+                  2.0
+                ]
+              ],
+              "matched_triangles": 12,
+              "triangles": 12,
+              "volume": 12.0
+            }
+          ],
+          "triangles": 24,
+          "unmatched_triangles": 0
+        }
+      ],
+      "target": "boxes"
+    },
+    "hinge_000013_s20260506": {
+      "candidate": "hinge_000013_s20260506",
+      "failure": {
+        "stage": "voxelization",
+        "type": "MemoryError"
+      },
+      "iou": 0.0,
+      "meshes": [
+        {
+          "imported_roots": 1,
+          "input": "target.step",
+          "mesh_bounds": [
+            [
+              -23.235,
+              -5.228374,
+              -40.665
+            ],
+            [
+              33.695,
+              5.228374,
+              40.665
+            ]
+          ],
+          "pieces": [
+            {
+              "bounds": [
+                [
+                  -23.235,
+                  -1.45,
+                  -40.665
+                ],
+                [
+                  23.235,
+                  1.45,
+                  40.665
+                ]
+              ],
+              "matched_triangles": 1028,
+              "triangles": 1028,
+              "volume": 10915.361262
+            },
+            {
+              "bounds": [
+                [
+                  23.235,
+                  -5.23,
+                  -37.763
+                ],
+                [
+                  33.695,
+                  5.23,
+                  -14.523
+                ]
+              ],
+              "matched_triangles": 1008,
+              "triangles": 1008,
+              "volume": 1497.789003
+            },
+            {
+              "bounds": [
+                [
+                  23.235,
+                  -5.23,
+                  -11.621
+                ],
+                [
+                  33.695,
+                  5.23,
+                  11.619
+                ]
+              ],
+              "matched_triangles": 1008,
+              "triangles": 1008,
+              "volume": 1497.789003
+            },
+            {
+              "bounds": [
+                [
+                  23.235,
+                  -5.23,
+                  14.521
+                ],
+                [
+                  33.695,
+                  5.23,
+                  37.761
+                ]
+              ],
+              "matched_triangles": 1008,
+              "triangles": 1008,
+              "volume": 1497.789003
+            }
+          ],
+          "triangles": 4052,
+          "unmatched_triangles": 0
+        },
+        {
+          "imported_roots": 1,
+          "input": "candidate.step",
+          "mesh_bounds": [
+            [
+              -23.235,
+              -5.228374,
+              -40.665
+            ],
+            [
+              33.695,
+              5.228374,
+              40.665
+            ]
+          ],
+          "pieces": [
+            {
+              "bounds": [
+                [
+                  -23.235,
+                  -1.45,
+                  -40.665
+                ],
+                [
+                  23.235,
+                  1.45,
+                  40.665
+                ]
+              ],
+              "matched_triangles": 1028,
+              "triangles": 1028,
+              "volume": 10915.361262
+            },
+            {
+              "bounds": [
+                [
+                  23.235,
+                  -5.23,
+                  -37.763
+                ],
+                [
+                  33.695,
+                  5.23,
+                  -14.523
+                ]
+              ],
+              "matched_triangles": 1008,
+              "triangles": 1008,
+              "volume": 1497.789003
+            },
+            {
+              "bounds": [
+                [
+                  23.235,
+                  -5.23,
+                  -11.621
+                ],
+                [
+                  33.695,
+                  5.23,
+                  11.619
+                ]
+              ],
+              "matched_triangles": 1008,
+              "triangles": 1008,
+              "volume": 1497.789003
+            },
+            {
+              "bounds": [
+                [
+                  23.235,
+                  -5.23,
+                  14.521
+                ],
+                [
+                  33.695,
+                  5.23,
+                  37.761
+                ]
+              ],
+              "matched_triangles": 1008,
+              "triangles": 1008,
+              "volume": 1497.789003
+            }
+          ],
+          "triangles": 4052,
+          "unmatched_triangles": 0
+        }
+      ],
+      "target": "hinge_000013_s20260506"
+    },
+    "omit-large": {
+      "candidate": "box-small",
+      "failure": null,
+      "iou": 0.0404,
+      "meshes": [
+        {
+          "imported_roots": 1,
+          "input": "target.step",
+          "mesh_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              2.0,
+              2.0
+            ]
+          ],
+          "pieces": [
+            {
+              "bounds": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "matched_triangles": 12,
+              "triangles": 12,
+              "volume": 1.0
+            },
+            {
+              "bounds": [
+                [
+                  4.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  7.0,
+                  2.0,
+                  2.0
+                ]
+              ],
+              "matched_triangles": 12,
+              "triangles": 12,
+              "volume": 12.0
+            }
+          ],
+          "triangles": 24,
+          "unmatched_triangles": 0
+        },
+        {
+          "imported_roots": 1,
+          "input": "candidate.step",
+          "mesh_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "pieces": [
+            {
+              "bounds": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "matched_triangles": 12,
+              "triangles": 12,
+              "volume": 1.0
+            }
+          ],
+          "triangles": 12,
+          "unmatched_triangles": 0
+        }
+      ],
+      "target": "boxes"
+    },
+    "omit-small": {
+      "candidate": "box-large",
+      "failure": null,
+      "iou": 0.0924,
+      "meshes": [
+        {
+          "imported_roots": 1,
+          "input": "target.step",
+          "mesh_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              2.0,
+              2.0
+            ]
+          ],
+          "pieces": [
+            {
+              "bounds": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "matched_triangles": 12,
+              "triangles": 12,
+              "volume": 1.0
+            },
+            {
+              "bounds": [
+                [
+                  4.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  7.0,
+                  2.0,
+                  2.0
+                ]
+              ],
+              "matched_triangles": 12,
+              "triangles": 12,
+              "volume": 12.0
+            }
+          ],
+          "triangles": 24,
+          "unmatched_triangles": 0
+        },
+        {
+          "imported_roots": 1,
+          "input": "candidate.step",
+          "mesh_bounds": [
+            [
+              4.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              2.0,
+              2.0
+            ]
+          ],
+          "pieces": [
+            {
+              "bounds": [
+                [
+                  4.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  7.0,
+                  2.0,
+                  2.0
+                ]
+              ],
+              "matched_triangles": 12,
+              "triangles": 12,
+              "volume": 12.0
+            }
+          ],
+          "triangles": 12,
+          "unmatched_triangles": 0
+        }
+      ],
+      "target": "boxes"
+    },
+    "placed": {
+      "candidate": "box-occurrence",
+      "failure": null,
+      "iou": 0.1017,
+      "meshes": [
+        {
+          "imported_roots": 1,
+          "input": "target.step",
+          "mesh_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              2.0,
+              2.0
+            ]
+          ],
+          "pieces": [
+            {
+              "bounds": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "matched_triangles": 12,
+              "triangles": 12,
+              "volume": 1.0
+            },
+            {
+              "bounds": [
+                [
+                  4.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  7.0,
+                  2.0,
+                  2.0
+                ]
+              ],
+              "matched_triangles": 12,
+              "triangles": 12,
+              "volume": 12.0
+            }
+          ],
+          "triangles": 24,
+          "unmatched_triangles": 0
+        },
+        {
+          "imported_roots": 1,
+          "input": "candidate.step",
+          "mesh_bounds": [
+            [
+              0.0,
+              -2.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              5.0
+            ]
+          ],
+          "pieces": [
+            {
+              "bounds": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "matched_triangles": 12,
+              "triangles": 12,
+              "volume": 1.0
+            },
+            {
+              "bounds": [
+                [
+                  4.0,
+                  -2.0,
+                  3.0
+                ],
+                [
+                  7.0,
+                  0.0,
+                  5.0
+                ]
+              ],
+              "matched_triangles": 12,
+              "triangles": 12,
+              "volume": 12.0
+            }
+          ],
+          "triangles": 24,
+          "unmatched_triangles": 0
+        }
+      ],
+      "target": "boxes"
+    }
+  },
+  "upstream_commit": "77fd16a80a4e5fc39964ee23b6cc3225beefac8f"
+}
