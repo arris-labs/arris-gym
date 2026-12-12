@@ -120,6 +120,9 @@ Grade determines tier per `.agents/tiers.md`.
   Compare step 8 evidence and C1 CI results. Record runs, machine data,
   timing, failures and equal digests in `docs/reports/benchcad-compound-step-targets.md`.
   Resolve any divergence before landing.
+  Progress at `411c77c`: C1 passed on both architectures. Both full compound
+  replays verified 827 exports and failed the pinned digest comparison.
+  [CI runs and diagnosis](../reports/benchcad-compound-step-targets.md)
 
 ## Acceptance
 
@@ -144,11 +147,14 @@ Grade determines tier per `.agents/tiers.md`.
 
 ## Open questions
 
-- ⚠ OPEN: With one replay worker and the default deadline,
-  `impeller_007795_s20260505` changed from `ok` in the full x86-64 replay
-  to a body worker `timeout` in the six-ID timing replay. Step 9 tests the
-  borderline and timeout cases on both CI architectures.
-  [Timing regression](../../tests/fixtures/regression/compound-impeller-check-deadline/)
+- ⚠ OPEN: The full replays at the default shared deadline changed 33 local
+  `ok` targets to `timeout` on CI x86-64 and 28 on aarch64. Deadlines
+  expired in both worker types. The pair check dominates the sampled
+  impellers and gears. Tested work caps that stop it early refuse saved
+  successful targets. Resolve the kernel cost under the existing checks
+  and deadline before repeating full replay verification.
+  [Timing regression](../../tests/fixtures/regression/compound-impeller-check-deadline/) ·
+  [CI evidence](../reports/benchcad-compound-step-targets.md)
 - Settled, omission IoU: the human approved accepting the pinned
   exact-route result for both one-cube omissions while keeping the
   strict regression against the closed form.
