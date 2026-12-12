@@ -45,3 +45,79 @@ Admission tolerances still depend on the replay evidence.
 The [sphere](../regression/step-sphere-vertex-loop/README.md) and
 [hinge tangent pairs](../regression/step-hinge-tangency/README.md) have
 strict regressions with analytic expectations.
+
+## Frozen C2 cohort
+
+`manifest.json` holds all 827 compound rows in stem order. They come
+from the 17,568 oracle successes among 17,900 pinned C2 programs. Of
+those 827, 674 agree in the C2 fidelity table and 153 disagree.
+
+| Family | IDs |
+|---|---:|
+| `ball_knob` | 231 |
+| `hinge` | 220 |
+| `torsion_spring` | 125 |
+| `torus_link` | 80 |
+| `impeller` | 74 |
+| `bucket` | 58 |
+| `knob` | 11 |
+| `spur_gear` | 9 |
+| `hollow_tube` | 6 |
+| `worm_screw` | 6 |
+| `flat_link` | 4 |
+| `dog_bone` | 2 |
+| `gridfinity_bin` | 1 |
+
+`exports/ID.step.gz` holds the original upstream STEP bytes generated
+from the reference programs by BenchCAD commit
+`77fd16a80a4e5fc39964ee23b6cc3225beefac8f`. The manifest identifies
+the program hash, the C2 oracle STEP data-section hash, and the two
+upstream STEP hashes. All 827 decompressed files match both upstream
+hashes. The renders are recorded by hash and mesh evidence. All 820
+captured PNGs matched their hashes before freezing the exports and
+manifest. The captures used x86-64, software EGL, eight concurrent jobs
+and ADR-0032's per-job limits. The median time including export, render
+and grade was 10.1 seconds per ID. The longest ID took 57.4 seconds.
+[C2 join source](../c2/benchcad/README.md#the-table) ·
+[Capture and audit commands](../../../tools/benchcad/README.md#compound-step-controls)
+
+The exports and derived evidence are adapted from the BenchCAD authors'
+`code_gen` corpus at revision `5919f578ab09ec283603a082fab07c7639ab56eb`
+and distributed under CC BY 4.0.
+[BenchCAD source](https://huggingface.co/datasets/BenchCAD/BenchCAD/tree/5919f578ab09ec283603a082fab07c7639ab56eb/code_gen) ·
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+| Outcome | IDs |
+|---|---:|
+| Successful export | 827 |
+| Complete STEP transfer by oracle solid count | 827 |
+| Complete render and both grade mesh traces | 820 |
+| Self-IoU 1 | 643 |
+| Complete grade meshes followed by voxelization `MemoryError` | 177 |
+| Render failure and missing grade mesh evidence | 7 |
+
+All 820 complete traces preserve every transferred piece in the three
+mesh inputs. Two worm screws require the existing face triangulations
+to prove this. The piece remeshing used in the original trace changes
+the triangles of the larger piece, leaving 3,853 and 4,479 whole-shape
+triangles unattributed. Reading the already triangulated faces attributes
+all 6,206 and 6,808 triangles to the two pieces. Both cases still reach the
+same voxelization failure. `capture-audit.json` keeps those observations
+alongside the original traces in the manifest.
+
+Six torsion springs and one worm screw fail to render because CadQuery's
+tessellator encounters a face with no triangulation. The ordinary grade
+returns 0.0 on these same bytes. Independently, the grade observer fails
+while pairing the imports and tessellations because the upstream grade
+catches the tessellation exception. The audit records both job results
+and verifies that both solids transfer from each STEP before tessellation. Keep these
+seven IDs in the denominator and exclude them from render and grade
+eligibility. [Tessellation regression](../regression/benchcad-compound-tessellation/README.md)
+
+Across the 820 complete traces, 11 upstream union bounds differ from the
+C2 bounds by one unit at the trace's sixth decimal place. The sum of
+upstream piece volumes differs from the original C2 integrated compound
+volume by more than the piece rounding budget in 122 traces, with a
+maximum relative residual of 0.000353. The original C2 measures are a
+separate computation on the pre-export shape. For the frozen STEP, the
+trace verifies transferred pieces and world-space triangle attribution.

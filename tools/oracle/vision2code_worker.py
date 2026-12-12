@@ -7,6 +7,7 @@ import os
 import shutil
 import sys
 from collections import Counter
+from contextlib import nullcontext
 from importlib.metadata import distributions
 from pathlib import Path
 from types import SimpleNamespace
@@ -29,22 +30,27 @@ def _triangle_counts(vertices, faces):
     return Counter(tuple(sorted(points[index] for index in face)) for face in faces)
 
 
-def _trace_mesh(path, imported, raw, tessellate):
-    import numpy as np
+def _step_pieces(imported):
     from OCP.Bnd import Bnd_Box
     from OCP.BRepBndLib import BRepBndLib
 
-    vertices, triangles, args, kwargs = raw
-    points = np.array([vertex.toTuple() for vertex in vertices])
-    remaining = _triangle_counts(vertices, triangles)
-    # Include every transferred solid, even if the helper selected only one root.
     parts = []
     for solid in imported.solids().vals():
         bounds = Bnd_Box()
         BRepBndLib.AddOptimal_s(solid.wrapped, bounds, False, False)
         parts.append((bounds.Get(), solid.Volume(), solid))
+    return sorted(parts, key=lambda part: part[:2])
+
+
+def _trace_mesh(path, imported, raw, tessellate):
+    import numpy as np
+
+    vertices, triangles, args, kwargs = raw
+    points = np.array([vertex.toTuple() for vertex in vertices])
+    remaining = _triangle_counts(vertices, triangles)
+    # Include every transferred solid, even if the helper selected only one root.
     pieces = []
-    for bounds, volume, solid in sorted(parts, key=lambda part: part[:2]):
+    for bounds, volume, solid in _step_pieces(imported):
         piece_vertices, piece_triangles = tessellate(solid, *args, **kwargs)
         expected = _triangle_counts(piece_vertices, piece_triangles)
         matched = sum((remaining & expected).values())
@@ -67,7 +73,7 @@ def _trace_mesh(path, imported, raw, tessellate):
     }
 
 
-def _trace_step(operation, helpers):
+def _trace_step(operation, helpers, *, reuse_faces=False):
     from unittest.mock import patch
 
     import cadquery as cq
@@ -109,10 +115,18 @@ def _trace_step(operation, helpers):
             png = helpers.views().composite_for_step(_TARGET, Path("/tmp/target.png"))
         else:
             iou = helpers.iou().iou_step_vs_step(_TARGET, _CANDIDATE)
-    traces = [
-        _trace_mesh(path, workplane, mesh, tessellate)
-        for (path, workplane), mesh in zip(imports, meshes, strict=True)
-    ]
+    # CadQuery's per-piece tessellation can remesh with a different scale
+    # from that of the whole shape. This diagnostic reads only the existing
+    # face triangulations, after the upstream helper has returned.
+    with (
+        patch.object(cq.Shape, "mesh", lambda *_args, **_kwargs: None)
+        if reuse_faces
+        else nullcontext()
+    ):
+        traces = [
+            _trace_mesh(path, workplane, mesh, tessellate)
+            for (path, workplane), mesh in zip(imports, meshes, strict=True)
+        ]
     if operation == "trace-render":
         return json.dumps(traces, allow_nan=False).encode() + b"\n" + png.read_bytes()
     return json.dumps(
@@ -185,6 +199,23 @@ def _run(operation: str) -> bytes:
             return png.read_bytes()
         case "trace-render" | "trace-score":
             return _trace_step(operation, _taskmods)
+        case "trace-render-faces" | "trace-score-faces":
+            return _trace_step(operation.removesuffix("-faces"), _taskmods, reuse_faces=True)
+        case "trace-transfer":
+            import cadquery as cq
+
+            _taskmods.iou()._ocp_hashcode_fix()
+            imported = cq.importers.importStep(str(_TARGET))
+            return json.dumps(
+                [
+                    {
+                        "bounds": [_coordinates(b[:3]), _coordinates(b[3:])],
+                        "volume": round(v, _CONTROL_DIGITS),
+                    }
+                    for b, v, _ in _step_pieces(imported)
+                ],
+                allow_nan=False,
+            ).encode()
         case "prompt":
             sys.path.insert(0, "/upstream")
             from Vision2Code.pipeline.prompt import build

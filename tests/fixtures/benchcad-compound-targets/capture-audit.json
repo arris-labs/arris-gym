@@ -1,0 +1,626 @@
+{
+  "existing_face_traces": {
+    "worm_screw_012486_s20260505": {
+      "grade": {
+        "failure": {
+          "stage": "voxelization",
+          "type": "MemoryError"
+        },
+        "iou": 0.0,
+        "meshes": [
+          {
+            "imported_roots": 1,
+            "input": "target.step",
+            "mesh_bounds": [
+              [
+                -28.999732,
+                -28.999895,
+                -31.73
+              ],
+              [
+                29.0,
+                28.999932,
+                83.81
+              ]
+            ],
+            "pieces": [
+              {
+                "bounds": [
+                  [
+                    -29.000033,
+                    -29.000033,
+                    -4.889
+                  ],
+                  [
+                    29.000072,
+                    29.000003,
+                    56.969
+                  ]
+                ],
+                "matched_triangles": 5614,
+                "triangles": 5614,
+                "volume": 35988.77441
+              },
+              {
+                "bounds": [
+                  [
+                    -20.2,
+                    -20.2,
+                    -31.73
+                  ],
+                  [
+                    20.2,
+                    20.2,
+                    83.81
+                  ]
+                ],
+                "matched_triangles": 592,
+                "triangles": 592,
+                "volume": 148110.20207
+              }
+            ],
+            "triangles": 6206,
+            "unmatched_triangles": 0
+          },
+          {
+            "imported_roots": 1,
+            "input": "candidate.step",
+            "mesh_bounds": [
+              [
+                -28.999732,
+                -28.999895,
+                -31.73
+              ],
+              [
+                29.0,
+                28.999932,
+                83.81
+              ]
+            ],
+            "pieces": [
+              {
+                "bounds": [
+                  [
+                    -29.000033,
+                    -29.000033,
+                    -4.889
+                  ],
+                  [
+                    29.000072,
+                    29.000003,
+                    56.969
+                  ]
+                ],
+                "matched_triangles": 5614,
+                "triangles": 5614,
+                "volume": 35988.77441
+              },
+              {
+                "bounds": [
+                  [
+                    -20.2,
+                    -20.2,
+                    -31.73
+                  ],
+                  [
+                    20.2,
+                    20.2,
+                    83.81
+                  ]
+                ],
+                "matched_triangles": 592,
+                "triangles": 592,
+                "volume": 148110.20207
+              }
+            ],
+            "triangles": 6206,
+            "unmatched_triangles": 0
+          }
+        ]
+      },
+      "render": {
+        "imported_roots": 1,
+        "input": "target.step",
+        "mesh_bounds": [
+          [
+            -28.999732,
+            -28.999895,
+            -31.73
+          ],
+          [
+            29.0,
+            28.999932,
+            83.81
+          ]
+        ],
+        "pieces": [
+          {
+            "bounds": [
+              [
+                -29.000033,
+                -29.000033,
+                -4.889
+              ],
+              [
+                29.000072,
+                29.000003,
+                56.969
+              ]
+            ],
+            "matched_triangles": 5614,
+            "triangles": 5614,
+            "volume": 35988.77441
+          },
+          {
+            "bounds": [
+              [
+                -20.2,
+                -20.2,
+                -31.73
+              ],
+              [
+                20.2,
+                20.2,
+                83.81
+              ]
+            ],
+            "matched_triangles": 592,
+            "triangles": 592,
+            "volume": 148110.20207
+          }
+        ],
+        "triangles": 6206,
+        "unmatched_triangles": 0
+      }
+    },
+    "worm_screw_016605_s20260505": {
+      "grade": {
+        "failure": {
+          "stage": "voxelization",
+          "type": "MemoryError"
+        },
+        "iou": 0.0,
+        "meshes": [
+          {
+            "imported_roots": 1,
+            "input": "target.step",
+            "mesh_bounds": [
+              [
+                -22.849604,
+                -22.849987,
+                -13.4
+              ],
+              [
+                22.85,
+                22.849733,
+                66.36
+              ]
+            ],
+            "pieces": [
+              {
+                "bounds": [
+                  [
+                    -22.850005,
+                    -22.850017,
+                    -3.85
+                  ],
+                  [
+                    22.85,
+                    22.850025,
+                    56.81
+                  ]
+                ],
+                "matched_triangles": 6284,
+                "triangles": 6284,
+                "volume": 22706.39093
+              },
+              {
+                "bounds": [
+                  [
+                    -15.92,
+                    -15.92,
+                    -13.4
+                  ],
+                  [
+                    15.92,
+                    15.92,
+                    66.36
+                  ]
+                ],
+                "matched_triangles": 524,
+                "triangles": 524,
+                "volume": 63506.933782
+              }
+            ],
+            "triangles": 6808,
+            "unmatched_triangles": 0
+          },
+          {
+            "imported_roots": 1,
+            "input": "candidate.step",
+            "mesh_bounds": [
+              [
+                -22.849604,
+                -22.849987,
+                -13.4
+              ],
+              [
+                22.85,
+                22.849733,
+                66.36
+              ]
+            ],
+            "pieces": [
+              {
+                "bounds": [
+                  [
+                    -22.850005,
+                    -22.850017,
+                    -3.85
+                  ],
+                  [
+                    22.85,
+                    22.850025,
+                    56.81
+                  ]
+                ],
+                "matched_triangles": 6284,
+                "triangles": 6284,
+                "volume": 22706.39093
+              },
+              {
+                "bounds": [
+                  [
+                    -15.92,
+                    -15.92,
+                    -13.4
+                  ],
+                  [
+                    15.92,
+                    15.92,
+                    66.36
+                  ]
+                ],
+                "matched_triangles": 524,
+                "triangles": 524,
+                "volume": 63506.933782
+              }
+            ],
+            "triangles": 6808,
+            "unmatched_triangles": 0
+          }
+        ]
+      },
+      "render": {
+        "imported_roots": 1,
+        "input": "target.step",
+        "mesh_bounds": [
+          [
+            -22.849604,
+            -22.849987,
+            -13.4
+          ],
+          [
+            22.85,
+            22.849733,
+            66.36
+          ]
+        ],
+        "pieces": [
+          {
+            "bounds": [
+              [
+                -22.850005,
+                -22.850017,
+                -3.85
+              ],
+              [
+                22.85,
+                22.850025,
+                56.81
+              ]
+            ],
+            "matched_triangles": 6284,
+            "triangles": 6284,
+            "volume": 22706.39093
+          },
+          {
+            "bounds": [
+              [
+                -15.92,
+                -15.92,
+                -13.4
+              ],
+              [
+                15.92,
+                15.92,
+                66.36
+              ]
+            ],
+            "matched_triangles": 524,
+            "triangles": 524,
+            "volume": 63506.933782
+          }
+        ],
+        "triangles": 6808,
+        "unmatched_triangles": 0
+      }
+    }
+  },
+  "manifest_sha256": "0f7270ef83407f41c3f35dd236fd687d6f10018489414350e6d2ddfd81531adb",
+  "ordinary_jobs": {
+    "torsion_spring_006056_s20260505": {
+      "iou": 0.0,
+      "render_exit": "crash",
+      "render_message": "BenchCAD render exited 1: Traceback (most recent call last):\n  File \"/worker.py\", line 244, in <module>\n    output = _run(sys.argv[1])\n             ^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 198, in _run\n    png = _taskmods.views().composite_for_step(_TARGET, Path(\"/tmp/target.png\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/upstream/benchcad_core/scoring/views.py\", line 171, in composite_for_step\n    verts, tris = _step_to_normalized_mesh(step)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/upstream/benchcad_core/scoring/views.py\", line 72, in _step_to_normalized_mesh\n    verts_raw, tris_raw = solid.tessellate(0.05)\n                          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/venv/lib/python3.12/site-packages/cadquery/occ_impl/shapes.py\", line 1247, in tessellate\n    poly.Node(i).Transformed(Trsf) for i in range(1, poly.NbNodes() + 1)\n                                                     ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'NbNodes'\n",
+      "trace_grade_exit": "crash",
+      "trace_grade_message": "BenchCAD trace-score exited 1: Traceback (most recent call last):\n  File \"/worker.py\", line 244, in <module>\n    output = _run(sys.argv[1])\n             ^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 201, in _run\n    return _trace_step(operation, _taskmods)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 126, in _trace_step\n    traces = [\n             ^\nValueError: zip() argument 2 is shorter than argument 1\n",
+      "transferred_pieces": [
+        {
+          "bounds": [
+            [
+              -9.890002,
+              -17.14558,
+              -5.027814
+            ],
+            [
+              9.890002,
+              9.890002,
+              54.127079
+            ]
+          ],
+          "volume": 2406.362888
+        },
+        {
+          "bounds": [
+            [
+              6.59,
+              -0.327955,
+              50.892921
+            ],
+            [
+              9.89,
+              19.928916,
+              58.102294
+            ]
+          ],
+          "volume": 171.059719
+        }
+      ]
+    },
+    "torsion_spring_006241_s20260505": {
+      "iou": 0.0,
+      "render_exit": "crash",
+      "render_message": "BenchCAD render exited 1: Traceback (most recent call last):\n  File \"/worker.py\", line 244, in <module>\n    output = _run(sys.argv[1])\n             ^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 198, in _run\n    png = _taskmods.views().composite_for_step(_TARGET, Path(\"/tmp/target.png\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/upstream/benchcad_core/scoring/views.py\", line 171, in composite_for_step\n    verts, tris = _step_to_normalized_mesh(step)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/upstream/benchcad_core/scoring/views.py\", line 72, in _step_to_normalized_mesh\n    verts_raw, tris_raw = solid.tessellate(0.05)\n                          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/venv/lib/python3.12/site-packages/cadquery/occ_impl/shapes.py\", line 1247, in tessellate\n    poly.Node(i).Transformed(Trsf) for i in range(1, poly.NbNodes() + 1)\n                                                     ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'NbNodes'\n",
+      "trace_grade_exit": "crash",
+      "trace_grade_message": "BenchCAD trace-score exited 1: Traceback (most recent call last):\n  File \"/worker.py\", line 244, in <module>\n    output = _run(sys.argv[1])\n             ^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 201, in _run\n    return _trace_step(operation, _taskmods)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 126, in _trace_step\n    traces = [\n             ^\nValueError: zip() argument 2 is shorter than argument 1\n",
+      "transferred_pieces": [
+        {
+          "bounds": [
+            [
+              -7.990016,
+              -10.707149,
+              -3.476677
+            ],
+            [
+              7.990016,
+              7.990016,
+              62.352031
+            ]
+          ],
+          "volume": 1722.297399
+        },
+        {
+          "bounds": [
+            [
+              5.33,
+              -0.271321,
+              59.747969
+            ],
+            [
+              7.99,
+              12.900044,
+              64.983639
+            ]
+          ],
+          "volume": 71.687406
+        }
+      ]
+    },
+    "torsion_spring_010743_s20260505": {
+      "iou": 0.0,
+      "render_exit": "crash",
+      "render_message": "BenchCAD render exited 1: Traceback (most recent call last):\n  File \"/worker.py\", line 244, in <module>\n    output = _run(sys.argv[1])\n             ^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 198, in _run\n    png = _taskmods.views().composite_for_step(_TARGET, Path(\"/tmp/target.png\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/upstream/benchcad_core/scoring/views.py\", line 171, in composite_for_step\n    verts, tris = _step_to_normalized_mesh(step)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/upstream/benchcad_core/scoring/views.py\", line 72, in _step_to_normalized_mesh\n    verts_raw, tris_raw = solid.tessellate(0.05)\n                          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/venv/lib/python3.12/site-packages/cadquery/occ_impl/shapes.py\", line 1247, in tessellate\n    poly.Node(i).Transformed(Trsf) for i in range(1, poly.NbNodes() + 1)\n                                                     ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'NbNodes'\n",
+      "trace_grade_exit": "crash",
+      "trace_grade_message": "BenchCAD trace-score exited 1: Traceback (most recent call last):\n  File \"/worker.py\", line 244, in <module>\n    output = _run(sys.argv[1])\n             ^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 201, in _run\n    return _trace_step(operation, _taskmods)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 126, in _trace_step\n    traces = [\n             ^\nValueError: zip() argument 2 is shorter than argument 1\n",
+      "transferred_pieces": [
+        {
+          "bounds": [
+            [
+              -30.060001,
+              -74.077611,
+              -10.032223
+            ],
+            [
+              30.060001,
+              30.060001,
+              121.866689
+            ]
+          ],
+          "volume": 30021.332717
+        },
+        {
+          "bounds": [
+            [
+              24.6,
+              -0.269265,
+              116.433311
+            ],
+            [
+              30.06,
+              74.306489,
+              129.204909
+            ]
+          ],
+          "volume": 1741.999811
+        }
+      ]
+    },
+    "torsion_spring_013294_s20260505": {
+      "iou": 0.0,
+      "render_exit": "crash",
+      "render_message": "BenchCAD render exited 1: Traceback (most recent call last):\n  File \"/worker.py\", line 244, in <module>\n    output = _run(sys.argv[1])\n             ^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 198, in _run\n    png = _taskmods.views().composite_for_step(_TARGET, Path(\"/tmp/target.png\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/upstream/benchcad_core/scoring/views.py\", line 171, in composite_for_step\n    verts, tris = _step_to_normalized_mesh(step)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/upstream/benchcad_core/scoring/views.py\", line 72, in _step_to_normalized_mesh\n    verts_raw, tris_raw = solid.tessellate(0.05)\n                          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/venv/lib/python3.12/site-packages/cadquery/occ_impl/shapes.py\", line 1247, in tessellate\n    poly.Node(i).Transformed(Trsf) for i in range(1, poly.NbNodes() + 1)\n                                                     ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'NbNodes'\n",
+      "trace_grade_exit": "crash",
+      "trace_grade_message": "BenchCAD trace-score exited 1: Traceback (most recent call last):\n  File \"/worker.py\", line 244, in <module>\n    output = _run(sys.argv[1])\n             ^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 201, in _run\n    return _trace_step(operation, _taskmods)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 126, in _trace_step\n    traces = [\n             ^\nValueError: zip() argument 2 is shorter than argument 1\n",
+      "transferred_pieces": [
+        {
+          "bounds": [
+            [
+              -18.54998,
+              -41.316925,
+              -4.36899
+            ],
+            [
+              18.55,
+              18.549999,
+              32.156369
+            ]
+          ],
+          "volume": 3037.564006
+        },
+        {
+          "bounds": [
+            [
+              15.69,
+              -0.101838,
+              29.303631
+            ],
+            [
+              18.55,
+              35.81094,
+              34.705881
+            ]
+          ],
+          "volume": 229.987893
+        }
+      ]
+    },
+    "torsion_spring_015351_s20260505": {
+      "iou": 0.0,
+      "render_exit": "crash",
+      "render_message": "BenchCAD render exited 1: Traceback (most recent call last):\n  File \"/worker.py\", line 244, in <module>\n    output = _run(sys.argv[1])\n             ^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 198, in _run\n    png = _taskmods.views().composite_for_step(_TARGET, Path(\"/tmp/target.png\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/upstream/benchcad_core/scoring/views.py\", line 171, in composite_for_step\n    verts, tris = _step_to_normalized_mesh(step)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/upstream/benchcad_core/scoring/views.py\", line 72, in _step_to_normalized_mesh\n    verts_raw, tris_raw = solid.tessellate(0.05)\n                          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/venv/lib/python3.12/site-packages/cadquery/occ_impl/shapes.py\", line 1247, in tessellate\n    poly.Node(i).Transformed(Trsf) for i in range(1, poly.NbNodes() + 1)\n                                                     ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'NbNodes'\n",
+      "trace_grade_exit": "crash",
+      "trace_grade_message": "BenchCAD trace-score exited 1: Traceback (most recent call last):\n  File \"/worker.py\", line 244, in <module>\n    output = _run(sys.argv[1])\n             ^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 201, in _run\n    return _trace_step(operation, _taskmods)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 126, in _trace_step\n    traces = [\n             ^\nValueError: zip() argument 2 is shorter than argument 1\n",
+      "transferred_pieces": [
+        {
+          "bounds": [
+            [
+              -15.479983,
+              -26.288118,
+              -3.52531
+            ],
+            [
+              15.48,
+              15.479999,
+              30.055398
+            ]
+          ],
+          "volume": 2380.646434
+        },
+        {
+          "bounds": [
+            [
+              12.66,
+              -0.113826,
+              27.244602
+            ],
+            [
+              15.48,
+              33.205468,
+              32.73556
+            ]
+          ],
+          "volume": 207.360572
+        }
+      ]
+    },
+    "torsion_spring_018707_s20260505": {
+      "iou": 0.0,
+      "render_exit": "crash",
+      "render_message": "BenchCAD render exited 1: Traceback (most recent call last):\n  File \"/worker.py\", line 244, in <module>\n    output = _run(sys.argv[1])\n             ^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 198, in _run\n    png = _taskmods.views().composite_for_step(_TARGET, Path(\"/tmp/target.png\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/upstream/benchcad_core/scoring/views.py\", line 171, in composite_for_step\n    verts, tris = _step_to_normalized_mesh(step)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/upstream/benchcad_core/scoring/views.py\", line 72, in _step_to_normalized_mesh\n    verts_raw, tris_raw = solid.tessellate(0.05)\n                          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/venv/lib/python3.12/site-packages/cadquery/occ_impl/shapes.py\", line 1247, in tessellate\n    poly.Node(i).Transformed(Trsf) for i in range(1, poly.NbNodes() + 1)\n                                                     ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'NbNodes'\n",
+      "trace_grade_exit": "crash",
+      "trace_grade_message": "BenchCAD trace-score exited 1: Traceback (most recent call last):\n  File \"/worker.py\", line 244, in <module>\n    output = _run(sys.argv[1])\n             ^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 201, in _run\n    return _trace_step(operation, _taskmods)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 126, in _trace_step\n    traces = [\n             ^\nValueError: zip() argument 2 is shorter than argument 1\n",
+      "transferred_pieces": [
+        {
+          "bounds": [
+            [
+              -36.31,
+              -54.68489,
+              -6.899734
+            ],
+            [
+              36.31,
+              36.309997,
+              130.152064
+            ]
+          ],
+          "volume": 42660.051927
+        },
+        {
+          "bounds": [
+            [
+              30.73,
+              -0.210293,
+              124.587936
+            ],
+            [
+              36.31,
+              43.087973,
+              133.393137
+            ]
+          ],
+          "volume": 1051.542272
+        }
+      ]
+    },
+    "worm_screw_014874_s20260505": {
+      "iou": 0.0,
+      "render_exit": "crash",
+      "render_message": "BenchCAD render exited 1: Traceback (most recent call last):\n  File \"/worker.py\", line 244, in <module>\n    output = _run(sys.argv[1])\n             ^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 198, in _run\n    png = _taskmods.views().composite_for_step(_TARGET, Path(\"/tmp/target.png\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/upstream/benchcad_core/scoring/views.py\", line 171, in composite_for_step\n    verts, tris = _step_to_normalized_mesh(step)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/upstream/benchcad_core/scoring/views.py\", line 72, in _step_to_normalized_mesh\n    verts_raw, tris_raw = solid.tessellate(0.05)\n                          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/venv/lib/python3.12/site-packages/cadquery/occ_impl/shapes.py\", line 1247, in tessellate\n    poly.Node(i).Transformed(Trsf) for i in range(1, poly.NbNodes() + 1)\n                                                     ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'NbNodes'\n",
+      "trace_grade_exit": "crash",
+      "trace_grade_message": "BenchCAD trace-score exited 1: Traceback (most recent call last):\n  File \"/worker.py\", line 244, in <module>\n    output = _run(sys.argv[1])\n             ^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 201, in _run\n    return _trace_step(operation, _taskmods)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/worker.py\", line 126, in _trace_step\n    traces = [\n             ^\nValueError: zip() argument 2 is shorter than argument 1\n",
+      "transferred_pieces": [
+        {
+          "bounds": [
+            [
+              -5.000041,
+              -5.000036,
+              -8.885
+            ],
+            [
+              5.000036,
+              4.999996,
+              24.945
+            ]
+          ],
+          "volume": 1265.219049
+        },
+        {
+          "bounds": [
+            [
+              2.514962,
+              -1.230852,
+              8.154149
+            ],
+            [
+              2.800009,
+              0.0,
+              8.377423
+            ]
+          ],
+          "volume": -2e-06
+        }
+      ]
+    }
+  }
+}

@@ -17,6 +17,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from benchcad._bundle import _ORACLE_LOCK, _UPSTREAM_COMMIT, _sha
+from benchcad._compound_audit import _audit_capture
 from benchcad._compound_capture import _DEFAULT_WORKERS, _capture_compounds, _corpus
 from benchcad._compound_upstream import _trace_render, _trace_score
 from benchcad.vision2code import Upstream, open_upstream
@@ -149,6 +150,12 @@ def _main() -> None:
     capture.add_argument("--workers", type=int, default=_DEFAULT_WORKERS)
     capture.add_argument("--stem", action="append", help="restrict to these compound IDs")
     capture.add_argument("--parquet", type=Path, nargs="+", help="read pinned corpus files locally")
+    audit = commands.add_parser(
+        "audit", help="check the capture's missing and unmatched mesh traces"
+    )
+    audit.add_argument("--upstream", type=Path, required=True)
+    audit.add_argument("--bundle", type=Path, required=True)
+    audit.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "geometry":
         _capture_geometry(args.out)
@@ -156,6 +163,9 @@ def _main() -> None:
         cohort, programs = _corpus(_C2_ORACLE.parent, args.parquet, args.stem)
         with open_upstream(args.upstream) as upstream:
             _capture_compounds(upstream, cohort, programs, args.out, args.workers)
+    elif args.command == "audit":
+        with open_upstream(args.upstream) as upstream:
+            _audit_capture(upstream, args.bundle, args.out)
     else:
         with open_upstream(args.upstream) as upstream:
             _capture_controls(upstream, args.out)

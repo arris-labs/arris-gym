@@ -84,7 +84,7 @@ Grade determines tier per `.agents/tiers.md`.
   Freeze upstream exports and step 1 diagnostics per ID including failures.
   Test duplicate, missing, mismatched and corrupt inputs and a failed export
   followed by a success. Check saved bytes against both hashes.
-- [ ] Step 4 **[2] [conductor-run]** — Run `probe capture --upstream
+- [x] Step 4 **[2] [conductor-run]** — Run `probe capture --upstream
   .scratch/benchcad-upstream --out "$R"`. Commit the frozen exports,
   attribution and manifest under `$F`. Test 827 unique IDs in 13 families
   from 17,568 oracle successes, 674 fidelity agreements. Report failures
@@ -137,6 +137,12 @@ Grade determines tier per `.agents/tiers.md`.
 
 ## Open questions
 
+- Settled, C2 capture: all 827 exports are frozen. The ordinary upstream
+  render fails for seven IDs before complete mesh evidence, and the grade
+  returns zero. Retain all seven in preflight and exclude them from
+  BenchCAD model dispatch. The existing face triangulations establish
+  triangle attribution for the two worm screws whose pieces remesh
+  differently. See [capture evidence](../../tests/fixtures/benchcad-compound-targets/README.md#frozen-c2-cohort).
 - ⚠ OPEN: Which product layouts and upstream paths preserve every piece?
   Agent settles from steps 1–4 in step 5. No opt-in fallback without review.
 - ⚠ OPEN: Which numeric checks survive serialization? Agent measures any

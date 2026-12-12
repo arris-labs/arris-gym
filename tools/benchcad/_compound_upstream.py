@@ -43,12 +43,18 @@ class _ScoreTrace(_Frozen):
 _RENDER_MESH = TypeAdapter(tuple[_MeshTrace])
 
 
-def _trace_render(upstream: Upstream, step: bytes) -> tuple[_MeshTrace, bytes]:
-    trace, _, png = upstream._call("trace-render", **{"target.step": step}).partition(b"\n")
+def _trace_render(
+    upstream: Upstream, step: bytes, *, reuse_faces: bool = False
+) -> tuple[_MeshTrace, bytes]:
+    operation = "trace-render-faces" if reuse_faces else "trace-render"
+    trace, _, png = upstream._call(operation, **{"target.step": step}).partition(b"\n")
     (mesh,) = _RENDER_MESH.validate_json(trace)
     return mesh, png
 
 
-def _trace_score(upstream: Upstream, target: bytes, candidate: bytes) -> _ScoreTrace:
-    payload = upstream._call("trace-score", **{"target.step": target, "candidate.step": candidate})
+def _trace_score(
+    upstream: Upstream, target: bytes, candidate: bytes, *, reuse_faces: bool = False
+) -> _ScoreTrace:
+    operation = "trace-score-faces" if reuse_faces else "trace-score"
+    payload = upstream._call(operation, **{"target.step": target, "candidate.step": candidate})
     return _ScoreTrace.model_validate_json(payload)

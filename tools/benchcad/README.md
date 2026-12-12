@@ -85,6 +85,19 @@ from the same frozen bytes. `renders/ID.png` holds the captured renders.
 Capture defaults to four workers and accepts up to eight, with each job
 bound to a single CPU under ADR-0032's original limits.
 
+For the committed capture, run the focused audit on the same frozen
+exports to recheck seven incomplete traces and two piece attribution
+discrepancies. The audit uses the ordinary helpers for the incomplete
+traces, and reads the whole-shape face triangulations to recheck the
+two worm screws without remeshing their pieces.
+
+```sh
+uv run --locked --offline python tools/benchcad/compound_targets.py audit \
+  --upstream .scratch/benchcad-upstream --bundle tests/fixtures/benchcad-compound-targets \
+  --out .scratch/compound-capture-audit.json
+cmp .scratch/compound-capture-audit.json tests/fixtures/benchcad-compound-targets/capture-audit.json
+```
+
 ## One-shot generation
 
 Use a bundle with the frozen manifest and `targets/ID.step` and
