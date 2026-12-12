@@ -1,0 +1,4968 @@
+{
+  "arris": "0.14.0",
+  "cases": {
+    "ball_knob_000027_s20260506": {
+      "combined": null,
+      "file_sha256": "81a9b0fdc6618c3e9b02eeb22b2ebc114ce889ad94900ca029ea78df519daaf4",
+      "model_tolerance": 1e-07,
+      "pairs": [],
+      "products": [
+        {
+          "children": [
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.1",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 31,
+              "solids": [
+                0
+              ]
+            },
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.2",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  -1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 148,
+              "solids": [
+                1
+              ]
+            }
+          ],
+          "name": "Open CASCADE STEP translator 7.9 1",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 5,
+          "solids": []
+        }
+      ],
+      "provenance": {
+        "family": "ball_knob",
+        "licence": "CC-BY-4.0",
+        "oracle_pieces": 2,
+        "oracle_step_sha256": "c3c307f315a33ae686791b28276d08d1a2f94008478965aea940f841a84fff40",
+        "program_sha256": "57179f6c9344d555a0da739827f7c29eb252865614d4f273fab1fabe3d8867f8",
+        "revision": "5919f578ab09ec283603a082fab07c7639ab56eb",
+        "source": "BenchCAD/BenchCAD"
+      },
+      "solids": [
+        {
+          "file_id": 37,
+          "geometry": {
+            "measures": {
+              "area": 1266.614759704,
+              "bounds": [
+                [
+                  -4.2800002,
+                  11.2699998,
+                  -4.2800002
+                ],
+                [
+                  4.2800002,
+                  54.0900002,
+                  4.2800002
+                ]
+              ],
+              "centroid": [
+                0.0,
+                32.68,
+                0.0
+              ],
+              "face_kinds": [
+                [
+                  "cylinder",
+                  1
+                ],
+                [
+                  "plane",
+                  2
+                ]
+              ],
+              "faces": 3,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 2464.246076062
+            },
+            "tight_bounds": [
+              [
+                -4.28,
+                11.27,
+                -4.28
+              ],
+              [
+                4.28,
+                54.09,
+                4.28
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 154,
+          "geometry": null,
+          "instance": 0,
+          "refusal": {
+            "entities": [
+              "#157"
+            ],
+            "kind": "Unsupported",
+            "message": "#157: a VERTEX_LOOP beside other than one EDGE_LOOP is outside the subset the reader maps"
+          }
+        }
+      ],
+      "step_sha256": "26887f5507720af54013c48b1566cf108b8471b88932ae6c097be02407f7f58c"
+    },
+    "bounds-overlap": {
+      "body_worker": {
+        "measures": {
+          "area": 36.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2e-07,
+              -2e-07
+            ],
+            [
+              4.0000002,
+              4.0000002,
+              1.0000002
+            ]
+          ],
+          "centroid": [
+            1.5,
+            1.5,
+            0.5
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              14
+            ]
+          ],
+          "faces": 14,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 8.0
+        },
+        "message": "",
+        "out_of_memory": false,
+        "status": "ok",
+        "violations": []
+      },
+      "combined": {
+        "measures": {
+          "area": 36.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2e-07,
+              -2e-07
+            ],
+            [
+              4.0000002,
+              4.0000002,
+              1.0000002
+            ]
+          ],
+          "centroid": [
+            1.5,
+            1.5,
+            0.5
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              14
+            ]
+          ],
+          "faces": 14,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 8.0
+        },
+        "tight_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            4.0,
+            4.0,
+            1.0
+          ]
+        ],
+        "violations": []
+      },
+      "model_tolerance": 1e-07,
+      "pairs": [
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": null,
+          "distance": 1.0,
+          "kind": "apart",
+          "operands": [
+            0,
+            1
+          ],
+          "volume": null
+        }
+      ],
+      "products": [
+        {
+          "children": [],
+          "name": "arris",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 7,
+          "solids": [
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "source": "arris-gym"
+      },
+      "readback_equal": true,
+      "residual_ceiling_units": {
+        "area": 1,
+        "bounds": 1,
+        "centroid": 1,
+        "volume": 1
+      },
+      "solids": [
+        {
+          "file_id": 22,
+          "geometry": {
+            "measures": {
+              "area": 30.0,
+              "bounds": [
+                [
+                  -2e-07,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  4.0000002,
+                  4.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                1.357142857,
+                1.357142857,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  8
+                ]
+              ],
+              "faces": 8,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 7.0
+            },
+            "tight_bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                4.0,
+                4.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 472,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  1.9999998,
+                  1.9999998,
+                  -2e-07
+                ],
+                [
+                  3.0000002,
+                  3.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                2.5,
+                2.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                2.0,
+                2.0,
+                0.0
+              ],
+              [
+                3.0,
+                3.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "d4030376abeb7a60c1c994d06701eaa35d57250c9d022583f57369310da7807f"
+    },
+    "box-large": {
+      "combined": null,
+      "file_sha256": "be59fa874b43aa6bcc33895e8ce581ef87f5060a84ab7fe8d5a4142a3b8c664c",
+      "model_tolerance": 1e-07,
+      "pairs": [],
+      "products": [
+        {
+          "children": [],
+          "name": "Open CASCADE STEP translator 7.9 1",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 5,
+          "solids": [
+            0
+          ]
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "program_sha256": "ca18f9870858169b4c4b96e33677cfb1480d54ed3d85c35304b3313642691123",
+        "source": "arris-gym"
+      },
+      "solids": [
+        {
+          "file_id": 15,
+          "geometry": {
+            "measures": {
+              "area": 32.0,
+              "bounds": [
+                [
+                  3.9999998,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  7.0000002,
+                  2.0000002,
+                  2.0000002
+                ]
+              ],
+              "centroid": [
+                5.5,
+                1.0,
+                1.0
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 12.0
+            },
+            "tight_bounds": [
+              [
+                4.0,
+                0.0,
+                0.0
+              ],
+              [
+                7.0,
+                2.0,
+                2.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "edf752f38e753c9d0ec5221b70f56dfea8eb4633781e4ea32eda7e1fb7e23124"
+    },
+    "box-occurrence": {
+      "body_worker": {
+        "measures": {
+          "area": 38.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2.0000002,
+              -2e-07
+            ],
+            [
+              7.0000002,
+              1.0000002,
+              5.0000002
+            ]
+          ],
+          "centroid": [
+            5.115384615,
+            -0.884615385,
+            3.730769231
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              12
+            ]
+          ],
+          "faces": 12,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 13.0
+        },
+        "message": "",
+        "out_of_memory": false,
+        "status": "ok",
+        "violations": []
+      },
+      "combined": {
+        "measures": {
+          "area": 38.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2.0000002,
+              -2e-07
+            ],
+            [
+              7.0000002,
+              1.0000002,
+              5.0000002
+            ]
+          ],
+          "centroid": [
+            5.115384615,
+            -0.884615385,
+            3.730769231
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              12
+            ]
+          ],
+          "faces": 12,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 13.0
+        },
+        "tight_bounds": [
+          [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          [
+            7.0,
+            1.0,
+            5.0
+          ]
+        ],
+        "violations": []
+      },
+      "file_sha256": "4f18f54e6b138a5ee191e70cb90e8b2897caab40d51d8551ed473c43dc70ce4b",
+      "model_tolerance": 1e-07,
+      "pairs": [
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": null,
+          "distance": 3.605551275,
+          "kind": "apart",
+          "operands": [
+            0,
+            1
+          ],
+          "volume": null
+        }
+      ],
+      "products": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "name": "small_part",
+                  "placement": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "placement_refusal": null,
+                  "product": 54,
+                  "solids": [
+                    0
+                  ]
+                }
+              ],
+              "name": "small",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 31,
+              "solids": []
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "name": "large_part",
+                  "placement": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "placement_refusal": null,
+                  "product": 426,
+                  "solids": [
+                    1
+                  ]
+                }
+              ],
+              "name": "large",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  -2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 403,
+              "solids": []
+            }
+          ],
+          "name": "boxes",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 5,
+          "solids": []
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "program_sha256": "b61425a01741820d0feceb06eb7bf335bf2c5105fecedb158fe421667a5b3fd9",
+        "source": "arris-gym"
+      },
+      "readback_equal": true,
+      "residual_ceiling_units": {
+        "area": 1,
+        "bounds": 1,
+        "centroid": 1,
+        "volume": 1
+      },
+      "solids": [
+        {
+          "file_id": 60,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  -2e-07,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  1.0000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 432,
+          "geometry": {
+            "measures": {
+              "area": 32.0,
+              "bounds": [
+                [
+                  3.9999998,
+                  -2.0000002,
+                  2.9999998
+                ],
+                [
+                  7.0000002,
+                  2e-07,
+                  5.0000002
+                ]
+              ],
+              "centroid": [
+                5.5,
+                -1.0,
+                4.0
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 12.0
+            },
+            "tight_bounds": [
+              [
+                4.0,
+                -2.0,
+                3.0
+              ],
+              [
+                7.0,
+                0.0,
+                5.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "3134f8c70648321d772f811a6f44666d6da8bd93dd7fd21035f41b6b1b0c8694"
+    },
+    "box-small": {
+      "combined": null,
+      "file_sha256": "ae6e5cd4d42d2c212c103f7a6ad9a77ba37690f67f10ebe5a92d3ccdbc92bed0",
+      "model_tolerance": 1e-07,
+      "pairs": [],
+      "products": [
+        {
+          "children": [],
+          "name": "Open CASCADE STEP translator 7.9 1",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 5,
+          "solids": [
+            0
+          ]
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "program_sha256": "5b04371a6950f9def0c89543d525863995a6e593bb4b3ddd35f0df557a30c7e5",
+        "source": "arris-gym"
+      },
+      "solids": [
+        {
+          "file_id": 15,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  -2e-07,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  1.0000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "3f49d81278084ff6d751764d983cc6e76a37a0661473ae82e562e58b909f75fe"
+    },
+    "boxes": {
+      "body_worker": {
+        "measures": {
+          "area": 38.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2e-07,
+              -2e-07
+            ],
+            [
+              7.0000002,
+              2.0000002,
+              2.0000002
+            ]
+          ],
+          "centroid": [
+            5.115384615,
+            0.961538462,
+            0.961538462
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              12
+            ]
+          ],
+          "faces": 12,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 13.0
+        },
+        "message": "",
+        "out_of_memory": false,
+        "status": "ok",
+        "violations": []
+      },
+      "combined": {
+        "measures": {
+          "area": 38.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2e-07,
+              -2e-07
+            ],
+            [
+              7.0000002,
+              2.0000002,
+              2.0000002
+            ]
+          ],
+          "centroid": [
+            5.115384615,
+            0.961538462,
+            0.961538462
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              12
+            ]
+          ],
+          "faces": 12,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 13.0
+        },
+        "tight_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            7.0,
+            2.0,
+            2.0
+          ]
+        ],
+        "violations": []
+      },
+      "file_sha256": "9f688f4d68b900d8c911e3ffe1f887ebece98f7a461ba2e6f9a4e074e5ec5281",
+      "model_tolerance": 1e-07,
+      "pairs": [
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": null,
+          "distance": 3.0,
+          "kind": "apart",
+          "operands": [
+            0,
+            1
+          ],
+          "volume": null
+        }
+      ],
+      "products": [
+        {
+          "children": [
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.1",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 31,
+              "solids": [
+                0
+              ]
+            },
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.2",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 380,
+              "solids": [
+                1
+              ]
+            }
+          ],
+          "name": "Open CASCADE STEP translator 7.9 1",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 5,
+          "solids": []
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "program_sha256": "00623df3e9802f2f4da61f74254d02a80a116db96d76d48930ca302890233e7c",
+        "source": "arris-gym"
+      },
+      "readback_equal": true,
+      "residual_ceiling_units": {
+        "area": 1,
+        "bounds": 1,
+        "centroid": 1,
+        "volume": 1
+      },
+      "solids": [
+        {
+          "file_id": 37,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  -2e-07,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  1.0000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 386,
+          "geometry": {
+            "measures": {
+              "area": 32.0,
+              "bounds": [
+                [
+                  3.9999998,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  7.0000002,
+                  2.0000002,
+                  2.0000002
+                ]
+              ],
+              "centroid": [
+                5.5,
+                1.0,
+                1.0
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 12.0
+            },
+            "tight_bounds": [
+              [
+                4.0,
+                0.0,
+                0.0
+              ],
+              [
+                7.0,
+                2.0,
+                2.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "41dfc40853194b03fd8325222c201d6e3e58aafe29fd61f59ed782a9889751be"
+    },
+    "boxes-reordered": {
+      "body_worker": {
+        "measures": {
+          "area": 38.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2e-07,
+              -2e-07
+            ],
+            [
+              7.0000002,
+              2.0000002,
+              2.0000002
+            ]
+          ],
+          "centroid": [
+            5.115384615,
+            0.961538462,
+            0.961538462
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              12
+            ]
+          ],
+          "faces": 12,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 13.0
+        },
+        "message": "",
+        "out_of_memory": false,
+        "status": "ok",
+        "violations": []
+      },
+      "combined": {
+        "measures": {
+          "area": 38.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2e-07,
+              -2e-07
+            ],
+            [
+              7.0000002,
+              2.0000002,
+              2.0000002
+            ]
+          ],
+          "centroid": [
+            5.115384615,
+            0.961538462,
+            0.961538462
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              12
+            ]
+          ],
+          "faces": 12,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 13.0
+        },
+        "tight_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            7.0,
+            2.0,
+            2.0
+          ]
+        ],
+        "violations": []
+      },
+      "file_sha256": "c04c70edfd3d47a6b6bdf28791af9ce8c568595b53eaf1934f7f4e41120db4e5",
+      "model_tolerance": 1e-07,
+      "pairs": [
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": null,
+          "distance": 3.0,
+          "kind": "apart",
+          "operands": [
+            0,
+            1
+          ],
+          "volume": null
+        }
+      ],
+      "products": [
+        {
+          "children": [
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.1",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 31,
+              "solids": [
+                1
+              ]
+            },
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.2",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 380,
+              "solids": [
+                0
+              ]
+            }
+          ],
+          "name": "Open CASCADE STEP translator 7.9 1",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 5,
+          "solids": []
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "source": "arris-gym"
+      },
+      "readback_equal": true,
+      "residual_ceiling_units": {
+        "area": 1,
+        "bounds": 1,
+        "centroid": 1,
+        "volume": 1
+      },
+      "solids": [
+        {
+          "file_id": 37,
+          "geometry": {
+            "measures": {
+              "area": 32.0,
+              "bounds": [
+                [
+                  3.9999998,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  7.0000002,
+                  2.0000002,
+                  2.0000002
+                ]
+              ],
+              "centroid": [
+                5.5,
+                1.0,
+                1.0
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 12.0
+            },
+            "tight_bounds": [
+              [
+                4.0,
+                0.0,
+                0.0
+              ],
+              [
+                7.0,
+                2.0,
+                2.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 386,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  -2e-07,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  1.0000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "a1b012aa090c6b3dd3c9136ccfb339e41bfb350e32b7e370c05b9e7e3494b129"
+    },
+    "duplicate": {
+      "combined": null,
+      "model_tolerance": 1e-07,
+      "pairs": [
+        {
+          "a_in_b": true,
+          "b_in_a": true,
+          "contact": null,
+          "distance": null,
+          "kind": "overlapping",
+          "operands": [
+            0,
+            1
+          ],
+          "volume": 1.0
+        }
+      ],
+      "products": [
+        {
+          "children": [],
+          "name": "arris",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 7,
+          "solids": [
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "source": "arris-gym"
+      },
+      "solids": [
+        {
+          "file_id": 22,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  -2e-07,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  1.0000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 328,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  -2e-07,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  1.0000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "0a39886eb8bd47a807f50952156ca91c377894a7d8ee30aa160183ec598e9f70"
+    },
+    "hinge-end-tangency": {
+      "combined": null,
+      "file_sha256": "45b04b77763fa0ce0a8e8adf3bb0d0321b71f587b2d376b2c077e5caf473ce71",
+      "model_tolerance": 1e-07,
+      "pairs": [
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": "point",
+          "distance": null,
+          "kind": "touching",
+          "operands": [
+            0,
+            1
+          ],
+          "volume": null
+        }
+      ],
+      "products": [
+        {
+          "children": [
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.1",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 39,
+              "solids": [
+                0
+              ]
+            },
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.2",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 318,
+              "solids": [
+                1
+              ]
+            }
+          ],
+          "name": "Open CASCADE STEP translator 7.9 1",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 5,
+          "solids": []
+        }
+      ],
+      "provenance": {
+        "derived_from": "hinge_000013_s20260506",
+        "licence": "CC-BY-4.0",
+        "revision": "5919f578ab09ec283603a082fab07c7639ab56eb",
+        "source": "BenchCAD/BenchCAD"
+      },
+      "solids": [
+        {
+          "file_id": 45,
+          "geometry": {
+            "measures": {
+              "area": 1274.434026739,
+              "bounds": [
+                [
+                  23.2349998,
+                  -5.2300002,
+                  14.5209998
+                ],
+                [
+                  33.6950002,
+                  5.2300002,
+                  37.7610002
+                ]
+              ],
+              "centroid": [
+                28.465,
+                0.0,
+                26.141
+              ],
+              "face_kinds": [
+                [
+                  "cylinder",
+                  3
+                ],
+                [
+                  "plane",
+                  2
+                ]
+              ],
+              "faces": 5,
+              "genus": 1,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1497.789002773
+            },
+            "tight_bounds": [
+              [
+                23.235,
+                -5.23,
+                14.521
+              ],
+              [
+                33.695,
+                5.23,
+                37.761
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 324,
+          "geometry": {
+            "measures": {
+              "area": 8326.29003848,
+              "bounds": [
+                [
+                  -23.2350002,
+                  -1.4500002,
+                  -40.6650002
+                ],
+                [
+                  23.2350002,
+                  1.4500002,
+                  40.6650002
+                ]
+              ],
+              "centroid": [
+                -0.047800567,
+                0.0,
+                0.0
+              ],
+              "face_kinds": [
+                [
+                  "cylinder",
+                  2
+                ],
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 8,
+              "genus": 2,
+              "shells": 1,
+              "solids": 1,
+              "volume": 10915.361261955
+            },
+            "tight_bounds": [
+              [
+                -23.235,
+                -1.45,
+                -40.665
+              ],
+              [
+                23.235,
+                1.45,
+                40.665
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "de43cc96c910203adb9902d339fc01c4fbff4d82d11eaab7b3edf5e7921e9e2d"
+    },
+    "hinge-middle-tangency": {
+      "combined": null,
+      "file_sha256": "d0f7ac538e1c0664d9082539b231987ce6a31e6f7796e9fb615fa503ebbd6b8c",
+      "model_tolerance": 1e-07,
+      "pairs": [
+        {
+          "operands": [
+            0,
+            1
+          ],
+          "refusal": {
+            "entities": [],
+            "kind": "OpUnsupportedError",
+            "message": "no closed form for +f0 (plane surface) against +e20 (line curve)"
+          }
+        }
+      ],
+      "products": [
+        {
+          "children": [
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.2",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 318,
+              "solids": [
+                0
+              ]
+            },
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.3",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 835,
+              "solids": [
+                1
+              ]
+            }
+          ],
+          "name": "Open CASCADE STEP translator 7.9 1",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 5,
+          "solids": []
+        }
+      ],
+      "provenance": {
+        "derived_from": "hinge_000013_s20260506",
+        "licence": "CC-BY-4.0",
+        "revision": "5919f578ab09ec283603a082fab07c7639ab56eb",
+        "source": "BenchCAD/BenchCAD"
+      },
+      "solids": [
+        {
+          "file_id": 324,
+          "geometry": {
+            "measures": {
+              "area": 8326.29003848,
+              "bounds": [
+                [
+                  -23.2350002,
+                  -1.4500002,
+                  -40.6650002
+                ],
+                [
+                  23.2350002,
+                  1.4500002,
+                  40.6650002
+                ]
+              ],
+              "centroid": [
+                -0.047800567,
+                0.0,
+                0.0
+              ],
+              "face_kinds": [
+                [
+                  "cylinder",
+                  2
+                ],
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 8,
+              "genus": 2,
+              "shells": 1,
+              "solids": 1,
+              "volume": 10915.361261955
+            },
+            "tight_bounds": [
+              [
+                -23.235,
+                -1.45,
+                -40.665
+              ],
+              [
+                23.235,
+                1.45,
+                40.665
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 841,
+          "geometry": {
+            "measures": {
+              "area": 1274.434026739,
+              "bounds": [
+                [
+                  23.2349998,
+                  -5.2300002,
+                  -11.6210002
+                ],
+                [
+                  33.6950002,
+                  5.2300002,
+                  11.6190002
+                ]
+              ],
+              "centroid": [
+                28.465,
+                0.0,
+                -0.001
+              ],
+              "face_kinds": [
+                [
+                  "cylinder",
+                  3
+                ],
+                [
+                  "plane",
+                  2
+                ]
+              ],
+              "faces": 5,
+              "genus": 1,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1497.789002773
+            },
+            "tight_bounds": [
+              [
+                23.235,
+                -5.23,
+                -11.621
+              ],
+              [
+                33.695,
+                5.23,
+                11.619
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "9aeaa3fd7dae7a652b38e717edaa73f2fc641703856b7565994c40891c2d6d70"
+    },
+    "hinge_000013_s20260506": {
+      "combined": null,
+      "file_sha256": "344248573c8357cff5b4bcd7da4e8bf3b82d61d21ddb04f90228415395afcaba",
+      "model_tolerance": 1e-07,
+      "pairs": [
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": "point",
+          "distance": null,
+          "kind": "touching",
+          "operands": [
+            0,
+            1
+          ],
+          "volume": null
+        },
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": null,
+          "distance": 2.902,
+          "kind": "apart",
+          "operands": [
+            0,
+            2
+          ],
+          "volume": null
+        },
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": null,
+          "distance": 29.044,
+          "kind": "apart",
+          "operands": [
+            0,
+            3
+          ],
+          "volume": null
+        },
+        {
+          "operands": [
+            1,
+            2
+          ],
+          "refusal": {
+            "entities": [],
+            "kind": "OpUnsupportedError",
+            "message": "no closed form for +f5 (plane surface) against +e29 (line curve)"
+          }
+        },
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": "point",
+          "distance": null,
+          "kind": "touching",
+          "operands": [
+            1,
+            3
+          ],
+          "volume": null
+        },
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": null,
+          "distance": 2.902,
+          "kind": "apart",
+          "operands": [
+            2,
+            3
+          ],
+          "volume": null
+        }
+      ],
+      "products": [
+        {
+          "children": [
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.1",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 39,
+              "solids": [
+                0
+              ]
+            },
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.2",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 318,
+              "solids": [
+                1
+              ]
+            },
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.3",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 835,
+              "solids": [
+                2
+              ]
+            },
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.4",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 1114,
+              "solids": [
+                3
+              ]
+            }
+          ],
+          "name": "Open CASCADE STEP translator 7.9 1",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 5,
+          "solids": []
+        }
+      ],
+      "provenance": {
+        "family": "hinge",
+        "licence": "CC-BY-4.0",
+        "oracle_pieces": 4,
+        "oracle_step_sha256": "a0d74c4e25c3ab21fd9f3be8cc7a16ee207ea4dd64f1675598f4f15ae4d2b7d5",
+        "program_sha256": "b068164a7cfcad4005bdf73b571dc4d123384bab29570c20b2695c8d44ecf834",
+        "revision": "5919f578ab09ec283603a082fab07c7639ab56eb",
+        "source": "BenchCAD/BenchCAD"
+      },
+      "solids": [
+        {
+          "file_id": 45,
+          "geometry": {
+            "measures": {
+              "area": 1274.434026739,
+              "bounds": [
+                [
+                  23.2349998,
+                  -5.2300002,
+                  14.5209998
+                ],
+                [
+                  33.6950002,
+                  5.2300002,
+                  37.7610002
+                ]
+              ],
+              "centroid": [
+                28.465,
+                0.0,
+                26.141
+              ],
+              "face_kinds": [
+                [
+                  "cylinder",
+                  3
+                ],
+                [
+                  "plane",
+                  2
+                ]
+              ],
+              "faces": 5,
+              "genus": 1,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1497.789002773
+            },
+            "tight_bounds": [
+              [
+                23.235,
+                -5.23,
+                14.521
+              ],
+              [
+                33.695,
+                5.23,
+                37.761
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 324,
+          "geometry": {
+            "measures": {
+              "area": 8326.29003848,
+              "bounds": [
+                [
+                  -23.2350002,
+                  -1.4500002,
+                  -40.6650002
+                ],
+                [
+                  23.2350002,
+                  1.4500002,
+                  40.6650002
+                ]
+              ],
+              "centroid": [
+                -0.047800567,
+                0.0,
+                0.0
+              ],
+              "face_kinds": [
+                [
+                  "cylinder",
+                  2
+                ],
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 8,
+              "genus": 2,
+              "shells": 1,
+              "solids": 1,
+              "volume": 10915.361261955
+            },
+            "tight_bounds": [
+              [
+                -23.235,
+                -1.45,
+                -40.665
+              ],
+              [
+                23.235,
+                1.45,
+                40.665
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 841,
+          "geometry": {
+            "measures": {
+              "area": 1274.434026739,
+              "bounds": [
+                [
+                  23.2349998,
+                  -5.2300002,
+                  -11.6210002
+                ],
+                [
+                  33.6950002,
+                  5.2300002,
+                  11.6190002
+                ]
+              ],
+              "centroid": [
+                28.465,
+                0.0,
+                -0.001
+              ],
+              "face_kinds": [
+                [
+                  "cylinder",
+                  3
+                ],
+                [
+                  "plane",
+                  2
+                ]
+              ],
+              "faces": 5,
+              "genus": 1,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1497.789002773
+            },
+            "tight_bounds": [
+              [
+                23.235,
+                -5.23,
+                -11.621
+              ],
+              [
+                33.695,
+                5.23,
+                11.619
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 1120,
+          "geometry": {
+            "measures": {
+              "area": 1274.434026739,
+              "bounds": [
+                [
+                  23.2349998,
+                  -5.2300002,
+                  -37.7630002
+                ],
+                [
+                  33.6950002,
+                  5.2300002,
+                  -14.5229998
+                ]
+              ],
+              "centroid": [
+                28.465,
+                0.0,
+                -26.143
+              ],
+              "face_kinds": [
+                [
+                  "cylinder",
+                  3
+                ],
+                [
+                  "plane",
+                  2
+                ]
+              ],
+              "faces": 5,
+              "genus": 1,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1497.789002773
+            },
+            "tight_bounds": [
+              [
+                23.235,
+                -5.23,
+                -37.763
+              ],
+              [
+                33.695,
+                5.23,
+                -14.523
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "3a2d61e24214ba056949cab855450dd8322d8dcd4407ad81d8d8b826ede40dc9"
+    },
+    "missing-placement": {
+      "body_worker": {
+        "measures": {
+          "area": 38.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2e-07,
+              -2e-07
+            ],
+            [
+              7.0000002,
+              2.0000002,
+              2.0000002
+            ]
+          ],
+          "centroid": [
+            5.115384615,
+            0.961538462,
+            0.961538462
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              12
+            ]
+          ],
+          "faces": 12,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 13.0
+        },
+        "message": "",
+        "out_of_memory": false,
+        "status": "ok",
+        "violations": []
+      },
+      "combined": {
+        "measures": {
+          "area": 38.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2e-07,
+              -2e-07
+            ],
+            [
+              7.0000002,
+              2.0000002,
+              2.0000002
+            ]
+          ],
+          "centroid": [
+            5.115384615,
+            0.961538462,
+            0.961538462
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              12
+            ]
+          ],
+          "faces": 12,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 13.0
+        },
+        "tight_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            7.0,
+            2.0,
+            2.0
+          ]
+        ],
+        "violations": []
+      },
+      "file_sha256": "04d18afabcddab21be7e72b08fa3afd91c35e8093c6bbd4d378542bdc545b139",
+      "model_tolerance": 1e-07,
+      "pairs": [
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": null,
+          "distance": 3.0,
+          "kind": "apart",
+          "operands": [
+            0,
+            1
+          ],
+          "volume": null
+        }
+      ],
+      "products": [
+        {
+          "children": [
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.1",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 31,
+              "solids": [
+                0
+              ]
+            }
+          ],
+          "name": "Open CASCADE STEP translator 7.9 1",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 5,
+          "solids": []
+        },
+        {
+          "children": [],
+          "name": "Open CASCADE STEP translator 7.9 1.2",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 380,
+          "solids": [
+            1
+          ]
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "source": "arris-gym"
+      },
+      "readback_equal": true,
+      "residual_ceiling_units": {
+        "area": 1,
+        "bounds": 1,
+        "centroid": 1,
+        "volume": 1
+      },
+      "solids": [
+        {
+          "file_id": 37,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  -2e-07,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  1.0000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 386,
+          "geometry": {
+            "measures": {
+              "area": 32.0,
+              "bounds": [
+                [
+                  3.9999998,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  7.0000002,
+                  2.0000002,
+                  2.0000002
+                ]
+              ],
+              "centroid": [
+                5.5,
+                1.0,
+                1.0
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 12.0
+            },
+            "tight_bounds": [
+              [
+                4.0,
+                0.0,
+                0.0
+              ],
+              [
+                7.0,
+                2.0,
+                2.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "fcc8a4f5907389999ce13666cb239c61b2aed8bf891b06db17a0376a5f6497ff"
+    },
+    "mixed-placement": {
+      "body_worker": {
+        "measures": {
+          "area": 38.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2e-07,
+              -2e-07
+            ],
+            [
+              7.0000002,
+              2.0000002,
+              2.0000002
+            ]
+          ],
+          "centroid": [
+            5.115384615,
+            0.961538462,
+            0.961538462
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              12
+            ]
+          ],
+          "faces": 12,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 13.0
+        },
+        "message": "",
+        "out_of_memory": false,
+        "status": "ok",
+        "violations": []
+      },
+      "combined": {
+        "measures": {
+          "area": 38.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2e-07,
+              -2e-07
+            ],
+            [
+              7.0000002,
+              2.0000002,
+              2.0000002
+            ]
+          ],
+          "centroid": [
+            5.115384615,
+            0.961538462,
+            0.961538462
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              12
+            ]
+          ],
+          "faces": 12,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 13.0
+        },
+        "tight_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            7.0,
+            2.0,
+            2.0
+          ]
+        ],
+        "violations": []
+      },
+      "file_sha256": "7d2715a201ba814c8f330ce89f5f06edeaca21c784ca5c009c5355f257cc7b22",
+      "model_tolerance": 1e-07,
+      "pairs": [
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": null,
+          "distance": 3.0,
+          "kind": "apart",
+          "operands": [
+            0,
+            1
+          ],
+          "volume": null
+        }
+      ],
+      "products": [
+        {
+          "children": [
+            {
+              "children": [],
+              "name": "Open CASCADE STEP translator 7.9 1.1",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 31,
+              "solids": [
+                0
+              ]
+            }
+          ],
+          "name": "Open CASCADE STEP translator 7.9 1",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 5,
+          "solids": [
+            1
+          ]
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "source": "arris-gym"
+      },
+      "readback_equal": true,
+      "residual_ceiling_units": {
+        "area": 1,
+        "bounds": 1,
+        "centroid": 1,
+        "volume": 1
+      },
+      "solids": [
+        {
+          "file_id": 37,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  -2e-07,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  1.0000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 386,
+          "geometry": {
+            "measures": {
+              "area": 32.0,
+              "bounds": [
+                [
+                  3.9999998,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  7.0000002,
+                  2.0000002,
+                  2.0000002
+                ]
+              ],
+              "centroid": [
+                5.5,
+                1.0,
+                1.0
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 12.0
+            },
+            "tight_bounds": [
+              [
+                4.0,
+                0.0,
+                0.0
+              ],
+              [
+                7.0,
+                2.0,
+                2.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "eb8c3fc66e930ca1a2cb768c65ffadb2fef8e662fa83d285ad0d2455b188d00c"
+    },
+    "overlap": {
+      "combined": null,
+      "model_tolerance": 1e-07,
+      "pairs": [
+        {
+          "a_in_b": false,
+          "b_in_a": false,
+          "contact": null,
+          "distance": null,
+          "kind": "overlapping",
+          "operands": [
+            0,
+            1
+          ],
+          "volume": 0.5
+        }
+      ],
+      "products": [
+        {
+          "children": [],
+          "name": "arris",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 7,
+          "solids": [
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "source": "arris-gym"
+      },
+      "solids": [
+        {
+          "file_id": 22,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  -2e-07,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  1.0000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 328,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  0.4999998,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  1.5000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                1.0,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                0.5,
+                0.0,
+                0.0
+              ],
+              [
+                1.5,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "3ed638a5b340467672cb37ce919c133fe9486a88ad4489c4b1ebff86d57ca86e"
+    },
+    "refused-placement": {
+      "combined": null,
+      "file_sha256": "860177a0714d85c869f8b8aa8e46f24b56e5591ec9606116682efa4353503cfb",
+      "model_tolerance": 1e-07,
+      "pairs": [],
+      "products": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "name": "small_part",
+                  "placement": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "placement_refusal": null,
+                  "product": 54,
+                  "solids": [
+                    0
+                  ]
+                }
+              ],
+              "name": "small",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 31,
+              "solids": []
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "name": "large_part",
+                  "placement": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "placement_refusal": null,
+                  "product": 426,
+                  "solids": [
+                    1
+                  ]
+                }
+              ],
+              "name": "large",
+              "placement": null,
+              "placement_refusal": {
+                "entities": [
+                  "#20"
+                ],
+                "kind": "Malformed",
+                "message": "#20: is CARTESIAN_POINT, where AXIS2_PLACEMENT_3D belongs"
+              },
+              "product": 403,
+              "solids": []
+            }
+          ],
+          "name": "boxes",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 5,
+          "solids": []
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "source": "arris-gym"
+      },
+      "solids": [
+        {
+          "file_id": 60,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  -2e-07,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  1.0000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 432,
+          "geometry": null,
+          "instance": 0,
+          "refusal": {
+            "entities": [
+              "#20"
+            ],
+            "kind": "Malformed",
+            "message": "#20: is CARTESIAN_POINT, where AXIS2_PLACEMENT_3D belongs"
+          }
+        }
+      ],
+      "step_sha256": "7263941182f4b5b529e44065f16e4b73c478fe79e99e95c7bb4044278d91bc6c"
+    },
+    "reuse": {
+      "body_worker": {
+        "measures": {
+          "area": 12.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2.0000002,
+              -2e-07
+            ],
+            [
+              5.0000002,
+              1.0000002,
+              4.0000002
+            ]
+          ],
+          "centroid": [
+            2.5,
+            -0.5,
+            2.0
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              12
+            ]
+          ],
+          "faces": 12,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 2.0
+        },
+        "message": "",
+        "out_of_memory": false,
+        "status": "ok",
+        "violations": []
+      },
+      "combined": {
+        "measures": {
+          "area": 12.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2.0000002,
+              -2e-07
+            ],
+            [
+              5.0000002,
+              1.0000002,
+              4.0000002
+            ]
+          ],
+          "centroid": [
+            2.5,
+            -0.5,
+            2.0
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              12
+            ]
+          ],
+          "faces": 12,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 2.0
+        },
+        "tight_bounds": [
+          [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          [
+            5.0,
+            1.0,
+            4.0
+          ]
+        ],
+        "violations": []
+      },
+      "file_sha256": "0072ebf55a8df059e36196f3d43687fe114601f791820f84b7f63e740ecfca2f",
+      "model_tolerance": 1e-07,
+      "pairs": [
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": null,
+          "distance": 3.741657387,
+          "kind": "apart",
+          "operands": [
+            0,
+            1
+          ],
+          "volume": null
+        }
+      ],
+      "products": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "name": "small_part",
+                  "placement": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "placement_refusal": null,
+                  "product": 54,
+                  "solids": [
+                    0
+                  ]
+                }
+              ],
+              "name": "small",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 31,
+              "solids": []
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "name": "small_part",
+                  "placement": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "placement_refusal": null,
+                  "product": 54,
+                  "solids": [
+                    1
+                  ]
+                }
+              ],
+              "name": "large",
+              "placement": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  -2.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "placement_refusal": null,
+              "product": 403,
+              "solids": []
+            }
+          ],
+          "name": "boxes",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 5,
+          "solids": []
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "source": "arris-gym"
+      },
+      "readback_equal": true,
+      "residual_ceiling_units": {
+        "area": 1,
+        "bounds": 1,
+        "centroid": 1,
+        "volume": 1
+      },
+      "solids": [
+        {
+          "file_id": 60,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  -2e-07,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  1.0000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 60,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  3.9999998,
+                  -2.0000002,
+                  2.9999998
+                ],
+                [
+                  5.0000002,
+                  -0.9999998,
+                  4.0000002
+                ]
+              ],
+              "centroid": [
+                4.5,
+                -1.5,
+                3.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                4.0,
+                -2.0,
+                3.0
+              ],
+              [
+                5.0,
+                -1.0,
+                4.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 1,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "d87b7fd9a13fbc239bd12ee96069fc3326d5d8e5454ef70773ce8c314fe34b0e"
+    },
+    "sealed-cavity": {
+      "body_worker": {
+        "measures": {
+          "area": 152.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2e-07,
+              -2e-07
+            ],
+            [
+              9.0000002,
+              4.0000002,
+              4.0000002
+            ]
+          ],
+          "centroid": [
+            2.970588235,
+            1.823529412,
+            1.823529412
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              18
+            ]
+          ],
+          "faces": 18,
+          "genus": 0,
+          "shells": 3,
+          "solids": 2,
+          "volume": 68.0
+        },
+        "message": "",
+        "out_of_memory": false,
+        "status": "ok",
+        "violations": []
+      },
+      "combined": {
+        "measures": {
+          "area": 152.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2e-07,
+              -2e-07
+            ],
+            [
+              9.0000002,
+              4.0000002,
+              4.0000002
+            ]
+          ],
+          "centroid": [
+            2.970588235,
+            1.823529412,
+            1.823529412
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              18
+            ]
+          ],
+          "faces": 18,
+          "genus": 0,
+          "shells": 3,
+          "solids": 2,
+          "volume": 68.0
+        },
+        "tight_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            9.0,
+            4.0,
+            4.0
+          ]
+        ],
+        "violations": []
+      },
+      "model_tolerance": 1e-07,
+      "pairs": [
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": null,
+          "distance": 2.0,
+          "kind": "apart",
+          "operands": [
+            0,
+            1
+          ],
+          "volume": null
+        }
+      ],
+      "products": [
+        {
+          "children": [],
+          "name": "arris",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 7,
+          "solids": [
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "source": "arris-gym"
+      },
+      "readback_equal": true,
+      "residual_ceiling_units": {
+        "area": 1,
+        "bounds": 1,
+        "centroid": 1,
+        "volume": 1
+      },
+      "solids": [
+        {
+          "file_id": 22,
+          "geometry": {
+            "measures": {
+              "area": 120.0,
+              "bounds": [
+                [
+                  -2e-07,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  4.0000002,
+                  4.0000002,
+                  4.0000002
+                ]
+              ],
+              "centroid": [
+                2.0,
+                2.0,
+                2.0
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  12
+                ]
+              ],
+              "faces": 12,
+              "genus": 0,
+              "shells": 2,
+              "solids": 1,
+              "volume": 56.0
+            },
+            "tight_bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                4.0,
+                4.0,
+                4.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 634,
+          "geometry": {
+            "measures": {
+              "area": 32.0,
+              "bounds": [
+                [
+                  5.9999998,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  9.0000002,
+                  2.0000002,
+                  2.0000002
+                ]
+              ],
+              "centroid": [
+                7.5,
+                1.0,
+                1.0
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 12.0
+            },
+            "tight_bounds": [
+              [
+                6.0,
+                0.0,
+                0.0
+              ],
+              [
+                9.0,
+                2.0,
+                2.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "7b576b3f672ac37cafb10029217d60a3962df93beafeaddd38db38a5ff779232"
+    },
+    "sphere-vertex-loop": {
+      "combined": null,
+      "file_sha256": "265d0692336c6361b5ce3885bfdd3247c85267e83d7cf6771f3e107946888c4d",
+      "model_tolerance": 1e-07,
+      "pairs": [],
+      "products": [
+        {
+          "children": [],
+          "name": "Open CASCADE STEP translator 7.9 1",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 5,
+          "solids": [
+            0
+          ]
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "source": "arris-gym"
+      },
+      "solids": [
+        {
+          "file_id": 15,
+          "geometry": null,
+          "instance": 0,
+          "refusal": {
+            "entities": [
+              "#18"
+            ],
+            "kind": "Unsupported",
+            "message": "#18: a VERTEX_LOOP beside other than one EDGE_LOOP is outside the subset the reader maps"
+          }
+        }
+      ],
+      "step_sha256": "d6180e55c5f7fb254aa682fdc009468338ab0e4275bfe292df3e0c6f6d8a91ab"
+    },
+    "touching": {
+      "combined": null,
+      "model_tolerance": 1e-07,
+      "pairs": [
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": "face",
+          "distance": null,
+          "kind": "touching",
+          "operands": [
+            0,
+            1
+          ],
+          "volume": null
+        }
+      ],
+      "products": [
+        {
+          "children": [],
+          "name": "arris",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 7,
+          "solids": [
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "source": "arris-gym"
+      },
+      "solids": [
+        {
+          "file_id": 22,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  -2e-07,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  1.0000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 328,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  0.9999998,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  2.0000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                1.5,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "0b0f701c8b2ee3e137c58dfffa57c223e41620059047bb3e1709eef7aa7f37c8"
+    },
+    "two-cubes": {
+      "body_worker": {
+        "measures": {
+          "area": 12.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2e-07,
+              -2e-07
+            ],
+            [
+              4.0000002,
+              1.0000002,
+              1.0000002
+            ]
+          ],
+          "centroid": [
+            2.0,
+            0.5,
+            0.5
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              12
+            ]
+          ],
+          "faces": 12,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 2.0
+        },
+        "message": "",
+        "out_of_memory": false,
+        "status": "ok",
+        "violations": []
+      },
+      "combined": {
+        "measures": {
+          "area": 12.0,
+          "bounds": [
+            [
+              -2e-07,
+              -2e-07,
+              -2e-07
+            ],
+            [
+              4.0000002,
+              1.0000002,
+              1.0000002
+            ]
+          ],
+          "centroid": [
+            2.0,
+            0.5,
+            0.5
+          ],
+          "face_kinds": [
+            [
+              "plane",
+              12
+            ]
+          ],
+          "faces": 12,
+          "genus": 0,
+          "shells": 2,
+          "solids": 2,
+          "volume": 2.0
+        },
+        "tight_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            4.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "violations": []
+      },
+      "model_tolerance": 1e-07,
+      "pairs": [
+        {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": null,
+          "distance": 2.0,
+          "kind": "apart",
+          "operands": [
+            0,
+            1
+          ],
+          "volume": null
+        }
+      ],
+      "products": [
+        {
+          "children": [],
+          "name": "arris",
+          "placement": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "placement_refusal": null,
+          "product": 7,
+          "solids": [
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": {
+        "licence": "MIT OR Apache-2.0",
+        "source": "arris-gym"
+      },
+      "readback_equal": true,
+      "residual_ceiling_units": {
+        "area": 1,
+        "bounds": 1,
+        "centroid": 1,
+        "volume": 1
+      },
+      "solids": [
+        {
+          "file_id": 22,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  -2e-07,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  1.0000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        },
+        {
+          "file_id": 328,
+          "geometry": {
+            "measures": {
+              "area": 6.0,
+              "bounds": [
+                [
+                  2.9999998,
+                  -2e-07,
+                  -2e-07
+                ],
+                [
+                  4.0000002,
+                  1.0000002,
+                  1.0000002
+                ]
+              ],
+              "centroid": [
+                3.5,
+                0.5,
+                0.5
+              ],
+              "face_kinds": [
+                [
+                  "plane",
+                  6
+                ]
+              ],
+              "faces": 6,
+              "genus": 0,
+              "shells": 1,
+              "solids": 1,
+              "volume": 1.0
+            },
+            "tight_bounds": [
+              [
+                3.0,
+                0.0,
+                0.0
+              ],
+              [
+                4.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "violations": []
+          },
+          "instance": 0,
+          "refusal": null
+        }
+      ],
+      "step_sha256": "1836f7a94c71cab76dfad684b2856ffdbc09b576eb369ba4a1ad65fbb9e5dc06"
+    }
+  },
+  "decimal_places": 9,
+  "residual_unit": 1e-12
+}

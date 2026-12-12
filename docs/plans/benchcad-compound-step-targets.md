@@ -56,6 +56,8 @@ changes to `cq`, the pinned wheel or existing frozen comparisons.
   canonical rows. Keep only the attributed excerpt and evidence in git.
   Follow ADR-0032 for export limits. Retain the sandbox defaults and use
   a single replay worker for both timing and comparison.
+- `probe geometry --out FILE` regenerates the canonical observations from
+  the frozen STEP controls and constructed cases using isolated workers.
 
 ## Steps
 
@@ -70,7 +72,7 @@ Grade determines tier per `.agents/tiers.md`.
   missing-piece penalties. Include a real ball knob and hinge. Freeze
   inputs and numeric evidence in `$F/controls`. Test with the pinned
   checkout per `tools/benchcad/README.md`. A self-score alone proves little.
-- [ ] Step 2 **[3]** — Prove the wheel's placement and separation rules
+- [x] Step 2 **[3]** — Prove the wheel's placement and separation rules
   inside isolated workers on the controls. Test reordered pieces, nesting,
   reuse, refused placement, contact, overlap, disjoint pieces with overlapping bounds
   and a sealed cavity. Round-trip one combined body through the body worker.

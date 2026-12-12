@@ -51,6 +51,18 @@ replay both mesh input paths on the frozen exports. Full-file STEP hashes
 include their captured headers. The capture records PNG hashes for its
 software EGL environment.
 
+Replay the frozen geometry controls offline with the pinned arris wheel.
+The geometry worker records world placement and pairwise interference.
+The body worker checks and measures the serialized body for each
+combination of separated controls.
+[Geometry evidence and reproduction](../../tests/fixtures/benchcad-compound-targets/README.md)
+
+```sh
+uv run --locked --offline python tools/benchcad/compound_targets.py geometry \
+  --out .scratch/compound-geometry.json
+uv run --locked --offline pytest tests/test_benchcad_compound_geometry.py
+```
+
 ## One-shot generation
 
 Use a bundle with the frozen manifest and `targets/ID.step` and

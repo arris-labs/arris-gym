@@ -1,10 +1,11 @@
-"""Capture controls for BenchCAD's compound STEP export, render and grade paths."""
+"""Capture controls for BenchCAD's compound STEP paths and measure their geometry."""
 
 from __future__ import annotations
 
 import argparse
 import gzip
 import json
+import subprocess
 import sys
 from pathlib import Path
 from typing import Literal
@@ -13,6 +14,7 @@ from pydantic import Field, TypeAdapter
 
 from arris_gym.census import benchcad
 from arris_gym.sandbox._target import step_sha256
+from arris_gym.sandbox._zygote import ENVIRONMENT
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -161,15 +163,37 @@ def _capture_controls(upstream: Upstream, out: Path) -> None:
     )
 
 
+def _capture_geometry(out: Path) -> None:
+    # Fork the geometry workers from the same single-threaded interpreter
+    # environment as the zygote, even when the caller has imported NumPy.
+    subprocess.run(
+        [
+            sys.executable,
+            "-s",
+            "-P",
+            str(Path(__file__).with_name("_compound_geometry.py")),
+            str(_CONTROLS.parent),
+            str(out),
+        ],
+        env=ENVIRONMENT,
+        check=True,
+    )
+
+
 def _main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     controls = commands.add_parser("controls", help="capture the six compound STEP controls")
     controls.add_argument("--upstream", type=Path, required=True)
     controls.add_argument("--out", type=Path, required=True)
+    geometry = commands.add_parser("geometry", help="measure the frozen STEP controls in arris")
+    geometry.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    with open_upstream(args.upstream) as upstream:
-        _capture_controls(upstream, args.out)
+    if args.command == "geometry":
+        _capture_geometry(args.out)
+    else:
+        with open_upstream(args.upstream) as upstream:
+            _capture_controls(upstream, args.out)
 
 
 if __name__ == "__main__":
