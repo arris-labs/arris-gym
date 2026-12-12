@@ -1,10 +1,10 @@
 """`read_target`'s path: a STEP text to a step worker, its body to a body worker.
 
 The caller's side of a target (ADR-0011): send the text to a step worker
-through the zygote, send the one solid's bytes it delivers to a body worker
-under the same deadline, and turn the wardens' records and the workers'
-frames into a `TargetResult`, trusting no frame. Private; `Sandbox.read_target`
-and `arris_gym.read_target` are the public names.
+through the zygote, send the body bytes it delivers to a body worker
+under the same deadline, and compare a compound readback with its
+component expectations (ADR-0048). The wardens' records and the workers'
+frames become a `TargetResult`. Private.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from arris_gym.sandbox import _run, _step
 from arris_gym.sandbox._frame import StepFrame
 from arris_gym.sandbox._program import TEXT_ERRORS
 from arris_gym.sandbox._zygote import JobKind, Outcome, Zygote
-from arris_gym.sandbox.outcome import BodyRef, TargetResult
+from arris_gym.sandbox.outcome import BodyRef, Status, TargetResult
 
 # The worker as a crash's or a timeout's message names it.
 STEP_WORKER = "step worker"
@@ -49,10 +49,9 @@ def _step_verdict(outcome: Outcome, timeout: float) -> _run.Verdict | StepFrame:
 def read(zygote: Zygote, step: str, *, timeout: float, memory: int) -> TargetResult:
     """Read `step` on `zygote`; the target it is. Arguments are already checked.
 
-    The step worker's frame is believed only where believing it costs this
-    target alone: a failure it reports. The bytes of a solid it delivers are
-    read back, checked and measured by a body worker under the same limits
-    and the same deadline, as a program's are (ADR-0002, ADR-0011).
+    The body bytes are read back, checked and measured by a body worker
+    under the same limits and deadline (ADR-0002, ADR-0011). A compound
+    must also match its component expectations after readback (ADR-0048).
     """
     deadline = time.monotonic() + timeout
     outcome = zygote.execute(JobKind.STEP, _step.payload(step), deadline=deadline, memory=memory)
@@ -64,6 +63,10 @@ def read(zygote: Zygote, step: str, *, timeout: float, memory: int) -> TargetRes
     else:
         body = zygote.execute(JobKind.BODY, found.body, deadline=deadline, memory=memory)
         verdict = _run.body_verdict(body, found.body, timeout)
+        if found.compound is not None and verdict.measures is not None:
+            failure = _step.preservation_failure(found.compound, verdict.measures)
+            if failure is not None:
+                verdict = _run.Verdict(Status.RUNTIME, f"the STEP body read back {failure}")
     return TargetResult(
         status=verdict.status,
         message=verdict.message,

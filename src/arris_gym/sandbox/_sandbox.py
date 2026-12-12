@@ -147,7 +147,7 @@ class Sandbox:
         timeout: float = _run.DEFAULT_TIMEOUT,
         memory: int = _run.DEFAULT_MEMORY,
     ) -> TargetResult:
-        """Read one STEP text as a target; see `arris_gym.read_target`."""
+        """Read and check one STEP target body, including a verified compound."""
         _run.check_arguments(Dialect.ARRIS, timeout, memory)
         if not isinstance(step, str):
             raise TypeError(f"step must be text, got {type(step).__name__}")
@@ -278,17 +278,20 @@ def read_target(
     timeout: float = _run.DEFAULT_TIMEOUT,
     memory: int = _run.DEFAULT_MEMORY,
 ) -> TargetResult:
-    """Read a STEP text as a target: its one solid, checked and measured.
+    """Read a STEP text as one checked, measured target body.
 
     The text is read by arris's `read_step` on a fresh model in a step
     worker of `sandbox` (the process's shared one by default), and the
-    solid's bytes are checked and measured by a body worker, `timeout`
+    body's bytes are checked and measured by a body worker, `timeout`
     seconds of wall clock and `memory` bytes of address space at most for
-    both. A STEP is untrusted input, as a program is. Exactly one solid the
-    kernel builds and the checker accepts is `ok`; zero or several solids are
-    `runtime` naming the count; a file the kernel cannot parse, or a solid it
-    refuses, is `arris_refusal` with its words; then `checker_fail`,
-    `timeout` and `crash` as for a program. Never raises on the text; raises
+    both. A single solid the kernel builds and the checker accepts is
+    `ok`. Several solids can form one target when their placements share
+    a proven coordinate system, every pair is apart, and one checked body
+    preserves them through readback. Zero solids or insufficient evidence
+    give `runtime`. Native refusals give `arris_refusal` with the kernel's
+    words. Body readback, deadlines and worker loss can give
+    `checker_fail`, `timeout` and `crash` as for a program.
+    Never raises on the text; raises
     `TypeError` for a `step` that is not text, `ValueError` for a `timeout`
     or `memory` that is not positive, and `SandboxUnavailable` where this
     machine cannot isolate a worker.

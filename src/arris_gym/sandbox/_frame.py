@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Self
 
-from pydantic import BaseModel, ConfigDict, StrictBool, model_validator
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, StrictBool, model_validator
 
 from arris_gym.sandbox.outcome import ArrisRefusal, Measures, Status
 
@@ -26,8 +26,8 @@ PROGRAM_STATUSES = frozenset(
 # The statuses a body worker decides: the body read back, checked and
 # measured (`ok`), rejected by the checker, or unreadable (`runtime`).
 BODY_STATUSES = frozenset({Status.OK, Status.CHECKER_FAIL, Status.RUNTIME})
-# The statuses a step worker decides: one solid's bytes to read back (`ok`),
-# the kernel refusing the file or its solid, or anything else (`runtime`).
+# A step worker delivers body bytes to read back, a native refusal, or a
+# runtime failure.
 STEP_STATUSES = frozenset({Status.OK, Status.RUNTIME, Status.ARRIS_REFUSAL})
 
 _CONFIG = ConfigDict(frozen=True, extra="forbid", ser_json_bytes="base64", val_json_bytes="base64")
@@ -69,15 +69,39 @@ class ProgramFrame(BaseModel):
         return self
 
 
+class CompoundMeasures(BaseModel):
+    """Component expectations for a compound target's checked readback (ADR-0048)."""
+
+    model_config = _CONFIG
+
+    volume: FiniteFloat = Field(gt=0)
+    area: FiniteFloat = Field(gt=0)
+    centroid: tuple[FiniteFloat, FiniteFloat, FiniteFloat]
+    bounds: tuple[
+        tuple[FiniteFloat, FiniteFloat, FiniteFloat],
+        tuple[FiniteFloat, FiniteFloat, FiniteFloat],
+    ]
+    solids: int = Field(strict=True, ge=2)
+    shells: int = Field(strict=True, ge=2)
+
+    @model_validator(mode="after")
+    def _consistent_counts_and_bounds(self) -> Self:
+        if self.shells < self.solids:
+            raise ValueError("the solid count exceeds the shell count")
+        if any(low > high for low, high in zip(*self.bounds, strict=True)):
+            raise ValueError("the lower bounds exceed the upper bounds")
+        return self
+
+
 class StepFrame(BaseModel):
-    """A step worker's account of the STEP text it was given (ADR-0011).
+    """A step worker's account of the STEP text it was given (ADR-0011, ADR-0048).
 
     Guarantees, enforced on parsing: `status` is one a step worker decides
-    (`STEP_STATUSES`); `body`, the `write_body` bytes of the STEP's one
-    solid, is set exactly when `status` is `OK`, which then means only "a
-    body to read back"; `refusal` is set exactly when `status` is
-    `ARRIS_REFUSAL`. `body` travels as base64. `out_of_memory` is as in
-    `ProgramFrame`.
+    (`STEP_STATUSES`); `body` is set exactly when `status` is `OK`, which
+    means a body to read back; `refusal` is set exactly for `ARRIS_REFUSAL`.
+    `compound` carries the component expectations when several solids
+    produced the body and is permitted only with `OK`. `body` travels as
+    base64. `out_of_memory` is as in `ProgramFrame`.
     """
 
     model_config = _CONFIG
@@ -86,6 +110,7 @@ class StepFrame(BaseModel):
     message: str
     refusal: ArrisRefusal | None
     body: bytes | None
+    compound: CompoundMeasures | None = Field(default=None, exclude_if=lambda value: value is None)
     out_of_memory: bool = False
 
     @model_validator(mode="after")
@@ -96,6 +121,8 @@ class StepFrame(BaseModel):
             raise ValueError("body is set exactly when status is OK")
         if (self.refusal is not None) != (self.status is Status.ARRIS_REFUSAL):
             raise ValueError("refusal is set exactly when status is ARRIS_REFUSAL")
+        if self.compound is not None and self.status is not Status.OK:
+            raise ValueError("compound expectations require a body to read back")
         return self
 
 

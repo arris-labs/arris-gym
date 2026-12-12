@@ -178,22 +178,23 @@ TARGET_STATUSES = frozenset(
 
 
 class TargetResult(_Frozen):
-    """A target: a STEP text read by arris in a step worker (ADR-0011).
+    """The result of reading a STEP target (ADR-0011, ADR-0048).
 
     Every STEP text has one, whatever it holds. Guarantees, enforced on
     construction: `status` is one a target can end with (`ok`, `runtime`,
     `arris_refusal`, `checker_fail`, `timeout` or `crash`; never `syntax` or
     `unsupported_api`); `refusal` is set exactly when `status` is
-    `ARRIS_REFUSAL`; `body` exactly when it is `OK` or `CHECKER_FAIL`,
-    `measures` exactly when it is `OK`; `violations` is empty unless it is
-    `CHECKER_FAIL`. `message`, `refusal` and `violations` are the kernel's
-    words, verbatim. `step_sha256` is the hex SHA-256 of the text's data
+    `ARRIS_REFUSAL`; `body` exactly when it is `OK` or `CHECKER_FAIL`.
+    `OK` delivers one checked body containing all material pieces, with
+    `measures`. `CHECKER_FAIL` carries the complete serialized body for
+    diagnosis and the checker's `violations`. Kernel messages, refusals
+    and violations are verbatim. `step_sha256` is the hex SHA-256 of the text's data
     section, from `DATA;` on, as the oracle hashes it, or None for a text
     with no data section. Nothing here is wall-clock.
 
     >>> result = TargetResult(
     ...     status=Status.RUNTIME,
-    ...     message="the STEP holds 0 solids; a target is exactly 1",
+    ...     message="the STEP holds 0 solids; a target requires a body",
     ...     refusal=None,
     ...     body=None,
     ...     measures=None,

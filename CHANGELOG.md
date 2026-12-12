@@ -5,6 +5,13 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- Read separated pieces from one STEP part as a single checked target
+  with `read_target` or `Sandbox.read_target`. The reader verifies the
+  pieces' placement and preserves their geometry through readback.
+  Touching or overlapping pieces and insufficient placement or
+  preservation evidence return `runtime`. Newly admitted targets can
+  receive geometry-based scores under reward version 1.
+
 ## 0.4.0 — 2026-12-12
 
 - Set the shared deadline for program execution and body validation with

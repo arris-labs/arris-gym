@@ -94,7 +94,7 @@ Grade determines tier per `.agents/tiers.md`.
   steps 1–4, including a rejected control and a real eligible export.
   Keep strict admission if the evidence requires benchmark metadata or
   cannot establish geometry. Record the blocker and revisit scope.
-- [ ] Step 6 **[3]** — Apply the ADR in the sandbox on the plan branch.
+- [x] Step 6 **[3]** — Apply the ADR in the sandbox on the plan branch.
   Test both public entry points, the controls, mixed refusal, unknown
   counts, invalid frames, worker loss and recovery. Add Hypothesis tests
   for generated separated boxes and arbitrary STEP text. Update docstrings,
