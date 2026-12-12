@@ -19,8 +19,8 @@ Read-only: it changes nothing, it orients the human. Gather in parallel:
 - **Release due** (`.agents/rules/git.md` §The version): a release is due
   when the open cycle is closed (its `docs/ROADMAP.md` section is compressed
   to its status line) or `## Unreleased` has bullets a consumer would see.
-  `Due` names the version; there is no release workflow yet, so it says the
-  release has to be planned first;
+  `Due` names the version and whether release preparation or `/release`
+  is next;
 - `git status --short`, `git log --oneline origin/main..main | wc -l`
   (unpushed; no remote yet is said as such), `git describe --tags --match
   'v*' --abbrev=0` and the commits since it;
