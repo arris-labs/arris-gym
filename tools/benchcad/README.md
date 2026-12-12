@@ -63,6 +63,28 @@ uv run --locked --offline python tools/benchcad/compound_targets.py geometry \
 uv run --locked --offline pytest tests/test_benchcad_compound_geometry.py
 ```
 
+Capture the full C2 compound cohort using the pinned corpus and a new
+destination. The command verifies the program index, oracle reports and
+fidelity table, then joins every corpus program by stem and program hash.
+An oracle success with more than one solid enters the capture. Repeat
+`--stem ID` to exercise a subset after checking the whole join.
+
+```sh
+HF_HUB_OFFLINE=1 uv run --locked --offline --extra corpus python tools/benchcad/compound_targets.py capture \
+  --upstream .scratch/benchcad-upstream --out .scratch/compound-targets
+```
+
+`manifest.json` holds one row per selected ID in stem order. Each row
+records the oracle measures and data-section hash, the fidelity outcome
+and the upstream export, render and grade observations or typed failures.
+`exports/ID.step.gz` holds the original upstream STEP bytes. The command
+checks the decompressed bytes against both recorded hashes before passing
+them to the render and grade jobs. The grade trace reads both mesh inputs
+from the same frozen bytes. `renders/ID.png` holds the captured renders.
+`diagnostics.json` holds host details, elapsed times and worker messages.
+Capture defaults to four workers and accepts up to eight, with each job
+bound to a single CPU under ADR-0032's original limits.
+
 ## One-shot generation
 
 Use a bundle with the frozen manifest and `targets/ID.step` and

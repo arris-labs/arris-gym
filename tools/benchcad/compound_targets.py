@@ -8,9 +8,6 @@ import json
 import subprocess
 import sys
 from pathlib import Path
-from typing import Literal
-
-from pydantic import Field, TypeAdapter
 
 from arris_gym.census import benchcad
 from arris_gym.sandbox._target import step_sha256
@@ -19,7 +16,9 @@ from arris_gym.sandbox._zygote import ENVIRONMENT
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from benchcad._bundle import _ORACLE_LOCK, _UPSTREAM_COMMIT, _Frozen, _sha
+from benchcad._bundle import _ORACLE_LOCK, _UPSTREAM_COMMIT, _sha
+from benchcad._compound_capture import _DEFAULT_WORKERS, _capture_compounds, _corpus
+from benchcad._compound_upstream import _trace_render, _trace_score
 from benchcad.vision2code import Upstream, open_upstream
 
 _FIXTURES = Path(__file__).resolve().parents[2] / "tests/fixtures"
@@ -37,50 +36,6 @@ _SCORE_PAIRS = {
     _BALL_KNOB: (_BALL_KNOB, _BALL_KNOB),
     _HINGE: (_HINGE, _HINGE),
 }
-
-type _Point = tuple[float, float, float]
-type _Bounds = tuple[_Point, _Point]
-
-
-class _PieceTrace(_Frozen):
-    bounds: _Bounds
-    volume: float
-    triangles: int = Field(ge=0)
-    matched_triangles: int = Field(ge=0)
-
-
-class _MeshTrace(_Frozen):
-    input: Literal["target.step", "candidate.step"]
-    imported_roots: int = Field(ge=1)
-    mesh_bounds: _Bounds
-    triangles: int = Field(gt=0)
-    unmatched_triangles: int = Field(ge=0)
-    pieces: tuple[_PieceTrace, ...]
-
-
-class _GradeFailure(_Frozen):
-    stage: Literal["voxelization"]
-    type: str
-
-
-class _ScoreTrace(_Frozen):
-    iou: float = Field(ge=0, le=1)
-    meshes: tuple[_MeshTrace, ...]
-    failure: _GradeFailure | None
-
-
-_RENDER_MESH = TypeAdapter(tuple[_MeshTrace])
-
-
-def _trace_render(upstream: Upstream, step: bytes) -> tuple[_MeshTrace, bytes]:
-    trace, _, png = upstream._call("trace-render", **{"target.step": step}).partition(b"\n")
-    (mesh,) = _RENDER_MESH.validate_json(trace)
-    return mesh, png
-
-
-def _trace_score(upstream: Upstream, target: bytes, candidate: bytes) -> _ScoreTrace:
-    payload = upstream._call("trace-score", **{"target.step": target, "candidate.step": candidate})
-    return _ScoreTrace.model_validate_json(payload)
 
 
 def _oracle_controls() -> dict[str, dict[str, str | int]]:
@@ -188,9 +143,19 @@ def _main() -> None:
     controls.add_argument("--out", type=Path, required=True)
     geometry = commands.add_parser("geometry", help="measure the frozen STEP controls in arris")
     geometry.add_argument("--out", type=Path, required=True)
+    capture = commands.add_parser("capture", help="freeze the pinned C2 compound STEP targets")
+    capture.add_argument("--upstream", type=Path, required=True)
+    capture.add_argument("--out", type=Path, required=True)
+    capture.add_argument("--workers", type=int, default=_DEFAULT_WORKERS)
+    capture.add_argument("--stem", action="append", help="restrict to these compound IDs")
+    capture.add_argument("--parquet", type=Path, nargs="+", help="read pinned corpus files locally")
     args = parser.parse_args()
     if args.command == "geometry":
         _capture_geometry(args.out)
+    elif args.command == "capture":
+        cohort, programs = _corpus(_C2_ORACLE.parent, args.parquet, args.stem)
+        with open_upstream(args.upstream) as upstream:
+            _capture_compounds(upstream, cohort, programs, args.out, args.workers)
     else:
         with open_upstream(args.upstream) as upstream:
             _capture_controls(upstream, args.out)

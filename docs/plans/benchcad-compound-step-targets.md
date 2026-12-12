@@ -51,7 +51,8 @@ changes to `cq`, the pinned wheel or existing frozen comparisons.
   admission commit. Update `_sandbox.py`, `_target.py`, `_frame.py` and
   `_zygote.py` descriptions. Keep historical ADRs intact.
 - Below, `probe` means `uv run --locked python tools/benchcad/compound_targets.py`
-  (new). Use `F=tests/fixtures/benchcad-compound-targets` and
+  (new). Add `--extra corpus` to `uv run` for capture. Use
+  `F=tests/fixtures/benchcad-compound-targets` and
   `R=.scratch/compound-targets`. Separate timings and machine details from
   canonical rows. Keep only the attributed excerpt and evidence in git.
   Follow ADR-0032 for export limits. Retain the sandbox defaults and use
@@ -78,7 +79,7 @@ Grade determines tier per `.agents/tiers.md`.
   and a sealed cavity. Round-trip one combined body through the body worker.
   Record product trees, measures and any calibrated tolerances in
   `$F/geometry.json`. Reduce discrepancies to strict regression fixtures.
-- [ ] Step 3 **[2]** — Add `probe capture`. Join the pinned C2 BenchCAD
+- [x] Step 3 **[2]** — Add `probe capture`. Join the pinned C2 BenchCAD
   programs, oracle reports and fidelity rows by stem and program hash.
   Freeze upstream exports and step 1 diagnostics per ID including failures.
   Test duplicate, missing, mismatched and corrupt inputs and a failed export

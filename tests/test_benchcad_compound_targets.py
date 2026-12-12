@@ -14,15 +14,12 @@ import pytest
 
 from arris_gym.sandbox._target import step_sha256
 from benchcad._bundle import _ORACLE_LOCK, _UPSTREAM_COMMIT, _sha
+from benchcad._compound_upstream import _MeshTrace, _ScoreTrace, _trace_render, _trace_score
 from benchcad.compound_targets import (
     _BALL_KNOB,
     _C2_ORACLE,
     _CONTROLS,
     _HINGE,
-    _MeshTrace,
-    _ScoreTrace,
-    _trace_render,
-    _trace_score,
 )
 from benchcad.vision2code import Upstream, open_upstream
 
