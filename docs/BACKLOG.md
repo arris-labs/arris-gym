@@ -7,6 +7,7 @@ ideas keep one line below with the reason, so the same idea is not
 re-brainstormed. A *measured* defect is not a raw idea: it goes under
 [Findings](#findings) below, in the fixed shape.
 
+- Revisit [Luna's `Solid.makeLoft`](ideas/solid-makeloft-luna-venturi.md) when the three-section prefix meets ADR-0005 for volume, area, centroid and bounds.
 - `tools/cq_closed_forms.py`'s hook is an untyped `dict[str, object]` read back through `# type: ignore[assignment]` casts, and `_check_prisms` builds `_segments` only to raise while `hook_measures` builds it again; give the hook a frozen type and compute each once (found by the `lift-extrude-both` review)
 - Possible: an oracle zygote killed by its warden or a timeout may leave itself orphaned (its child or the exec'd interpreter outliving the kill); reproduce on a killed zygote and check `/proc` for survivors (ADR-0013)
 - `readable_roots` includes `sys.prefix`: for a system interpreter that is all of `/usr`, wider than the interpreter's own files; narrow it when a consumer runs a system Python
@@ -113,7 +114,7 @@ A defect a run measured, one block each:
 - Seen — [ADR-0043](adr/0043-cq-workplane-rotate-turns-the-current-solid-about-a-world-line.md) world-axis rotation controls.
 - Reproduce — `uv run --locked pytest tests/test_regression.py -k arris-rotated-cylinder-cap-bounds`.
 - Measured — a radius-2 cylinder turned 45° about its own axis reports radial limits of approximately ±2.828427. The closed-form limits are ±2.
-- State — [regression/arris-rotated-cylinder-cap-bounds](../tests/fixtures/regression/arris-rotated-cylinder-cap-bounds/), draft in the arris repository at `docs/ideas/rotated-circular-cap-bounds.md`.
+- State — arris 0.14.0 passes [regression/arris-rotated-cylinder-cap-bounds](../tests/fixtures/regression/arris-rotated-cylinder-cap-bounds/) with radial limits of ±2.
 
 ### arris-rotate-axis-norm-range
 
@@ -225,9 +226,8 @@ merging and usable joined boundaries.
   builds an open shell of volume 384 and area 820. The chamfered box
   gives `OpDegenerateError` where the oracle builds a sealed cavity
   in a solid of volume 198.3942509939 with two shells.
-- State: strict regressions `shell-fused-box` and `shell-vanishing-rim`.
-  The consumer report is
-  `../arris/docs/ideas/shell-offsets-across-subdivisions-and-closing-rims.md`.
+- Both `shell-fused-box` and `shell-vanishing-rim` pass their construction
+  checks on arris 0.14.0.
 
 ### draft-bounds-and-short-sections
 - What: oblique draft bounds enclose more than the trimmed geometry. Drafts
@@ -240,7 +240,8 @@ merging and usable joined boundaries.
   0.03280 for a tilted 4 × 3 inward draft and 0.36603 for an in-plane
   rotated outward draft. A cap or wedge below the kernel's tolerance
   produces its typed refusal.
-- State: strict regressions. Reported in
+- On arris 0.14.0 the three draft bounds checks pass. The two near-apex
+  caps and the shallow outward wedge remain strict xfails. Reported in
   `../arris/docs/ideas/analytic-draft-bounds-and-short-sections.md`.
 
 ### occt-compound-centroid
@@ -306,7 +307,9 @@ merging and usable joined boundaries.
   tessellation reports `MeshFaceError` on face `f13`. The reduced cut
   draws at its own diagonal and hits the same class of mesh refusal when
   a detached unit box changes the chord.
-- State — strict xfail in the picture test.
+- Reproduce with `uv run --locked pytest tests/test_picture.py -k sketch_cut_at_a_shared_ruling`.
+- The picture failure and the collar and blade bounds reductions are filed in
+  `../arris/docs/ideas/arris-gym-0-14-bounds-and-tessellation.md`.
   [Reduced picture fixture](../tests/fixtures/regression/cq-sketch-contact-394/).
 
 ### spindle-torus-revolve
@@ -377,12 +380,11 @@ merging and usable joined boundaries.
 
 - The sandbox's shared bounds query uses `Model.bounds(body)`. For the oblique
   cylinder in [ADR-0039](adr/0039-cq-solid-cylinders-are-placed-in-world-coordinates.md),
-  its conservative box extends 0.118695 past each Y extreme and 0.187686
+  the arris 0.12.0 box extends 0.118695 past each Y extreme and 0.187686
   past each Z extreme. The pinned wheel's `Model.tight_bounds(body)` and
   the oracle bounds agree with the closed form.
-- The desired bounds are a strict `xfail` in
-  `regression/arris-oblique-cylinder-bounds`. For a tilted through bore,
-  the box reaches about 0.485071 past each end of the stock in
+- On arris 0.14.0, `regression/arris-oblique-cylinder-bounds` passes.
+  For a tilted through bore, the box reaches about 0.485071 past each end of the stock in
   `regression/arris-oblique-cylinder-cut-bounds`. Evaluate the tight
   query on both dialects and imported targets before changing the shared
   measure. ADR-0039 uses the tight query for selected standalone `cq` cylinders.
@@ -419,9 +421,10 @@ merging and usable joined boundaries.
   original stems are `propeller_000111_s20260505`,
   `wing_nut_000008_s20260505` and `wing_nut_000078_s20260505`.
 - Measured: the propeller's bounds differ by 9.69; the wing nut oracle reports `ok` and `invalid` respectively; the loft-only controls agree
-- State: reduced in `regression/cq-turned-blade-prism-bounds` and
-  `regression/cq-wing-nut-bore-fillet-corner`. Full-program verdicts are
-  tracked in the [replay diagnosis](../tests/fixtures/c2/benchcad/loft-replay/diagnosis.md).
+- On arris 0.14.0 the isolated blade and valid wing corner pass. Eleven
+  propellers retain loose bounds, reproduced by a [two-blade union](../tests/fixtures/regression/cq-two-pitched-blades-bounds/).
+  The 13 wing nuts with invalid oracle bodies give typed trim-fit refusals.
+  [Full-program verdicts](../tests/fixtures/c2/benchcad/loft-replay/README.md#arris-0140-verdicts).
 
 ### filleted-beam-bore-arrangement
 
@@ -443,7 +446,7 @@ merging and usable joined boundaries.
 - Reproduce: `uv run --locked pytest --runxfail tests/test_regression.py
   -k "loft-triangle-bounds or loft-tilted-cone-bounds or loft-twisted-polygon-bounds"`.
 - Measured: X min is near −1.25 for the triangle against −1, Y max is near 1.99969549 for the cone against 1.98224298, and the twisted polygon's largest bound gap is 0.27602
-- State: strict regressions with closed-form bounds and recorded oracle evidence; filed in `../arris/docs/ideas/loft-tight-bounds.md`
+- On arris 0.14.0 all three lofts meet their closed-form bounds.
 
 ### mirrored-arc-bounds
 
@@ -452,7 +455,7 @@ merging and usable joined boundaries.
 - Seen. ADR-0028, 2026-11-26.
 - Reproduce. `uv run pytest --runxfail tests/test_regression.py -k arris-mirror-y`.
 - Measured. The maximum excess is 0.47914 for the two major arcs and 0.73205 for the two semicircles.
-- State. Strict regressions with exact bounds and recorded oracle reports. Filed in `../arris/docs/ideas/extruded-arc-profile-bounds.md`.
+- On arris 0.14.0 both rotated profiles meet their exact bounds.
 
 ### mirror-y-touch-and-near-joins
 
@@ -473,7 +476,8 @@ merging and usable joined boundaries.
   original stems are `gusseted_bracket_000041_s20260507` and
   `i_beam_000007_s20260505`.
 - Measured. The gusset has a bounds excess of 0.26641 after drilling. The I-beam has a relative volume gap of 1.29e-9.
-- State. Reduced in `regression/cq-mirrored-gusset-chamfer-bounds`,
+- On arris 0.14.0 the mirrored gusset chamfer bounds pass. The reductions are
+  `regression/cq-mirrored-gusset-chamfer-bounds`,
   `regression/oracle-filleted-gusset-bore` and
   `regression/oracle-filleted-beam-bore`. The
   [replay evidence](../tests/fixtures/c2/benchcad/loft-replay/README.md)

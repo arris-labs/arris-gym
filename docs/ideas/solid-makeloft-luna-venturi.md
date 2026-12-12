@@ -148,6 +148,7 @@ A new ADR accompanies admission.
   Arris ADR-0129 and ADR-0130 as the next replay candidates. Revisit
   admission and the glossary wording after that replay.
 
+Arris tracks the remaining [measure gaps](https://github.com/arris-labs/arris/blob/50635a4feea093caa45dd33434a630221d7556ee/docs/BACKLOG.md#tilted-venturi-loft-measures-and-admission).
 The arris 0.14.0 replay derives the middle section parameter independently
 from the oracle STEP. Passing it improves volume, area, centroid and
 the tight bounds, with the three measure deltas still outside ADR-0005.

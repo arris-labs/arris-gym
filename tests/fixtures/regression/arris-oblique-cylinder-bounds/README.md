@@ -6,8 +6,9 @@ from the extrema of the two ends of the axis by a projected disc
 radius of (√45, √40, √13)/7. The caps and wall give three faces,
 one shell and genus zero.
 
-`Measures.bounds` reads `Model.bounds`, whose conservative box
-overestimates the Y and Z extents. `Model.tight_bounds` and the
+On arris 0.14.0, `Measures.bounds` reads `Model.bounds` and passes
+the analytic bounds check. On arris 0.12.0 the box overestimates the Y and Z
+extents. `Model.tight_bounds` and the
 [oracle report](../../cq-solid/oracle.jsonl) for the corresponding
 [CadQuery program](../../cq-solid/oblique.py) agree with the analytic
 bounds. [ADR-0039](../../../../docs/adr/0039-cq-solid-cylinders-are-placed-in-world-coordinates.md).

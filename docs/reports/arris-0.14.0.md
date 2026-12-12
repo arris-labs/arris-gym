@@ -296,9 +296,16 @@ change other fields. All 282 outcome moves are disagreements that now
 agree. Among the rows that still disagree, 269 move from `arris_bug`
 to `occt_wrong`, 36 move from `arris_refusal` to `occt_wrong`, and one
 internal wing-nut refusal moves from `arris_bug` to `arris_refusal`.
-Build statuses gain 290 `ok` results. Where both replays have numeric
-deltas, 1,548 volume, 1,428 area, 1,782 centroid and 689 bounds deltas
-move. The oracle reports, program hashes and licences match exactly.
+
+The refusal field changes on 353 rows. Of these, 290 now build with
+status `ok`. Another 50 retain the same refusal kind and entities with
+an expanded blend message. Twelve wing nuts now name two edges in
+place of two edges and a vertex. The former internal error on
+`wing_nut_016440_s20260505` now carries a typed refusal with two edges.
+
+Among rows with numeric deltas on both pins, the deltas change for
+1,548 volumes, 1,428 areas, 1,782 centroids and 689 bounding boxes.
+The oracle reports, program hashes and licences match exactly.
 
 The local companion runs covering rows 9,000–10,499, 10,500–14,499 and
 14,500–17,899 took 729.56 s, 2,037.85 s and 1,665.84 s. The overlapping

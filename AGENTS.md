@@ -34,11 +34,10 @@ and aarch64 (ADR-0001 to ADR-0011). **0.1.0 published** (2026-11-10).
 unclassified rows and timeouts, and matching fidelity digests on x86-64
 and aarch64 against committed oracle reports (ADR-0030).
 **0.2.0 published** (2026-11-28). **0.3.0 release prepared** (2026-11-28).
-**C3 open.** On x86-64 and aarch64, arris 0.14.0 has 13,106 BenchCAD and 918
-CAD-Recode agreements. Across 720 Vision2Code arm records it has 300
-paired scores, 278 useful pairs and zero Gym timeouts.
-`Solid.makeLoft` remains deferred on the reduced Luna venturi.
-[Replay](docs/reports/arris-0.14.0.md)
+**C3 open.** On x86-64 and aarch64 the [arris 0.14.0 replay](docs/reports/arris-0.14.0.md)
+reproduces 300 exact C1 self-comparisons, 13,106 BenchCAD and 918 CAD-Recode
+agreements, and 300 paired scores (278 useful) with zero Gym timeouts
+across 720 Vision2Code arm records. `Solid.makeLoft` remains deferred.
 
 ## Rules that are not derivable from the code
 

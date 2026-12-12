@@ -1402,10 +1402,10 @@ against the same oracle bytes. The two BenchCAD vertex-blend verdicts
 remain `by_design` under ADR-0025.
 [Pin report](reports/arris-0.13.0.md#fidelity-replay)
 
-The local 0.14.0 replay retains all 300 C1 agreements. On both CI
-architectures, the full fidelity tables match the local digests. BenchCAD has
-13,106 agreements at reach 15,656/17,900. CAD-Recode has 918 agreements
-at reach 968/968. Both full corpora have zero unclassified rows,
+The local arris 0.14.0 replay retains all 300 C1 agreements. On x86-64
+and aarch64, both C2 tables match the local digests against the committed
+oracle reports. BenchCAD has 13,106 agreements at reach 15,656/17,900.
+CAD-Recode has 918 agreements at reach 968/968. Both full corpora have zero unclassified rows,
 timeouts and in-subset `cq_bug` rows.
 [Pin report](reports/arris-0.14.0.md#fidelity-replay)
 
@@ -1661,7 +1661,9 @@ form.
 The arris 0.14.0 replay keeps the 720 frozen inputs. Both CI
 architectures reproduce all eleven digest pairs, with 300 paired scores,
 278 useful pairs and zero Gym timeouts.
-Three refused fuses build on the new pin. Seven of the 310
+Compared with standalone rotation on 0.13.0, 662 rows change only
+the kernel version. Three refused fuses build and 55 venturi scores
+change with identical body digests. Seven of the 310
 upstream-scored records still stop at a refusal and three at an
 unsupported form. Reward version 1 applies to the new results.
 [Pin report](reports/arris-0.14.0.md#vision2code-replay)

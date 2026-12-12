@@ -153,12 +153,16 @@ The fixture READMEs record the tables and replay commands.
 **Goal.** Compare arris-gym scores for model outputs with published
 benchmark results, counting every failure.
 
-**Status: open since 2026-11-28.** The 300-program BenchCAD slice
-reproduces its committed table on x86-64 and aarch64 with four workers
-and a 60 s score deadline (ADR-0031). The frozen 300-record Vision2Code
-pilot also reproduces across both architectures. BenchCAD scored two
-programs and Gym scored zero, leaving no paired geometry scores.
-The matched Vision2Code comparison reproduces 180 rows on both architectures
+**Status: open since 2026-11-28.** On arris 0.14.0, x86-64 and aarch64
+reproduce all 300 BenchCAD self-comparisons with status `ok` and exact
+IoU 1 using four workers and a 60 s score deadline (ADR-0031). Across
+720 frozen Vision2Code arm records, the graders produce 300 paired
+scores and 278 useful pairs. Gym has zero timeouts. [Pin replay](reports/arris-0.14.0.md)
+
+**Original comparisons.** In the 300-record Vision2Code pilot, BenchCAD
+scores two programs and Gym scores zero on both architectures. The
+original run has no paired geometry scores.
+The initial matched Vision2Code comparison covers 180 rows
 (six configurations, 30 shared tasks). The four API arms yield 39 paired
 scores, with positive normalized voxel IoU from both graders on 31. Terra
 has 13 of those pairs across all three families.
@@ -284,8 +288,8 @@ scores, 276 useful pairs and zero Gym timeouts. C1 and C2 reproduce.
 [Standalone rotation replay](reports/benchcad-vision2code-solid-rotate.md)
 
 On x86-64 and aarch64, arris 0.14.0 has 13,106 BenchCAD and 918 CAD-Recode
-agreements. The same 720 arm records yield 300 paired scores, 278 useful
-pairs and zero Gym timeouts. The reduced Matched Luna
+agreements. Three formerly refused fuses now yield paired scores,
+two of them useful. The reduced Matched Luna
 venturi still exceeds the agreement thresholds with explicit loft section
 parameters, so `Solid.makeLoft` remains deferred.
 [Pin replay](reports/arris-0.14.0.md) ·

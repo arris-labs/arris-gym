@@ -22,6 +22,11 @@ cmp "$work/verdicts.json" "$root/loft-replay/verdicts.json"
 cmp "$work/trim-verdict.json" "$root/loft-replay/trim-verdict.json"
 ```
 
+## Original replay on arris 0.12.0
+
+The counts and diagnostics below use the verdicts at `ba2c849`.
+See [the active verdicts](#arris-0140-verdicts) for the current pin.
+
 The 149 analytic knob verdicts integrate circular cross-sections of the
 drafts, flutes and bore. For 32 programs the flutes intersect. The integral
 splits at circle tangencies, crossings and cap planes, and uses only
@@ -95,8 +100,7 @@ The 1,176 in-subset rows include zero `cq_bug` rows. Every oracle row
 matched its pinned report. The table digest is
 `eebe8e17988287db6e6000202b74e52a439b7db638915a8291c3445a86b39a96`.
 
-
-### arris 0.14.0 verdicts
+## arris 0.14.0 verdicts
 
 The active `verdicts.json` contains 197 verdicts. The pin retires the
 verdicts for four gussets, 22 propellers and two knobs that
