@@ -17,7 +17,7 @@ from arris_gym.sandbox import Dialect, Sandbox, Status, TargetResult
 from benchcad._bundle import UpstreamGrade, _json, _sha
 from benchcad._compound_capture import _CompoundManifest, _CompoundRow, _export_hashes, _Render
 from benchcad._compound_geometry import _native_step
-from benchcad._compound_replay import _replay_compounds, _ReplayRecord, _summary
+from benchcad._compound_replay import _replay_compounds, _ReplayRecord, _ReplayRow, _summary
 from benchcad._compound_upstream import _GradeFailure, _MeshTrace, _ScoreTrace
 from benchcad.compound_targets import _C2_ORACLE, _CONTROLS, _main
 
@@ -26,7 +26,7 @@ _REGRESSION = _BUNDLE.parent / "regression" / "compound-omission-iou"
 _DEADLINE = _BUNDLE.parent / "regression" / "compound-impeller-check-deadline"
 _GRIDFINITY = "gridfinity_bin_003403_s20260505"
 _BORDERLINE_IMPELLER = "impeller_007795_s20260505"
-_REPLAY_DIGEST = "d16918adef8134376041db8fcf796e286c36bf2ee7fa21d0d7c892d1ed8ec9c9"
+_REPLAY_DIGEST = "3df0ce585bd01ac231fbefcdb8e5f287584fdbcae5df42c7fbe81050d487a4ad"
 _CUBES = """import cadquery as cq
 first = cq.Solid.makeBox(1, 1, 1, cq.Vector(0, 0, 0))
 second = cq.Solid.makeBox(1, 1, 1, cq.Vector(3, 0, 0))
@@ -337,12 +337,12 @@ def test_frozen_replay_pins_every_selected_id(frozen_replay: _ReplayRecord) -> N
         "worm_screw": 6,
     }
     assert summary.export == {"verified": 827}
-    assert summary.target == {"ok": 70, "arris_refusal": 306, "runtime": 366, "timeout": 85}
-    assert summary.target_piece_count == {"passed": 70, "unavailable": 757}
+    assert summary.target == {"ok": 86, "arris_refusal": 311, "runtime": 379, "crash": 51}
+    assert summary.target_piece_count == {"passed": 86, "unavailable": 741}
     assert summary.render == {"passed": 820, "failed": 7}
     assert summary.mesh == {"complete": 820, "unavailable": 7}
     assert summary.upstream_self_grade == {"passed": 643, "failed": 184}
-    assert summary.eligible_records == len(summary.eligible) == 68
+    assert summary.eligible_records == len(summary.eligible) == 83
     assert summary.paired_scored.records == 0
     assert summary.paired_scored.gym_reward is None
 
@@ -402,13 +402,83 @@ def test_fresh_replay_matches_pin(frozen_replay: _ReplayRecord) -> None:
     raises=AssertionError,
     strict=True,
 )
-def test_borderline_impeller_replay_is_stable(frozen_replay: _ReplayRecord) -> None:
+def test_borderline_impeller_replay_is_stable() -> None:
     """The same frozen export should deliver the same checked target in both replays."""
     repeat = _ReplayRecord.model_validate_json((_DEADLINE / "replay.json").read_bytes())
-    assert repeat.manifest_sha256 == frozen_replay.manifest_sha256
-    expected = next(
-        row for row in frozen_replay.rows if row.reference.record_id == _BORDERLINE_IMPELLER
-    )
+    expected = _ReplayRow.model_validate_json((_DEADLINE / "full-replay-row.json").read_bytes())
+    assert repeat.manifest_sha256 == _sha((_BUNDLE / "manifest.json").read_bytes())
+    assert expected.reference.record_id == _BORDERLINE_IMPELLER
     observed = next(row for row in repeat.rows if row.reference.record_id == _BORDERLINE_IMPELLER)
     assert observed.export == expected.export
     assert observed == expected
+
+
+@pytest.fixture(scope="module")
+def regression_replay(frozen_replay: _ReplayRecord) -> _ReplayRecord:
+    """Read the pinned outcomes, or a fresh diagnostic replay of selected inputs."""
+    if path := os.environ.get("BENCHCAD_COMPOUND_REPLAY"):
+        return _ReplayRecord.model_validate_json((Path(path) / "replay.json").read_bytes())
+    return frozen_replay
+
+
+@pytest.mark.xfail(
+    reason="the torsion spring exhausts the step worker's address space",
+    raises=AssertionError,
+    strict=True,
+)
+def test_compound_target_torsion_spring_returns_a_verdict(regression_replay: _ReplayRecord) -> None:
+    """The pair check should reach a verdict within the worker limits."""
+    row = next(
+        row
+        for row in regression_replay.rows
+        if row.reference.record_id == "torsion_spring_011508_s20260505"
+    )
+    assert row.target is not None
+    assert row.target.status in {
+        Status.OK,
+        Status.RUNTIME,
+        Status.ARRIS_REFUSAL,
+        Status.CHECKER_FAIL,
+    }
+
+
+@pytest.mark.xfail(
+    reason="the section query reports an internal failure on a worm screw",
+    raises=AssertionError,
+    strict=True,
+)
+def test_compound_target_worm_screw_has_no_internal_refusal(
+    regression_replay: _ReplayRecord,
+) -> None:
+    """The section query can finish with geometry or an ordinary typed refusal."""
+    row = next(
+        row
+        for row in regression_replay.rows
+        if row.reference.record_id == "worm_screw_016605_s20260505"
+    )
+    assert row.target is not None
+    assert row.target.status in {
+        Status.OK,
+        Status.RUNTIME,
+        Status.ARRIS_REFUSAL,
+        Status.CHECKER_FAIL,
+    }
+    assert row.target.refusal_kind != "OpInternalError"
+
+
+@pytest.mark.parametrize(
+    "stem",
+    ["flat_link_009653_s20260505", "knob_008648_s20260505", "torus_link_017596_s20260505"],
+)
+@pytest.mark.xfail(
+    reason="the combined STEP body changes a measure of the separated pieces",
+    raises=AssertionError,
+    strict=True,
+)
+def test_compound_target_preserves_measures(regression_replay: _ReplayRecord, stem: str) -> None:
+    """A checked body should preserve the measured geometry of its separated pieces."""
+    row = next(row for row in regression_replay.rows if row.reference.record_id == stem)
+    assert row.target is not None
+    assert row.target.status is Status.OK
+    assert row.target.measures is not None
+    assert row.target.measures.solids == row.reference.oracle_measures.solids

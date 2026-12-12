@@ -136,32 +136,36 @@ trace verifies transferred pieces and world-space triangle attribution.
 
 ## Frozen Gym replay
 
-`replay.json` records the x86-64 run of all 827 IDs at `fe6a5ea` with
-one worker, the pinned arris 0.14.0 wheel and the sandbox defaults.
+`replay.json` records the x86-64 probe of all 827 IDs with one worker,
+the pinned arris 0.14.0 wheel and a shared 600 s deadline per target.
 Its canonical digest is
-`d16918adef8134376041db8fcf796e286c36bf2ee7fa21d0d7c892d1ed8ec9c9`.
+`3df0ce585bd01ac231fbefcdb8e5f287584fdbcae5df42c7fbe81050d487a4ad`.
 Each row has the input references and hashes, the target status and
 any body hash and checked measures, and the upstream preflight checks.
-[Replay command](../../../tools/benchcad/README.md#compound-step-controls)
+ADR-0049 sets 1,800 s per target for the local repeat and verification on
+both CI architectures. Equality at that deadline is pending.
+[Replay command](../../../tools/benchcad/README.md#compound-step-controls) ·
+[Calibration](../../../docs/reports/benchcad-compound-step-targets.md#deadline-calibration)
 
 | Gym target status | IDs |
 |---|---:|
-| `ok` | 70 |
-| `arris_refusal` | 306 |
-| `runtime` | 366 |
-| `timeout` | 85 |
+| `ok` | 86 |
+| `arris_refusal` | 311 |
+| `runtime` | 379 |
+| `crash` | 51 |
 
-All 70 checked targets have a known piece count equal to the C2
-reference. Of those, 68 also pass upstream preflight and are eligible.
+All 86 checked targets have a known piece count equal to the C2
+reference. Of those, 83 also pass upstream preflight and are eligible.
 Upstream preflight fails for 184 of the 827 verified exports. The full
-replay took 841.4 seconds summed over the sequential preflight jobs.
+probe took 2,544.2 seconds summed over the sequential preflight jobs.
 
 ### Timing cases
 
-Use the following IDs as repeated `--stem ID` options for the CI
-timing check. The first run is the full replay. The second run selects
-the six IDs and verifies the same frozen bytes with the same defaults.
+The original default-deadline diagnostics used the full 5 s replay at
+`fe6a5ea` and a repeat of six IDs. Both runs used the same frozen bytes.
 Times are wall-clock seconds per preflight job, including caller work.
+The calibrated CI timing check uses the two slowest IDs from the 600 s
+probe, `worm_screw_011347_s20260505` and `worm_screw_012486_s20260505`.
 
 | Official record ID | Full replay | Six-ID replay |
 |---|---:|---:|

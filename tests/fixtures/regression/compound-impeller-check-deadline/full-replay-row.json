@@ -1,0 +1,93 @@
+{
+  "capture_failures": {},
+  "export": {
+    "file_sha256": "4b61553f9a1da9fcd67a100c50797d317766e5d1943e0cfcde6537988330dbd8",
+    "step_sha256": "017d8beb635b52bd1f92b7f63813648651f22c89e24be0e212e7d18fbfe7b3fa"
+  },
+  "export_check": "verified",
+  "mesh": "complete",
+  "reference": {
+    "config": "code_gen",
+    "family": "impeller",
+    "fidelity_outcome": "agree",
+    "licence": "CC-BY-4.0",
+    "oracle_measures": {
+      "area": 43938.69775510865,
+      "bounds": [
+        [
+          -54.69,
+          -54.69,
+          -1.72
+        ],
+        [
+          54.69,
+          54.69,
+          29.77
+        ]
+      ],
+      "centroid": [
+        -5.309488403194699E-14,
+        -8.143343151841426E-16,
+        9.209128631566195
+      ],
+      "faces": 60,
+      "solids": 2,
+      "volume": 71159.61528700187
+    },
+    "oracle_step_sha256": "8beaf344f0d1ab58411affac9db50b175c8a2dc01e3cf6be87af1e1e2ecab4db",
+    "program_sha256": "f893fad6a0aad140f249db25b8b8cf4b9d7b996aa130fc3b67014c3b53ed4ae4",
+    "record_id": "impeller_007795_s20260505",
+    "revision": "5919f578ab09ec283603a082fab07c7639ab56eb",
+    "source": "BenchCAD/BenchCAD"
+  },
+  "render": "passed",
+  "self_grade": "passed",
+  "self_grade_failure": null,
+  "self_iou": 1.0,
+  "target": {
+    "body_sha256": "ff4b6a1c30850a413f01a1b2b4bff90edc554a25266f2242aaee96073620139c",
+    "measures": {
+      "area": 43938.69775510806,
+      "bounds": [
+        [
+          -54.6900002,
+          -54.6900002,
+          -1.7200002
+        ],
+        [
+          54.6900002,
+          54.6900002,
+          29.770000200000002
+        ]
+      ],
+      "centroid": [
+        2.4868995751603507E-14,
+        8.170697475836646E-13,
+        9.209128631566005
+      ],
+      "face_kinds": [
+        [
+          "cylinder",
+          5
+        ],
+        [
+          "plane",
+          55
+        ]
+      ],
+      "faces": 60,
+      "genus": 2,
+      "shells": 2,
+      "solids": 2,
+      "volume": 71159.6152869981
+    },
+    "refusal_entities": [],
+    "refusal_kind": null,
+    "status": "ok",
+    "versions": {
+      "arris": "0.14.0",
+      "arris_gym": "0.4.1.dev0",
+      "numpy": "2.3.4"
+    }
+  }
+}

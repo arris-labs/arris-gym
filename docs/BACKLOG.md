@@ -210,8 +210,21 @@ merging and usable joined boundaries.
 - Seen — Step 8 of the compound STEP targets plan, BenchCAD code_gen
   revision `5919f578ab09ec283603a082fab07c7639ab56eb`, at `fe6a5ea`.
 - State — The strict regression compares the saved replays. The plan
-  tracks verification on x86-64 and aarch64.
+  calibrates the separate benchmark replay deadline under ADR-0049.
   [Timing regression](../tests/fixtures/regression/compound-impeller-check-deadline/)
+
+### compound-target-kernel-failures
+
+- What — The longer compound replay exposes failed allocations on 51
+  torsion spring targets, four internal worm screw refusals, and changed
+  volume or centroid after combining separated pieces on 11 targets.
+- Seen — Step 9 of the compound STEP targets plan, using arris 0.14.0.
+- State — The reader counts and rejects these failures. The regressions
+  exercise the frozen STEP inputs and require checked geometry or a typed
+  target verdict as appropriate.
+  [Regression fixtures](../tests/fixtures/regression/compound-target-kernel-failures/) ·
+  [Timing evidence](reports/benchcad-compound-step-targets.md#deadline-calibration) ·
+  [Arris consumer idea](../../arris/docs/ideas/benchcad-compound-target-kernel-failures.md)
 
 ### benchcad-voxelization-lobed-cap
 

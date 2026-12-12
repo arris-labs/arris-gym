@@ -65,3 +65,4 @@ training cycle starts from.
 | [0046](0046-cq-solid-clean-unifies-edge-selection-when-wrapped.md) | `cq.Solid.clean` unifies edge selection when wrapped | accepted |
 | [0047](0047-cq-standalone-polygon-wires-are-closed-in-xz.md) | `cq` standalone polygon wires are closed in XZ | accepted |
 | [0048](0048-admit-verified-compound-step-targets.md) | Admit verified compound STEP targets | accepted |
+| [0049](0049-calibrate-the-benchcad-compound-target-replay-deadline.md) | Calibrate the BenchCAD compound target replay deadline | accepted |

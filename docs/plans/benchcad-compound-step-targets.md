@@ -132,6 +132,12 @@ Grade determines tier per `.agents/tiers.md`.
   against the existing single-solid pin. Resolve any divergence before landing.
   Progress at `411c77c`: C1 passed on both architectures. Both full compound
   replays verified 827 exports and failed the pinned digest comparison.
+  Progress at `b7dc2d7`: the 600 s timing probe finished with equal digests.
+  A local full probe found two slower worm screw targets. ADR-0049 sets
+  1,800 s per target with one replay worker. The completed 600 s local
+  probe supplies the candidate pin. Verify it against the full 1,800 s
+  local replay, then verify the two slowest targets on both architectures
+  before the calibrated full CI replay.
   [CI runs and diagnosis](../reports/benchcad-compound-step-targets.md)
 
 ## Acceptance

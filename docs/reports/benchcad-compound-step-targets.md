@@ -179,3 +179,70 @@ prove separation. Crossed boxes meeting along their boundaries and
 tangent cylinders gave both observations while the kernel reported
 contact. The reader retains the pairwise `apart` requirement.
 Local probe outputs are under `.scratch/compound-targets/step9-retry/`.
+
+## Deadline calibration
+
+The 600 s probe at `b7dc2d74bb7b5f2eeb27e2ee51763c9b45021342` used one
+replay worker on each CI machine. Among the targets that previously timed
+out, it selected the longest observed preflight and largest compressed
+export in each of seven families. It also checked the profiled torsion
+spring and borderline impeller and gear cases. All 16 jobs finished with
+seven checked targets, four `runtime`, three `crash` and two
+`arris_refusal`. The canonical digest is
+`a5d28f1cd2d7d5171af5bd512b1241e8e718e7729b10ffecbe117553e8d2bec4`
+on both machines. Standard CI also passed on both architectures.
+[Timing run](https://github.com/arris-labs/arris-gym/actions/runs/49032244694) ·
+[Standard CI](https://github.com/arris-labs/arris-gym/actions/runs/49032244761)
+
+| Architecture | CPU | Logical CPUs | glibc | Replay wall time |
+|---|---|---:|---|---:|
+| x86-64 | Intel Xeon Platinum 8573C | 4 | 2.43 | 575.08 s |
+| aarch64 | Neoverse-N2 | 4 | 2.39 | 537.34 s |
+
+| Probe target | x86-64 | aarch64 | Outcome |
+|---|---:|---:|---|
+| `worm_screw_016605_s20260505` | 260.603 s | 205.626 s | `arris_refusal` |
+| `torsion_spring_011508_s20260505` | 63.724 s | 70.907 s | `crash` |
+| `torus_link_017596_s20260505` | 61.984 s | 66.979 s | `runtime` |
+| `knob_008648_s20260505` | 34.592 s | 34.853 s | `runtime` |
+| `worm_screw_016297_s20260505` | 30.542 s | 31.488 s | `arris_refusal` |
+| `spur_gear_000825_s20260505` | 12.142 s | 12.051 s | `ok` |
+| `impeller_007795_s20260505` | 8.592 s | 7.777 s | `ok` |
+
+The Ryzen 9 7950X (32 logical CPUs, glibc 2.39) completed all 827 jobs
+with one replay worker and a 600 s deadline. The jobs took 2544.237 s
+in total and gave digest
+`3df0ce585bd01ac231fbefcdb8e5f287584fdbcae5df42c7fbe81050d487a4ad`.
+`worm_screw_011347_s20260505` took 383.206 s and
+`worm_screw_012486_s20260505` took 187.631 s. The common probe case
+`worm_screw_016605_s20260505` took 139.114 s. Applying the measured
+x86-64 CI slowdown for that case to the longest local time projects
+about 718 s. The replay deadline of 1,800 s more than doubles that
+estimate. Both CI timing jobs must complete the two slowest local cases
+and match their pinned rows before the full replay starts.
+[Deadline decision](../adr/0049-calibrate-the-benchcad-compound-target-replay-deadline.md)
+
+All 742 local rows that completed under 5 s reproduce field for field
+at 600 s. The other 85 reach the following outcomes under the same
+geometry checks and memory limit.
+
+| Outcome | IDs | Evidence |
+|---|---:|---|
+| `ok` | 16 | Verified geometry and matching piece count |
+| `crash` | 51 | Torsion spring step workers exit after a failed allocation |
+| `runtime` | 13 | Ten volume preservation failures, one centroid preservation failure, two touching knob pairs |
+| `arris_refusal` | 5 | Four internal NURBS/cylinder section failures, one native tangent-contact degeneration |
+
+All 86 checked targets match the reference piece count, and 83 also pass
+upstream preflight. Among the 16 newly checked targets, 15 are eligible
+and one fails upstream preflight. The 600 s probe supplies the candidate
+pin for comparison with the local and CI replays at 1,800 s.
+
+All 51 crashes had allocation failure messages under the 512 MiB
+worker limit. The timing jobs reproduced this on three torsion springs
+on both architectures. For `torsion_spring_011508_s20260505`, each
+reports a failed 56,544 byte allocation. The worker signal differs
+between machines (`SIGSEGV` on x86-64 and `SIGTRAP` on aarch64). The
+failure status and canonical rows agree, and the worker messages are
+preserved in diagnostics.
+[Kernel regression fixtures](../../tests/fixtures/regression/compound-target-kernel-failures/)

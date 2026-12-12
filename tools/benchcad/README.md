@@ -103,12 +103,15 @@ upstream render, mesh and self-grade checks for preflight. Use a new output
 directory. The replay verifies the pinned program identity and both STEP
 hashes. It counts every selected ID and lists the IDs eligible for model
 dispatch in `replay.json` under `summary.eligible`. The replay runs without
-model predictions, so its paired model means are unavailable.
-[Admission and preflight rules](../../docs/adr/0048-admit-verified-compound-step-targets.md)
+model predictions, so its paired model means are unavailable. Use the
+calibrated 1,800 s deadline for the full frozen replay.
+[Admission and preflight rules](../../docs/adr/0048-admit-verified-compound-step-targets.md) ·
+[Replay calibration](../../docs/adr/0049-calibrate-the-benchcad-compound-target-replay-deadline.md)
 
 ```sh
 uv run --locked --offline python tools/benchcad/compound_targets.py replay \
-  --bundle tests/fixtures/benchcad-compound-targets --out .scratch/compound-targets/replay
+  --bundle tests/fixtures/benchcad-compound-targets --out .scratch/compound-targets/replay \
+  --target-timeout 1800
 ```
 
 `diagnostics.json` holds the machine, target deadline, elapsed seconds per

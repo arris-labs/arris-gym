@@ -1,6 +1,6 @@
 {
   "audit_sha256": "4921b8aed708328596b8b15854dc9b55f61827e11059e3591a78715d6f0818b9",
-  "digest": "d16918adef8134376041db8fcf796e286c36bf2ee7fa21d0d7c892d1ed8ec9c9",
+  "digest": "3df0ce585bd01ac231fbefcdb8e5f287584fdbcae5df42c7fbe81050d487a4ad",
   "manifest_sha256": "0f7270ef83407f41c3f35dd236fd687d6f10018489414350e6d2ddfd81531adb",
   "rows": [
     {
@@ -17934,7 +17934,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "runtime",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -17993,7 +17993,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "runtime",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -18052,7 +18052,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "runtime",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -31848,11 +31848,45 @@
       "self_grade_failure": null,
       "self_iou": 1.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "1595f25de62cadcdecdc606c8d7b1a2dd2b4499bc57df3e752c4ce62c357e599",
+        "measures": {
+          "area": 50904.79574711481,
+          "bounds": [
+            [
+              -3.185000200000002,
+              -61.950000200000005,
+              -61.950000200000005
+            ],
+            [
+              32.533000200000004,
+              61.950000200000005,
+              61.950000200000005
+            ]
+          ],
+          "centroid": [
+            7.10783858698287,
+            2.079225680517993e-12,
+            2.577301029391678e-13
+          ],
+          "face_kinds": [
+            [
+              "cylinder",
+              16
+            ],
+            [
+              "plane",
+              41
+            ]
+          ],
+          "faces": 57,
+          "genus": 2,
+          "shells": 2,
+          "solids": 2,
+          "volume": 120561.24160164026
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -32000,11 +32034,45 @@
       "self_grade_failure": null,
       "self_iou": 1.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "2ebe12e6ec0d30f09612bd461dcdc14eb6be5db3f69163ceee964d1ef12e6b01",
+        "measures": {
+          "area": 24756.077281642843,
+          "bounds": [
+            [
+              -43.880000200000005,
+              -43.880000200000005,
+              -2.1300001999999996
+            ],
+            [
+              43.880000200000005,
+              43.880000200000005,
+              23.4000002
+            ]
+          ],
+          "centroid": [
+            -5.803670711124198e-06,
+            1.5392289964832884e-07,
+            4.854103915510724
+          ],
+          "face_kinds": [
+            [
+              "cylinder",
+              5
+            ],
+            [
+              "plane",
+              40
+            ]
+          ],
+          "faces": 45,
+          "genus": 2,
+          "shells": 2,
+          "solids": 2,
+          "volume": 43140.81265097836
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -33454,11 +33522,45 @@
       "self_grade_failure": null,
       "self_iou": 1.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "25db4bff55478d774b66592ab9e4c41b3b990ec7847e02225a0d5bcb90b2e113",
+        "measures": {
+          "area": 20608.130396779598,
+          "bounds": [
+            [
+              -37.8300002,
+              -37.8300002,
+              -2.2300002
+            ],
+            [
+              37.8300002,
+              37.8300002,
+              24.7000002
+            ]
+          ],
+          "centroid": [
+            -5.74207348336131e-13,
+            9.838623031833896e-13,
+            4.762552611252387
+          ],
+          "face_kinds": [
+            [
+              "cylinder",
+              5
+            ],
+            [
+              "plane",
+              55
+            ]
+          ],
+          "faces": 60,
+          "genus": 2,
+          "shells": 2,
+          "solids": 2,
+          "volume": 32274.275784037127
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -34536,11 +34638,45 @@
       "self_grade_failure": null,
       "self_iou": 1.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "936f81701ffbdbd9ebed83e6ae5f4f5d1ce2d508b0106ca12ce1d31e972d6ce0",
+        "measures": {
+          "area": 48785.29699560269,
+          "bounds": [
+            [
+              -59.170000200000004,
+              -59.170000200000004,
+              -2.4000001999999996
+            ],
+            [
+              59.170000200000004,
+              59.170000200000004,
+              34.3900002
+            ]
+          ],
+          "centroid": [
+            1.319833131674386e-12,
+            1.5383317746264732e-13,
+            7.998496696545412
+          ],
+          "face_kinds": [
+            [
+              "cylinder",
+              5
+            ],
+            [
+              "plane",
+              55
+            ]
+          ],
+          "faces": 60,
+          "genus": 2,
+          "shells": 2,
+          "solids": 2,
+          "volume": 103019.77840725826
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -35339,11 +35475,45 @@
       "self_grade_failure": null,
       "self_iou": 1.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "0ddffdfe4fd8c1afcbebccc8c8909a4d75bd4e6ad0a0261716b88a82c5d63f2f",
+        "measures": {
+          "area": 42676.71070903392,
+          "bounds": [
+            [
+              -53.5100002,
+              -28.488000200000002,
+              -53.5100002
+            ],
+            [
+              53.5100002,
+              2.5000001999999997,
+              53.5100002
+            ]
+          ],
+          "centroid": [
+            1.0578204978628492e-12,
+            -6.813051148661562,
+            -9.477524101929465e-14
+          ],
+          "face_kinds": [
+            [
+              "cylinder",
+              14
+            ],
+            [
+              "plane",
+              55
+            ]
+          ],
+          "faces": 69,
+          "genus": 2,
+          "shells": 2,
+          "solids": 2,
+          "volume": 78926.0713518398
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -35398,11 +35568,45 @@
       "self_grade_failure": null,
       "self_iou": 1.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "9f867dab6f6b5035db6a96c3d2513dda7c747c07ef9b421054fa001fd95a7075",
+        "measures": {
+          "area": 52461.22523389886,
+          "bounds": [
+            [
+              -61.4700002,
+              -61.4700002,
+              -3.5350002
+            ],
+            [
+              61.4700002,
+              61.4700002,
+              31.4550002
+            ]
+          ],
+          "centroid": [
+            1.0755840662568517e-12,
+            9.186752891293123e-13,
+            7.417029190842591
+          ],
+          "face_kinds": [
+            [
+              "cylinder",
+              13
+            ],
+            [
+              "plane",
+              53
+            ]
+          ],
+          "faces": 66,
+          "genus": 2,
+          "shells": 2,
+          "solids": 2,
+          "volume": 137277.45748643932
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -36015,11 +36219,45 @@
       "self_grade_failure": null,
       "self_iou": 1.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "3059ce386b9e0d25f74ceed358772cc425862a8166f1d7784c1255450ec52e08",
+        "measures": {
+          "area": 65664.61075297883,
+          "bounds": [
+            [
+              -66.83000019999999,
+              -44.7350002,
+              -66.83000019999999
+            ],
+            [
+              66.83000019999999,
+              2.5050001999999996,
+              66.83000019999999
+            ]
+          ],
+          "centroid": [
+            -1.3107089973374286e-05,
+            -12.763895563345269,
+            2.421541482888756e-07
+          ],
+          "face_kinds": [
+            [
+              "cylinder",
+              5
+            ],
+            [
+              "plane",
+              40
+            ]
+          ],
+          "faces": 45,
+          "genus": 2,
+          "shells": 2,
+          "solids": 2,
+          "volume": 144765.9972944609
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -36074,11 +36312,45 @@
       "self_grade_failure": null,
       "self_iou": 1.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "1341baad848e8d4256975c472d6654719e3c0a6b4f53a9d6d494306eb26032bc",
+        "measures": {
+          "area": 66230.51330808406,
+          "bounds": [
+            [
+              -68.7600002,
+              -68.7600002,
+              -3.8450002
+            ],
+            [
+              68.7600002,
+              68.7600002,
+              27.9150002
+            ]
+          ],
+          "centroid": [
+            4.831690603168681e-13,
+            8.40916881800816e-13,
+            6.555830571991569
+          ],
+          "face_kinds": [
+            [
+              "cylinder",
+              5
+            ],
+            [
+              "plane",
+              55
+            ]
+          ],
+          "faces": 60,
+          "genus": 2,
+          "shells": 2,
+          "solids": 2,
+          "volume": 178460.95338406385
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -36505,11 +36777,45 @@
       "self_grade_failure": null,
       "self_iou": 1.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "e442feced7e03994f4680cb72ee1d834806f250e761530e94a4ea5413b171561",
+        "measures": {
+          "area": 27422.783496930726,
+          "bounds": [
+            [
+              -46.9300002,
+              -46.9300002,
+              -1.5700002000000004
+            ],
+            [
+              46.9300002,
+              46.9300002,
+              20.890000200000003
+            ]
+          ],
+          "centroid": [
+            3.5349501104064984e-13,
+            1.6057078759268195e-12,
+            4.592878857411866
+          ],
+          "face_kinds": [
+            [
+              "cylinder",
+              5
+            ],
+            [
+              "plane",
+              55
+            ]
+          ],
+          "faces": 60,
+          "genus": 2,
+          "shells": 2,
+          "solids": 2,
+          "volume": 38418.0203886514
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -36936,11 +37242,45 @@
       "self_grade_failure": null,
       "self_iou": 1.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "a8402e5bf73a4b030122558e4cfdcb61665802b713cb5b46be8393f558203c8b",
+        "measures": {
+          "area": 41259.15793515235,
+          "bounds": [
+            [
+              -52.9700002,
+              -52.9700002,
+              -1.6250002000000037
+            ],
+            [
+              52.9700002,
+              52.9700002,
+              31.167000200000004
+            ]
+          ],
+          "centroid": [
+            -1.1746674180912464e-05,
+            4.4463095538738173e-07,
+            11.255552047338478
+          ],
+          "face_kinds": [
+            [
+              "cylinder",
+              12
+            ],
+            [
+              "plane",
+              47
+            ]
+          ],
+          "faces": 59,
+          "genus": 2,
+          "shells": 2,
+          "solids": 2,
+          "volume": 70189.53974285992
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -37367,11 +37707,45 @@
       "self_grade_failure": null,
       "self_iou": 1.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "cc1a54ddb75c322bcd77caa25e4a285d1dfb935f451fe4ddd889fa1e29c20c70",
+        "measures": {
+          "area": 74547.28855043535,
+          "bounds": [
+            [
+              -75.39000019999999,
+              -75.39000019999999,
+              -2.4200001999999996
+            ],
+            [
+              75.39000019999999,
+              75.39000019999999,
+              28.294000200000003
+            ]
+          ],
+          "centroid": [
+            4.956035581926699e-13,
+            -3.8977563321107447e-13,
+            8.299336076876346
+          ],
+          "face_kinds": [
+            [
+              "cylinder",
+              5
+            ],
+            [
+              "plane",
+              45
+            ]
+          ],
+          "faces": 50,
+          "genus": 2,
+          "shells": 2,
+          "solids": 2,
+          "volume": 151301.38723051865
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -38363,7 +38737,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "runtime",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -38425,7 +38799,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "runtime",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -38549,7 +38923,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "runtime",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -38611,7 +38985,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "runtime",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -38673,7 +39047,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "runtime",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -38794,7 +39168,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "runtime",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -38856,7 +39230,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "runtime",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -38918,7 +39292,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "runtime",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -38980,7 +39354,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "runtime",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -39131,11 +39505,49 @@
       "self_grade_failure": null,
       "self_iou": 1.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "244fc6e562a693d1356ee9de83e09090a3e2d390d648a80cf0a311ba93f6d45d",
+        "measures": {
+          "area": 23108.87369550966,
+          "bounds": [
+            [
+              -44.0500002,
+              -19.370000200000003,
+              -44.0500002
+            ],
+            [
+              44.0500002,
+              0.003440126587746709,
+              44.0500002
+            ]
+          ],
+          "centroid": [
+            -2.705262598046154e-06,
+            -8.915078996157627,
+            -0.023948009758936076
+          ],
+          "face_kinds": [
+            [
+              "cone",
+              1
+            ],
+            [
+              "cylinder",
+              5
+            ],
+            [
+              "plane",
+              653
+            ]
+          ],
+          "faces": 659,
+          "genus": 25,
+          "shells": 2,
+          "solids": 2,
+          "volume": 86908.98358178345
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -39379,11 +39791,45 @@
       "self_grade_failure": null,
       "self_iou": 1.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "014c238218deffca1aeccce0efc513b6c51250540c941adab145deedae8383b1",
+        "measures": {
+          "area": 57959.30190699671,
+          "bounds": [
+            [
+              -2e-07,
+              -65.05000019999999,
+              -65.05000019999999
+            ],
+            [
+              38.100000200000004,
+              65.05000019999999,
+              65.05000019999999
+            ]
+          ],
+          "centroid": [
+            16.46865669123475,
+            -1.9773038179765612e-05,
+            -0.005015248067543884
+          ],
+          "face_kinds": [
+            [
+              "cylinder",
+              5
+            ],
+            [
+              "plane",
+              499
+            ]
+          ],
+          "faces": 504,
+          "genus": 37,
+          "shells": 2,
+          "solids": 2,
+          "volume": 377550.48465134716
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -39531,11 +39977,45 @@
       "self_grade_failure": null,
       "self_iou": 1.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "f08f37669afda2182cb41b15916a92ac83303ac75a6187c47da86fe367b01855",
+        "measures": {
+          "area": 11177.667196109172,
+          "bounds": [
+            [
+              -2e-07,
+              -30.050000200000003,
+              -30.050000200000003
+            ],
+            [
+              12.120000199999998,
+              30.050000200000003,
+              30.050000200000003
+            ]
+          ],
+          "centroid": [
+            5.701064807268978,
+            -2.839395385478838e-14,
+            -0.031024598822603996
+          ],
+          "face_kinds": [
+            [
+              "cylinder",
+              5
+            ],
+            [
+              "plane",
+              457
+            ]
+          ],
+          "faces": 462,
+          "genus": 34,
+          "shells": 2,
+          "solids": 2,
+          "volume": 26407.646870320015
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -39686,11 +40166,45 @@
       },
       "self_iou": 0.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "befd512bfa1d7ac26a02bd9641f819b492dc625a45e494a8450c375098dcd7ae",
+        "measures": {
+          "area": 8540.49376167358,
+          "bounds": [
+            [
+              -20.550000200000003,
+              -20.550000200000003,
+              -2e-07
+            ],
+            [
+              20.550000200000003,
+              20.550000200000003,
+              23.020000200000002
+            ]
+          ],
+          "centroid": [
+            9.029639036484127e-09,
+            -0.03915171200491252,
+            11.04317207682974
+          ],
+          "face_kinds": [
+            [
+              "cylinder",
+              5
+            ],
+            [
+              "plane",
+              457
+            ]
+          ],
+          "faces": 462,
+          "genus": 2,
+          "shells": 2,
+          "solids": 2,
+          "volume": 21013.65037515683
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -39867,7 +40381,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -39926,7 +40440,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -40221,7 +40735,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -40339,7 +40853,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -40398,7 +40912,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -40575,7 +41089,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -40811,7 +41325,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -41224,7 +41738,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -41342,7 +41856,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -41637,7 +42151,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -41696,7 +42210,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -41755,7 +42269,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -41991,7 +42505,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -42050,7 +42564,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -42109,7 +42623,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -42286,7 +42800,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -42348,7 +42862,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -42410,7 +42924,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -42469,7 +42983,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -42528,7 +43042,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -42587,7 +43101,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -42705,7 +43219,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -43000,7 +43514,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -43238,7 +43752,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -43651,7 +44165,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -43769,7 +44283,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -43828,7 +44342,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -43946,7 +44460,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -44244,7 +44758,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -44541,7 +45055,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -44600,7 +45114,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -44659,7 +45173,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -45195,7 +45709,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -45254,7 +45768,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -45313,7 +45827,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -45372,7 +45886,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -45608,7 +46122,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -45667,7 +46181,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -45849,7 +46363,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -45908,7 +46422,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -46026,7 +46540,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -46085,7 +46599,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -46262,7 +46776,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -46380,7 +46894,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -46439,7 +46953,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -46498,7 +47012,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -46557,7 +47071,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -46675,7 +47189,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -46734,7 +47248,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -46796,7 +47310,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -47035,7 +47549,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "crash",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -48329,11 +48843,49 @@
       "self_grade_failure": null,
       "self_iou": 1.0,
       "target": {
-        "body_sha256": null,
-        "measures": null,
+        "body_sha256": "8746972f25671b18a4939bb4ddd2ad808bfb1570032fd831e69bea5eb22b5326",
+        "measures": {
+          "area": 73358.72047202264,
+          "bounds": [
+            [
+              -103.94000019999999,
+              -21.5800002,
+              -103.94000019999999
+            ],
+            [
+              109.54000020000011,
+              21.5800002,
+              103.94000019999999
+            ]
+          ],
+          "centroid": [
+            -4.763219330072843e-07,
+            1.3696122999450013e-13,
+            -2.2986755537130287e-13
+          ],
+          "face_kinds": [
+            [
+              "cylinder",
+              9
+            ],
+            [
+              "plane",
+              30
+            ],
+            [
+              "torus",
+              1
+            ]
+          ],
+          "faces": 40,
+          "genus": 4,
+          "shells": 4,
+          "solids": 4,
+          "volume": 759868.9311143621
+        },
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "ok",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -51224,7 +51776,7 @@
         "measures": null,
         "refusal_entities": [],
         "refusal_kind": null,
-        "status": "timeout",
+        "status": "runtime",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -51875,8 +52427,8 @@
         "body_sha256": null,
         "measures": null,
         "refusal_entities": [],
-        "refusal_kind": null,
-        "status": "timeout",
+        "refusal_kind": "OpInternalError",
+        "status": "arris_refusal",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -51936,9 +52488,13 @@
       "target": {
         "body_sha256": null,
         "measures": null,
-        "refusal_entities": [],
-        "refusal_kind": null,
-        "status": "timeout",
+        "refusal_entities": [
+          "+f0",
+          "+e2",
+          "+f3"
+        ],
+        "refusal_kind": "OpDegenerateError",
+        "status": "arris_refusal",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -51999,8 +52555,8 @@
         "body_sha256": null,
         "measures": null,
         "refusal_entities": [],
-        "refusal_kind": null,
-        "status": "timeout",
+        "refusal_kind": "OpInternalError",
+        "status": "arris_refusal",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -52125,8 +52681,8 @@
         "body_sha256": null,
         "measures": null,
         "refusal_entities": [],
-        "refusal_kind": null,
-        "status": "timeout",
+        "refusal_kind": "OpInternalError",
+        "status": "arris_refusal",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -52187,8 +52743,8 @@
         "body_sha256": null,
         "measures": null,
         "refusal_entities": [],
-        "refusal_kind": null,
-        "status": "timeout",
+        "refusal_kind": "OpInternalError",
+        "status": "arris_refusal",
         "versions": {
           "arris": "0.14.0",
           "arris_gym": "0.4.1.dev0",
@@ -52201,7 +52757,9 @@
     "eligible": [
       "flat_link_010958_s20260505",
       "gridfinity_bin_003403_s20260505",
+      "impeller_000295_s20260505",
       "impeller_000425_s20260507",
+      "impeller_000566_s20260505",
       "impeller_000642_s20260505",
       "impeller_000658_s20260505",
       "impeller_000661_s20260505",
@@ -52217,6 +52775,7 @@
       "impeller_002693_s20260505",
       "impeller_002784_s20260505",
       "impeller_003551_s20260505",
+      "impeller_004005_s20260505",
       "impeller_004007_s20260505",
       "impeller_005584_s20260505",
       "impeller_005613_s20260505",
@@ -52228,6 +52787,7 @@
       "impeller_006515_s20260505",
       "impeller_006537_s20260505",
       "impeller_006880_s20260505",
+      "impeller_007159_s20260505",
       "impeller_007207_s20260505",
       "impeller_007793_s20260505",
       "impeller_007795_s20260505",
@@ -52236,24 +52796,31 @@
       "impeller_008403_s20260505",
       "impeller_008509_s20260505",
       "impeller_008657_s20260505",
+      "impeller_008678_s20260505",
+      "impeller_009245_s20260505",
       "impeller_009569_s20260505",
       "impeller_009995_s20260505",
       "impeller_010344_s20260505",
       "impeller_010352_s20260505",
       "impeller_010845_s20260505",
       "impeller_011112_s20260505",
+      "impeller_011394_s20260505",
+      "impeller_011404_s20260505",
       "impeller_011743_s20260505",
       "impeller_011796_s20260505",
       "impeller_012750_s20260505",
       "impeller_013002_s20260505",
+      "impeller_013897_s20260505",
       "impeller_014281_s20260505",
       "impeller_014510_s20260505",
       "impeller_014642_s20260505",
       "impeller_014946_s20260505",
+      "impeller_014951_s20260505",
       "impeller_015212_s20260505",
       "impeller_015587_s20260505",
       "impeller_016521_s20260505",
       "impeller_016690_s20260505",
+      "impeller_016775_s20260505",
       "impeller_017261_s20260505",
       "impeller_017834_s20260505",
       "impeller_018752_s20260505",
@@ -52264,11 +52831,15 @@
       "impeller_019599_s20260505",
       "impeller_019863_s20260505",
       "impeller_019882_s20260505",
+      "spur_gear_000825_s20260505",
       "spur_gear_005675_s20260505",
+      "spur_gear_011908_s20260505",
       "spur_gear_016278_s20260505",
-      "spur_gear_019299_s20260505"
+      "spur_gear_017271_s20260505",
+      "spur_gear_019299_s20260505",
+      "torus_link_004364_s20260505"
     ],
-    "eligible_records": 68,
+    "eligible_records": 83,
     "export": {
       "verified": 827
     },
@@ -52307,14 +52878,14 @@
       "passed": 820
     },
     "target": {
-      "arris_refusal": 306,
-      "ok": 70,
-      "runtime": 366,
-      "timeout": 85
+      "arris_refusal": 311,
+      "crash": 51,
+      "ok": 86,
+      "runtime": 379
     },
     "target_piece_count": {
-      "passed": 70,
-      "unavailable": 757
+      "passed": 86,
+      "unavailable": 741
     },
     "upstream_self_grade": {
       "failed": 184,
