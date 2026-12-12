@@ -98,6 +98,23 @@ uv run --locked --offline python tools/benchcad/compound_targets.py audit \
 cmp .scratch/compound-capture-audit.json tests/fixtures/benchcad-compound-targets/capture-audit.json
 ```
 
+Replay Gym admission from the frozen STEP bytes and use the recorded
+upstream render, mesh and self-grade checks for preflight. Use a new output
+directory. The replay verifies the pinned program identity and both STEP
+hashes. It counts every selected ID and lists the IDs eligible for model
+dispatch in `replay.json` under `summary.eligible`. The replay runs without
+model predictions, so its paired model means are unavailable.
+[Admission and preflight rules](../../docs/adr/0048-admit-verified-compound-step-targets.md)
+
+```sh
+uv run --locked --offline python tools/benchcad/compound_targets.py replay \
+  --bundle tests/fixtures/benchcad-compound-targets --out .scratch/compound-targets/replay
+```
+
+`diagnostics.json` holds the machine, elapsed seconds per ID and worker
+messages. Repeat `--stem ID` to time selected IDs with the same single
+worker and sandbox defaults as the full replay.
+
 ## One-shot generation
 
 Use a bundle with the frozen manifest and `targets/ID.step` and

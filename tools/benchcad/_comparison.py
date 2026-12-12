@@ -16,7 +16,7 @@ from pydantic import JsonValue, TypeAdapter
 from arris_gym.rescore import RescoreRow, RescoreTable
 from arris_gym.sandbox import Dialect
 from benchcad._budget import _EXPANSION_MODELS, _EXPANSION_TASKS_PER_ARM, _Rates, _RateSnapshot
-from benchcad._bundle import _Frozen, _Input, _json, _load, _sha
+from benchcad._bundle import UpstreamGrade, _Frozen, _Input, _json, _load, _sha
 from benchcad._capture import _CaptureRow
 from benchcad._grading import _CaptureSummary
 from benchcad._matched import (
@@ -224,24 +224,33 @@ class _PairScores:
 
 
 def _pairs(rows: list[_Joined]) -> _PairScores:
-    paired = [row for row in rows if row.paired]
+    return _grade_pairs([(row.data.upstream, row.gym) for row in rows])
+
+
+def _grade_pairs(rows: Sequence[tuple[UpstreamGrade, RescoreRow]]) -> _PairScores:
+    upstream_ious = []
     gym_ious = []
     field_ious = []
     gaps = []
-    for row in paired:
-        score = row.gym.score
-        assert score.iou is not None
-        assert score.field is not None
+    rewards = []
+    useful = 0
+    for upstream, gym in rows:
+        score = gym.score
+        if upstream.outcome != "scored" or score.iou is None or score.field is None:
+            continue
+        upstream_ious.append(upstream.iou)
         gym_ious.append(score.iou)
         field_ious.append(score.field.voxel_iou_64)
-        gaps.append(score.field.voxel_iou_64 - row.data.upstream.iou)
+        gaps.append(score.field.voxel_iou_64 - upstream.iou)
+        rewards.append(score.reward)
+        useful += upstream.iou > 0 and score.field.voxel_iou_64 > 0
     return _PairScores(
-        records=len(paired),
-        useful=sum(row.useful for row in paired),
-        upstream_iou=_mean([row.data.upstream.iou for row in paired]),
+        records=len(upstream_ious),
+        useful=useful,
+        upstream_iou=_mean(upstream_ious),
         gym_voxel_iou=_mean(field_ious),
         gym_original_iou=_mean(gym_ious),
-        gym_reward=_mean([row.gym.score.reward for row in paired]),
+        gym_reward=_mean(rewards),
         mean_signed_gap=_mean(gaps),
         mean_absolute_gap=_mean([abs(gap) for gap in gaps]),
     )

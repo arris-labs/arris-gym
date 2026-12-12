@@ -59,6 +59,9 @@ changes to `cq`, the pinned wheel or existing frozen comparisons.
   a single replay worker for both timing and comparison.
 - `probe geometry --out FILE` regenerates the canonical observations from
   the frozen STEP controls and constructed cases using isolated workers.
+- `probe replay --bundle DIR --out DIR` checks the frozen exports and
+  reports preflight, eligibility and separate timings. Repeat `--stem ID`
+  to time a subset with the same single worker and sandbox defaults.
 
 ## Steps
 
@@ -99,7 +102,7 @@ Grade determines tier per `.agents/tiers.md`.
   counts, invalid frames, worker loss and recovery. Add Hypothesis tests
   for generated separated boxes and arbitrary STEP text. Update docstrings,
   count messages and `CHANGELOG.md` Unreleased in this commit.
-- [ ] Step 7 **[2]** — Add offline `probe replay` and all-ID preflight
+- [x] Step 7 **[2]** — Add offline `probe replay` and all-ID preflight
   reporting. Emit an eligibility list that excludes failed export, target,
   render or upstream grade checks and missing mesh evidence (ADR-0048).
   Test a cohort with missing export, rejected target, failed render and
@@ -139,6 +142,10 @@ Grade determines tier per `.agents/tiers.md`.
 
 ## Open questions
 
+- ⚠ OPEN: Exact-route IoU for either omitted unit cube is
+  `0.49999999999999994` on arris 0.14.0. Both cubes together give 1.
+  The strict regression retains the 0.5 acceptance assertion.
+  [Omission regression](../../tests/fixtures/regression/compound-omission-iou/)
 - Settled, C2 capture: all 827 exports are frozen. The ordinary upstream
   render fails for seven IDs before complete mesh evidence, and the grade
   returns zero. Retain all seven in preflight and exclude them from

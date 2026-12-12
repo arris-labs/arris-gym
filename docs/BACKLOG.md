@@ -194,6 +194,15 @@ merging and usable joined boundaries.
   appears before body serialization, and ADR-0048 keeps the target
   ineligible. [Strict regression](../tests/fixtures/regression/step-compound-volume/)
 
+### compound-omission-iou
+
+- What — The exact-route IoU of a unit cube against a target containing
+  that cube and a separated unit cube rounds to `0.49999999999999994`
+  with arris 0.14.0. The closed form is 0.5 for either omission.
+- Seen — Step 7 of the compound STEP targets plan.
+- State — The strict regression asserts 0.5 for both candidates.
+  [Omission regression](../tests/fixtures/regression/compound-omission-iou/)
+
 ### benchcad-voxelization-lobed-cap
 
 - What: the pinned upstream scorer catches a voxelization `MemoryError` and returns zero for a lobed solid.

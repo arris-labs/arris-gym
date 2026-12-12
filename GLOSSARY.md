@@ -499,6 +499,11 @@ BenchCAD's per-record voxel IoU at its regrader's reported precision and
 the observed outcome of the isolated grading path (`UpstreamGrade`,
 ADR-0032).
 
+**Preflight**:
+The verification of a selected ID's frozen STEP, checked target, render,
+mesh evidence and upstream self-grade before model dispatch. An ID enters
+dispatch eligibility when every required check passes (ADR-0048).
+
 **Vision2Code manifest**:
 The versioned record of official record IDs, sources, licences, input hashes
 and upstream pins that defines the denominator of a BenchCAD replay.

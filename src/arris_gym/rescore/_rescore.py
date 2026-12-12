@@ -89,7 +89,7 @@ def rescore(
 
     Every entry has a row, whatever happened: a program that did not run
     ends at `Stage.PROGRAM` with its own status; a target that cannot be
-    read into one valid solid ends at `Stage.TARGET` as `runtime`, `timeout`
+    read into one checked body ends at `Stage.TARGET` as `runtime`, `timeout`
     or `crash` (reward -1.0); a pair whose scoring failed ends at
     `Stage.SCORING`. The target of a program that failed is read too, so its
     row has the target's digests. At most `workers` entries are in flight
