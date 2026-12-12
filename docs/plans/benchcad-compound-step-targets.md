@@ -1,0 +1,140 @@
+# Plan: benchcad-compound-step-targets
+
+- Started: 2026-12-12
+- Milestone: C3, re-scored benchmarks ([roadmap](../ROADMAP.md#c3--re-scored-benchmarks))
+- Idea: docs/ideas/benchcad-compound-step-targets.md (absorbed), Q1 A at `c70ba1e`
+- **[CI]** During /work seek approval together for the branch and pushes to
+  `plan/benchcad-compound-step-targets`, CI and compound replay on that ref,
+  diagnostic pushes there and verification reruns. No separate diagnostic ref.
+
+## Goal
+
+Accept verified, separated pieces of one part by default as one checked
+target for every caller. Establish placement and preservation on real
+BenchCAD exports, count every failure and require equal replay digests on
+x86-64 and aarch64 before the change reaches main.
+
+## Non-goals
+
+Assemblies, resolving arbitrary placements, joining touching or overlapping
+parts, per-piece rewards, new inference, API spending, cohort expansion,
+changes to `cq`, the pinned wheel or existing frozen comparisons.
+
+## Design deltas
+
+- `docs/ARCHITECTURE.md` §§ The sandbox, The re-scored table. Amend
+  ADR-0011 and ADR-0032 by a new ADR. Keep one body per target (ADR-0016).
+  Keep the call parameters and result schemas of `read_target`, `Sandbox.read_target`,
+  `TargetResult`, `rescore`, `RescoreRow` or `Score`. Admission changes which
+  pairs reach scoring. Keep the formula, config and reward version (ADR-0021).
+- Preserve the single-solid path byte for byte. For several solids require
+  proof of one shared coordinate system and exactly one use of each body
+  from `StepRead.products`, `Occurrence` and `StepRead.solids` (wheel API).
+  Reject ambiguous, repeated, missing or unsupported placements. Keep the
+  first kernel refusal in file order with kind, message and entity intact.
+  Zero solids and policy failures give `runtime` with a specific reason.
+  No partial target. Retain checker, crash and timeout handling.
+- Inside the fresh step worker require pairwise `interference` kind `apart`.
+  Try `fuse_many` in file order. Verify preservation against the components
+  (volume and area sums, weighted centroid, union bounds, piece count and
+  cavities). Use closed forms over the known OCCT centroid error (ADR-0016).
+  The independent body worker still checks the serialized body in full
+  under the original shared deadline. Require a known matching material
+  count for new admissions. Never count inner shells as pieces.
+- Keep oracle self-comparison targets separate from ADR-0032 upstream
+  exports. Render and grade the same frozen bytes. Keep both SHA-256s,
+  source, revision, licence and program hash. Use the existing isolated
+  upstream jobs and oracle environment. No kernel reads of hostile STEP
+  in callers and no library imports from tools.
+- Replace count-only expectations in `tests/test_target.py` (zero and
+  duplicate), `sandbox/outcome.py` example and `sandbox/_step.py` in the
+  admission commit. Update `_sandbox.py`, `_target.py`, `_frame.py` and
+  `_zygote.py` descriptions. Keep historical ADRs intact.
+- Below, `probe` means `uv run --locked python tools/benchcad/compound_targets.py`
+  (new). Use `F=tests/fixtures/benchcad-compound-targets` and
+  `R=.scratch/compound-targets`. Separate timings and machine details from
+  canonical rows. Keep only the attributed excerpt and evidence in git.
+  Follow ADR-0032 for export limits. Retain the sandbox defaults and use
+  a single replay worker for both timing and comparison.
+
+## Steps
+
+**[1]** routine, mechanical tests. **[2]** careful geometry or semantics
+within a design. **[3]** unproven algorithm, isolation or semantic decision.
+Grade determines tier per `.agents/tiers.md`.
+
+- [ ] Step 1 **[3]** — Prove upstream preservation with isolated export,
+  render and grade controls. Trace pieces at both mesh inputs. Compare
+  two separated unequal boxes with each piece omitted in turn and a
+  translated occurrence. Check world bounds before normalization and
+  missing-piece penalties. Include a real ball knob and hinge. Freeze
+  inputs and numeric evidence in `$F/controls`. Test with the pinned
+  checkout per `tools/benchcad/README.md`. A self-score alone proves little.
+- [ ] Step 2 **[3]** — Prove the wheel's placement and separation rules
+  inside isolated workers on the controls. Test reordered pieces, nesting,
+  reuse, refused placement, contact, overlap, disjoint pieces with overlapping bounds
+  and a sealed cavity. Round-trip one combined body through the body worker.
+  Record product trees, measures and any calibrated tolerances in
+  `$F/geometry.json`. Reduce discrepancies to strict regression fixtures.
+- [ ] Step 3 **[2]** — Add `probe capture`. Join the pinned C2 BenchCAD
+  programs, oracle reports and fidelity rows by stem and program hash.
+  Freeze upstream exports and step 1 diagnostics per ID including failures.
+  Test duplicate, missing, mismatched and corrupt inputs and a failed export
+  followed by a success. Check saved bytes against both hashes.
+- [ ] Step 4 **[2] [conductor-run]** — Run `probe capture --upstream
+  .scratch/benchcad-upstream --out "$R"`. Commit the frozen exports,
+  attribution and manifest under `$F`. Test 827 unique IDs in 13 families
+  from 17,568 oracle successes, 674 fidelity agreements. Report failures
+  separately from missing evidence. Stop admission if preservation fails.
+- [ ] Step 5 **[3]** — Record the placement, validation, failure precedence
+  and preflight rules in the ADR and index. Check each rule against
+  steps 1–4, including a rejected control and a real eligible export.
+  Keep strict admission if the evidence requires benchmark metadata or
+  cannot establish geometry. Record the blocker and revisit scope.
+- [ ] Step 6 **[3]** — Apply the ADR in the sandbox on the plan branch.
+  Test both public entry points, the controls, mixed refusal, unknown
+  counts, invalid frames, worker loss and recovery. Add Hypothesis tests
+  for generated separated boxes and arbitrary STEP text. Update docstrings,
+  count messages and `CHANGELOG.md` Unreleased in this commit.
+- [ ] Step 7 **[2]** — Add offline `probe replay` and all-ID preflight
+  reporting. Emit an eligibility list that excludes failed IDs. Test a cohort with
+  missing export, rejected target and render failure with no dispatch,
+  no invented grades and no failed ID in paired means (ADR-0034).
+  Report counts over all selected IDs, including failures before inference.
+  Keep existing manifests intact. No changes to paid dispatch.
+  Test `rescore` stage precedence, reward and omission controls below.
+- [ ] Step 8 **[2] [conductor-run]** — Run `probe replay --bundle "$F"
+  --out "$R/replay"`. Pin family and outcome counts, body hashes, target
+  statuses, measures and canonical digest in `$F/replay.json`. Test totals
+  and deliberate row corruption. Identify slow cases for CI timing.
+- [ ] Step 9 **[3] [CI]** — Add plan-ref offline replay on both CI architectures.
+  Time slow cases at the intended concurrency before the full matrix.
+  Compare step 8 evidence and C1 CI results. Record runs, machine data,
+  timing, failures and equal digests in `docs/reports/benchcad-compound-step-targets.md`.
+  Resolve any divergence before landing.
+
+## Acceptance
+
+- `tools/gate.sh` including target, rescore, preflight and property tests.
+  Two unit cubes at [0,1] and [3,4] along x with y,z in [0,1] give
+  `ok`, two pieces, volume 2, area 12, centroid (2,0.5,0.5).
+  Exact IoU is 1 for both and 0.5 for one. The cavity control has two
+  pieces and three shells. Duplicate boxes give `runtime` and no body.
+  A valid candidate against a rejected target gets `target`, reward −1.
+  A failed candidate still gets `program` when the target fails too.
+- Step 8 reproduces on both machines with all 827 IDs, at least one real
+  compound admitted, no unexplained loss of pieces and matching digests.
+  C1 retains 300 exact IoUs of 1 and `tests/fixtures/c1/rescore.json` digest.
+
+## Docs to update on completion
+
+- Architecture sections above, `GLOSSARY.md` Target and Step worker,
+  `docs/ROADMAP.md` C3, `AGENTS.md` current state, `tools/benchcad/README.md`
+  replay commands and fixture README with provenance and limits.
+
+## Open questions
+
+- ⚠ OPEN: Which product layouts and upstream paths preserve every piece?
+  Agent settles from steps 1–4 in step 5. No opt-in fallback without review.
+- ⚠ OPEN: Which numeric checks survive serialization? Agent measures any
+  new tolerances in step 2 and records the rationale in step 5.
