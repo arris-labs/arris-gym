@@ -15,7 +15,14 @@ area. The union has volume `0.74 × r² × (2π + 2)`. Its bounds come from the
 extrema of the three cylinders.
 
 On arris 0.14.0 the two fuses build one solid with the closed-form volume
-and bounds. Its exterior area is twice the union section area plus the
-height times the exposed perimeter, 4πr. The centroid's Y coordinate is
-from the recorded oracle, and symmetry gives X = 0 and Z = 0.37.
+and bounds. Each lens hides a quarter-circle on both of its disks, leaving
+an exposed perimeter of `4πr`. The exterior area is twice the union section
+area plus the height times that perimeter.
+
+The raised disk contributes `πr³` to the first moment about `y = 0`.
+Each overlap lens is symmetric about the midpoint of its two disk centres,
+at `y = r/2`. Subtracting the two lens moments gives
+`r³ × (π/2 + 1)`. Dividing by the union section area gives the centroid
+coordinate `Y = r × (π/2 + 1) / (2π + 2)`. Symmetry gives `X = 0` and
+`Z = 0.37`.
 [Pin report](../../../../docs/reports/arris-0.14.0.md)
