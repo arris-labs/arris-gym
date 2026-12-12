@@ -22,7 +22,7 @@ from arris_gym.sandbox import (
     check_workers,
     read_target,
 )
-from arris_gym.sandbox._run import check_timeout
+from arris_gym.sandbox._run import DEFAULT_TIMEOUT, check_timeout
 
 
 def _target_failure(target: TargetResult) -> Score:
@@ -82,6 +82,7 @@ def rescore(
     *,
     sandbox: Sandbox | None = None,
     workers: int | None = None,
+    program_timeout: float = DEFAULT_TIMEOUT,
     score_timeout: float = DEFAULT_SCORE_TIMEOUT,
 ) -> RescoreTable:
     """Re-score `entries`: run each program, read its STEP target, score the pair.
@@ -93,7 +94,8 @@ def rescore(
     `Stage.SCORING`. The target of a program that failed is read too, so its
     row has the target's digests. At most `workers` entries are in flight
     (the core count, capped, by default); `sandbox` is the process's own
-    fresh one when None. `score_timeout` is the wall-clock deadline for
+    fresh one when None. `program_timeout` covers execution and body validation
+    together, defaulting to 5 seconds. `score_timeout` is the wall-clock deadline for
     each score worker in seconds, defaulting to 30. The table is ordered
     by name. Raises `ValueError` for no entries, a name given twice, a
     non-positive `workers` or a deadline that is not positive and finite.
@@ -111,6 +113,7 @@ def rescore(
     >>> table.mean_reward, table.stages["none"]
     (1.0, 1)
     """
+    check_timeout(program_timeout)
     check_timeout(score_timeout)
     live = check_workers(workers)
     names = [entry.name for entry in entries]
@@ -118,10 +121,16 @@ def rescore(
         raise ValueError("an entry name is given twice")
     if sandbox is None:
         with Sandbox() as own:
-            return rescore(entries, sandbox=own, workers=live, score_timeout=score_timeout)
+            return rescore(
+                entries,
+                sandbox=own,
+                workers=live,
+                program_timeout=program_timeout,
+                score_timeout=score_timeout,
+            )
 
     def one(entry: RescoreEntry) -> RescoreRow:
-        result = sandbox.run(entry.program, dialect=entry.dialect)
+        result = sandbox.run(entry.program, dialect=entry.dialect, timeout=program_timeout)
         target = read_target(entry.step, sandbox=sandbox)
         return _row(entry, result, target, sandbox, score_timeout)
 

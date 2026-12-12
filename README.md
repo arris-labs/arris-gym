@@ -27,8 +27,9 @@ Pre-alpha, Linux only (x86-64 and AArch64, with user namespaces, Landlock,
   repository checkout, `arris-gym rescore benchcad` scores a 300-program
   slice against committed STEP targets from CadQuery. Use
   `arris-gym rescore benchcad --score-timeout SECONDS` to set the deadline
-  per score worker, which defaults to 30 seconds. To use the CI replay
-  settings, run `arris-gym rescore benchcad --workers 4 --score-timeout 60`.
+  per score worker, which defaults to 30 seconds. `--program-timeout SECONDS`
+  covers execution and body validation together (default 5 seconds). For CI
+  settings, run `arris-gym rescore benchcad --workers 4 --program-timeout 15 --score-timeout 60`.
   These commands need the `arris-gym[corpus]` extra.
 
 The CadQuery subset covers workplane and sketch operations, booleans,

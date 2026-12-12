@@ -5,6 +5,11 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- Set the shared deadline for program execution and body validation with
+  `rescore(..., program_timeout=seconds)` or `arris-gym rescore benchcad
+  --program-timeout SECONDS`. The default remains 5 seconds. Expiry counts
+  as a program timeout with reward −1.
+
 - Pin arris 0.14.0. Transverse bore and smooth loft bounds are tighter,
   and more tangent cuts and fuses build checked solids. Result rows
   record the new kernel version. Some scores move under reward version 1

@@ -84,6 +84,17 @@ def test_a_program_failing_beside_a_target_failing_is_the_programs(sandbox: ag.S
     assert row.score.status is Status.SYNTAX
 
 
+def test_program_deadline_counts_the_failure_before_scoring() -> None:
+    table = rescore([entry("box")], program_timeout=1e-9, score_timeout=60.0)
+    (row,) = table.rows
+    assert row.stage is Stage.PROGRAM
+    assert row.program_status is row.score.status is Status.TIMEOUT
+    assert row.score.reward == -1.0
+    assert row.candidate_sha256 is None
+    assert row.target_sha256 is not None
+    assert [(t.name, t.stage) for t in table.timed_out] == [("box", Stage.PROGRAM)]
+
+
 @pytest.mark.parametrize("override", [None, 60.0])
 def test_a_scoring_failure_is_the_scoring_stage(
     sandbox: ag.Sandbox, monkeypatch: pytest.MonkeyPatch, override: float | None
@@ -112,9 +123,11 @@ def test_a_scoring_failure_is_the_scoring_stage(
 
 
 @pytest.mark.parametrize("limit", [0.0, -1.0, float("inf"), float("nan"), True])
-def test_invalid_score_timeout_is_rejected_even_if_no_entry_reaches_scoring(limit: float) -> None:
+def test_invalid_deadlines_are_rejected_before_execution(limit: float) -> None:
     with pytest.raises(ValueError, match="timeout must be a positive finite number"):
         rescore([entry("bad", "result = (")], score_timeout=limit)
+    with pytest.raises(ValueError, match="timeout must be a positive finite number"):
+        rescore([], program_timeout=limit)
 
 
 @pytest.mark.parametrize("limit", [3_000_000.0, 1e308])

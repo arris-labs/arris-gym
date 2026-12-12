@@ -32,7 +32,7 @@ from arris_gym.cq import subset
 from arris_gym.rescore import RescoreTable, rescore
 from arris_gym.rescore import benchcad as rescore_benchcad
 from arris_gym.reward._scoring import DEFAULT_SCORE_TIMEOUT
-from arris_gym.sandbox._run import check_timeout
+from arris_gym.sandbox._run import DEFAULT_TIMEOUT, check_timeout
 
 Reader = Callable[[], list[CorpusProgram]]
 """Reads a corpus's programs; the CLI's seam, so a test needs no download."""
@@ -107,12 +107,14 @@ def run_rescore(
     targets: Path,
     out: Path,
     workers: int | None,
+    program_timeout: float,
     score_timeout: float,
 ) -> RescoreTable:
     """Re-score the slice, write `rescore.json` and `rescore.md` into `out`."""
     table = rescore(
         rescore_benchcad.load(slice_path, targets, reader),
         workers=workers,
+        program_timeout=program_timeout,
         score_timeout=score_timeout,
     )
     out.mkdir(parents=True, exist_ok=True)
@@ -124,7 +126,13 @@ def run_rescore(
 def run_rescore_command(args: argparse.Namespace, reader: Reader) -> int:
     """`arris-gym rescore benchcad`: run it and print the counts and the digest."""
     table = run_rescore(
-        reader, args.slice_path, args.targets, args.out, args.workers, args.score_timeout
+        reader,
+        args.slice_path,
+        args.targets,
+        args.out,
+        args.workers,
+        args.program_timeout,
+        args.score_timeout,
     )
     print(f"programs {table.programs}")
     print("statuses: " + ", ".join(f"{k} {n}" for k, n in table.statuses.items() if n))
@@ -165,6 +173,13 @@ def main(argv: Sequence[str] | None = None, *, reader: Reader | None = None) -> 
     res.add_argument("--out", type=Path, default=Path("rescore-out"))
     res.add_argument("--workers", type=int, default=None)
     res.add_argument(
+        "--program-timeout",
+        type=float,
+        default=DEFAULT_TIMEOUT,
+        metavar="SECONDS",
+        help="shared deadline for program execution and body validation (default: %(default)s)",
+    )
+    res.add_argument(
         "--score-timeout",
         type=float,
         default=DEFAULT_SCORE_TIMEOUT,
@@ -173,10 +188,14 @@ def main(argv: Sequence[str] | None = None, *, reader: Reader | None = None) -> 
     )
     args = parser.parse_args(argv)
     if args.command == "rescore":
-        try:
-            check_timeout(args.score_timeout)
-        except ValueError as error:
-            res.error(f"--score-timeout: {error}")
+        for option, limit in (
+            ("--program-timeout", args.program_timeout),
+            ("--score-timeout", args.score_timeout),
+        ):
+            try:
+                check_timeout(limit)
+            except ValueError as error:
+                res.error(f"{option}: {error}")
 
     if reader is None:
         if not _extra_present():

@@ -100,11 +100,19 @@ def test_rescore_writes_the_table_and_prints_the_digest(
         *,
         sandbox: Sandbox | None = None,
         workers: int | None = None,
+        program_timeout: float,
         score_timeout: float,
     ) -> RescoreTable:
         assert workers == 2
+        assert program_timeout == 15.0
         assert score_timeout == 42.5
-        return rescore(entries, sandbox=sandbox, workers=workers, score_timeout=score_timeout)
+        return rescore(
+            entries,
+            sandbox=sandbox,
+            workers=workers,
+            program_timeout=program_timeout,
+            score_timeout=score_timeout,
+        )
 
     monkeypatch.setattr(_cli, "rescore", check_forwarded)
     slice_path, targets = rescore_files(tmp_path, ["good", "bad"])
@@ -115,7 +123,7 @@ def test_rescore_writes_the_table_and_prints_the_digest(
     out = tmp_path / "out"
     argv = [
         "rescore", "benchcad", "--slice", str(slice_path), "--targets", str(targets),
-        "--out", str(out), "--workers", "2", "--score-timeout", "42.5",
+        "--out", str(out), "--workers", "2", "--program-timeout", "15", "--score-timeout", "42.5",
     ]  # fmt: skip
     assert _cli.main(argv, reader=lambda: programs) == 0
     table = RescoreTable.from_json((out / "rescore.json").read_text(encoding="utf-8"))
@@ -133,13 +141,14 @@ def test_rescore_writes_the_table_and_prints_the_digest(
 
 
 @pytest.mark.parametrize("limit", ["0", "-1", "inf", "nan", "text"])
-def test_rescore_rejects_invalid_score_timeout(
-    limit: str, capsys: pytest.CaptureFixture[str]
+@pytest.mark.parametrize("option", ["--program-timeout", "--score-timeout"])
+def test_rescore_rejects_invalid_timeout(
+    option: str, limit: str, capsys: pytest.CaptureFixture[str]
 ) -> None:
     with pytest.raises(SystemExit) as raised:
-        _cli.main(["rescore", "benchcad", "--score-timeout", limit], reader=list)
+        _cli.main(["rescore", "benchcad", option, limit], reader=list)
     assert raised.value.code == 2
-    assert "--score-timeout" in capsys.readouterr().err
+    assert option in capsys.readouterr().err
 
 
 def test_rescore_names_a_stem_the_corpus_lacks(tmp_path: Path) -> None:

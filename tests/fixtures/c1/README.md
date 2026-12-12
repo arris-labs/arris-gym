@@ -109,9 +109,15 @@ root, run these commands (network once for the corpus, outside the gate).
 
 ```sh
 uv run --locked --extra corpus arris-gym rescore benchcad \
-  --workers 4 --score-timeout 60 --out rescore-out
+  --workers 4 --program-timeout 15 --score-timeout 60 --out rescore-out
 uv run --locked python tools/rescore_diff.py tests/fixtures/c1/rescore.json rescore-out/rescore.json
 ```
+
+The program and body workers share a deadline. On x86-64,
+[run 48953131051](https://github.com/arris-labs/arris-gym/actions/runs/48953131051)
+timed out in the body worker for `lobed_knob_006083_s20260505` at 5 s.
+The other 299 rows matched. The replay allows 15 s for this stage on both
+architectures and still counts any timeout as a failure.
 
 At arris 0.14.0 the table digest is
 `ff59d6cc2ec6d4b5e240642948376dff2c05b0047d8b432bcab62bd4259cb154`.

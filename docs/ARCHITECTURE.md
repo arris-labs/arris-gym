@@ -1427,18 +1427,19 @@ baseline's (BACKLOG Findings `oracle-nondeterministic-step`).
 
 ## The re-scored table
 
-`arris-gym rescore benchcad [--slice F] [--targets F] [--out DIR] [--workers N] [--score-timeout SECONDS]`
+`arris-gym rescore benchcad [--slice F] [--targets F] [--out DIR] [--workers N] [--program-timeout SECONDS] [--score-timeout SECONDS]`
 (the `[corpus]` extra) runs the 300 slice programs under `cq`, scores each
 against the oracle's STEP of the same program (the target), read into arris,
 writes `rescore.json` and `rescore.md` and prints the counts and the digest.
-`rescore.rescore(entries, *, sandbox, workers, score_timeout)` returns one
+`rescore.rescore(entries, *, sandbox, workers, program_timeout, score_timeout)` returns one
 `RescoreTable`; `rescore/benchcad.py` builds the entries from the pinned
 corpus, `slice.txt` and `tests/fixtures/c1/targets.jsonl.gz`, so the table
 depends on the main environment alone, never on CadQuery (ADR-0011).
-The score deadline accepts positive finite seconds and defaults to 30 s.
-It applies per score worker. Program and target workers keep their own deadlines.
-The BenchCAD slice CI replay uses four workers and a 60 s score deadline
-on x86-64 and aarch64 (ADR-0031).
+Both deadlines accept positive finite seconds. Program execution and body
+validation share 5 s by default. Each score worker gets 30 s by default.
+The target reader retains its independent deadline. On both architectures
+the BenchCAD slice CI replay uses four workers, a [15 s program deadline](../tests/fixtures/c1/README.md)
+and a 60 s score deadline (ADR-0031).
 
 - **A row per program**, in name order: source, licence, program SHA-256,
   dialect, the program's status and refusal, the candidate's and the target's
