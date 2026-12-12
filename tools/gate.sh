@@ -12,6 +12,7 @@ stage() {
 }
 stage adr-index python3 tools/check-adr-index.py
 stage lock uv lock --check --quiet
+stage workflows uv run --locked tools/check-workflows.sh
 stage layers uv run --locked tools/check_layers.py
 stage fixtures tools/check-fixtures.sh
 stage bash-guard tools/bash-guard-test.sh

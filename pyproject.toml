@@ -38,6 +38,7 @@ Repository = "https://github.com/arris-labs/arris-gym"
 
 [dependency-groups]
 dev = [
+    "actionlint-py==1.7.12.25",
     "huggingface-hub==2.4.0",
     "hypothesis>=6.140",
     "mypy>=1.18",
