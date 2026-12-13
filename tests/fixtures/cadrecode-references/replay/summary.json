@@ -47,7 +47,7 @@
   },
   "config": "val",
   "corpus_programs": 968,
-  "digest": "7a01d6be5b32aef9387cb06852e1ecd0566bf4c9d7c09998ace12c247ad28403",
+  "digest": "05a7066483536f6b214f88ca2c3f575d7da2d6cfe7a16632e55bfe735b8675a6",
   "dispute": {
     "not_applicable": 946,
     "passed": 19,
@@ -77,7 +77,7 @@
     "single": 384
   },
   "revision": "17d554bbc50a23de6cf6a742a3e0ed867f000153",
-  "rows_sha256": "a3b7f3291d12d5c1e305ed3d204a4ec86f6df53183ebb1f8199754b0c7efe824",
+  "rows_sha256": "5e910a724b7f30e2e7dc0ca19aea0787d60f7d964a50d69f2ea9c03e1fdeda10",
   "source": "filapro/cad-recode",
   "target": {
     "arris_refusal": 31,
@@ -88,7 +88,6 @@
   "version": 1,
   "versions": {
     "arris": "0.14.0",
-    "arris_gym": "0.4.2.dev0",
     "numpy": "2.3.4"
   }
 }

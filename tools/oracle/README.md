@@ -1,8 +1,8 @@
 # tools/oracle
 
 CadQuery on Open CASCADE, run out of process on the same programs as `cq` on
-arris (`docs/ARCHITECTURE.md` §The oracle). Its own `uv` environment, not in the
-gate and never imported by the library (`tools/check_layers.py`). Programs are
+arris (`docs/ARCHITECTURE.md` §The oracle). It has a separate `uv` environment
+and library code runs it out of process (`tools/check_layers.py`). Programs are
 untrusted here too: each runs in an **oracle worker**, a program worker under
 the sandbox's warden that execs this environment's interpreter on
 `worker.py` with the sandbox's limits (ADR-0004). It lands with M2
@@ -16,7 +16,7 @@ the sandbox's warden that execs this environment's interpreter on
 
 ## The environment
 
-`uv sync --project tools/oracle` (Python 3.12). Both pins resolve with no
+`uv sync --locked --project tools/oracle` (Python 3.12). Both pins resolve with no
 override: cadquery 2.3.0 imports on OCP 7.9.3.0. But the cadquery wheel
 declares no runtime dependencies, so `pyproject.toml` lists the ones its
 source imports (`typing_extensions`, `multimethod`, `typish`, `nptyping`,
@@ -52,8 +52,10 @@ its data section with the per-process translator counter blanked.
 The capture validates the complete pinned validation split against C2's
 program index, oracle reports, fidelity rows and verdicts before selecting
 any stems. A selected program runs once in an isolated oracle zygote child.
-The worker exports the STEP to memory before meshing the shape. Both
-operations report their own outcomes. Mesh faces keep world coordinates,
+The worker exports the STEP to memory before meshing the shape. Each
+operation reports its own outcome when either raises a recoverable
+exception. If the worker exits without writing a frame or reaches its
+deadline, both payloads are unavailable. Mesh faces keep world coordinates,
 oriented triangles and their original triangle counts, grouped by solid.
 
 ```sh
@@ -83,16 +85,21 @@ for all three stems, including two with verdicts.
 
 ## Checks
 
-Neither is in the gate, which runs without this environment:
+With the oracle environment synced, `tools/gate.sh` runs the offline
+CAD-Recode oracle worker controls and property in
+`tests/test_cadrecode_references.py`. The CI test jobs sync that environment
+before the gate. Locally, the gate prints a skip notice for those tests if
+the oracle interpreter is absent.
 
-- `uv run --project tools/oracle tools/oracle/selftest.py`: trusted programs,
-  unisolated, against their closed forms;
-- `uv run pytest -m oracle`: M0's hostile programs on the oracle worker give
-  their outcomes under ADR-0004's limits, and on one oracle zygote each costs
-  one report and leaves the next program nothing (ADR-0013). With
-  `--extra corpus`, the slice's rows through oracle zygotes are re-run and
-  held byte-equal to `tests/fixtures/c1/oracle.jsonl`
-  (`tests/test_oracle_worker.py`).
+### Additional checks
+
+- `uv run --locked --project tools/oracle tools/oracle/selftest.py` runs
+  trusted programs without isolation and checks their closed forms.
+- `uv run --locked pytest -m oracle` checks that M0's hostile programs
+  each have one outcome under ADR-0004's limits and leave nothing for the
+  next program on an oracle zygote (ADR-0013). With `--extra corpus`,
+  it also checks that the slice's oracle zygote rows reproduce
+  `tests/fixtures/c1/oracle.jsonl` byte for byte (`tests/test_oracle_worker.py`).
 
 ## The slice
 

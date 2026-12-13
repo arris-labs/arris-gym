@@ -34,7 +34,7 @@ from arris_gym.fidelity import (
     fidelity_table,
     program_sha256,
 )
-from arris_gym.sandbox import Measures, Sandbox, Status, TargetResult, Versions
+from arris_gym.sandbox import Measures, Sandbox, Status, TargetResult, Versions, _run
 from arris_gym.sandbox._exec import ExecSpec
 from arris_gym.sandbox._isolate import Ending, EndKind
 from arris_gym.sandbox._target import step_sha256
@@ -463,6 +463,10 @@ def test_replay_reads_verified_step_and_refuses_a_lost_piece(tmp_path: Path) -> 
     assert kept.admitted
     assert kept.capture.cloud.status == "unavailable"
     diagnostics = json.loads((tmp_path / "replay/diagnostics.json").read_bytes())
+    manifest = json.loads((bundle / "manifest.json").read_bytes())
+    for field in ("licence", "licence_url", "attribution", "source", "config", "revision"):
+        assert diagnostics[field] == manifest[field]
+    assert diagnostics["versions"] == kept.target.versions.model_dump(mode="json")
     assert diagnostics["workers"] == 1
     assert diagnostics["jobs"]["0"]["target_seconds"] > 0
 
@@ -476,6 +480,101 @@ def test_unselected_capture_identity_is_checked_before_payloads(tmp_path: Path) 
     _write_replay_manifest(bundle, rows)
     with pytest.raises(ValueError, match=f"{rows[-1].stem}: capture identity differs from C2"):
         references.replay(bundle, c2, tmp_path / "replay", stems=("0",))
+
+
+@pytest.fixture(scope="module")
+def provenance_control(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
+    path = tmp_path_factory.mktemp("provenance")
+    bundle, c2, _ = _replay_control(path, {"1": _native_step("two-cubes")}, {}, {"1"})
+    return bundle, c2
+
+
+@pytest.mark.parametrize(
+    ("location", "field"),
+    [
+        ("manifest", "version"),
+        ("manifest", "source"),
+        ("manifest", "config"),
+        ("manifest", "revision"),
+        ("manifest", "licence"),
+        ("manifest", "licence_url"),
+        ("manifest", "attribution"),
+        ("recipe", "demo_revision"),
+        ("recipe", "demo_sha256"),
+        ("recipe", "numpy_version"),
+        ("row", "source"),
+        ("row", "config"),
+        ("row", "revision"),
+        ("row", "licence"),
+        ("export", "licence"),
+        ("mesh", "licence"),
+        ("cloud", "licence"),
+        ("quarantine", "licence"),
+    ],
+)
+def test_replay_requires_explicit_capture_provenance(
+    provenance_control: tuple[Path, Path], tmp_path: Path, location: str, field: str
+) -> None:
+    original, c2 = provenance_control
+    raw = json.loads((original / "manifest.json").read_bytes())
+    row = next(item for item in raw["rows"] if item["stem"] == "1")
+    if location == "quarantine":
+        row["quarantine"] = row["export"]["payload"]
+        row["export"] = {
+            "status": "failed",
+            "message": "the STEP DATA hash differs from C2",
+        }
+        row["step_data_sha256"] = "0" * 64
+    locations = {
+        "manifest": raw,
+        "recipe": raw["cloud_recipe"],
+        "row": row,
+        "export": row["export"].get("payload"),
+        "mesh": row["mesh"]["payload"],
+        "cloud": row["cloud"]["payload"]["artifact"],
+        "quarantine": row["quarantine"],
+    }
+    del locations[location][field]
+    (tmp_path / "manifest.json").write_text(json.dumps(raw))
+    out = tmp_path / "replay"
+    with pytest.raises(ValueError, match=rf"missing.*\b{field}\b"):
+        references.replay(tmp_path, c2, out, stems=("0",))
+    assert not out.exists()
+
+
+@pytest.mark.parametrize(
+    ("filename", "key"),
+    [
+        ("manifest.json", "programs_sha256"),
+        ("programs.jsonl.gz", "revision"),
+        ("oracle.jsonl.gz", "licence"),
+        ("fidelity.json.gz", "source"),
+    ],
+)
+def test_replay_refuses_duplicate_c2_provenance_keys(
+    provenance_control: tuple[Path, Path], tmp_path: Path, filename: str, key: str
+) -> None:
+    bundle, original = provenance_control
+    c2 = tmp_path / "c2"
+    shutil.copytree(original, c2)
+    path = c2 / filename
+    compressed = path.suffix == ".gz"
+    raw = gzip.decompress(path.read_bytes()) if compressed else path.read_bytes()
+    field = f'"{key}":'.encode()
+    assert field in raw
+    # Keep the correct value last so a reader that accepts duplicates sees the pin.
+    raw = raw.replace(field, field + b'"ambiguous", ' + field, 1)
+    path.write_bytes(gzip.compress(raw, mtime=0) if compressed else raw)
+    if filename == "programs.jsonl.gz":
+        manifest_path = c2 / "manifest.json"
+        manifest = json.loads(manifest_path.read_bytes())
+        manifest["programs_sha256"] = _sha(raw)
+        manifest_path.write_text(json.dumps(manifest))
+
+    out = tmp_path / "replay"
+    with pytest.raises(ValueError, match=f"duplicate JSON key {key}"):
+        references.replay(bundle, c2, out, stems=("0",))
+    assert not out.exists()
 
 
 @pytest.mark.parametrize("problem", ["sample", "seed", "transform", "full STEP", "DATA", "pieces"])
@@ -679,6 +778,61 @@ def test_replay_counts_every_input_and_target_combination(tmp_path: Path) -> Non
     )
     assert all(row["capture"]["licence"] == cadrecode.LICENCE for row in rows)
     assert all(len(row["target"]["body_sha256"]) == 64 for row in rows[:2])
+
+
+@pytest.mark.parametrize("filename", ["rows.jsonl", "summary.json"])
+def test_replay_canonical_files_exclude_the_gym_version(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, filename: str
+) -> None:
+    bundle, c2, _ = _replay_control(tmp_path, {"0": _native_step("two-cubes")}, {}, set())
+    one, two = tmp_path / "replay-one", tmp_path / "replay-two"
+    versions = Versions(arris="arris-pin", numpy="numpy-pin", arris_gym="gym-dev")
+    monkeypatch.setattr(references, "current_versions", lambda: versions)
+    monkeypatch.setattr(_run, "current_versions", lambda: versions)
+    references.replay(bundle, c2, one, stems=("0",))
+    versions = versions.model_copy(update={"arris_gym": "gym-release"})
+    references.replay(bundle, c2, two, stems=("0",))
+
+    for output, gym in ((one, "gym-dev"), (two, "gym-release")):
+        diagnostics = json.loads((output / "diagnostics.json").read_bytes())
+        assert diagnostics["versions"]["arris_gym"] == gym
+    assert (one / filename).read_bytes() == (two / filename).read_bytes()
+    row = json.loads((two / "rows.jsonl").read_bytes())
+    summary = json.loads((two / "summary.json").read_bytes())
+    assert (
+        row["target"]["versions"]
+        == summary["versions"]
+        == {
+            "arris": "arris-pin",
+            "numpy": "numpy-pin",
+        }
+    )
+
+
+def test_pinned_replay_covers_every_frozen_reference() -> None:
+    bundle = C2.parents[1] / "cadrecode-references"
+    profile = json.loads((bundle / "local-profile.json").read_bytes())
+    manifest_bytes = (bundle / "manifest.json").read_bytes()
+    row_bytes = (bundle / "replay/rows.jsonl").read_bytes()
+    summary_bytes = (bundle / "replay/summary.json").read_bytes()
+    manifest = json.loads(manifest_bytes)
+    rows = [json.loads(line) for line in row_bytes.splitlines()]
+    summary = json.loads(summary_bytes)
+
+    for field in ("licence", "licence_url", "attribution", "source", "config", "revision"):
+        assert profile[field] == manifest[field]
+    profile_versions = Versions.model_validate(profile["versions"])
+    assert profile_versions.model_dump(exclude={"arris_gym"}) == summary["versions"]
+    assert _sha(manifest_bytes) == profile["manifest_sha256"]
+    assert _sha(row_bytes) == summary["rows_sha256"] == profile["rows_sha256"]
+    assert _sha(summary_bytes) == profile["summary_sha256"]
+    assert summary["digest"] == profile["replay_digest"]
+    assert len(rows) == summary["records"] == manifest["corpus_programs"] == 968
+    assert [row["capture"] for row in rows] == manifest["rows"]
+    assert summary["target"].get(Status.TIMEOUT.value, 0) == 0
+    assert all(
+        row["target"] is None or row["target"]["status"] != Status.TIMEOUT.value for row in rows
+    )
 
 
 @pytest.mark.parametrize(
