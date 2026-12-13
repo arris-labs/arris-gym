@@ -99,7 +99,7 @@ the background. Each step is one commit. Below, `ref` abbreviates
   before full jobs. Pin local rows and summary in `F/replay/` at the chosen
   deadline. Record the choice in an indexed ADR. Repeat timing at the chosen
   deadline and require agreement with local rows before proceeding.
-- [ ] Step 7 **[2]** **[CI]** **[conductor-run]** — Compare both full
+- [x] Step 7 **[2]** **[CI]** **[conductor-run]** — Compare both full
   offline replays with the local pin byte for byte. Commit the verified
   counts, digests, run links and reproduction commands in
   `docs/reports/cadrecode-validation-references.md` and `F/README.md`.
