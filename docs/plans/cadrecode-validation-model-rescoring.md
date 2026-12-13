@@ -93,11 +93,12 @@ the background. Each step is one commit. Below, `ref` abbreviates
   with the locked oracle. Freeze `F/manifest.json` and hashed payloads.
   Verify 968 identities and all available STEP hashes. Profile full local
   replay at one worker. Save slow stems and reduce new failures to fixtures.
-- [ ] Step 6 **[3]** **[CI]** **[conductor-run]** — Measure the replay
+- [x] Step 6 **[3]** **[CI]** **[conductor-run]** — Measure the replay
   deadline here using step 5 and both CI architectures at one worker (ADR-0049
   method). In `cadrecode-references.yml` time slow and near-limit stems
-  before full jobs. Pin local rows and summary in `F/replay/` at the chosen deadline. Record the choice in an indexed ADR. Repeat timing at the
-  chosen deadline and require agreement with local rows before proceeding.
+  before full jobs. Pin local rows and summary in `F/replay/` at the chosen
+  deadline. Record the choice in an indexed ADR. Repeat timing at the chosen
+  deadline and require agreement with local rows before proceeding.
 - [ ] Step 7 **[2]** **[CI]** **[conductor-run]** — Compare both full
   offline replays with the local pin byte for byte. Commit the verified
   counts, digests, run links and reproduction commands in
@@ -127,5 +128,7 @@ the background. Each step is one commit. Below, `ref` abbreviates
   normals, with deterministic per-stem sampling and the demo's factor
   of 50 from cloud to generated CAD coordinates.
   [ADR-0051](../adr/0051-freeze-complete-cad-recode-references-and-seeded-clouds.md)
-- ⚠ OPEN: What shared target deadline reproduces the table? Agent decides
-  from both timing runs in step 6. Library defaults stay fixed.
+- **Settled in step 6.** Use a 10 s target deadline with one worker for the
+  frozen validation replay. Both CI timing jobs match the selected rows
+  from the local pin at that deadline.
+  [ADR-0052](../adr/0052-calibrate-the-cad-recode-reference-replay-deadline.md)

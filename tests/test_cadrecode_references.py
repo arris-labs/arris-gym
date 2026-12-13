@@ -681,6 +681,28 @@ def test_replay_counts_every_input_and_target_combination(tmp_path: Path) -> Non
     assert all(len(row["target"]["body_sha256"]) == 64 for row in rows[:2])
 
 
+def test_pinned_replay_covers_every_frozen_reference() -> None:
+    bundle = C2.parents[1] / "cadrecode-references"
+    profile = json.loads((bundle / "local-profile.json").read_bytes())
+    manifest_bytes = (bundle / "manifest.json").read_bytes()
+    row_bytes = (bundle / "replay/rows.jsonl").read_bytes()
+    summary_bytes = (bundle / "replay/summary.json").read_bytes()
+    manifest = json.loads(manifest_bytes)
+    rows = [json.loads(line) for line in row_bytes.splitlines()]
+    summary = json.loads(summary_bytes)
+
+    assert _sha(manifest_bytes) == profile["manifest_sha256"]
+    assert _sha(row_bytes) == summary["rows_sha256"] == profile["rows_sha256"]
+    assert _sha(summary_bytes) == profile["summary_sha256"]
+    assert summary["digest"] == profile["replay_digest"]
+    assert len(rows) == summary["records"] == manifest["corpus_programs"] == 968
+    assert [row["capture"] for row in rows] == manifest["rows"]
+    assert summary["target"].get(Status.TIMEOUT.value, 0) == 0
+    assert all(
+        row["target"] is None or row["target"]["status"] != Status.TIMEOUT.value for row in rows
+    )
+
+
 @pytest.mark.parametrize(
     "problem", ["missing", "extra", "duplicate", "corrupt", "duplicate key", "prerequisite"]
 )

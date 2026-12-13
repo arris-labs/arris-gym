@@ -1,0 +1,116 @@
+name: CAD-Recode validation reference replay
+
+on:
+  push:
+    branches: [plan/cadrecode-validation-model-rescoring]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  TARGET_TIMEOUT: 10
+  BUNDLE: tests/fixtures/cadrecode-references
+  C2: tests/fixtures/c2/cadrecode
+
+jobs:
+  timing:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Record machine data
+        run: |
+          mkdir "$RUNNER_TEMP/cadrecode-timing"
+          {
+            printf 'commit=%s\nrunner_os=%s\nworkers=1\ntarget_timeout_seconds=%s\n' \
+              "$GITHUB_SHA" "$RUNNER_OS" "$TARGET_TIMEOUT"
+            uname -a
+            lscpu
+            getconf GNU_LIBC_VERSION
+          } | tee "$RUNNER_TEMP/cadrecode-timing/machine.txt"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --extra corpus
+      - name: Time the slowest 16 targets from the local replay
+        run: |
+          out="$RUNNER_TEMP/cadrecode-timing"
+          mapfile -t stems < <(jq -r '.slow_stems[].stem' "$BUNDLE/local-profile.json")
+          test "${#stems[@]}" = 16
+          selection=()
+          for stem in "${stems[@]}"; do
+            selection+=(--stem "$stem")
+          done
+          /usr/bin/time --output="$out/wall.txt" --format='wall_seconds=%e' \
+            uv run --locked --offline --extra corpus python tools/cadrecode_references.py replay \
+              --bundle "$BUNDLE" --c2 "$C2" --out "$out/replay" --target-timeout "$TARGET_TIMEOUT" \
+              "${selection[@]}" 2>&1 | tee "$out/replay.log"
+          jq -e '.records == 16 and ((.target.timeout // 0) == 0)' "$out/replay/summary.json"
+      - name: Require byte equality with the same rows in the local pin
+        run: |
+          out="$RUNNER_TEMP/cadrecode-timing"
+          # Keep the original JSONL lines, including 64-bit cloud seeds.
+          jq -Rr --slurpfile profile "$BUNDLE/local-profile.json" \
+            'select((fromjson | .capture.stem) as $stem | any($profile[0].slow_stems[]; .stem == $stem))' \
+            "$BUNDLE/replay/rows.jsonl" > "$out/pinned-rows.jsonl"
+          cmp "$out/pinned-rows.jsonl" "$out/replay/rows.jsonl"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: cadrecode-timing-${{ matrix.os }}
+          path: ${{ runner.temp }}/cadrecode-timing/
+          if-no-files-found: error
+
+  replay:
+    needs: timing
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Record machine data
+        run: |
+          mkdir "$RUNNER_TEMP/cadrecode-replay"
+          {
+            printf 'commit=%s\nrunner_os=%s\nworkers=1\ntarget_timeout_seconds=%s\n' \
+              "$GITHUB_SHA" "$RUNNER_OS" "$TARGET_TIMEOUT"
+            uname -a
+            lscpu
+            getconf GNU_LIBC_VERSION
+          } | tee "$RUNNER_TEMP/cadrecode-replay/machine.txt"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --extra corpus
+      - name: Replay all frozen validation references offline
+        run: |
+          out="$RUNNER_TEMP/cadrecode-replay"
+          /usr/bin/time --output="$out/wall.txt" --format='wall_seconds=%e' \
+            uv run --locked --offline --extra corpus python tools/cadrecode_references.py replay \
+              --bundle "$BUNDLE" --c2 "$C2" --out "$out/replay" --target-timeout "$TARGET_TIMEOUT" \
+              2>&1 | tee "$out/replay.log"
+      - name: Require all rows and the summary to match the local pin byte for byte
+        run: |
+          out="$RUNNER_TEMP/cadrecode-replay"
+          jq -e '.records == 968 and ((.target.timeout // 0) == 0)' "$out/replay/summary.json"
+          sha256sum "$BUNDLE/replay/"{rows.jsonl,summary.json} "$out/replay/"{rows.jsonl,summary.json} \
+            | tee "$out/checksums.txt"
+          cmp "$BUNDLE/replay/rows.jsonl" "$out/replay/rows.jsonl"
+          cmp "$BUNDLE/replay/summary.json" "$out/replay/summary.json"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: cadrecode-replay-${{ matrix.os }}
+          path: ${{ runner.temp }}/cadrecode-replay/
+          if-no-files-found: error

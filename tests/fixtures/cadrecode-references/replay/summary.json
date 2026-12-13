@@ -1,0 +1,94 @@
+{
+  "admitted_targets": 740,
+  "attribution": "CAD-Recode by Danila Rukhovich, Elona Dupont, Dimitrios Mallis, Kseniya Cherenkova, Anis Kacem and Djamila Aouada. https://arxiv.org/abs/2412.14042",
+  "both": 740,
+  "c2_fidelity": {
+    "agree": 918,
+    "arris_refusal": 28,
+    "occt_wrong": 22
+  },
+  "cloud": {
+    "ok": 968
+  },
+  "cloud_recipe": {
+    "axes": [
+      "x",
+      "y",
+      "z"
+    ],
+    "cloud_units": "dimensionless",
+    "columns": [
+      "x",
+      "y",
+      "z",
+      "nx",
+      "ny",
+      "nz"
+    ],
+    "demo_revision": "3d51f94d06fc602e155b332b162e31a93f678bab",
+    "demo_sha256": "73c91363a39d82ab50f241990fc179cd712e8c374db5d0b98ad1b98db19f5367",
+    "dtype": "<f4",
+    "id": "cadrecode-v1-area-pcg64-v1",
+    "numpy_version": "2.3.4",
+    "order": "C",
+    "prediction_units_per_cloud_unit": 50,
+    "rng": "PCG64",
+    "seed_rule": "sha256-utf8:recipe-id:revision/stem:first-8-bytes:big-endian",
+    "shape": [
+      256,
+      6
+    ],
+    "sort": [
+      "z",
+      "y",
+      "x"
+    ],
+    "world_units": "mm"
+  },
+  "config": "val",
+  "corpus_programs": 968,
+  "digest": "7a01d6be5b32aef9387cb06852e1ecd0566bf4c9d7c09998ace12c247ad28403",
+  "dispute": {
+    "not_applicable": 946,
+    "passed": 19,
+    "unavailable": 3
+  },
+  "disputed_admitted_targets": 19,
+  "disputed_records": 22,
+  "export": {
+    "ok": 968
+  },
+  "licence": "CC-BY-NC-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "mesh": {
+    "ok": 968
+  },
+  "neither": 0,
+  "oracle": {
+    "ok": 968
+  },
+  "piece_count": {
+    "passed": 740,
+    "unavailable": 228
+  },
+  "records": 968,
+  "reference_solids": {
+    "multiple": 584,
+    "single": 384
+  },
+  "revision": "17d554bbc50a23de6cf6a742a3e0ed867f000153",
+  "rows_sha256": "a3b7f3291d12d5c1e305ed3d204a4ec86f6df53183ebb1f8199754b0c7efe824",
+  "source": "filapro/cad-recode",
+  "target": {
+    "arris_refusal": 31,
+    "ok": 740,
+    "runtime": 197
+  },
+  "usable_inputs": 968,
+  "version": 1,
+  "versions": {
+    "arris": "0.14.0",
+    "arris_gym": "0.4.2.dev0",
+    "numpy": "2.3.4"
+  }
+}

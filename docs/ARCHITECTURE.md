@@ -1469,6 +1469,11 @@ SHA-256 and a digest over the counts and their evidence. Reordering the
 capture records leaves both files byte-identical.
 `diagnostics.json` records native target messages and per-stem timing,
 including the shared STEP and body worker deadline set by `--target-timeout`.
+The frozen validation replay uses one worker and a 10 s target deadline.
+Each CI architecture checks the 16 slowest local stems against the pinned
+rows before either starts the full replay. Both full jobs require byte
+equality with the local rows and summary and zero timeouts.
+[ADR-0052](adr/0052-calibrate-the-cad-recode-reference-replay-deadline.md)
 
 `arris-gym rescore benchcad [--slice F] [--targets F] [--out DIR] [--workers N] [--program-timeout SECONDS] [--score-timeout SECONDS]`
 (the `[corpus]` extra) runs the 300 slice programs under `cq`, scores each
