@@ -22,6 +22,8 @@ src/arris_gym/
 tools/oracle/  its own uv env: CadQuery/OCP, run and never imported
 tools/benchcad/  Vision2Code prediction capture and offline replay (ADR-0032)
 tools/cadrecode_references.py  CAD-Recode validation reference capture and offline replay
+tools/cadrecode_model.py  original CAD-Recode prediction capture
+tools/cadrecode_inference/  locked CUDA decoder environment, invoked as a subprocess
 ```
 
 Later cycles add `describe/`, `synth/`, `train/` (behind the `[train]` extra)
@@ -961,6 +963,9 @@ measurements below give the tested scope.
   At a 10 s target deadline, the local run and both CI architectures
   reproduce the same 968 canonical rows and summary. The capture manifest
   binds each STEP, mesh and cloud to its uncompressed SHA-256.
+- CAD-Recode prediction capture pins the assets, prompt, greedy decoding,
+  seed, precision and CUDA environment. Cross-architecture scoring uses
+  the frozen response and program bytes from that capture.
 - **Body bytes depend on the model's history** (ADR-0001), and a fresh model
   reproduces them exactly: across processes, under different `PYTHONHASHSEED`,
   with `write_step` likewise. So the body's digest is the SHA-256 of the
@@ -1117,6 +1122,11 @@ DATA hash goes into quarantine, and the capture retains its mesh outcome.
 Both outcomes travel in one worker reply. If the worker dies or times out
 before replying, both payloads are unavailable.
 [Capture commands](../tools/oracle/README.md#cad-recode-reference-capture)
+
+The original CAD-Recode decoder runs in its own locked CUDA environment.
+It loads the pinned safetensors checkpoint and tokenizer, accepts the
+verified cloud bytes and returns text. Execution of that text belongs to
+isolated program workers (ADRs 0001–0004).
 
 Two measurements **agree** when volume, area, centroid and bounds are each
 inside the **agreement tolerance** (`fidelity/_agreement.py`, ADR-0005), set
@@ -1483,6 +1493,16 @@ Each CI architecture checks the 16 slowest local stems against the pinned
 rows before either starts the full replay. Both full jobs require byte
 equality with the local rows and summary and zero timeouts.
 [ADR-0052](adr/0052-calibrate-the-cad-recode-reference-replay-deadline.md)
+
+`tools/cadrecode_model.py capture` verifies the entire set of frozen clouds
+and C2 identities before selecting stems. It freezes the response and
+the UTF-8 bytes between the original prompt and end marker, with hashes,
+or records a capture failure. The attributed manifest binds each row to
+its validation stem, corpus revision, cloud hash and world transform.
+An atomic write reserves each attempt before inference. Resume checks the
+input identity, inference pins and extraction, then finalizes any pending
+reservation as interrupted. Completed and interrupted attempts retain their
+one recorded attempt. See the [capture commands and proof](../tests/fixtures/cadrecode-model/README.md).
 
 `arris-gym rescore benchcad [--slice F] [--targets F] [--out DIR] [--workers N] [--program-timeout SECONDS] [--score-timeout SECONDS]`
 (the `[corpus]` extra) runs the 300 slice programs under `cq`, scores each

@@ -330,6 +330,24 @@ the benchmark scorers used for comparison. No source code is copied.
   [Trimesh sampling](https://github.com/mikedh/trimesh/blob/4.6.1/trimesh/sample.py#L14-L97) ·
   [ADR-0051](docs/adr/0051-freeze-complete-cad-recode-references-and-seeded-clouds.md)
 
+- **CAD-Recode v1 checkpoint and decoding**. The original weights and
+  generation settings are from `filapro/cad-recode` at
+  `1e070ab9a4ccd56a768444ffb01732230548be45`. The Qwen2 tokenizer is from
+  `Qwen/Qwen2-1.5B` at `8a16abf2848eda07cc5253dec660bf1ce007ad7a`.
+  [The inference pins](tools/cadrecode_inference/settings.json) give SHA-256
+  values for each downloaded asset and the original demo. The local decoder
+  implements the demo's six-channel Fourier point encoder and replaces
+  the prompt's 256 point slots with its projected embeddings. It keeps
+  the float32 point encoder, bfloat16 Qwen2 weights and 768-token ceiling.
+  It uses deterministic eager attention and PyTorch 2.7.1 with CUDA 12.8
+  for the RTX 5090. The demo's GPU configuration uses FlashAttention 2
+  and PyTorch 2.5.1 with CUDA 12.4. The captured prediction inherits the
+  model and validation data's CC-BY-NC-4.0 licence as recorded in every row.
+  [Pinned checkpoint](https://huggingface.co/filapro/cad-recode/tree/1e070ab9a4ccd56a768444ffb01732230548be45) ·
+  [Pinned tokenizer](https://huggingface.co/Qwen/Qwen2-1.5B/tree/8a16abf2848eda07cc5253dec660bf1ce007ad7a) ·
+  [Pinned original demo](https://github.com/filaPro/cad-recode/blob/3d51f94d06fc602e155b332b162e31a93f678bab/demo.ipynb) ·
+  [Local proof](tests/fixtures/cadrecode-model/README.md)
+
 - **CAD-Recode v1 metrics**. The first paper release (§§4.3–5.1) describes
   8,192 samples, the CD report multiplier, volume IoU and invalidity.
   At commit `3d51f94d06fc602e155b332b162e31a93f678bab`, the demo's

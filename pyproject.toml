@@ -73,7 +73,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PT", "T20", "BLE"]
 strict = true
 python_version = "3.12"
 files = ["src", "tests", "tools"]
-exclude = ["^tools/oracle/", "^tests/fixtures/"]
+exclude = ["^tools/oracle/", "^tools/cadrecode_inference/", "^tests/fixtures/"]
 
 # pyarrow ships neither stubs nor py.typed; it is used in the corpus reader only.
 [[tool.mypy.overrides]]

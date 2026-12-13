@@ -612,10 +612,10 @@ def _verify_step(bundle: Path, row: CaptureRecord) -> str | None:
     return step if row.export.payload else None
 
 
-def _verify_cloud(bundle: Path, row: CaptureRecord, expected_solids: int) -> None:
+def _verify_cloud(bundle: Path, row: CaptureRecord, expected_solids: int) -> bytes | None:
     stem, artifact, cloud = row.stem, row.mesh.payload, row.cloud.payload
     if artifact is None:
-        return
+        return None
     mesh = ReferenceMesh.model_validate_json(
         _read_payload(bundle, stem, "meshes", "json", artifact)
     )
@@ -627,12 +627,13 @@ def _verify_cloud(bundle: Path, row: CaptureRecord, expected_solids: int) -> Non
     except ValueError as exc:
         if row.cloud.status != "failed" or row.cloud.message != str(exc):
             raise ValueError(f"{stem}: frozen mesh cannot reproduce its cloud outcome") from exc
-        return
+        return None
     if cloud is None or cloud.seed != seed or cloud.transform != transform:
         raise ValueError(f"{stem}: cloud capture, seed or transform differs from its mesh")
     payload = _read_payload(bundle, stem, "clouds", "f32", cloud.artifact)
     if payload != expected:
         raise ValueError(f"{stem}: frozen cloud bytes differ from the seeded sample")
+    return payload
 
 
 def _target_read(result: TargetResult, capture: CaptureRecord) -> _TargetRead:

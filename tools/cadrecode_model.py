@@ -1,0 +1,408 @@
+#!/usr/bin/env python3
+"""Freeze original CAD-Recode predictions from the ADR-0051 validation clouds."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import fcntl
+import os
+import subprocess
+import sys
+from collections.abc import Callable, Iterator, Sequence
+from contextlib import AbstractContextManager, ExitStack, contextmanager
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Base64Bytes, BaseModel, ConfigDict
+
+import cadrecode_references as references
+from _cadrecode_capture import Sha256
+from _cadrecode_sampling import CloudRecipe, CloudTransform
+from arris_gym.census import cadrecode
+
+_INFERENCE = Path(__file__).resolve().with_name("cadrecode_inference")
+_CONFIG = ConfigDict(frozen=True, extra="forbid")
+_CAPTURE_PROGRESS = 25  # report progress after this many additional records
+type _Decode = Callable[[bytes], bytes]
+type _CaptureStatus = Literal[
+    "ok",
+    "empty",
+    "truncated",
+    "invalid_response",
+    "decoder_error",
+    "input_unavailable",
+    "reserved",
+    "interrupted",
+]
+
+
+class _Source(BaseModel):
+    model_config = _CONFIG
+
+    repository: str
+    revision: str
+
+
+class _Snapshot(_Source):
+    files: dict[str, Sha256]
+
+
+class _Demo(_Source):
+    sha256: Sha256
+
+
+class _Settings(BaseModel):
+    model_config = _CONFIG
+
+    checkpoint: _Snapshot
+    tokenizer: _Snapshot
+    demo: _Demo
+    seed: int
+    cloud_points: int
+    pad_token: str
+    start_token: str
+    end_token: str
+    max_new_tokens: int
+    do_sample: Literal[False]
+    num_beams: Literal[1]
+    attention: str
+    decoder_dtype: Literal["bfloat16"]
+    point_encoder_dtype: Literal["float32"]
+    device: str
+
+
+class _Pins(BaseModel):
+    model_config = _CONFIG
+
+    reference_manifest_sha256: Sha256
+    inference_lock_sha256: Sha256
+    inference_worker_sha256: Sha256
+    settings: _Settings
+
+
+class _Input(BaseModel):
+    model_config = _CONFIG
+
+    stem: references.Stem
+    source: str = cadrecode.REPO
+    config: str = cadrecode.CONFIG
+    revision: str = cadrecode.REVISION
+    licence: Literal["CC-BY-NC-4.0"] = cadrecode.LICENCE
+    attribution: str = references._ATTRIBUTION
+    cloud_sha256: Sha256 | None = None
+    transform: CloudTransform | None = None
+    cloud_failure: str | None = None
+
+
+class Prediction(BaseModel):
+    """One attributed attempt and its exact response and program bytes or capture failure."""
+
+    model_config = _CONFIG
+
+    input: _Input
+    status: _CaptureStatus
+    attempts: Literal[0, 1]
+    raw: Base64Bytes | None = None
+    raw_sha256: Sha256 | None = None
+    program: Base64Bytes | None = None
+    program_sha256: Sha256 | None = None
+    message: str = ""
+
+
+class PredictionManifest(BaseModel):
+    """Capture pins and verified records in canonical stem order, including failures."""
+
+    model_config = _CONFIG
+
+    version: Literal[1] = 1
+    corpus_programs: int
+    licence: Literal["CC-BY-NC-4.0"] = cadrecode.LICENCE
+    licence_url: str = references._LICENCE_URL
+    attribution: str = references._ATTRIBUTION
+    pins: _Pins
+    rows: tuple[Prediction, ...]
+
+
+class _DecodeFailure(Exception):
+    """A decoder error for a single cloud; the decoder can accept another cloud."""
+
+
+class _WorkerResponse(BaseModel):
+    model_config = _CONFIG
+
+    raw: Base64Bytes | None = None
+    error: str | None = None
+
+
+def _raw_prediction(raw: bytes, identity: _Input, settings: _Settings) -> Prediction:
+    def finish(status: _CaptureStatus, program: bytes | None = None) -> Prediction:
+        return Prediction(
+            input=identity,
+            status=status,
+            attempts=1,
+            raw=base64.b64encode(raw),
+            raw_sha256=references._sha(raw),
+            program=base64.b64encode(program) if program is not None else None,
+            program_sha256=references._sha(program) if program is not None else None,
+        )
+
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return finish("invalid_response")
+    if not text.strip():
+        return finish("empty")
+    prefix = settings.pad_token * settings.cloud_points + settings.start_token
+    if not text.startswith(prefix):
+        return finish("invalid_response")
+    program_text, terminator, trailing = text[len(prefix) :].partition(settings.end_token)
+    if not terminator:
+        return finish("truncated")
+    if trailing:
+        return finish("invalid_response")
+    if not program_text.strip():
+        return finish("empty")
+    return finish("ok", program_text.encode("utf-8"))
+
+
+def _pins(bundle: Path) -> _Pins:
+    settings = _Settings.model_validate_json((_INFERENCE / "settings.json").read_bytes())
+    cloud = CloudRecipe()
+    if (settings.cloud_points, settings.demo.revision, settings.demo.sha256) != (
+        cloud.shape[0],
+        cloud.demo_revision,
+        cloud.demo_sha256,
+    ):
+        raise ValueError("the decoder settings differ from the ADR-0051 cloud recipe")
+    return _Pins(
+        reference_manifest_sha256=references._sha((bundle / "manifest.json").read_bytes()),
+        inference_lock_sha256=references._sha((_INFERENCE / "uv.lock").read_bytes()),
+        inference_worker_sha256=references._sha((_INFERENCE / "worker.py").read_bytes()),
+        settings=settings,
+    )
+
+
+def _inputs(bundle: Path, c2: Path, pins: _Pins) -> tuple[dict[str, _Input], dict[str, bytes]]:
+    c2_index = references.read_c2(c2)
+    captures = references._read_manifest(bundle, c2_index)
+    identities: dict[str, _Input] = {}
+    clouds: dict[str, bytes] = {}
+    for stem, row in captures.items():
+        measures = c2_index[stem].oracle.measures
+        assert measures is not None
+        payload = references._verify_cloud(bundle, row, measures.solids)
+        cloud = row.cloud.payload
+        if cloud is None:
+            identities[stem] = _Input(stem=stem, cloud_failure=row.cloud.message)
+            continue
+        assert payload is not None
+        identities[stem] = _Input(
+            stem=stem, cloud_sha256=cloud.artifact.sha256, transform=cloud.transform
+        )
+        clouds[stem] = payload
+    if pins.reference_manifest_sha256 != references._sha((bundle / "manifest.json").read_bytes()):
+        raise ValueError("the reference manifest changed while checking the model clouds")
+    return identities, clouds
+
+
+def _manifest_bytes(manifest: PredictionManifest) -> bytes:
+    return (manifest.model_dump_json() + "\n").encode("utf-8")
+
+
+def _read_predictions(path: Path, pins: _Pins, inputs: dict[str, _Input]) -> dict[str, Prediction]:
+    data = path.read_bytes()
+    manifest = PredictionManifest.model_validate_json(data)
+    if (
+        manifest.pins != pins
+        or manifest.corpus_programs != len(inputs)
+        or manifest.attribution != references._ATTRIBUTION
+        or manifest.licence_url != references._LICENCE_URL
+    ):
+        raise ValueError("the prediction manifest differs from the reference or inference pins")
+    if _manifest_bytes(manifest) != data:
+        raise ValueError("the prediction manifest must use canonical bytes")
+    rows = references._index(manifest.rows, lambda row: row.input.stem, "prediction manifest")
+    if list(rows) != sorted(rows):
+        raise ValueError("the prediction manifest must use canonical stem order")
+    for stem, row in rows.items():
+        if row.input != inputs.get(stem):
+            raise ValueError(f"{stem}: prediction identity differs from the frozen input")
+        if row.input.cloud_failure is not None:
+            expected = Prediction(
+                input=row.input,
+                status="input_unavailable",
+                attempts=0,
+                message=row.input.cloud_failure,
+            )
+        elif row.raw is not None:
+            expected = _raw_prediction(row.raw, row.input, pins.settings)
+        elif row.status == "decoder_error" and row.message:
+            expected = Prediction(
+                input=row.input, status=row.status, attempts=1, message=row.message
+            )
+        elif row.status in ("reserved", "interrupted"):
+            expected = Prediction(input=row.input, status=row.status, attempts=1)
+        else:
+            raise ValueError(f"{stem}: missing prediction response")
+        if row != expected:
+            raise ValueError(f"{stem}: prediction outcome differs from its stored bytes")
+    return rows
+
+
+@contextmanager
+def _locked(out: Path) -> Iterator[None]:
+    out.mkdir(parents=True, exist_ok=True)
+    descriptor = os.open(out, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+    finally:
+        os.close(descriptor)
+
+
+def capture(
+    bundle: Path,
+    c2: Path,
+    out: Path,
+    *,
+    decoder: AbstractContextManager[_Decode],
+    stems: Sequence[str] = (),
+) -> PredictionManifest:
+    """Verify all inputs, then make one attempt per selected stem and resume verified records."""
+    bundle = bundle.resolve()
+    pins = _pins(bundle)
+    inputs, clouds = _inputs(bundle, c2, pins)
+    requested = set(stems)
+    if len(stems) != len(requested) or requested - inputs.keys():
+        raise ValueError("each --stem must identify a distinct C2 validation stem")
+    selected = sorted(requested or inputs.keys())
+    path = out / "manifest.json"
+
+    with _locked(out), ExitStack() as stack:
+        rows = _read_predictions(path, pins, inputs) if path.exists() else {}
+
+        def manifest() -> PredictionManifest:
+            return PredictionManifest(
+                corpus_programs=len(inputs),
+                pins=pins,
+                rows=tuple(rows[stem] for stem in sorted(rows)),
+            )
+
+        def publish() -> None:
+            references._write_atomic(path, _manifest_bytes(manifest()))
+
+        for stem, row in rows.items():
+            if row.status == "reserved":
+                rows[stem] = Prediction(input=row.input, status="interrupted", attempts=1)
+                publish()
+        decode = None
+        initial_count = len(rows)
+        for stem in selected:
+            if stem in rows:
+                continue
+            identity = inputs[stem]
+            if identity.cloud_failure is not None:
+                rows[stem] = Prediction(
+                    input=identity,
+                    status="input_unavailable",
+                    attempts=0,
+                    message=identity.cloud_failure,
+                )
+            else:
+                if decode is None:
+                    decode = stack.enter_context(decoder)
+                rows[stem] = Prediction(input=identity, status="reserved", attempts=1)
+                publish()
+                try:
+                    raw = decode(clouds[stem])
+                except _DecodeFailure as exc:
+                    rows[stem] = Prediction(
+                        input=identity, status="decoder_error", attempts=1, message=str(exc)
+                    )
+                else:
+                    rows[stem] = _raw_prediction(raw, identity, pins.settings)
+            publish()
+            if (len(rows) - initial_count) % _CAPTURE_PROGRESS == 0:
+                print(f"captured {len(rows)}/{len(inputs)} stems", file=sys.stderr, flush=True)
+        return manifest()
+
+
+@contextmanager
+def _local_decoder(assets: Path) -> Iterator[_Decode]:
+    python = _INFERENCE / ".venv" / "bin" / "python"
+    if not python.is_file():
+        raise ValueError("sync the locked CUDA environment in tools/cadrecode_inference first")
+    command = [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--project",
+        str(_INFERENCE),
+        "--python",
+        str(python),
+        "python",
+        str(_INFERENCE / "worker.py"),
+        "--assets",
+        str(assets),
+    ]
+    environment = os.environ.copy()
+    environment.pop("VIRTUAL_ENV", None)
+    with subprocess.Popen(
+        command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=environment
+    ) as process:
+        assert process.stdin is not None
+        assert process.stdout is not None
+        stdin, stdout = process.stdin, process.stdout
+        try:
+            if stdout.readline() != b"ready\n":
+                raise ValueError("the local CAD-Recode decoder failed to start")
+
+            def decode(cloud: bytes) -> bytes:
+                stdin.write(base64.b64encode(cloud) + b"\n")
+                stdin.flush()
+                response = _WorkerResponse.model_validate_json(stdout.readline())
+                if response.raw is not None and response.error is None:
+                    return response.raw
+                if response.raw is None and response.error:
+                    raise _DecodeFailure(response.error)
+                raise ValueError("the local CAD-Recode decoder delivered an invalid response")
+
+            yield decode
+        finally:
+            try:
+                stdin.close()
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Run the selected CAD-Recode command against the local frozen validation inputs."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    actions = parser.add_subparsers(dest="action", required=True)
+    command = actions.add_parser("capture", help="freeze local model predictions")
+    command.add_argument("--bundle", type=Path, required=True)
+    command.add_argument("--c2", type=Path, required=True)
+    command.add_argument("--out", type=Path, required=True)
+    command.add_argument("--stem", action="append", default=[])
+    command.add_argument("--assets", type=Path, default=Path(".scratch/cadrecode-model-assets"))
+    args = parser.parse_args(argv)
+    try:
+        manifest = capture(
+            args.bundle, args.c2, args.out, stems=args.stem, decoder=_local_decoder(args.assets)
+        )
+    except (OSError, ValueError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    print(
+        f"{len(manifest.rows)}/{manifest.corpus_programs} terminal records, "
+        f"{sum(row.status == 'ok' for row in manifest.rows)} extracted programs"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

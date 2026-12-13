@@ -68,7 +68,7 @@ and `tools/cadrecode_model.py` with `--bundle "$R" --c2 "$F/c2/cadrecode"`.
   against pinned sources. Commit hand-computed controls for coincident and
   displaced samples, identical and disjoint boxes and invalid geometry.
   Record source hashes and any gaps in `PROVENANCE.md`.
-- [ ] Step 2 **[3]** — Prove local original-model inference on an ADR-0051
+- [x] Step 2 **[3]** — Prove local original-model inference on an ADR-0051
   cloud. Add `capture` with atomic resume by verified identity. Test a fake
   decoder, truncated and empty responses, and Hypothesis arbitrary text.
   Test repeated `--stem` against full inputs including unselected records.
@@ -132,4 +132,8 @@ and `tools/cadrecode_model.py` with `--bundle "$R" --c2 "$F/c2/cadrecode"`.
   volumetric mesh IoU define the comparison. The deterministic sampling,
   complete solid unions, validity rules and denominators are specified in
   [ADR-0053](../adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md).
+- **Settled in step 2.** Run the original weights with deterministic eager
+  attention in the CUDA 12.8 environment for the RTX 5090. The
+  [one-cloud proof](../../tests/fixtures/cadrecode-model/README.md#one-cloud-proof)
+  records the exact capture and the pinned settings.
 - ⚠ OPEN: Which replay deadlines suffice? Agent decides from step 8 timings.
