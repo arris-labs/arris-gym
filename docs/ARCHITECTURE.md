@@ -1445,6 +1445,15 @@ baseline's (BACKLOG Findings `oracle-nondeterministic-step`).
 
 ## The re-scored table
 
+The CAD-Recode validation capture records one reference per selected
+stem with independent STEP export, world-space mesh and model input
+outcomes. The reference mesh retains every solid in its world placement.
+The original model receives 256 area-weighted points with oriented
+triangle normals. The manifest binds the versioned recipe to the original
+demo and records a per-stem PCG64 seed, reversible bounds-based transform
+and cloud hash. See
+[ADR-0051](adr/0051-freeze-complete-cad-recode-references-and-seeded-clouds.md).
+
 `arris-gym rescore benchcad [--slice F] [--targets F] [--out DIR] [--workers N] [--program-timeout SECONDS] [--score-timeout SECONDS]`
 (the `[corpus]` extra) runs the 300 slice programs under `cq`, scores each
 against the oracle's STEP of the same program (the target), read into arris,

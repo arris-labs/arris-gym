@@ -18,6 +18,7 @@ from hypothesis import strategies as st
 import cadrecode_references as references
 import oracle_run
 from _cadrecode_capture import parse_capture, reference_spec
+from _cadrecode_sampling import cloud_seed
 from arris_gym.census import cadrecode
 from arris_gym.fidelity import FidelityTable, OracleStatus, fidelity_table, program_sha256
 from arris_gym.sandbox._exec import ExecSpec
@@ -204,8 +205,10 @@ def test_select_one_after_joining_all_programs_and_verdicts(
     assert references.read_c2(c2)["166"].verdict is not None
     assert row.mesh.payload is not None
     assert row.export.payload is not None
+    assert row.cloud.payload is not None
+    assert row.cloud.payload.seed == cloud_seed("0")
     assert row.quarantine is None
-    for artifact in (row.mesh.payload, row.export.payload):
+    for artifact in (row.mesh.payload, row.export.payload, row.cloud.payload.artifact):
         payload = gzip.decompress((out / artifact.path).read_bytes())
         assert _sha(payload) == artifact.sha256
         assert artifact.licence == cadrecode.LICENCE
@@ -221,10 +224,39 @@ def test_select_one_after_joining_all_programs_and_verdicts(
     (quarantined,) = result.rows
     assert quarantined.mesh.payload is not None
     assert quarantined.export.payload is None
+    assert quarantined.cloud.payload is not None
     assert quarantined.quarantine is not None
     assert gzip.decompress(
         (tmp_path / "quarantine" / quarantined.quarantine.path).read_bytes()
     ) == frame_step.encode("ascii")
+
+
+@pytest.mark.parametrize("lost_face", [False, True])
+def test_cloud_failure_keeps_export_and_tracks_mesh(
+    complete_inputs: tuple[Path, Path, list[str]],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    lost_face: bool,
+) -> None:
+    c2, source, _ = complete_inputs
+
+    def run(_oracle: oracle_run.OracleZygote, program: str, *, timeout: float) -> Outcome:
+        frame = _frame(program)
+        solid = frame["mesh"]["payload"]["solids"][0]
+        if lost_face:
+            solid["face_count"] += 1
+        else:
+            solid["faces"][0]["vertices"] = [[i, 0, 0] for i in range(4)]
+        return _outcome(frame)
+
+    monkeypatch.setattr(references, "reference_spec", lambda: ExecSpec(("/unused",), (), (), ()))
+    monkeypatch.setattr(oracle_run.OracleZygote, "run", run)
+    result = references.capture(c2, tmp_path / "probe", program_dir=source, stems=("152",))
+    (row,) = result.rows
+    assert row.export.status == "ok"
+    assert row.mesh.status == ("failed" if lost_face else "ok")
+    assert row.cloud.status == ("unavailable" if lost_face else "failed")
+    assert row.cloud.payload is None
 
 
 @pytest.mark.parametrize(

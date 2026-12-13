@@ -51,6 +51,8 @@ table from frozen artefacts on x86-64 and aarch64 before inference.
   Bind the recipe to a pinned original model input implementation. Keep
   world-space mesh bytes for later grading. Replay verifies frozen bytes
   offline without CadQuery, OCP, inference or downloads.
+  Capture manifest version 2 records `CloudRecipe` and a cloud stage with
+  `CapturedCloud`, including `CloudTransform` for coordinate conversion.
 - Use frozen typed rows in stem order. Include attribution, CC-BY-NC-4.0,
   revision, versions and hashes on derived records and label all artefacts.
   Keep source programs out of git. Record export, mesh, cloud, target and
@@ -73,7 +75,7 @@ the background. Each step is one commit. Below, `ref` abbreviates
   stem selected and unselected verdicts. Check separated translated boxes,
   dropped triangles, independent export failures and a Hypothesis property
   over arbitrary program text for one bounded worker outcome per job.
-- [ ] Step 2 **[3]** — Pin and cite original preprocessing. Derive the
+- [x] Step 2 **[3]** — Pin and cite original preprocessing. Derive the
   transform and sampling rule, measuring any mesh tolerances here. Test
   repeatable cloud bytes, finite unit normals and asymmetric translated
   boxes with known bounds before and after inversion. Detect axis swaps,
@@ -120,7 +122,9 @@ the background. Each step is one commit. Below, `ref` abbreviates
 
 ## Open questions
 
-- ⚠ OPEN: Which pinned preprocessing and coordinate convention matches
-  the original model? Agent settles with the asymmetric controls in step 2.
+- **Settled in step 2.** Use v1's mesh bounds and oriented triangle
+  normals, with deterministic per-stem sampling and the demo's factor
+  of 50 from cloud to generated CAD coordinates.
+  [ADR-0051](../adr/0051-freeze-complete-cad-recode-references-and-seeded-clouds.md)
 - ⚠ OPEN: What shared target deadline reproduces the table? Agent decides
   from both timing runs in step 6. Library defaults stay fixed.

@@ -317,6 +317,18 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
 Read to reproduce the field's metrics in `src/arris_gym/reward/_field.py`;
 none of their code is carried over, and the module cites each step.
 
+- **CAD-Recode v1 input**. The authors' demo at revision
+  `3d51f94d06fc602e155b332b162e31a93f678bab` supplies the mesh midpoint
+  and scale, 256 area-weighted positions, oriented triangle normals,
+  Z/Y/X sort order, float32 input and factor 50 for generated coordinates.
+  The cloud capture implements that convention with a PCG64 seed per
+  validation stem. Trimesh 4.6.1 supplies the referenced-vertex bounds
+  and area-weighted triangle sampling conventions.
+  [Pinned original demo](https://github.com/filaPro/cad-recode/blob/3d51f94d06fc602e155b332b162e31a93f678bab/demo.ipynb) ·
+  [Trimesh bounds](https://github.com/mikedh/trimesh/blob/4.6.1/trimesh/base.py#L499-L516) ·
+  [Trimesh sampling](https://github.com/mikedh/trimesh/blob/4.6.1/trimesh/sample.py#L14-L97) ·
+  [ADR-0051](docs/adr/0051-freeze-complete-cad-recode-references-and-seeded-clouds.md)
+
 - **BenchCAD** (MIT), `BenchCAD/BenchCAD-main` at commit
   `77fd16a80a4e5fc39964ee23b6cc3225beefac8f`:
   `benchcad_core/scoring/iou.py` (`_load_normalized_mesh`, `_vox_dense`,

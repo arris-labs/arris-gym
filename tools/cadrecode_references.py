@@ -19,7 +19,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, JsonValue, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, JsonValue, StringConstraints
 
 import oracle_run
 from _cadrecode_capture import (
@@ -31,6 +31,7 @@ from _cadrecode_capture import (
     parse_capture,
     reference_spec,
 )
+from _cadrecode_sampling import CloudRecipe, CloudTransform, cloud_seed, sample_cloud
 from arris_gym.census import CorpusProgram, cadrecode
 from arris_gym.fidelity import (
     FidelityRow,
@@ -97,6 +98,16 @@ class Artifact(BaseModel):
     licence: Literal["CC-BY-NC-4.0"] = cadrecode.LICENCE
 
 
+class CapturedCloud(BaseModel):
+    """A frozen model input, its PCG64 seed and its reversible coordinate transform."""
+
+    model_config = _CONFIG
+
+    artifact: Artifact
+    seed: Annotated[int, Field(strict=True, ge=0, lt=1 << 64)]
+    transform: CloudTransform
+
+
 class CaptureRecord(BaseModel):
     """One stem's stage outcomes with C2 identity and captured payload hashes."""
 
@@ -117,6 +128,7 @@ class CaptureRecord(BaseModel):
     export: Stage[Artifact]
     quarantine: Artifact | None = None
     mesh: Stage[Artifact]
+    cloud: Stage[CapturedCloud]
 
 
 class CaptureManifest(BaseModel):
@@ -124,7 +136,7 @@ class CaptureManifest(BaseModel):
 
     model_config = _CONFIG
 
-    version: Literal[1] = 1
+    version: Literal[2] = 2
     corpus_programs: int
     source: str = cadrecode.REPO
     config: str = cadrecode.CONFIG
@@ -132,6 +144,7 @@ class CaptureManifest(BaseModel):
     licence_url: str = _LICENCE_URL
     revision: str = cadrecode.REVISION
     attribution: str = _ATTRIBUTION
+    cloud_recipe: CloudRecipe
     rows: tuple[CaptureRecord, ...]
 
 
@@ -293,6 +306,20 @@ def _mesh_artifact(out: Path, stem: str, mesh: Stage[ReferenceMesh]) -> Stage[Ar
     )
 
 
+def _cloud_artifact(out: Path, stem: str, mesh: Stage[ReferenceMesh]) -> Stage[CapturedCloud]:
+    if mesh.payload is None:
+        return Stage(status="unavailable", message=f"mesh {mesh.status}")
+    seed = cloud_seed(stem)
+    try:
+        transform, payload = sample_cloud(mesh.payload, seed)
+    except ValueError as exc:
+        return Stage(status="failed", message=str(exc))
+    artifact = _artifact(out, "clouds", stem, "f32", payload)
+    return Stage(
+        status="ok", payload=CapturedCloud(artifact=artifact, seed=seed, transform=transform)
+    )
+
+
 def _export_artifact(
     out: Path, stem: str, export: Stage[StepExport], expected: str
 ) -> tuple[Stage[Artifact], Artifact | None]:
@@ -329,6 +356,7 @@ def _record(out: Path, reference: C2Reference, result: PairedCapture) -> Capture
         export=export,
         quarantine=quarantine,
         mesh=_mesh_artifact(out, reference.stem, mesh),
+        cloud=_cloud_artifact(out, reference.stem, mesh),
     )
 
 
@@ -358,7 +386,9 @@ def capture(
                     f"{stem}: oracle stderr tail:\n{outcome.stderr.decode('utf-8', 'replace')}",
                     file=sys.stderr,
                 )
-    manifest = CaptureManifest(corpus_programs=len(references), rows=tuple(rows))
+    manifest = CaptureManifest(
+        corpus_programs=len(references), cloud_recipe=CloudRecipe(), rows=tuple(rows)
+    )
     _write_atomic(out / "manifest.json", (manifest.model_dump_json(indent=2) + "\n").encode())
     return manifest
 
@@ -378,6 +408,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         f"{len(manifest.rows)}/{manifest.corpus_programs} validation stems, "
         f"{sum(row.export.status == 'ok' for row in manifest.rows)} STEP exports, "
         f"{sum(row.mesh.status == 'ok' for row in manifest.rows)} meshes, "
+        f"{sum(row.cloud.status == 'ok' for row in manifest.rows)} clouds, "
         f"{sum(row.quarantine is not None for row in manifest.rows)} quarantined"
     )
     return int(any(row.quarantine is not None for row in manifest.rows))

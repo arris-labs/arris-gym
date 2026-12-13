@@ -67,3 +67,4 @@ training cycle starts from.
 | [0048](0048-admit-verified-compound-step-targets.md) | Admit verified compound STEP targets | accepted |
 | [0049](0049-calibrate-the-benchcad-compound-target-replay-deadline.md) | Calibrate the BenchCAD compound target replay deadline | accepted |
 | [0050](0050-checker-failures-preserve-the-diagnostic-body.md) | Checker failures preserve the diagnostic body | accepted |
+| [0051](0051-freeze-complete-cad-recode-references-and-seeded-clouds.md) | Freeze complete CAD-Recode references and seeded clouds | accepted |
