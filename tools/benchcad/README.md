@@ -90,6 +90,11 @@ exports to recheck seven incomplete traces and two piece attribution
 discrepancies. The audit uses the ordinary helpers for the incomplete
 traces, and reads the whole-shape face triangulations to recheck the
 two worm screws without remeshing their pieces.
+The audit expects both the ordinary render and the grade trace to fail
+on the same seven IDs. An unexpected success stops the audit. Preflight
+checks all three mesh records for identical piece bounds, volumes and
+triangle counts, with every triangle attributed. These checks assume
+the pinned helpers use the same tessellation settings.
 
 ```sh
 uv run --locked --offline python tools/benchcad/compound_targets.py audit \

@@ -296,11 +296,13 @@ parameters, so `Solid.makeLoft` remains deferred.
 [Luna loft evidence](ideas/solid-makeloft-luna-venturi.md) ·
 [Backlog](BACKLOG.md)
 
+The [compound STEP replay](reports/benchcad-compound-step-targets.md)
+reproduces all 827 rows on x86-64 and aarch64 with zero timeouts.
+Gym admits 86 checked targets, of which 83 pass upstream preflight.
+The 51 torsion spring worker crashes remain in the denominator.
+
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
-Text2CAD-Bench if its data is released and the licence permits use. Decide
-how to handle compound STEP targets before expanding BenchCAD beyond
-the slice. The current reader accepts one solid (ADR-0011), and 827
-BenchCAD `ok` oracle reports contain two to nine solids. Run one-shot
+Text2CAD-Bench if its data is released and the licence permits use. Run one-shot
 frontier baselines and up to three retries with error feedback, plus open
 specialists where their licences allow. Report the benchmark's metrics
 beside arris-gym's results.

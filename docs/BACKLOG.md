@@ -7,6 +7,8 @@ ideas keep one line below with the reason, so the same idea is not
 re-brainstormed. A *measured* defect is not a raw idea: it goes under
 [Findings](#findings) below, in the fixed shape.
 
+- Before applying the compound capture audit to new cohorts, handle independent render and grade failures and test both partial outcomes.
+- If upstream mesh settings diverge, compare world-space piece coverage across different triangulations before extending compound preflight beyond the frozen cohort.
 - Revisit [Luna's `Solid.makeLoft`](ideas/solid-makeloft-luna-venturi.md) when the three-section prefix meets ADR-0005 for volume, area, centroid and bounds.
 - `tools/cq_closed_forms.py`'s hook is an untyped `dict[str, object]` read back through `# type: ignore[assignment]` casts, and `_check_prisms` builds `_segments` only to raise while `hook_measures` builds it again; give the hook a frozen type and compute each once (found by the `lift-extrude-both` review)
 - Possible: an oracle zygote killed by its warden or a timeout may leave itself orphaned (its child or the exec'd interpreter outliving the kill); reproduce on a killed zygote and check `/proc` for survivors (ADR-0013)
@@ -209,8 +211,8 @@ merging and usable joined boundaries.
   deadline on a timing replay after succeeding in the full replay.
 - Seen — Step 8 of the compound STEP targets plan, BenchCAD code_gen
   revision `5919f578ab09ec283603a082fab07c7639ab56eb`, at `fe6a5ea`.
-- State — The strict regression compares the saved replays. The plan
-  calibrates the separate benchmark replay deadline under ADR-0049.
+- State — The strict regression compares the saved replays. ADR-0049 sets
+  a separate deadline for benchmark replay.
   [Timing regression](../tests/fixtures/regression/compound-impeller-check-deadline/)
 
 ### compound-target-kernel-failures

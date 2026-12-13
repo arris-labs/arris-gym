@@ -286,11 +286,19 @@ caller ─ socket ─▶ zygote ──fork──▶ warden ──fork──▶ p
   The caller can set it through `score(timeout=…)` or the replay option.
 - The **step worker** (`sandbox/_step.py`) is a job of its own kind, `step`,
   under the same warden and limits: a target's STEP text is the output of a
-  hostile program (ADR-0011). It runs `read_step` on a fresh model and writes
-  a frame like a program worker's: exactly one solid's `write_body` bytes
-  (`ok`), zero or several solids as `runtime` naming the count, or the
-  kernel's refusal of the file or of its solid as `arris_refusal`. The bytes
-  then go to a body worker under the same deadline, and `read_target` returns
+  hostile program (ADR-0011). It runs `read_step` on a fresh model. For one
+  solid it serializes the body directly. For several it verifies one shared
+  coordinate system and unique use of each solid, checks every component
+  and requires every pair to be `apart`. It combines the world-space bodies
+  in file order with `fuse_many`. Zero solids or insufficient evidence give
+  `runtime`. Native refusals retain their kind, message and entities.
+  The independent body worker checks the serialized body under the same
+  deadline. Both the combination and its readback must preserve volume,
+  area, centroid, bounds, material piece count and shell count
+  ([ADR-0048](adr/0048-admit-verified-compound-step-targets.md)).
+  Only `ok` admits a target. A `checker_fail` retains the complete diagnostic
+  body and violations ([ADR-0050](adr/0050-checker-failures-preserve-the-diagnostic-body.md)).
+  `read_target` returns
   a `TargetResult` (status, message, refusal, body, measures, violations,
   `step_sha256` of the text's data section, versions). A step frame that is
   not whole or contradicts its status is a `crash`, as any frame is.
@@ -1476,6 +1484,15 @@ and a 60 s score deadline (ADR-0031).
   [Pin report](reports/arris-0.14.0.md#c1-rescore)
 - `tools/rescore_diff.py A B` names the rows two tables differ at and the first
   stage each differs at.
+
+The [compound preflight](reports/benchcad-compound-step-targets.md) checks
+all 827 frozen BenchCAD exports independently of the C1 oracle targets.
+The benchmark uses one replay worker and a shared 1,800 s deadline per
+target (ADR-0049). The library default remains 5 s. On both architectures
+86 targets pass with the expected piece count. Of those, 83 also have a
+successful render, complete piece attribution in all three mesh inputs
+and upstream self-IoU 1. The preflight counts every ID and records no
+model grades. Only eligible IDs can enter a later model comparison.
 
 The Vision2Code replay reads the frozen bundle offline and reuses the
 re-scored table for the captured predictions. The Vision2Code manifest
