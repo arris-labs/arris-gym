@@ -87,9 +87,11 @@ for all three stems, including two with verdicts.
 
 With the oracle environment synced, `tools/gate.sh` runs the offline
 CAD-Recode oracle worker controls and property in
-`tests/test_cadrecode_references.py`. The CI test jobs sync that environment
-before the gate. Locally, the gate prints a skip notice for those tests if
-the oracle interpreter is absent.
+`tests/test_cadrecode_references.py`. The x86-64 CI test job syncs the oracle
+environment before the gate. The locked `nlopt==2.7.1` provides only an
+x86-64 Linux wheel and has no source distribution. Both architectures run
+the gate and replay the frozen artefacts offline. The gate prints a skip
+notice for the oracle worker tests when the oracle interpreter is absent.
 
 ### Additional checks
 

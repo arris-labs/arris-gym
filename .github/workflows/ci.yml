@@ -25,7 +25,10 @@ jobs:
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
-      - run: uv sync --locked --project tools/oracle
+      # The oracle lock's nlopt 2.7.1 has only an x86-64 Linux wheel.
+      - name: Sync the oracle environment
+        if: matrix.os == 'ubuntu-latest'
+        run: uv sync --locked --project tools/oracle
       - run: tools/gate.sh
 
   # plans/m5-rescore step 9: the re-scored table on both architectures. Needs
