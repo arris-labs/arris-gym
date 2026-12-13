@@ -47,6 +47,40 @@ trusted program only, `worker.py PROGRAM.py` prints the report. The bounds are t
 written to memory (an oracle worker writes no file), and `step_sha256` hashes
 its data section with the per-process translator counter blanked.
 
+## CAD-Recode reference capture
+
+The capture validates the complete pinned validation split against C2's
+program index, oracle reports, fidelity rows and verdicts before selecting
+any stems. A selected program runs once in an isolated oracle zygote child.
+The worker exports the STEP to memory before meshing the shape. Both
+operations report their own outcomes. Mesh faces keep world coordinates,
+oriented triangles and their original triangle counts, grouped by solid.
+
+```sh
+uv sync --locked --project tools/oracle
+uv run --locked --extra corpus python tools/cadrecode_references.py capture \
+  --c2 tests/fixtures/c2/cadrecode --out .scratch/cadrecode-reference-probe \
+  --stem 0 --stem 152 --stem 166
+```
+
+`--program-dir DIR` reads a local copy of the complete pinned validation
+directory. The capture checks every program's hash, including unselected
+stems. The manifest records the source revision, licence and attribution
+for the captured STEP and mesh files. The file names carry the full SHA-256
+of each payload before gzip. A STEP with a different DATA hash goes into
+`quarantine/`, and the command exits nonzero after recording every selected
+outcome.
+
+The capture probe on x86-64 with CadQuery 2.3.0 and Open CASCADE 7.9.3.0
+produced three STEP exports and three meshes. The DATA hashes matched C2
+for all three stems, including two with verdicts.
+
+| Stem | Solids | STEP DATA SHA-256 |
+|---|---:|---|
+| 0 | 2 | `57dddddf93424ed6ca68e289950b86b003a590e725e3b10f3eb993bce7c9eb50` |
+| 152 | 1 | `a43fc6ccf8cb9dbd25bd1daa176ade298f11637b92714215a6e236bc759226a6` |
+| 166 | 2 | `69eb577b6a061cf7beaa90172c124f4e401ed0206ff3410a2501c173eb2f62d4` |
+
 ## Checks
 
 Neither is in the gate, which runs without this environment:

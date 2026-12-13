@@ -48,15 +48,19 @@ from typing import Any
 
 import cadquery as cq
 from OCP.Bnd import Bnd_Box
+from OCP.BRep import BRep_Tool
 from OCP.BRepBndLib import BRepBndLib
 from OCP.BRepCheck import BRepCheck_Analyzer
 from OCP.BRepGProp import BRepGProp
 from OCP.GProp import GProp_GProps
+from OCP.IFSelect import IFSelect_RetDone
 from OCP.Interface import Interface_Static
 from OCP.OSD import OSD_ThreadPool
 from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
-from OCP.TopAbs import TopAbs_FACE, TopAbs_SOLID
+from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED, TopAbs_SOLID
 from OCP.TopExp import TopExp_Explorer
+from OCP.TopLoc import TopLoc_Location
+from OCP.TopoDS import TopoDS
 
 _FILENAME = "program.py"
 
@@ -128,7 +132,7 @@ def _measures(shape: cq.Shape) -> dict[str, Any]:
     }
 
 
-def _step_text(shape: cq.Shape) -> str:
+def _step_text(shape: cq.Shape, *, checked: bool = False) -> str:
     """The STEP of ``shape``, its timestamp and translator counter blanked.
 
     As ``cq.exporters.export`` writes STEP (a compound, ``Shape.exportStep``'s
@@ -138,9 +142,13 @@ def _step_text(shape: cq.Shape) -> str:
     writer = STEPControl_Writer()
     Interface_Static.SetIVal_s("write.surfacecurve.mode", 1)
     Interface_Static.SetIVal_s("write.precision.mode", 0)
-    writer.Transfer(cq.Compound.makeCompound([shape]).wrapped, STEPControl_AsIs)
+    transfer = writer.Transfer(cq.Compound.makeCompound([shape]).wrapped, STEPControl_AsIs)
+    if checked and transfer != IFSelect_RetDone:
+        raise ValueError(f"STEPControl_Writer.Transfer: {transfer}")
     stream = io.BytesIO()
-    writer.WriteStream(stream)
+    written = writer.WriteStream(stream)
+    if checked and written != IFSelect_RetDone:
+        raise ValueError(f"STEPControl_Writer.WriteStream: {written}")
     text = stream.getvalue().decode("ascii")
     text = _STEP_TIMESTAMP.sub(r"\1''", text, count=1)
     return _STEP_COUNTER.sub(r"\1N", text)
@@ -152,21 +160,11 @@ def _step_sha256(text: str) -> str:
     return hashlib.sha256(data.encode("utf-8", "surrogatepass")).hexdigest()
 
 
-def run_program(text: str) -> dict[str, Any]:
-    """Run ``text`` and return its report: status, message, measures, hashes.
-
-    ``step_text`` is the result's STEP, blanked as ``_step_text`` says, and
-    ``step_sha256`` its hash: both set exactly when the status is ``ok``.
-
-    Statuses: ``ok``, ``syntax``, ``runtime``, ``no_result`` and ``invalid``
-    (``BRepCheck_Analyzer`` fails). Messages are the exception's own words.
-    """
+def _evaluate(text: str) -> tuple[dict[str, Any], cq.Shape | None]:
+    """Execute the program once, returning its shape or the program's failure."""
     report: dict[str, Any] = {
         "status": "ok",
         "message": "",
-        "measures": None,
-        "step_sha256": None,
-        "step_text": None,
         "program_sha256": hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest(),
         "versions": {
             "cadquery": cq.__version__,
@@ -178,7 +176,7 @@ def run_program(text: str) -> dict[str, Any]:
         code = compile(text, _FILENAME, "exec")
     except (SyntaxError, ValueError) as exc:  # ValueError: a NUL byte
         report.update(status="syntax", message=f"{type(exc).__name__}: {exc}")
-        return report
+        return report, None
 
     shown: list[Any] = []
     ns: dict[str, Any] = {"__name__": "__main__", "show_object": shown.append}
@@ -187,13 +185,21 @@ def run_program(text: str) -> dict[str, Any]:
     except BaseException as exc:  # noqa: BLE001 - SystemExit included: the program's own end
         tb = traceback.format_exception_only(type(exc), exc)
         report.update(status="runtime", message="".join(tb).rstrip("\n"))
-        return report
+        return report, None
 
     result = shown[-1] if shown else ns.get("result", ns.get("r"))
     shape = _as_shape(result) if result is not None else None
     if shape is None:
         what = "nothing" if result is None else type(result).__name__
         report.update(status="no_result", message=f"no shape result: {what}")
+    return report, shape
+
+
+def run_program(text: str) -> dict[str, Any]:
+    """Run the program and report its measures and STEP when it passes the checker."""
+    report, shape = _evaluate(text)
+    report.update(measures=None, step_sha256=None, step_text=None)
+    if shape is None:
         return report
     report["measures"] = _measures(shape)
     if not BRepCheck_Analyzer(shape.wrapped).IsValid():
@@ -201,6 +207,75 @@ def run_program(text: str) -> dict[str, Any]:
         return report
     step = _step_text(shape)
     report.update(step_text=step, step_sha256=_step_sha256(step))
+    return report
+
+
+# Capture tessellations preserve world coordinates. These are OCCT meshing
+# parameters (CadQuery's relative deflection and angular default).
+_MESH_DEFLECTION = 0.001
+_MESH_ANGLE = 0.1
+REFERENCE_FLAG = "--cadrecode-reference"
+
+
+def _face_mesh(face: cq.Face) -> dict[str, Any]:
+    location = TopLoc_Location()
+    poly = BRep_Tool.Triangulation_s(face.wrapped, location)
+    if poly is None or poly.NbTriangles() == 0:
+        raise ValueError("the face has no triangulation")
+    transform = location.Transformation()
+    vertices = [
+        tuple(poly.Node(index).Transformed(transform).Coord())
+        for index in range(1, poly.NbNodes() + 1)
+    ]
+    triangles = []
+    for triangle in poly.Triangles():
+        a, b, c = (triangle.Value(index) - 1 for index in (1, 2, 3))
+        triangles.append((a, c, b) if face.wrapped.Orientation() == TopAbs_REVERSED else (a, b, c))
+    return {"vertices": vertices, "triangles": triangles, "triangle_count": poly.NbTriangles()}
+
+
+def _mesh_shape(shape: cq.Shape) -> dict[str, Any]:
+    solids = []
+    explorer = TopExp_Explorer(shape.wrapped, TopAbs_SOLID)
+    while explorer.More():
+        solid = cq.Shape.cast(explorer.Current())
+        solid.mesh(_MESH_DEFLECTION, _MESH_ANGLE)
+        faces = []
+        surface = TopExp_Explorer(solid.wrapped, TopAbs_FACE)
+        while surface.More():
+            faces.append(_face_mesh(cq.Face(TopoDS.Face_s(surface.Current()))))
+            surface.Next()
+        solids.append({"faces": faces, "face_count": _count(solid, TopAbs_FACE)})
+        explorer.Next()
+    if not solids:
+        raise ValueError("the shape has no solids")
+    return {"solids": solids}
+
+
+def _reference_report(text: str) -> dict[str, Any]:
+    report, shape = _evaluate(text)
+    report.update(solids=None, export=None, mesh=None)
+    if shape is None:
+        return report
+    report["solids"] = _count(shape, TopAbs_SOLID)
+    # Export first so the tessellation cannot change the STEP's contents.
+    # The outcomes remain independent even if one of the operations raises.
+    try:
+        step = _step_text(shape, checked=True)
+        report["export"] = {
+            "payload": {
+                "text": step,
+                "sha256": hashlib.sha256(step.encode("ascii")).hexdigest(),
+                "data_sha256": _step_sha256(step),
+            },
+            "message": "",
+        }
+    except Exception as exc:  # noqa: BLE001 - record failures independently
+        report["export"] = {"payload": None, "message": f"{type(exc).__name__}: {exc}"}
+    try:
+        report["mesh"] = {"payload": _mesh_shape(shape), "message": ""}
+    except Exception as exc:  # noqa: BLE001 - record failures independently
+        report["mesh"] = {"payload": None, "message": f"{type(exc).__name__}: {exc}"}
     return report
 
 
@@ -261,7 +336,7 @@ def _close_all_but(keep: tuple[int, ...]) -> None:
         os.closerange(low + 1, high)
 
 
-def _child(result_w: int, stderr_w: int, payload: int) -> None:
+def _child(result_w: int, stderr_w: int, payload: int, *, reference: bool) -> None:
     """Run the program in ``payload`` as an exec'd oracle worker would; never returns."""
     code = _RAISED
     try:
@@ -274,7 +349,8 @@ def _child(result_w: int, stderr_w: int, payload: int) -> None:
         _close_all_but((0, 1, 2, result_w, payload))
         child = os.getpid()
         text = _read_all(payload).decode("utf-8", "surrogatepass")
-        report = json.dumps(run_program(text), sort_keys=True) + "\n"
+        frame = _reference_report(text) if reference else run_program(text)
+        report = json.dumps(frame, sort_keys=True) + "\n"
         # A child the program forked returns here too; only the child reports.
         if os.getpid() == child:
             _write_all(result_w, report.encode("utf-8", "surrogatepass"))
@@ -303,7 +379,9 @@ def _sweep() -> None:
             return
 
 
-def _serve_one(deadline: float, result_w: int, stderr_w: int, payload: int) -> bytes:
+def _serve_one(
+    deadline: float, result_w: int, stderr_w: int, payload: int, *, reference: bool
+) -> bytes:
     """Run one program in a child under this zygote's warding; its status record."""
     sys.stdout.flush()
     sys.stderr.flush()
@@ -312,7 +390,7 @@ def _serve_one(deadline: float, result_w: int, stderr_w: int, payload: int) -> b
     except OSError as e:
         return _STATUS.pack(_UNAVAILABLE, e.errno or errno.EAGAIN, 0)
     if pid == 0:
-        _child(result_w, stderr_w, payload)
+        _child(result_w, stderr_w, payload, reference=reference)
     for fd in (result_w, stderr_w, payload):
         os.close(fd)
     pidfd = os.pidfd_open(pid)
@@ -334,7 +412,7 @@ def _serve_one(deadline: float, result_w: int, stderr_w: int, payload: int) -> b
     return _STATUS.pack(_EXITED, os.waitstatus_to_exitcode(status), 1)
 
 
-def serve(channel_fd: int) -> None:
+def serve(channel_fd: int, *, reference: bool = False) -> None:
     """The oracle zygote: say ready on the channel, then serve jobs to its end."""
     # PID 1 of its namespace receives from inside it only the signals it
     # handles; Python handles SIGINT, which a child could send, so it is
@@ -354,7 +432,7 @@ def serve(channel_fd: int) -> None:
         (deadline,) = _JOB.unpack(message)
         status_w, result_w, stderr_w, payload = fds
         try:
-            record = _serve_one(deadline, result_w, stderr_w, payload)
+            record = _serve_one(deadline, result_w, stderr_w, payload, reference=reference)
             with contextlib.suppress(OSError):  # a caller that gave the job up
                 os.write(status_w, record)
         finally:
@@ -363,13 +441,19 @@ def serve(channel_fd: int) -> None:
 
 def main() -> None:
     worker = os.getpid()
-    if len(sys.argv) == 5 and sys.argv[1] == ZYGOTE_FLAG:
+    args = sys.argv[1:]
+    reference = args[:1] == [REFERENCE_FLAG]
+    if reference:
+        args = args[1:]
+    if len(args) == 4 and args[0] == ZYGOTE_FLAG:
         # The payload holds no program and the result carries nothing: the
         # zygote answers on its channel, its children on their own pipes.
-        os.close(int(sys.argv[2]))
-        os.close(int(sys.argv[3]))
-        serve(int(sys.argv[4]))
+        os.close(int(args[1]))
+        os.close(int(args[2]))
+        serve(int(args[3]), reference=reference)
         return
+    if reference:
+        raise ValueError(f"{REFERENCE_FLAG} requires an oracle zygote")
     if len(sys.argv) == 3:  # the oracle worker: payload and result descriptors
         text = _read_all(int(sys.argv[1])).decode("utf-8", "surrogatepass")
         out = int(sys.argv[2])

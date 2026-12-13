@@ -21,6 +21,7 @@ src/arris_gym/
   _cli.py    the `arris-gym` command; _markdown.py, the code span fidelity and rescore share
 tools/oracle/  its own uv env: CadQuery/OCP, run and never imported
 tools/benchcad/  Vision2Code prediction capture and offline replay (ADR-0032)
+tools/cadrecode_references.py  CAD-Recode validation reference capture
 ```
 
 Later cycles add `describe/`, `synth/`, `train/` (behind the `[train]` extra)
@@ -1100,6 +1101,15 @@ re-scored table reads as a target (ADR-0011). The worker blanks
 `step_sha256` hashes the data section, from `DATA;` on. Each live run can
 produce different data bytes as described below. `OracleReport.digest()`
 and `oracle.jsonl` carry the hash in place of the text.
+
+CAD-Recode reference capture runs each selected validation program once in
+an oracle zygote child. The child exports the blanked STEP and then meshes
+every solid of the same world-space shape, with one outcome per operation.
+The mesh keeps face and triangle counts, per-solid face meshes, and
+triangle winding for world-space normals. The caller validates STEP hashes
+and mesh completeness independently. An export that differs from the C2
+DATA hash goes into quarantine, and the capture retains its mesh outcome.
+[Capture commands](../tools/oracle/README.md#cad-recode-reference-capture)
 
 Two measurements **agree** when volume, area, centroid and bounds are each
 inside the **agreement tolerance** (`fidelity/_agreement.py`, ADR-0005), set

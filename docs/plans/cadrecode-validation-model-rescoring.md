@@ -67,7 +67,7 @@ the background. Each step is one commit. Below, `ref` abbreviates
 `uv run --locked --extra corpus python tools/cadrecode_references.py`,
 `F` is `tests/fixtures/cadrecode-references` and `C` is `tests/fixtures/c2/cadrecode`.
 
-- [ ] Step 1 **[3]** — Prove paired export in `tools/oracle/` and add
+- [x] Step 1 **[3]** — Prove paired export in `tools/oracle/` and add
   `ref capture --c2 C --out F --stem STEM`. Probe 0, 152 and 166 for
   two, one and two solids and C2 STEP hashes. Test full inputs with one
   stem selected and unselected verdicts. Check separated translated boxes,
