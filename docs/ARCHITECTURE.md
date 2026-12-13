@@ -21,7 +21,7 @@ src/arris_gym/
   _cli.py    the `arris-gym` command; _markdown.py, the code span fidelity and rescore share
 tools/oracle/  its own uv env: CadQuery/OCP, run and never imported
 tools/benchcad/  Vision2Code prediction capture and offline replay (ADR-0032)
-tools/cadrecode_references.py  CAD-Recode validation reference capture
+tools/cadrecode_references.py  CAD-Recode validation reference capture and offline replay
 ```
 
 Later cycles add `describe/`, `synth/`, `train/` (behind the `[train]` extra)
@@ -1453,6 +1453,17 @@ triangle normals. The manifest binds the versioned recipe to the original
 demo and records a per-stem PCG64 seed, reversible bounds-based transform
 and cloud hash. See
 [ADR-0051](adr/0051-freeze-complete-cad-recode-references-and-seeded-clouds.md).
+
+Offline `tools/cadrecode_references.py replay --bundle DIR --c2 C2 --out DIR`
+joins every capture and C2 identity before reading any selected payloads.
+Repeat `--stem` to check a subset from the full capture. The replay verifies
+both STEP hashes and regenerates each selected cloud's bytes and transform
+from its frozen mesh and pinned seed. It reads a verified STEP in the Gym
+sandbox and requires the C2 material-piece count for every admitted target.
+Disputed targets also require agreement with the verdict's whole-body
+measures under ADR-0005. The cloud and target admissions are independent.
+`diagnostics.json` records native target messages and per-stem timing,
+including the shared STEP and body worker deadline set by `--target-timeout`.
 
 `arris-gym rescore benchcad [--slice F] [--targets F] [--out DIR] [--workers N] [--program-timeout SECONDS] [--score-timeout SECONDS]`
 (the `[corpus]` extra) runs the 300 slice programs under `cq`, scores each

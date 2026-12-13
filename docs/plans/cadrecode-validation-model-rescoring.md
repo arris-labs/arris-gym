@@ -58,7 +58,8 @@ table from frozen artefacts on x86-64 and aarch64 before inference.
   Keep source programs out of git. Record export, mesh, cloud, target and
   dispute checks independently, including unavailable checks and overlaps.
   Hash canonical rows including body digests, measures, failures and totals.
-  Keep elapsed times and machine diagnostics separate.
+  Keep elapsed times and machine diagnostics separate. The tool's `replay`
+  joins the complete capture and C2 evidence before optional stem selection.
 
 ## Steps
 
@@ -80,7 +81,7 @@ the background. Each step is one commit. Below, `ref` abbreviates
   repeatable cloud bytes, finite unit normals and asymmetric translated
   boxes with known bounds before and after inversion. Detect axis swaps,
   omitted translation and scale errors. Record admission and sampling in ADR-0051 and index it.
-- [ ] Step 3 **[2]** — Implement target checks and `ref replay --bundle F
+- [x] Step 3 **[2]** — Implement target checks and `ref replay --bundle F
   --c2 C --out DIR [--stem STEM] [--target-timeout SECONDS]`. Test selection
   with both complete inputs, altered hashes, lost pieces, and passing and
   failing evidence for single and compound bodies at ADR-0005 boundaries.

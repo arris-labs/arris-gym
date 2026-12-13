@@ -5,6 +5,8 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import math
+import shutil
 import time
 from collections.abc import Iterator
 from pathlib import Path
@@ -12,19 +14,33 @@ from typing import Any
 
 import numpy as np
 import pytest
+from arris.build import Solid
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
 import cadrecode_references as references
 import oracle_run
-from _cadrecode_capture import parse_capture, reference_spec
-from _cadrecode_sampling import cloud_seed
+from _cadrecode_capture import Stage, parse_capture, reference_spec
+from _cadrecode_sampling import CloudRecipe, cloud_seed
 from arris_gym.census import cadrecode
-from arris_gym.fidelity import FidelityTable, OracleStatus, fidelity_table, program_sha256
+from arris_gym.fidelity import (
+    AREA_REL,
+    BOUNDS_ABS,
+    CENTROID_DIAG,
+    VOLUME_REL,
+    FidelityTable,
+    OracleStatus,
+    Verdict,
+    fidelity_table,
+    program_sha256,
+)
+from arris_gym.sandbox import Measures, Sandbox, Status, TargetResult, Versions
 from arris_gym.sandbox._exec import ExecSpec
 from arris_gym.sandbox._isolate import Ending, EndKind
 from arris_gym.sandbox._target import step_sha256
 from arris_gym.sandbox._zygote import Outcome, Zygote
+from arris_gym.sandbox.outcome import BodyRef
+from benchcad._compound_geometry import _native_step
 
 C2 = Path(__file__).parent / "fixtures" / "c2" / "cadrecode"
 STEP = "ISO-10303-21;\nDATA;\nENDSEC;\nEND-ISO-10303-21;\n"
@@ -313,6 +329,294 @@ def test_unselected_input_errors_precede_processing(
     with pytest.raises(ValueError, match=match):
         references.capture(c2, tmp_path / "capture", program_dir=source, stems=("0",))
     assert not (tmp_path / "capture").exists()
+
+
+def _write_replay_manifest(bundle: Path, rows: list[references.CaptureRecord]) -> None:
+    manifest = references.CaptureManifest(
+        corpus_programs=968, cloud_recipe=CloudRecipe(), rows=tuple(rows)
+    )
+    bundle.mkdir(exist_ok=True)
+    (bundle / "manifest.json").write_text(manifest.model_dump_json())
+
+
+def _replay_control(
+    tmp_path: Path,
+    steps: dict[str, str],
+    evidence: dict[str, dict[str, Any]],
+    cloud_stems: set[str],
+) -> tuple[Path, Path, list[references.CaptureRecord]]:
+    c2 = tmp_path / "c2"
+    bundle = tmp_path / "bundle"
+    shutil.copytree(C2, c2)
+    oracle_path = c2 / "oracle.jsonl.gz"
+    reports = [json.loads(line) for line in gzip.decompress(oracle_path.read_bytes()).splitlines()]
+    for row in reports:
+        if row["stem"] in steps:
+            row["report"]["step_sha256"] = step_sha256(steps[row["stem"]])
+    _write_lines(oracle_path, reports)
+    if evidence:
+        verdict_path = c2 / "verdicts.json"
+        verdicts = json.loads(verdict_path.read_bytes())
+        for stem, figures in evidence.items():
+            verdicts[stem]["evidence"].update(figures)
+        verdict_path.write_text(json.dumps(verdicts))
+        fidelity_path = c2 / "fidelity.json.gz"
+        table = FidelityTable.from_json(gzip.decompress(fidelity_path.read_bytes()).decode())
+        entries = [
+            entry.model_copy(
+                update={
+                    "row": entry.row.model_copy(
+                        update={"verdict": Verdict.model_validate(verdicts[entry.name])}
+                    )
+                }
+            )
+            if entry.name in evidence
+            else entry
+            for entry in table.entries
+        ]
+        fidelity_path.write_bytes(
+            gzip.compress(fidelity_table(entries).to_json().encode(), mtime=0)
+        )
+    frozen = []
+    for stem, ref in references.read_c2(c2).items():
+        sha = ref.oracle.program_sha256
+        pinned_step_hash = ref.oracle.step_sha256
+        assert pinned_step_hash is not None
+        if stem not in steps and stem not in cloud_stems:
+            frozen.append(
+                references.CaptureRecord(
+                    stem=stem,
+                    program_sha256=sha,
+                    status=OracleStatus.RUNTIME,
+                    message="fixture program failed",
+                    versions=ref.oracle.versions,
+                    solids=None,
+                    c2_step_data_sha256=pinned_step_hash,
+                    export=Stage(status="unavailable", message="runtime"),
+                    mesh=Stage(status="unavailable", message="runtime"),
+                    cloud=Stage(status="unavailable", message="mesh unavailable"),
+                )
+            )
+            continue
+        assert ref.oracle.measures is not None
+        solids = ref.oracle.measures.solids
+        if stem in steps:
+            step = references._artifact(bundle, "exports", stem, "step", steps[stem].encode())
+            export: Stage[references.Artifact] = Stage(status="ok", payload=step)
+        else:
+            export = Stage(status="failed", message="fixture STEP export failed")
+        if stem in cloud_stems:
+            frame = _frame("r = None")
+            geometry = frame["mesh"]["payload"]["solids"]
+            geometry.extend(geometry * (solids - 1))
+            frame["solids"] = solids
+            parsed = parse_capture(_outcome(frame), "r = None", timeout=TIMEOUT)
+            mesh = references._mesh_artifact(bundle, stem, parsed.mesh)
+            cloud = references._cloud_artifact(bundle, stem, parsed.mesh)
+        else:
+            mesh = Stage(status="failed", message="fixture mesh export failed")
+            cloud = Stage(status="unavailable", message="mesh failed")
+        frozen.append(
+            references.CaptureRecord(
+                stem=stem,
+                program_sha256=sha,
+                status=OracleStatus.OK,
+                message="",
+                versions=ref.oracle.versions,
+                solids=solids,
+                c2_step_data_sha256=pinned_step_hash,
+                step_data_sha256=pinned_step_hash if stem in steps else None,
+                export=export,
+                mesh=mesh,
+                cloud=cloud,
+            )
+        )
+    _write_replay_manifest(bundle, frozen)
+    return bundle, c2, frozen
+
+
+def _unit_step() -> str:
+    box = Solid.box((0, 0, 0), (1, 1, 1))
+    return box.model.write_step([box.body])
+
+
+def test_replay_reads_verified_step_and_refuses_a_lost_piece(tmp_path: Path) -> None:
+    unit = _unit_step()
+    bundle, c2, _ = _replay_control(
+        tmp_path, {"0": unit, "1": _native_step("two-cubes")}, {}, {"0"}
+    )
+    lost, kept = references.replay(bundle, c2, tmp_path / "replay", stems=("1", "0"))
+    assert [row.capture.stem for row in (lost, kept)] == ["0", "1"]
+    assert lost.target is not None
+    assert lost.target.status is Status.OK
+    assert lost.target.measures is not None
+    assert lost.target.measures.solids == 1
+    assert lost.expected_solids == 2
+    assert lost.piece_count == "failed"
+    assert lost.capture.cloud.status == "ok"
+    assert not lost.admitted
+    assert kept.target is not None
+    assert kept.target.measures is not None
+    assert kept.target.measures.solids == kept.expected_solids == 2
+    assert kept.target.measures.volume == pytest.approx(2)
+    assert kept.target.body_sha256
+    assert kept.admitted
+    assert kept.capture.cloud.status == "unavailable"
+    diagnostics = json.loads((tmp_path / "replay/diagnostics.json").read_bytes())
+    assert diagnostics["workers"] == 1
+    assert diagnostics["jobs"]["0"]["target_seconds"] > 0
+
+
+def test_unselected_capture_identity_is_checked_before_payloads(tmp_path: Path) -> None:
+    bundle, c2, rows = _replay_control(tmp_path, {"0": _unit_step()}, {}, set())
+    export = rows[0].export.payload
+    assert export is not None
+    (bundle / export.path).unlink()
+    rows[-1] = rows[-1].model_copy(update={"revision": "different corpus revision"})
+    _write_replay_manifest(bundle, rows)
+    with pytest.raises(ValueError, match=f"{rows[-1].stem}: capture identity differs from C2"):
+        references.replay(bundle, c2, tmp_path / "replay", stems=("0",))
+
+
+@pytest.mark.parametrize("problem", ["sample", "seed", "transform", "full STEP", "DATA", "pieces"])
+def test_replay_refuses_changed_frozen_evidence(tmp_path: Path, problem: str) -> None:
+    bundle, c2, rows = _replay_control(tmp_path, {"0": _unit_step()}, {}, {"0"})
+    row = rows[0]
+    assert row.stem == "0"
+    raw = row.model_dump(mode="json")
+    if problem == "full STEP":
+        path = bundle / raw["export"]["payload"]["path"]
+        path.write_bytes(gzip.compress(b"changed STEP"))
+        match = "full hash"
+    elif problem == "DATA":
+        artifact = references._artifact(bundle, "exports", "0", "step", STEP.encode())
+        raw["export"]["payload"] = artifact.model_dump(mode="json")
+        match = "DATA hash"
+    elif problem == "pieces":
+        path = bundle / raw["mesh"]["payload"]["path"]
+        mesh = json.loads(gzip.decompress(path.read_bytes()))
+        mesh["solids"].pop()
+        artifact = references._artifact(bundle, "meshes", "0", "json", json.dumps(mesh).encode())
+        raw["mesh"]["payload"] = artifact.model_dump(mode="json")
+        match = "piece count"
+    else:
+        cloud = raw["cloud"]["payload"]
+        if problem == "sample":
+            path = bundle / cloud["artifact"]["path"]
+            payload = gzip.decompress(path.read_bytes())
+            artifact = references._artifact(bundle, "clouds", "0", "f32", payload[:-1])
+            cloud["artifact"] = artifact.model_dump(mode="json")
+            match = "seeded sample"
+        else:
+            if problem == "seed":
+                cloud["seed"] += 1
+            else:
+                cloud["transform"]["center_mm"][0] += 1
+            match = "seed or transform"
+    rows[0] = references.CaptureRecord.model_validate(raw)
+    _write_replay_manifest(bundle, rows)
+    with pytest.raises(ValueError, match=match):
+        references.replay(bundle, c2, tmp_path / "replay", stems=("0",))
+
+
+@pytest.fixture(scope="module")
+def disputed_replay(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
+    path = tmp_path_factory.mktemp("disputed")
+    single = {
+        "volume": 1.0,
+        "area": 6.0,
+        "centroid": (0.5, 0.5, 0.5),
+        "bounds": ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0)),
+    }
+    double = {
+        "volume": 2.0,
+        "area": 12.0,
+        "centroid": (2.0, 0.5, 0.5),
+        "bounds": ((0.0, 0.0, 0.0), (4.0, 1.0, 1.0)),
+    }
+    bundle, c2, _ = _replay_control(
+        path,
+        {"152": _unit_step(), "166": _native_step("two-cubes")},
+        {"152": single, "166": double},
+        set(),
+    )
+    return bundle, c2
+
+
+def test_disputed_step_bodies_match_independent_box_figures(
+    disputed_replay: tuple[Path, Path], tmp_path: Path
+) -> None:
+    bundle, c2 = disputed_replay
+    rows = references.replay(bundle, c2, tmp_path / "replay", stems=("152", "166"))
+    assert [row.expected_solids for row in rows] == [1, 2]
+    assert [row.dispute.check for row in rows] == ["passed", "passed"]
+    assert all(row.admitted for row in rows)
+
+
+@pytest.mark.parametrize("stem", ["152", "166"])
+@pytest.mark.parametrize("figure", ["volume", "area", "centroid", "bounds"])
+@pytest.mark.parametrize("within", [True, False])
+def test_disputed_whole_body_measures_at_adr_0005_boundaries(
+    disputed_replay: tuple[Path, Path],
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    stem: str,
+    figure: str,
+    within: bool,
+) -> None:
+    bundle, c2 = disputed_replay
+    count = 1 if stem == "152" else 2
+    volume = float(count)
+    area = 6.0 * count
+    length = 1.0 if count == 1 else 4.0
+    centroid = (length / 2.0, 0.5, 0.5)
+    bounds = ((0.0, 0.0, 0.0), (length, 1.0, 1.0))
+    # Stay a few representable values either side after relative arithmetic.
+    # For absolute bounds, hit the exact boundary and its next float.
+    factor = 0.99999 if within else 1.00001
+    if figure == "volume":
+        volume *= 1 - factor * VOLUME_REL
+    elif figure == "area":
+        area *= 1 - factor * AREA_REL
+    elif figure == "centroid":
+        shift = math.sqrt(length * length + 2.0) * CENTROID_DIAG * factor
+        centroid = (centroid[0] + shift, 0.5, 0.5)
+    else:
+        shift = BOUNDS_ABS if within else math.nextafter(BOUNDS_ABS, math.inf)
+        bounds = ((shift, 0.0, 0.0), bounds[1])
+
+    def measured(_sandbox: Sandbox, step: str, *, timeout: float) -> TargetResult:
+        assert timeout == TIMEOUT
+        return TargetResult(
+            status=Status.OK,
+            message="",
+            refusal=None,
+            body=BodyRef.of(b"fixture checked body"),
+            measures=Measures(
+                volume=volume,
+                area=area,
+                centroid=centroid,
+                bounds=bounds,
+                faces=6 * count,
+                shells=count,
+                solids=count,
+                genus=0,
+                face_kinds=(("plane", 6 * count),),
+            ),
+            violations=(),
+            step_sha256=step_sha256(step),
+            versions=Versions(arris="fixture", numpy="fixture", arris_gym="fixture"),
+        )
+
+    monkeypatch.setattr(Sandbox, "read_target", measured)
+    (row,) = references.replay(
+        bundle, c2, tmp_path / "replay", stems=(stem,), target_timeout=TIMEOUT
+    )
+    assert row.piece_count == "passed"
+    assert row.dispute.check == ("passed" if within else "failed")
+    assert row.admitted is within
+    assert row.dispute.deltas is not None
+    assert getattr(row.dispute.deltas, figure) > 0
 
 
 @pytest.fixture(scope="module")

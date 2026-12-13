@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Capture CAD-Recode's pinned validation references through isolated oracle jobs.
+"""Capture and replay CAD-Recode's pinned validation references.
 
 For a probe from the repository root, sync the oracle and run
 `uv run --locked --extra corpus python tools/cadrecode_references.py capture
 --c2 tests/fixtures/c2/cadrecode --out .scratch/cadrecode-probe --stem 0`.
 Use `--program-dir` to read a local copy of the pinned validation directory.
+For offline replay, pass the full capture as `replay --bundle DIR --c2 C2
+--out DIR`. Repeat `--stem` to time selected targets from that bundle.
 """
 
 from __future__ import annotations
@@ -13,7 +15,9 @@ import argparse
 import gzip
 import hashlib
 import json
+import platform
 import sys
+import time
 from collections.abc import Callable, Iterable, Sequence
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -34,14 +38,23 @@ from _cadrecode_capture import (
 from _cadrecode_sampling import CloudRecipe, CloudTransform, cloud_seed, sample_cloud
 from arris_gym.census import CorpusProgram, cadrecode
 from arris_gym.fidelity import (
+    ClosedForm,
+    DisagreementClass,
+    FidelityOutcome,
     FidelityRow,
     FidelityTable,
+    MeasureDeltas,
     OracleReport,
     OracleStatus,
     OracleVersions,
     Verdict,
+    measure_deltas,
     program_sha256,
+    within_tolerance,
 )
+from arris_gym.sandbox import Measures, Sandbox, Status, TargetResult, Versions
+from arris_gym.sandbox._run import DEFAULT_TIMEOUT, check_timeout
+from arris_gym.sandbox._target import step_sha256
 from arris_gym.sandbox._zygote import Zygote
 
 _CONFIG = ConfigDict(frozen=True, extra="forbid")
@@ -148,6 +161,47 @@ class CaptureManifest(BaseModel):
     rows: tuple[CaptureRecord, ...]
 
 
+type _Check = Literal["passed", "failed", "unavailable"]
+
+
+class _DisputeCheck(BaseModel):
+    model_config = _CONFIG
+
+    check: _Check | Literal["not_applicable"]
+    message: str = ""
+    deltas: MeasureDeltas | None = None
+
+
+class _TargetRead(BaseModel):
+    model_config = _CONFIG
+
+    status: Status
+    message: str
+    body_sha256: Sha256 | None
+    measures: Measures | None
+    refusal_kind: str | None
+    refusal_entities: tuple[str, ...]
+    violations: tuple[str, ...]
+    versions: Versions
+
+
+class _ReferenceCheck(BaseModel):
+    model_config = _CONFIG
+
+    capture: CaptureRecord
+    expected_solids: int
+    fidelity_outcome: FidelityOutcome
+    disagreement: DisagreementClass | None
+    verdict: Verdict | None
+    target: _TargetRead | None
+    piece_count: _Check
+    dispute: _DisputeCheck
+
+    @property
+    def admitted(self) -> bool:
+        return self.piece_count == "passed" and self.dispute.check in {"passed", "not_applicable"}
+
+
 def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -175,7 +229,7 @@ def _unique_keys(pairs: list[tuple[str, JsonValue]]) -> dict[str, JsonValue]:
     values: dict[str, JsonValue] = {}
     for key, value in pairs:
         if key in values:
-            raise ValueError(f"C2 verdicts: duplicate key {key}")
+            raise ValueError(f"duplicate JSON key {key}")
         values[key] = value
     return values
 
@@ -393,8 +447,253 @@ def capture(
     return manifest
 
 
+def _read_manifest(bundle: Path, c2: dict[str, C2Reference]) -> dict[str, CaptureRecord]:
+    raw = json.loads((bundle / "manifest.json").read_bytes(), object_pairs_hook=_unique_keys)
+    manifest = CaptureManifest.model_validate(raw)
+    if (
+        manifest.source,
+        manifest.config,
+        manifest.revision,
+        manifest.licence_url,
+        manifest.attribution,
+        manifest.corpus_programs,
+        manifest.cloud_recipe,
+    ) != (
+        cadrecode.REPO,
+        cadrecode.CONFIG,
+        cadrecode.REVISION,
+        _LICENCE_URL,
+        _ATTRIBUTION,
+        len(c2),
+        CloudRecipe(),
+    ):
+        raise ValueError("the capture manifest differs from the corpus or cloud recipe pin")
+    rows = _index(manifest.rows, lambda row: row.stem, "capture manifest")
+    _check_stems(rows, c2, "capture manifest")
+    for stem, row in rows.items():
+        oracle = c2[stem].oracle
+        if (
+            row.source,
+            row.config,
+            row.revision,
+            row.program_sha256,
+            row.c2_step_data_sha256,
+        ) != (
+            manifest.source,
+            manifest.config,
+            manifest.revision,
+            oracle.program_sha256,
+            oracle.step_sha256,
+        ):
+            raise ValueError(f"{stem}: capture identity differs from C2")
+        if (
+            row.versions is not None
+            and oracle.versions is not None
+            and (row.versions.cadquery, row.versions.ocp)
+            != (oracle.versions.cadquery, oracle.versions.ocp)
+        ):
+            raise ValueError(f"{stem}: capture oracle versions differ from C2")
+        if row.status is OracleStatus.OK:
+            if row.solids is None or row.versions is None or row.message:
+                raise ValueError(f"{stem}: capture shape outcome is incomplete")
+        elif (
+            row.solids is not None
+            or not row.message
+            or row.export.status != "unavailable"
+            or row.mesh.status != "unavailable"
+        ):
+            raise ValueError(f"{stem}: failed oracle job has inconsistent capture stages")
+        _check_export_metadata(row)
+    return rows
+
+
+def _check_export_metadata(row: CaptureRecord) -> None:
+    if row.export.payload is not None:
+        if row.quarantine is None and row.step_data_sha256 == row.c2_step_data_sha256:
+            return
+    elif row.quarantine is not None:
+        if (
+            row.export.status == "failed"
+            and row.step_data_sha256 is not None
+            and row.step_data_sha256 != row.c2_step_data_sha256
+        ):
+            return
+    elif row.step_data_sha256 is None:
+        return
+    raise ValueError(f"{row.stem}: inconsistent STEP capture metadata")
+
+
+def _read_payload(bundle: Path, stem: str, folder: str, ext: str, artifact: Artifact) -> bytes:
+    expected = f"{folder}/{stem}-{artifact.sha256}.{ext}.gz"
+    path = bundle / expected
+    if artifact.path != expected or not path.resolve().is_relative_to(bundle):
+        raise ValueError(f"{stem}: invalid {folder} payload path")
+    payload = gzip.decompress(path.read_bytes())
+    if _sha(payload) != artifact.sha256:
+        raise ValueError(f"{stem}: {folder} payload differs from its full hash")
+    return payload
+
+
+def _verify_step(bundle: Path, row: CaptureRecord) -> str | None:
+    artifact = row.export.payload or row.quarantine
+    if artifact is None:
+        return None
+    folder = "exports" if row.export.payload else "quarantine"
+    step = _read_payload(bundle, row.stem, folder, "step", artifact).decode("ascii")
+    if step_sha256(step) != row.step_data_sha256:
+        raise ValueError(f"{row.stem}: STEP payload differs from its DATA hash")
+    return step if row.export.payload else None
+
+
+def _verify_cloud(bundle: Path, row: CaptureRecord, expected_solids: int) -> None:
+    stem, artifact, cloud = row.stem, row.mesh.payload, row.cloud.payload
+    if artifact is None:
+        if row.cloud.status != "unavailable":
+            raise ValueError(f"{stem}: cloud sampling requires a complete mesh")
+        return
+    mesh = ReferenceMesh.model_validate_json(
+        _read_payload(bundle, stem, "meshes", "json", artifact)
+    )
+    if len(mesh.solids) != row.solids or len(mesh.solids) != expected_solids:
+        raise ValueError(f"{stem}: mesh material piece count differs from the capture or C2")
+    seed = cloud_seed(stem)
+    try:
+        transform, expected = sample_cloud(mesh, seed)
+    except ValueError as exc:
+        if row.cloud.status != "failed" or row.cloud.message != str(exc):
+            raise ValueError(f"{stem}: frozen mesh cannot reproduce its cloud outcome") from exc
+        return
+    if cloud is None or cloud.seed != seed or cloud.transform != transform:
+        raise ValueError(f"{stem}: cloud capture, seed or transform differs from its mesh")
+    payload = _read_payload(bundle, stem, "clouds", "f32", cloud.artifact)
+    if payload != expected:
+        raise ValueError(f"{stem}: frozen cloud bytes differ from the seeded sample")
+
+
+def _target_read(result: TargetResult, capture: CaptureRecord) -> _TargetRead:
+    if result.step_sha256 != capture.c2_step_data_sha256:
+        raise ValueError(f"{capture.stem}: Gym target STEP DATA hash differs from C2")
+    return _TargetRead(
+        status=result.status,
+        message="" if result.status is Status.CRASH else result.message,
+        body_sha256=result.body.sha256 if result.body else None,
+        measures=result.measures,
+        refusal_kind=result.refusal.kind if result.refusal else None,
+        refusal_entities=result.refusal.entities if result.refusal else (),
+        violations=result.violations,
+        versions=result.versions,
+    )
+
+
+def _disputed(
+    reference: C2Reference, target: _TargetRead | None, piece_count: _Check
+) -> _DisputeCheck:
+    if reference.fidelity.disagreement is not DisagreementClass.OCCT_WRONG:
+        return _DisputeCheck(check="not_applicable")
+    if target is None:
+        return _DisputeCheck(check="unavailable", message="no verified STEP export")
+    if target.measures is None:
+        return _DisputeCheck(check="unavailable", message=f"target {target.status.value}")
+    if piece_count != "passed":
+        return _DisputeCheck(check="unavailable", message="material piece count check failed")
+    evidence = reference.verdict.evidence if reference.verdict else None
+    if not isinstance(evidence, ClosedForm):
+        return _DisputeCheck(check="unavailable", message="verdict has no independent measures")
+    oracle = reference.oracle.measures
+    assert oracle is not None
+    # ADR-0005 judges the four independent measures. The face delta still
+    # names a difference from the C2 oracle, since the verdict has no face count.
+    figures = oracle.model_copy(update=evidence.model_dump(exclude={"kind", "note"}))
+    deltas = measure_deltas(target.measures, figures)
+    return _DisputeCheck(check="passed" if within_tolerance(deltas) else "failed", deltas=deltas)
+
+
+def replay(
+    bundle: Path,
+    c2: Path,
+    out: Path,
+    *,
+    stems: Sequence[str] = (),
+    target_timeout: float = DEFAULT_TIMEOUT,
+) -> tuple[_ReferenceCheck, ...]:
+    """Check all C2 and capture identities, then verify selected frozen references offline."""
+    check_timeout(target_timeout)
+    references = read_c2(c2)
+    bundle = bundle.resolve()
+    captures = _read_manifest(bundle, references)
+    requested = set(stems)
+    if len(stems) != len(requested) or requested - captures.keys():
+        raise ValueError("each --stem must identify a distinct C2 validation stem")
+
+    rows = []
+    diagnostics = {}
+    with Sandbox() as sandbox:
+        for stem in sorted(requested or captures.keys()):
+            started = time.monotonic()
+            capture = captures[stem]
+            reference = references[stem]
+            oracle = reference.oracle.measures
+            assert oracle is not None
+            step = _verify_step(bundle, capture)
+            _verify_cloud(bundle, capture, oracle.solids)
+            result = None
+            target_seconds = None
+            if step is not None:
+                target_started = time.monotonic()
+                result = sandbox.read_target(step, timeout=target_timeout)
+                target_seconds = time.monotonic() - target_started
+            target = _target_read(result, capture) if result is not None else None
+            piece_count: _Check = "unavailable"
+            if target is not None and target.measures is not None:
+                piece_count = "passed" if target.measures.solids == oracle.solids else "failed"
+            rows.append(
+                _ReferenceCheck(
+                    capture=capture,
+                    expected_solids=oracle.solids,
+                    fidelity_outcome=reference.fidelity.outcome,
+                    disagreement=reference.fidelity.disagreement,
+                    verdict=reference.verdict,
+                    target=target,
+                    piece_count=piece_count,
+                    dispute=_disputed(reference, target, piece_count),
+                )
+            )
+            diagnostics[stem] = {
+                "seconds": time.monotonic() - started,
+                "target_seconds": target_seconds,
+                "target_message": result.message if result is not None else None,
+            }
+    _write_atomic(
+        out / "diagnostics.json",
+        (
+            json.dumps(
+                {
+                    "machine": platform.machine(),
+                    "target_timeout": target_timeout,
+                    "workers": 1,
+                    "jobs": diagnostics,
+                },
+                indent=2,
+                sort_keys=True,
+                allow_nan=False,
+            )
+            + "\n"
+        ).encode(),
+    )
+    return tuple(rows)
+
+
+def _parse_timeout(text: str) -> float:
+    try:
+        seconds = float(text)
+        check_timeout(seconds)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(str(exc)) from exc
+    return seconds
+
+
 def main(argv: Sequence[str] | None = None) -> int:
-    """Capture selected validation stems and return nonzero for quarantined STEP exports."""
+    """Run capture or offline replay, returning nonzero for quarantined STEP exports."""
     parser = argparse.ArgumentParser(description=__doc__)
     subcommands = parser.add_subparsers(dest="action", required=True)
     sub = subcommands.add_parser("capture")
@@ -402,7 +701,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     sub.add_argument("--out", type=Path, required=True)
     sub.add_argument("--stem", action="append", default=[])
     sub.add_argument("--program-dir", type=Path)
+    offline = subcommands.add_parser("replay", help="verify frozen references offline")
+    offline.add_argument("--bundle", type=Path, required=True)
+    offline.add_argument("--c2", type=Path, required=True)
+    offline.add_argument("--out", type=Path, required=True)
+    offline.add_argument("--stem", action="append", default=[])
+    offline.add_argument("--target-timeout", type=_parse_timeout, default=DEFAULT_TIMEOUT)
     args = parser.parse_args(argv)
+    if args.action == "replay":
+        rows = replay(
+            args.bundle, args.c2, args.out, stems=args.stem, target_timeout=args.target_timeout
+        )
+        print(f"{len(rows)} validation stems, {sum(row.admitted for row in rows)} admitted targets")
+        return int(any(row.capture.quarantine is not None for row in rows))
     manifest = capture(args.c2, args.out, stems=args.stem, program_dir=args.program_dir)
     print(
         f"{len(manifest.rows)}/{manifest.corpus_programs} validation stems, "
