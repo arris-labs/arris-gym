@@ -119,8 +119,10 @@ ID and worker messages. Repeat `--stem ID` to time selected IDs with one
 replay worker. `--target-timeout SECONDS` sets the positive, finite deadline
 shared by the step and body workers for each target. It defaults to 5 s.
 
-Compare a fresh full replay against the pinned x86-64 artifact.
-[Frozen replay and timing cases](../../tests/fixtures/benchcad-compound-targets/README.md#frozen-gym-replay)
+Compare a fresh full replay against the pin. The comparison checks each
+row, the canonical digest and the complete file bytes.
+[Frozen replay and timing cases](../../tests/fixtures/benchcad-compound-targets/README.md#frozen-gym-replay) ·
+[Local and CI verification](../../docs/reports/benchcad-compound-step-targets.md#calibrated-replay-verification)
 
 ```sh
 BENCHCAD_COMPOUND_REPLAY=.scratch/compound-targets/replay \

@@ -117,7 +117,7 @@ Grade determines tier per `.agents/tiers.md`.
   --out "$R/replay"`. Pin family and outcome counts, body hashes, target
   statuses, measures and canonical digest in `$F/replay.json`. Test totals
   and deliberate row corruption. Identify slow cases for CI timing.
-- [ ] Step 9 **[3] [CI]** — Calibrate the benchmark replay deadline on the
+- [x] Step 9 **[3] [CI]** — Calibrate the benchmark replay deadline on the
   plan ref with one worker per CI architecture. Measure slow cases from
   every observed timeout family and representative borderline cases with
   a 600 s probe deadline. The local `worm_screw_016605_s20260505` probe
@@ -130,15 +130,11 @@ Grade determines tier per `.agents/tiers.md`.
   Record runs, machine data, timing, failures, deadline and equal digests
   in `docs/reports/benchcad-compound-step-targets.md`. Compare C1 CI results
   against the existing single-solid pin. Resolve any divergence before landing.
-  Progress at `411c77c`: C1 passed on both architectures. Both full compound
-  replays verified 827 exports and failed the pinned digest comparison.
-  Progress at `b7dc2d7`: the 600 s timing probe finished with equal digests.
-  A local full probe found two slower worm screw targets. ADR-0049 sets
-  1,800 s per target with one replay worker. The completed 600 s local
-  probe supplies the candidate pin. Verify it against the full 1,800 s
-  local replay, then verify the two slowest targets on both architectures
-  before the calibrated full CI replay.
-  [CI runs and diagnosis](../reports/benchcad-compound-step-targets.md)
+  Verified at `526a391`: under ADR-0049's 1,800 s replay deadline, both CI
+  timing jobs matched the two slowest pinned rows. Both full CI replays
+  and the local full repeat match the frozen 827-row file byte for byte.
+  Standard CI reproduces both C1 tables against their existing pin.
+  [CI runs and diagnosis](../reports/benchcad-compound-step-targets.md#calibrated-replay-verification)
 
 ## Acceptance
 

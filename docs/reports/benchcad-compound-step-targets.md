@@ -1,17 +1,19 @@
 # BenchCAD compound STEP targets
 
-Both CI machines verified all 827 frozen exports. They preserved the body
-hashes and measures on every target that finished with `ok`, including
-the two-piece Gridfinity target. Both full replays failed the comparison
-with the committed result. All differences were targets that had passed
-locally and reached the shared 5 s deadline in CI. The C1 re-score passed
-on both architectures. Step 9 remains open.
+The local, x86-64 CI and aarch64 CI replays reproduce the same 827 frozen
+rows byte for byte with the calibrated 1,800 s deadline. All 86 checked
+targets match the reference piece count, including the two-piece Gridfinity
+target. Upstream preflight leaves 83 of those targets eligible for model
+dispatch. The replay has zero target timeouts. Both CI architectures
+reproduce the C1 pin with 300 exact-route IoUs of 1.
 [Admission rules](../adr/0048-admit-verified-compound-step-targets.md) ·
-[Frozen replay](../../tests/fixtures/benchcad-compound-targets/README.md#frozen-gym-replay)
+[Frozen replay](../../tests/fixtures/benchcad-compound-targets/README.md#frozen-gym-replay) ·
+[Calibrated verification](#calibrated-replay-verification)
 
-## CI inputs and timing
+## Default-deadline CI inputs and timing
 
-Both matrices ran at `411c77c1f4bb6dc078940b245e70326a0f32052d` on
+The first timing and full matrices ran at
+`411c77c1f4bb6dc078940b245e70326a0f32052d` on
 `plan/benchcad-compound-step-targets` with arris 0.14.0, NumPy 2.3.4 and
 one replay worker. The full matrix started after both six-ID timing
 jobs completed. Each target used the sandbox defaults. The step and
@@ -43,6 +45,10 @@ caller work as well as both workers when the job reached readback.
 | `spur_gear_000825_s20260505` | 5.022 s / step | 5.021 s / step |
 
 ## Full replay comparison
+
+Both full CI replays diverged from the original 5 s pin. Each changed row
+had finished locally and reached the shared deadline in CI. Body hashes
+and measures agreed for all targets that both runs checked successfully.
 
 | Replay | Verified exports | `ok` | `arris_refusal` | `runtime` | `timeout` | Eligible |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -156,9 +162,8 @@ admissions and all statuses.
 
 The next kernel investigation is to cut the cost of the existing
 pair query while retaining its verdicts and native refusals, and
-to profile mass properties on the torsion springs. The full replay
-comparison remains a blocker until the pinned outcomes reproduce
-on both machines under the existing checks. Local traces and the
+to profile mass properties on the torsion springs. The work-budget probe
+left the default-deadline divergence unresolved. Local traces and the
 diagnostic driver are under `.scratch/compound-targets/step9-profile/`.
 The saved local deadline regression still fails its equality assertion
 when executed with `pytest --runxfail`.
@@ -235,8 +240,8 @@ geometry checks and memory limit.
 
 All 86 checked targets match the reference piece count, and 83 also pass
 upstream preflight. Among the 16 newly checked targets, 15 are eligible
-and one fails upstream preflight. The 600 s probe supplies the candidate
-pin for comparison with the local and CI replays at 1,800 s.
+and one fails upstream preflight. The 600 s probe generated the frozen
+replay subsequently reproduced at 1,800 s.
 
 All 51 crashes had allocation failure messages under the 512 MiB
 worker limit. The timing jobs reproduced this on three torsion springs
@@ -246,3 +251,49 @@ between machines (`SIGSEGV` on x86-64 and `SIGTRAP` on aarch64). The
 failure status and canonical rows agree, and the worker messages are
 preserved in diagnostics.
 [Kernel regression fixtures](../../tests/fixtures/regression/compound-target-kernel-failures/)
+
+## Calibrated replay verification
+
+The two CI timing jobs at `526a391397f9a1dcb60abb8279bb084be0783ce5`
+used one replay worker and finished both slow worm screw targets with
+the pinned rows. Their two-row digest was
+`4ca9d140d66ea3ca20846c52a833e531ed05a957dc094f14936e781d1468199b`.
+Both timing jobs passed before the full matrix started.
+[Compound replay run](https://github.com/arris-labs/arris-gym/actions/runs/49039730230)
+
+| Job | Architecture | CPU | Logical CPUs | glibc | Replay wall time |
+|---|---|---|---:|---|---:|
+| Timing | x86-64 | AMD EPYC 9V45 | 4 | 2.43 | 674.96 s |
+| Timing | aarch64 | Neoverse-N2 | 4 | 2.39 | 858.05 s |
+| Full replay | x86-64 | AMD EPYC 9V74 | 4 | 2.43 | 3837.36 s |
+| Full replay | aarch64 | Neoverse-N2 | 4 | 2.39 | 4111.56 s |
+
+| Target | x86-64 timing | aarch64 timing | Local full replay | x86-64 full replay | aarch64 full replay |
+|---|---:|---:|---:|---:|---:|
+| `worm_screw_011347_s20260505` | 451.697 s | 582.542 s | 390.425 s | 562.847 s | 588.529 s |
+| `worm_screw_012486_s20260505` | 221.298 s | 273.983 s | 191.389 s | 265.210 s | 281.728 s |
+
+The local full repeat on the Ryzen 9 7950X took 2600.653 s summed over
+the sequential target jobs. The slowest job across the three full replays
+took 588.529 s, leaving more than 1,200 s under the shared 1,800 s
+deadline. Both worm screws preserved their refusal kinds and entities.
+`worm_screw_011347_s20260505` returned `OpDegenerateError` with entities
+`+f0`, `+e2`, `+f3`. `worm_screw_012486_s20260505` returned `OpInternalError`
+with no entities.
+
+Both CI full replays and the local full repeat match the pin byte for
+byte, including all 827 rows and the canonical digest
+`3df0ce585bd01ac231fbefcdb8e5f287584fdbcae5df42c7fbe81050d487a4ad`.
+Each replay verifies 827 exports and records 86 `ok`, 311 `arris_refusal`,
+379 `runtime`, 51 `crash` and zero `timeout` outcomes. All 51 crashes
+retain the same canonical status across the three runs. Worker messages
+and timings are in the diagnostics artifacts.
+
+Standard CI passed at the same commit. Both C1 tables match the existing
+pin with digest
+`ff59d6cc2ec6d4b5e240642948376dff2c05b0047d8b432bcab62bd4259cb154`
+and 300 exact-route IoUs of 1. C1 took 580.62 s on x86-64 and 258.91 s
+on aarch64 with four workers per machine. The local gate passed with
+5,489 tests passing and 65 expected failures. The separate oracle test
+run passed 78 tests with eight expected failures.
+[Standard CI and C1 artifacts](https://github.com/arris-labs/arris-gym/actions/runs/49039730302)

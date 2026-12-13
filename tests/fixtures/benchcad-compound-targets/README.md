@@ -142,10 +142,10 @@ Its canonical digest is
 `3df0ce585bd01ac231fbefcdb8e5f287584fdbcae5df42c7fbe81050d487a4ad`.
 Each row has the input references and hashes, the target status and
 any body hash and checked measures, and the upstream preflight checks.
-ADR-0049 sets 1,800 s per target for the local repeat and verification on
-both CI architectures. Equality at that deadline is pending.
+The full local, x86-64 CI and aarch64 CI replays at ADR-0049's 1,800 s
+deadline reproduce the file byte for byte.
 [Replay command](../../../tools/benchcad/README.md#compound-step-controls) ·
-[Calibration](../../../docs/reports/benchcad-compound-step-targets.md#deadline-calibration)
+[Calibrated verification](../../../docs/reports/benchcad-compound-step-targets.md#calibrated-replay-verification)
 
 | Gym target status | IDs |
 |---|---:|
