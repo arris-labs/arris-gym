@@ -330,6 +330,45 @@ the benchmark scorers used for comparison. No source code is copied.
   [Trimesh sampling](https://github.com/mikedh/trimesh/blob/4.6.1/trimesh/sample.py#L14-L97) ·
   [ADR-0051](docs/adr/0051-freeze-complete-cad-recode-references-and-seeded-clouds.md)
 
+- **CAD-Recode v1 metrics**. The first paper release (§§4.3–5.1) describes
+  8,192 samples, the CD report multiplier, volume IoU and invalidity.
+  At commit `3d51f94d06fc602e155b332b162e31a93f678bab`, the demo's
+  metric cell gives the shared frame, squared directional means and
+  pairwise mesh Boolean volumes. Its Dockerfile pins CadQuery commit
+  `e99a15df3cf6a88b69101c405326305b5db8ed94`, Open CASCADE 7.7.2,
+  Trimesh 4.5.3 and Manifold 3.0.0. The mesh grader uses the original
+  demo's frame with the frozen reference transform and runs its
+  Boolean operations on complete solids using Manifold 3.1.1.
+  [Paper v1](https://arxiv.org/html/2412.14042v1#S4.SS3) ·
+  [Pinned original demo](https://github.com/filaPro/cad-recode/blob/3d51f94d06fc602e155b332b162e31a93f678bab/demo.ipynb) ·
+  [Demo environment](https://github.com/filaPro/cad-recode/blob/3d51f94d06fc602e155b332b162e31a93f678bab/Dockerfile) ·
+  [ADR-0053](docs/adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md)
+
+  The CAD-Recode author directs readers to Cadrille's `evaluate.py`.
+  The last commit touching that file before the answer is
+  `07f396735f8a225f3a0ecae27caab0791f5244c0`. It confirms the
+  distance and volume formulas, uses per-prediction normalization
+  and independent best-candidate metrics, and aggregates successful
+  scores with optional CD trimming. The original paper run's exact
+  validity predicate, seed streams, failed-row handling and per-row
+  outputs are unverified. The pinned original repository contains
+  the demo and Dockerfile. The synthetic validation split and its
+  frozen inputs are distinct from the paper's test corpora.
+  [Author's answer](https://github.com/filaPro/cad-recode/issues/9#issuecomment-3009044652) ·
+  [Pinned Cadrille evaluator](https://github.com/col14m/cadrille/blob/07f396735f8a225f3a0ecae27caab0791f5244c0/evaluate.py)
+
+  | Source bytes | SHA-256 |
+  | --- | --- |
+  | [arXiv v1 PDF](https://arxiv.org/pdf/2412.14042v1) | `d04e40d3edbe860cbcd2a35c461a497b6bcfff6de68892ded66eff961968801e` |
+  | Original `demo.ipynb` | `73c91363a39d82ab50f241990fc179cd712e8c374db5d0b98ad1b98db19f5367` |
+  | Original `Dockerfile` | `e8f7a14be6f8b4f5546783e9ba628b604f104bc9b058636849ed4ff0ee3131d0` |
+  | Cadrille `evaluate.py` | `03e3d8c720d2a9f851e21676403034740d1ba18f63b19f451ea71d760d549873` |
+  | [Trimesh 4.5.3 `sample.py`](https://github.com/mikedh/trimesh/blob/4.5.3/trimesh/sample.py) | `d6e81a7334b1ceebb7fd4add51704b0631a415bcb626165d84f52b41331e47ad` |
+  | [Trimesh 4.5.3 `boolean.py`](https://github.com/mikedh/trimesh/blob/4.5.3/trimesh/boolean.py) | `7a51a989e0896049b0a533fbb3d8ee51ae9bef4596df1e38041655ab98b7fa11` |
+  | [Trimesh 4.5.3 `graph.py`](https://github.com/mikedh/trimesh/blob/4.5.3/trimesh/graph.py) | `42246a04b240b9b0f2d61e6f289be910debbc5c238c175b29579949ddf3ed105` |
+  | [Trimesh 4.5.3 `grouping.py`](https://github.com/mikedh/trimesh/blob/4.5.3/trimesh/grouping.py) | `f6eaf461f9a20f14833cc4ffd61b5d8e471a4238c63d4d390a28ed3c443d90a3` |
+  | [Trimesh 4.5.3 `constants.py`](https://github.com/mikedh/trimesh/blob/4.5.3/trimesh/constants.py) | `c49d659f6035a2eb59c318a7884818ede68a85e642b091af9fa4beae8dfacb78` |
+
 - **BenchCAD** (MIT), `BenchCAD/BenchCAD-main` at commit
   `77fd16a80a4e5fc39964ee23b6cc3225beefac8f`:
   `benchcad_core/scoring/iou.py` (`_load_normalized_mesh`, `_vox_dense`,

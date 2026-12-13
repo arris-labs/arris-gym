@@ -64,7 +64,7 @@ Use `F=tests/fixtures`, `R=$F/cadrecode-references`, `P=$F/cadrecode-model`,
 `O=.scratch/cadrecode-model`. Commands below use the locked environments
 and `tools/cadrecode_model.py` with `--bundle "$R" --c2 "$F/c2/cadrecode"`.
 
-- [ ] Step 1 **[3]** — Write ADR-0053 and prove the metric and frame rules
+- [x] Step 1 **[3]** — Write ADR-0053 and prove the metric and frame rules
   against pinned sources. Commit hand-computed controls for coincident and
   displaced samples, identical and disjoint boxes and invalid geometry.
   Record source hashes and any gaps in `PROVENANCE.md`.
@@ -128,6 +128,8 @@ and `tools/cadrecode_model.py` with `--bundle "$R" --c2 "$F/c2/cadrecode"`.
 
 ## Open questions
 
-- ⚠ OPEN: Which metrics can be reproduced exactly? Agent settles and labels
-  deviations in ADR-0053 by step 1.
+- **Settled in step 1.** The demo's shared frame, Chamfer formula and
+  volumetric mesh IoU define the comparison. The deterministic sampling,
+  complete solid unions, validity rules and denominators are specified in
+  [ADR-0053](../adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md).
 - ⚠ OPEN: Which replay deadlines suffice? Agent decides from step 8 timings.

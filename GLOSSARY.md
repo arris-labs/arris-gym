@@ -528,6 +528,11 @@ The model and tokenizer revisions, frozen point cloud hash, decoding
 settings and raw response for one validation stem and sampling, with
 its extracted program or capture failure.
 
+**CAD-Recode mesh grade**:
+The volumetric mesh IoU and scaled squared Chamfer distance outcomes
+for one CAD-Recode prediction and its complete reference mesh, in the
+shared frame defined by ADR-0053.
+
 **One-shot generation**:
 One model generation per official record ID within a configuration. The
 model receives the prompt text and the frozen render. The response is
