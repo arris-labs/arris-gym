@@ -1,5 +1,8 @@
 {
+  "attribution": "CAD-Recode by Danila Rukhovich, Elona Dupont, Dimitrios Mallis, Kseniya Cherenkova, Anis Kacem and Djamila Aouada. https://arxiv.org/abs/2412.14042",
+  "config": "val",
   "licence": "CC-BY-NC-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
   "machine": "x86_64",
   "manifest_sha256": "bf75c39d8991d3e3a45cdfe6c93b7cbbc2d05271b9cf4d371b8c556c3c3f0fbf",
   "records": 968,
@@ -159,5 +162,10 @@
   "source": "filapro/cad-recode",
   "summary_sha256": "78909f6dde9b52dfbbe9394875f0df8232ee2eba6ea3f7440c65f904d60a99c8",
   "target_timeout": 5.0,
+  "versions": {
+    "arris": "0.14.0",
+    "arris_gym": "0.4.2.dev0",
+    "numpy": "2.3.4"
+  },
   "workers": 1
 }

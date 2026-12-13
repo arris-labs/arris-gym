@@ -793,6 +793,13 @@ def replay(
         (
             json.dumps(
                 {
+                    "source": cadrecode.REPO,
+                    "config": cadrecode.CONFIG,
+                    "revision": cadrecode.REVISION,
+                    "licence": cadrecode.LICENCE,
+                    "licence_url": _LICENCE_URL,
+                    "attribution": _ATTRIBUTION,
+                    "versions": current_versions().model_dump(mode="json"),
                     "machine": platform.machine(),
                     "target_timeout": target_timeout,
                     "workers": 1,

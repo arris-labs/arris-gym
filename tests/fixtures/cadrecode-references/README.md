@@ -38,6 +38,8 @@ SHA-256 is
 at the default 5 s deadline. Both CI timing jobs reproduced those rows
 at the calibrated 10 s deadline. The local pin and both full CI replays
 at 10 s have identical canonical files and digest with one worker.
+The local profile and each replay's `diagnostics.json` carry the corpus
+source, revision, licence, attribution and replay software versions.
 
 | Evidence | SHA-256 |
 | --- | --- |

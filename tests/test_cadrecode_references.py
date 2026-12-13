@@ -463,6 +463,10 @@ def test_replay_reads_verified_step_and_refuses_a_lost_piece(tmp_path: Path) -> 
     assert kept.admitted
     assert kept.capture.cloud.status == "unavailable"
     diagnostics = json.loads((tmp_path / "replay/diagnostics.json").read_bytes())
+    manifest = json.loads((bundle / "manifest.json").read_bytes())
+    for field in ("licence", "licence_url", "attribution", "source", "config", "revision"):
+        assert diagnostics[field] == manifest[field]
+    assert diagnostics["versions"] == kept.target.versions.model_dump(mode="json")
     assert diagnostics["workers"] == 1
     assert diagnostics["jobs"]["0"]["target_seconds"] > 0
 
@@ -786,6 +790,9 @@ def test_pinned_replay_covers_every_frozen_reference() -> None:
     rows = [json.loads(line) for line in row_bytes.splitlines()]
     summary = json.loads(summary_bytes)
 
+    for field in ("licence", "licence_url", "attribution", "source", "config", "revision"):
+        assert profile[field] == manifest[field]
+    assert profile["versions"] == summary["versions"]
     assert _sha(manifest_bytes) == profile["manifest_sha256"]
     assert _sha(row_bytes) == summary["rows_sha256"] == profile["rows_sha256"]
     assert _sha(summary_bytes) == profile["summary_sha256"]
