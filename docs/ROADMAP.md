@@ -306,7 +306,7 @@ The 51 torsion spring worker crashes remain in the denominator.
 968 usable inputs and 740 checked targets on x86-64 and aarch64 with zero
 timeouts. Of the 22 disputed stems, 19 pass the independent checks and
 three fail target admission before the checks can run.
-[Milestone 2](ideas/cadrecode-validation-model-rescoring.md) compares both
+[Milestone 2](plans/cadrecode-validation-model-rescoring.md) compares both
 graders on one frozen prediction per usable input.
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
