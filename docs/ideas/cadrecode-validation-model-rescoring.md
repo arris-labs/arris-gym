@@ -1,6 +1,6 @@
 # Idea: cadrecode-validation-model-rescoring
 
-- Status: Accepted (A/A); reference coverage and frozen inputs absorbed by plans/cadrecode-validation-model-rescoring
+- Status: Accepted (A/A). [Reference coverage and frozen inputs](../reports/cadrecode-validation-references.md) complete.
 - Raised: 2026-12-13
 - Prompt (verbatim from the human): "CAD-Recode validation model rescoring"
 

@@ -956,6 +956,11 @@ With the same dependency pins and limits, successful runs are intended
 to reproduce the same body bytes, IDs and score. The cross-architecture
 measurements below give the tested scope.
 
+- The [CAD-Recode reference replay](reports/cadrecode-validation-references.md)
+  regenerates each cloud from its frozen mesh and per-stem PCG64 seed.
+  At a 10 s target deadline, the local run and both CI architectures
+  reproduce the same 968 canonical rows and summary. The capture manifest
+  binds each STEP, mesh and cloud to its uncompressed SHA-256.
 - **Body bytes depend on the model's history** (ADR-0001), and a fresh model
   reproduces them exactly: across processes, under different `PYTHONHASHSEED`,
   with `write_step` likewise. So the body's digest is the SHA-256 of the
@@ -1109,6 +1114,8 @@ The mesh keeps face and triangle counts, per-solid face meshes, and
 triangle winding for world-space normals. The caller validates STEP hashes
 and mesh completeness independently. An export that differs from the C2
 DATA hash goes into quarantine, and the capture retains its mesh outcome.
+Both outcomes travel in one worker reply. If the worker dies or times out
+before replying, both payloads are unavailable.
 [Capture commands](../tools/oracle/README.md#cad-recode-reference-capture)
 
 Two measurements **agree** when volume, area, centroid and bounds are each

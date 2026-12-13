@@ -312,10 +312,11 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   [Boundary fixtures](tests/fixtures/cq-wire/) ·
   [Replay report](docs/reports/benchcad-vision2code-cq-wire.md)
 
-## Benchmark scorers read
+## Benchmark inputs and scorers
 
-Read to reproduce the field's metrics in `src/arris_gym/reward/_field.py`;
-none of their code is carried over, and the module cites each step.
+The reference capture tool implements the original CAD-Recode input
+convention. The field metrics in `src/arris_gym/reward/_field.py` cite
+the benchmark scorers used for comparison. No source code is copied.
 
 - **CAD-Recode v1 input**. The authors' demo at revision
   `3d51f94d06fc602e155b332b162e31a93f678bab` supplies the mesh midpoint
