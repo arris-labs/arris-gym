@@ -25,7 +25,7 @@ stage pytest uv run --locked pytest
 if [ -x tools/oracle/.venv/bin/python ]; then
   stage pytest-cadrecode-oracle uv run --locked pytest -m oracle tests/test_cadrecode_references.py
 else
-  echo "gate: pytest-cadrecode-oracle skipped (run uv sync --locked --project tools/oracle to enable)"
+  echo "gate: pytest-cadrecode-oracle skipped (see tools/oracle/README.md for setup)"
 fi
 if [ ${#red[@]} -gt 0 ]; then
   echo "gate: RED: ${red[*]}" >&2
