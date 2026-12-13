@@ -1,6 +1,6 @@
 # Idea: cadrecode-validation-model-rescoring
 
-- Status: Open
+- Status: Accepted (A/A)
 - Raised: 2026-12-13
 - Prompt (verbatim from the human): "CAD-Recode validation model rescoring"
 
@@ -99,10 +99,7 @@ export and import. Measure that across all 968 before investing in repeated
 inference. Reconsider B if candidate selection becomes the research question.
 
 **The words.** [GLOSSARY.md](../../GLOSSARY.md) ties *captured prediction*
-to a render. Proposed entry for **CAD-Recode prediction** — The model and
-tokenizer revisions, frozen point cloud hash, decoding settings and raw
-response for one validation stem and sampling, with its extracted program
-or capture failure.
+to a render. The point-cloud record is a *CAD-Recode prediction*.
 
 ## Decision for the human
 
@@ -120,7 +117,12 @@ as unverified targets (B)?
 A new ADR should define reference admission, sampling, metric conventions
 and failure accounting. The Vision2Code decisions remain specific to BenchCAD.
 
-*Later*: None for A/A. Multiple predictions would need a decision on
-retaining the single-prediction control.
-
 ## Decision
+
+Accepted 2026-12-13 (“yes” to both questions).
+
+- **Q1 — A.** Freeze one prediction from the original CAD-Recode model
+  per usable input. Both graders receive the same extracted program.
+- **Q2 — A.** Keep all 968 rows. Admit each of the 22 disputed targets
+  only if the imported body passes the independent verdict checks at
+  ADR-0005 tolerances. Count failed checks as target failures.

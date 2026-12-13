@@ -523,6 +523,11 @@ The model pin, prompt, render hash, decoding settings and raw response for
 one official record ID, with its extracted program or capture failure. Both
 graders use the same captured program.
 
+**CAD-Recode prediction**:
+The model and tokenizer revisions, frozen point cloud hash, decoding
+settings and raw response for one validation stem and sampling, with
+its extracted program or capture failure.
+
 **One-shot generation**:
 One model generation per official record ID within a configuration. The
 model receives the prompt text and the frozen render. The response is
