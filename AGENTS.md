@@ -24,9 +24,12 @@ git config core.hooksPath .githooks   # the gate (tools/gate.sh) before every co
 uv sync                               # the locked environment, Python 3.12
 ```
 
-Run `uv sync --locked --project tools/oracle` to enable the gate's offline
-CAD-Recode oracle worker tests locally. The CI test matrix syncs both
-environments before running the gate.
+On Linux x86-64 with system CPython 3.12 at `/usr/bin/python3.12`, run
+`uv sync --locked --project tools/oracle --python /usr/bin/python3.12` to enable
+the gate's offline CAD-Recode oracle worker tests locally. Both CI
+architectures run the gate on Ubuntu 24.04. The x86-64 job also syncs the
+oracle environment because the locked `nlopt==2.7.1` provides only an x86-64
+Linux wheel.
 
 ## Current state
 

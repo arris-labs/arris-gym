@@ -58,7 +58,7 @@ validation directory. The path below uses the default Hugging Face cache.
 
 ```sh
 uv sync --locked --extra corpus
-uv sync --locked --project tools/oracle
+uv sync --locked --project tools/oracle --python /usr/bin/python3.12
 val_dir="${HF_HUB_CACHE:-$HOME/.cache/huggingface/hub}/datasets--filapro--cad-recode/snapshots/17d554bbc50a23de6cf6a742a3e0ed867f000153/val"
 uv run --locked --extra corpus python tools/cadrecode_references.py capture \
   --c2 tests/fixtures/c2/cadrecode --out .scratch/cadrecode-capture --program-dir "$val_dir"

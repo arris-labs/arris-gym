@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm]
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +25,11 @@ jobs:
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
-      - run: uv sync --locked --project tools/oracle
+      # The oracle lock's nlopt 2.7.1 has only an x86-64 Linux wheel.
+      # Use the system Python so OCP's system libraries are under its prefix.
+      - name: Sync the oracle environment
+        if: matrix.os == 'ubuntu-24.04'
+        run: uv sync --locked --project tools/oracle --python /usr/bin/python3.12
       - run: tools/gate.sh
 
   # plans/m5-rescore step 9: the re-scored table on both architectures. Needs

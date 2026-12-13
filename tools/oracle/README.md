@@ -16,12 +16,15 @@ the sandbox's warden that execs this environment's interpreter on
 
 ## The environment
 
-`uv sync --locked --project tools/oracle` (Python 3.12). Both pins resolve with no
-override: cadquery 2.3.0 imports on OCP 7.9.3.0. But the cadquery wheel
-declares no runtime dependencies, so `pyproject.toml` lists the ones its
-source imports (`typing_extensions`, `multimethod`, `typish`, `nptyping`,
-`ezdxf`, `casadi`, `nlopt`), unpinned beyond `numpy<2`; `uv.lock` fixes them. It also pins `trimesh==4.12.2`
-and `scipy==1.17.1`, BenchCAD's locked versions, for `benchcad_score.py`.
+Run `uv sync --locked --project tools/oracle --python /usr/bin/python3.12`
+with system CPython 3.12. Its `/usr` base prefix covers OCP's system
+libraries, including `libstdc++.so.6`, within the worker's existing read
+paths (ADR-0004). Both pins resolve directly and CadQuery 2.3.0 imports on
+OCP 7.9.3.0. The CadQuery wheel declares no runtime dependencies, so
+`pyproject.toml` lists the ones its source imports (`typing_extensions`,
+`multimethod`, `typish`, `nptyping`, `ezdxf`, `casadi`, `nlopt`), unpinned
+beyond `numpy<2`. `uv.lock` fixes them. It also pins `trimesh==4.12.2` and
+`scipy==1.17.1`, BenchCAD's locked versions, for `benchcad_score.py`.
 
 cadquery 2.3.0 calls `TopoDS_Shape.HashCode()`, which OCP 7.9 removed, so
 every selector (`faces`, `edges`) raised `AttributeError`. `worker.py`
@@ -59,7 +62,7 @@ deadline, both payloads are unavailable. Mesh faces keep world coordinates,
 oriented triangles and their original triangle counts, grouped by solid.
 
 ```sh
-uv sync --locked --project tools/oracle
+uv sync --locked --project tools/oracle --python /usr/bin/python3.12
 uv run --locked --extra corpus python tools/cadrecode_references.py capture \
   --c2 tests/fixtures/c2/cadrecode --out .scratch/cadrecode-reference-probe \
   --stem 0 --stem 152 --stem 166
@@ -87,9 +90,12 @@ for all three stems, including two with verdicts.
 
 With the oracle environment synced, `tools/gate.sh` runs the offline
 CAD-Recode oracle worker controls and property in
-`tests/test_cadrecode_references.py`. The CI test jobs sync that environment
-before the gate. Locally, the gate prints a skip notice for those tests if
-the oracle interpreter is absent.
+`tests/test_cadrecode_references.py`. The x86-64 CI test job syncs the oracle
+environment with Ubuntu 24.04's system CPython 3.12 before the gate. The
+locked `nlopt==2.7.1` provides only an x86-64 Linux wheel and has no source
+distribution. Both architectures run the gate and replay the frozen
+artefacts offline. The gate prints a skip notice for the oracle worker
+tests when the oracle interpreter is absent.
 
 ### Additional checks
 

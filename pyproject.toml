@@ -82,7 +82,7 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# `oracle` tests need the separate environment (`uv sync --locked --project tools/oracle`).
+# `oracle` tests need the separate environment (see tools/oracle/README.md).
 # The gate selects the offline CAD-Recode oracle tests when it is present.
 addopts = "-q --strict-markers --strict-config -m 'not oracle'"
 markers = ["oracle: needs the synced oracle environment"]
