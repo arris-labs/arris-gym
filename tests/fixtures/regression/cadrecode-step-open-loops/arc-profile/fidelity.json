@@ -1,0 +1,26 @@
+{
+  "outcome": "agree",
+  "disagreement": null,
+  "refusal": null,
+  "verdict": null,
+  "deltas": {
+    "volume": 0.0,
+    "area": 3.8189624676898413e-16,
+    "centroid": 1.6501952735638235e-16,
+    "bounds": 2.0000000944264684e-7,
+    "faces": 0
+  },
+  "status": "ok",
+  "oracle_status": "ok",
+  "program_sha256": "54011a4069452a23307ffb9c6da9b3ebf7966d4e21a6364f5a58c971e13ac831",
+  "versions": {
+    "arris": "0.14.0",
+    "numpy": "2.3.4",
+    "arris_gym": "0.4.2.dev0"
+  },
+  "oracle_versions": {
+    "cadquery": "2.3.0",
+    "ocp": "7.9.3.0",
+    "python": "3.12.3"
+  }
+}

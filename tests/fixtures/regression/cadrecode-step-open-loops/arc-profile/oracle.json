@@ -1,0 +1,36 @@
+{
+  "status": "ok",
+  "message": "",
+  "measures": {
+    "volume": 2962.0026381960015,
+    "area": 2381.523016965122,
+    "centroid": [
+      7.499999999999999,
+      21.15118673248938,
+      38.61466821252048
+    ],
+    "bounds": [
+      [
+        -7.0,
+        10.0,
+        28.0
+      ],
+      [
+        22.0,
+        33.0,
+        50.0
+      ]
+    ],
+    "faces": 12,
+    "solids": 1
+  },
+  "step_sha256": "4f5a85750410925ae8b7ea68aa6c51efb2b35f587da6ee0b1b32056d787cd7b6",
+  "program_sha256": "54011a4069452a23307ffb9c6da9b3ebf7966d4e21a6364f5a58c971e13ac831",
+  "versions": {
+    "cadquery": "2.3.0",
+    "ocp": "7.9.3.0",
+    "python": "3.12.3"
+  },
+  "step": null,
+  "seconds": 0.0
+}

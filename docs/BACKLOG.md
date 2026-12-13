@@ -228,6 +228,20 @@ merging and usable joined boundaries.
   [Timing evidence](reports/benchcad-compound-step-targets.md#deadline-calibration) ·
   [Arris consumer idea](../../arris/docs/ideas/benchcad-compound-target-kernel-failures.md)
 
+### cadrecode-step-readback-and-contact
+
+- What — Two CAD-Recode references whose programs agree in C2 are
+  refused during STEP import with an open face loop. Three further
+  STEP targets reach native refusals before their touching components
+  are classified.
+- Seen — Both one-worker reference replays on arris 0.14.0.
+- State — The reduced open-loop fixtures require checked STEP readback
+  with matching measures. The reduced contact fixtures require the
+  ordinary touching exclusion under ADR-0048.
+  [Local profile](../tests/fixtures/cadrecode-references/README.md#local-profile) ·
+  [Open loops](../tests/fixtures/regression/cadrecode-step-open-loops/) ·
+  [Contact](../tests/fixtures/regression/cadrecode-compound-contact/)
+
 ### benchcad-voxelization-lobed-cap
 
 - What: the pinned upstream scorer catches a voxelization `MemoryError` and returns zero for a lobed solid.

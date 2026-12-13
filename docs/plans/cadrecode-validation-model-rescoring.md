@@ -89,7 +89,7 @@ the background. Each step is one commit. Below, `ref` abbreviates
   Test all four input/target success combinations once each, yielding
   2/4 inputs, 2/4 targets, 1/4 both and 1/4 neither. Require equal digests
   after input permutation and reject missing, duplicate or corrupt records.
-- [ ] Step 5 **[2]** **[conductor-run]** — Run `ref capture --c2 C --out F`
+- [x] Step 5 **[2]** **[conductor-run]** — Run `ref capture --c2 C --out F`
   with the locked oracle. Freeze `F/manifest.json` and hashed payloads.
   Verify 968 identities and all available STEP hashes. Profile full local
   replay at one worker. Save slow stems and reduce new failures to fixtures.

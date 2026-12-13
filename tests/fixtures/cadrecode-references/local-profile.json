@@ -1,0 +1,163 @@
+{
+  "licence": "CC-BY-NC-4.0",
+  "machine": "x86_64",
+  "manifest_sha256": "bf75c39d8991d3e3a45cdfe6c93b7cbbc2d05271b9cf4d371b8c556c3c3f0fbf",
+  "records": 968,
+  "replay_digest": "7a01d6be5b32aef9387cb06852e1ecd0566bf4c9d7c09998ace12c247ad28403",
+  "revision": "17d554bbc50a23de6cf6a742a3e0ed867f000153",
+  "rows_sha256": "a3b7f3291d12d5c1e305ed3d204a4ec86f6df53183ebb1f8199754b0c7efe824",
+  "runs": [
+    "initial",
+    "independent repeat"
+  ],
+  "slow_stems": [
+    {
+      "stem": "262",
+      "target_admitted": true,
+      "target_seconds": [
+        2.1838228789856657,
+        2.1196426220121793
+      ],
+      "target_status": "ok"
+    },
+    {
+      "stem": "983",
+      "target_admitted": false,
+      "target_seconds": [
+        1.881831068021711,
+        1.8557564179645851
+      ],
+      "target_status": "runtime"
+    },
+    {
+      "stem": "166",
+      "target_admitted": true,
+      "target_seconds": [
+        1.2530548850190826,
+        1.230899311020039
+      ],
+      "target_status": "ok"
+    },
+    {
+      "stem": "745",
+      "target_admitted": true,
+      "target_seconds": [
+        0.9702577139833011,
+        0.9666627490078099
+      ],
+      "target_status": "ok"
+    },
+    {
+      "stem": "229",
+      "target_admitted": true,
+      "target_seconds": [
+        0.9216094189905562,
+        0.8944636760279536
+      ],
+      "target_status": "ok"
+    },
+    {
+      "stem": "337",
+      "target_admitted": true,
+      "target_seconds": [
+        0.9136399109847844,
+        0.9004812180064619
+      ],
+      "target_status": "ok"
+    },
+    {
+      "stem": "335",
+      "target_admitted": true,
+      "target_seconds": [
+        0.9122634420054965,
+        0.8886414490407333
+      ],
+      "target_status": "ok"
+    },
+    {
+      "stem": "902",
+      "target_admitted": true,
+      "target_seconds": [
+        0.8853143540327437,
+        0.8792508890037425
+      ],
+      "target_status": "ok"
+    },
+    {
+      "stem": "483",
+      "target_admitted": true,
+      "target_seconds": [
+        0.8410208509885706,
+        0.8239204289857298
+      ],
+      "target_status": "ok"
+    },
+    {
+      "stem": "380",
+      "target_admitted": false,
+      "target_seconds": [
+        0.8382759550004266,
+        0.8181742129963823
+      ],
+      "target_status": "runtime"
+    },
+    {
+      "stem": "88",
+      "target_admitted": true,
+      "target_seconds": [
+        0.8362239680136554,
+        0.8130516809760593
+      ],
+      "target_status": "ok"
+    },
+    {
+      "stem": "301",
+      "target_admitted": true,
+      "target_seconds": [
+        0.8289920589886606,
+        0.8124740110361017
+      ],
+      "target_status": "ok"
+    },
+    {
+      "stem": "111",
+      "target_admitted": true,
+      "target_seconds": [
+        0.7720145260100253,
+        0.7023321129963733
+      ],
+      "target_status": "ok"
+    },
+    {
+      "stem": "885",
+      "target_admitted": true,
+      "target_seconds": [
+        0.7664220650331117,
+        0.7622690920252353
+      ],
+      "target_status": "ok"
+    },
+    {
+      "stem": "889",
+      "target_admitted": false,
+      "target_seconds": [
+        0.7198324549826793,
+        0.7176123789977282
+      ],
+      "target_status": "runtime"
+    },
+    {
+      "stem": "203",
+      "target_admitted": true,
+      "target_seconds": [
+        0.6945444740122184,
+        0.6157169960206375
+      ],
+      "target_status": "ok"
+    }
+  ],
+  "source": "filapro/cad-recode",
+  "summary_sha256": "78909f6dde9b52dfbbe9394875f0df8232ee2eba6ea3f7440c65f904d60a99c8",
+  "target_timeout": 5.0,
+  "workers": 1
+}
