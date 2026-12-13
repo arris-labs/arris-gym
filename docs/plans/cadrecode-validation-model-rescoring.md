@@ -85,7 +85,7 @@ the background. Each step is one commit. Below, `ref` abbreviates
   --c2 C --out DIR [--stem STEM] [--target-timeout SECONDS]`. Test selection
   with both complete inputs, altered hashes, lost pieces, and passing and
   failing evidence for single and compound bodies at ADR-0005 boundaries.
-- [ ] Step 4 **[2]** — Write canonical `rows.jsonl` and `summary.json`.
+- [x] Step 4 **[2]** — Write canonical `rows.jsonl` and `summary.json`.
   Test all four input/target success combinations once each, yielding
   2/4 inputs, 2/4 targets, 1/4 both and 1/4 neither. Require equal digests
   after input permutation and reject missing, duplicate or corrupt records.

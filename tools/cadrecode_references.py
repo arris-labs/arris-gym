@@ -18,6 +18,7 @@ import json
 import platform
 import sys
 import time
+from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -53,7 +54,7 @@ from arris_gym.fidelity import (
     within_tolerance,
 )
 from arris_gym.sandbox import Measures, Sandbox, Status, TargetResult, Versions
-from arris_gym.sandbox._run import DEFAULT_TIMEOUT, check_timeout
+from arris_gym.sandbox._run import DEFAULT_TIMEOUT, check_timeout, current_versions
 from arris_gym.sandbox._target import step_sha256
 from arris_gym.sandbox._zygote import Zygote
 
@@ -65,6 +66,7 @@ _ATTRIBUTION = (
 )
 _LICENCE_URL = "https://creativecommons.org/licenses/by-nc/4.0/"
 _WORKER_TIMEOUT = oracle_run.DEFAULT_TIMEOUT
+_REPLAY_PROGRESS = 25  # completed stems between progress updates
 type Stem = Annotated[str, StringConstraints(pattern=r"^[0-9]+$")]
 
 
@@ -198,8 +200,44 @@ class _ReferenceCheck(BaseModel):
     dispute: _DisputeCheck
 
     @property
+    def input_usable(self) -> bool:
+        return self.capture.cloud.status == "ok"
+
+    @property
     def admitted(self) -> bool:
         return self.piece_count == "passed" and self.dispute.check in {"passed", "not_applicable"}
+
+
+class _ReplaySummary(BaseModel):
+    model_config = _CONFIG
+
+    version: Literal[1] = 1
+    source: str = cadrecode.REPO
+    config: str = cadrecode.CONFIG
+    licence: Literal["CC-BY-NC-4.0"] = cadrecode.LICENCE
+    licence_url: str = _LICENCE_URL
+    revision: str = cadrecode.REVISION
+    attribution: str = _ATTRIBUTION
+    cloud_recipe: CloudRecipe
+    versions: Versions
+    corpus_programs: int
+    records: int
+    reference_solids: dict[str, int]
+    c2_fidelity: dict[str, int]
+    oracle: dict[str, int]
+    export: dict[str, int]
+    mesh: dict[str, int]
+    cloud: dict[str, int]
+    target: dict[str, int]
+    piece_count: dict[str, int]
+    dispute: dict[str, int]
+    disputed_records: int
+    disputed_admitted_targets: int
+    admitted_targets: int
+    usable_inputs: int
+    both: int
+    neither: int
+    rows_sha256: Sha256
 
 
 def _sha(data: bytes) -> str:
@@ -494,7 +532,13 @@ def _read_manifest(bundle: Path, c2: dict[str, C2Reference]) -> dict[str, Captur
         ):
             raise ValueError(f"{stem}: capture oracle versions differ from C2")
         if row.status is OracleStatus.OK:
-            if row.solids is None or row.versions is None or row.message:
+            if (
+                row.solids is None
+                or row.versions is None
+                or row.message
+                or row.export.status == "unavailable"
+                or row.mesh.status == "unavailable"
+            ):
                 raise ValueError(f"{stem}: capture shape outcome is incomplete")
         elif (
             row.solids is not None
@@ -503,6 +547,8 @@ def _read_manifest(bundle: Path, c2: dict[str, C2Reference]) -> dict[str, Captur
             or row.mesh.status != "unavailable"
         ):
             raise ValueError(f"{stem}: failed oracle job has inconsistent capture stages")
+        if (row.mesh.payload is None) != (row.cloud.status == "unavailable"):
+            raise ValueError(f"{stem}: cloud sampling requires a complete mesh")
         _check_export_metadata(row)
     return rows
 
@@ -548,8 +594,6 @@ def _verify_step(bundle: Path, row: CaptureRecord) -> str | None:
 def _verify_cloud(bundle: Path, row: CaptureRecord, expected_solids: int) -> None:
     stem, artifact, cloud = row.stem, row.mesh.payload, row.cloud.payload
     if artifact is None:
-        if row.cloud.status != "unavailable":
-            raise ValueError(f"{stem}: cloud sampling requires a complete mesh")
         return
     mesh = ReferenceMesh.model_validate_json(
         _read_payload(bundle, stem, "meshes", "json", artifact)
@@ -608,6 +652,62 @@ def _disputed(
     return _DisputeCheck(check="passed" if within_tolerance(deltas) else "failed", deltas=deltas)
 
 
+def _canonical_json(data: dict[str, JsonValue]) -> bytes:
+    return json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+
+
+def _write_replay(out: Path, rows: Sequence[_ReferenceCheck], corpus_programs: int) -> None:
+    row_bytes = b"".join(
+        _canonical_json(
+            {
+                **row.model_dump(mode="json"),
+                "input_usable": row.input_usable,
+                "target_admitted": row.admitted,
+            }
+        )
+        + b"\n"
+        for row in rows
+    )
+    summary = _ReplaySummary(
+        corpus_programs=corpus_programs,
+        cloud_recipe=CloudRecipe(),
+        versions=current_versions(),
+        records=len(rows),
+        reference_solids=Counter(
+            "single" if row.expected_solids == 1 else "multiple" for row in rows
+        ),
+        c2_fidelity=Counter(
+            row.disagreement.value if row.disagreement else row.fidelity_outcome.value
+            for row in rows
+        ),
+        oracle=Counter(row.capture.status.value for row in rows),
+        export=Counter(row.capture.export.status for row in rows),
+        mesh=Counter(row.capture.mesh.status for row in rows),
+        cloud=Counter(row.capture.cloud.status for row in rows),
+        target=Counter(row.target.status.value if row.target else "unavailable" for row in rows),
+        piece_count=Counter(row.piece_count for row in rows),
+        dispute=Counter(row.dispute.check for row in rows),
+        disputed_records=sum(row.disagreement is DisagreementClass.OCCT_WRONG for row in rows),
+        disputed_admitted_targets=sum(
+            row.disagreement is DisagreementClass.OCCT_WRONG and row.admitted for row in rows
+        ),
+        admitted_targets=sum(row.admitted for row in rows),
+        usable_inputs=sum(row.input_usable for row in rows),
+        both=sum(row.input_usable and row.admitted for row in rows),
+        neither=sum(not row.input_usable and not row.admitted for row in rows),
+        rows_sha256=_sha(row_bytes),
+    )
+    data = summary.model_dump(mode="json")
+    digest = _sha(_canonical_json(data))
+    _write_atomic(out / "rows.jsonl", row_bytes)
+    _write_atomic(
+        out / "summary.json",
+        (
+            json.dumps({**data, "digest": digest}, sort_keys=True, indent=2, allow_nan=False) + "\n"
+        ).encode(),
+    )
+
+
 def replay(
     bundle: Path,
     c2: Path,
@@ -616,7 +716,7 @@ def replay(
     stems: Sequence[str] = (),
     target_timeout: float = DEFAULT_TIMEOUT,
 ) -> tuple[_ReferenceCheck, ...]:
-    """Check all C2 and capture identities, then verify selected frozen references offline."""
+    """Write canonical selected reference rows after checking all C2 and capture identities."""
     check_timeout(target_timeout)
     references = read_c2(c2)
     bundle = bundle.resolve()
@@ -625,10 +725,11 @@ def replay(
     if len(stems) != len(requested) or requested - captures.keys():
         raise ValueError("each --stem must identify a distinct C2 validation stem")
 
+    selected = sorted(requested or captures.keys())
     rows = []
     diagnostics = {}
     with Sandbox() as sandbox:
-        for stem in sorted(requested or captures.keys()):
+        for stem in selected:
             started = time.monotonic()
             capture = captures[stem]
             reference = references[stem]
@@ -663,6 +764,9 @@ def replay(
                 "target_seconds": target_seconds,
                 "target_message": result.message if result is not None else None,
             }
+            if len(selected) > _REPLAY_PROGRESS and len(rows) % _REPLAY_PROGRESS == 0:
+                print(f"replayed {len(rows)}/{len(selected)} stems", file=sys.stderr, flush=True)
+    _write_replay(out, rows, len(references))
     _write_atomic(
         out / "diagnostics.json",
         (
@@ -712,7 +816,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         rows = replay(
             args.bundle, args.c2, args.out, stems=args.stem, target_timeout=args.target_timeout
         )
-        print(f"{len(rows)} validation stems, {sum(row.admitted for row in rows)} admitted targets")
+        print(
+            f"{len(rows)} validation stems, {sum(row.input_usable for row in rows)} usable inputs, "
+            f"{sum(row.admitted for row in rows)} admitted targets"
+        )
         return int(any(row.capture.quarantine is not None for row in rows))
     manifest = capture(args.c2, args.out, stems=args.stem, program_dir=args.program_dir)
     print(

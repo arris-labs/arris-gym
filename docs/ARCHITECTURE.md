@@ -1462,6 +1462,11 @@ from its frozen mesh and pinned seed. It reads a verified STEP in the Gym
 sandbox and requires the C2 material-piece count for every admitted target.
 Disputed targets also require agreement with the verdict's whole-body
 measures under ADR-0005. The cloud and target admissions are independent.
+`rows.jsonl` records every selected stem in stem order, with capture hashes,
+target status, body digest, measures, material-piece count and any dispute
+checks. `summary.json` counts all outcomes and records the row file's
+SHA-256 and a digest over the counts and their evidence. Reordering the
+capture records leaves both files byte-identical.
 `diagnostics.json` records native target messages and per-stem timing,
 including the shared STEP and body worker deadline set by `--target-timeout`.
 

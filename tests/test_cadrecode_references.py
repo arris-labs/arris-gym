@@ -619,6 +619,102 @@ def test_disputed_whole_body_measures_at_adr_0005_boundaries(
     assert getattr(row.dispute.deltas, figure) > 0
 
 
+def test_replay_counts_every_input_and_target_combination(tmp_path: Path) -> None:
+    bundle, c2, captures = _replay_control(
+        tmp_path, {"0": _native_step("two-cubes"), "1": _native_step("two-cubes")}, {}, {"0", "10"}
+    )
+    one, two = tmp_path / "replay-one", tmp_path / "replay-two"
+    stems = ("0", "1", "10", "100")
+    assert (
+        references.main(
+            [
+                "replay",
+                "--bundle",
+                str(bundle),
+                "--c2",
+                str(c2),
+                "--out",
+                str(one),
+                "--stem",
+                "10",
+                "--stem",
+                "100",
+                "--stem",
+                "0",
+                "--stem",
+                "1",
+            ]
+        )
+        == 0
+    )
+    _write_replay_manifest(bundle, captures[::-1])
+    references.replay(bundle, c2, two, stems=stems[::-1])
+    for filename in ("rows.jsonl", "summary.json"):
+        assert (one / filename).read_bytes() == (two / filename).read_bytes()
+
+    encoded_rows = (one / "rows.jsonl").read_bytes()
+    rows = [json.loads(line) for line in encoded_rows.splitlines()]
+    assert [row["capture"]["stem"] for row in rows] == list(stems)
+    assert [(row["input_usable"], row["target_admitted"]) for row in rows] == [
+        (True, True),
+        (False, True),
+        (True, False),
+        (False, False),
+    ]
+    summary = json.loads((one / "summary.json").read_bytes())
+    assert summary["admitted_targets"] == summary["usable_inputs"] == 2
+    assert summary["both"] == summary["neither"] == 1
+    assert summary["records"] == 4
+    assert summary["corpus_programs"] == 968
+    assert summary["export"] == {"ok": 2, "failed": 1, "unavailable": 1}
+    assert summary["mesh"] == {"ok": 2, "failed": 1, "unavailable": 1}
+    assert summary["cloud"] == {"ok": 2, "unavailable": 2}
+    assert summary["target"] == {"ok": 2, "unavailable": 2}
+    assert summary["piece_count"] == {"passed": 2, "unavailable": 2}
+    assert summary["dispute"] == {"not_applicable": 4}
+    assert summary["rows_sha256"] == _sha(encoded_rows)
+    digest = summary.pop("digest")
+    assert digest == _sha(
+        json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    )
+    assert all(row["capture"]["licence"] == cadrecode.LICENCE for row in rows)
+    assert all(len(row["target"]["body_sha256"]) == 64 for row in rows[:2])
+
+
+@pytest.mark.parametrize(
+    "problem", ["missing", "extra", "duplicate", "corrupt", "duplicate key", "prerequisite"]
+)
+def test_replay_rejects_bad_unselected_capture_records(tmp_path: Path, problem: str) -> None:
+    bundle, c2, captures = _replay_control(tmp_path, {}, {}, set())
+    path = bundle / "manifest.json"
+    raw = json.loads(path.read_bytes())
+    extra = {**raw["rows"][-1], "stem": "99999"}
+    if problem == "missing":
+        raw["rows"].pop()
+    elif problem == "extra":
+        raw["rows"].append(extra)
+    elif problem == "duplicate":
+        raw["rows"].append(raw["rows"][-1])
+    elif problem == "corrupt":
+        raw["rows"][-1]["cloud"]["status"] = "ok"
+    elif problem == "prerequisite":
+        raw["rows"][-1]["cloud"]["status"] = "failed"
+    captured_json = json.dumps(raw)
+    if problem == "duplicate key":
+        captured_json = '{"version": 2,' + captured_json[1:]
+    path.write_text(captured_json)
+    out = tmp_path / "replay"
+    messages = {
+        "corrupt": "only a successful stage has a payload",
+        "duplicate key": "duplicate JSON key version",
+        "prerequisite": "cloud sampling requires a complete mesh",
+    }
+    match = messages.get(problem, problem)
+    with pytest.raises(ValueError, match=match):
+        references.replay(bundle, c2, out, stems=(captures[0].stem,))
+    assert not out.exists()
+
+
 @pytest.fixture(scope="module")
 def paired_worker() -> Iterator[oracle_run.OracleZygote]:
     with Zygote() as zygote, oracle_run.OracleZygote(zygote, reference_spec()) as oracle:
