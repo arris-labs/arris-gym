@@ -5,6 +5,8 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+## 0.4.1 — 2026-12-13
+
 - Read separated pieces from one STEP part as a single checked target
   with `read_target` or `Sandbox.read_target`. The reader verifies the
   pieces' placement and preserves their geometry through readback.
