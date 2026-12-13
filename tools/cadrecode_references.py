@@ -274,14 +274,14 @@ def _unique_keys(pairs: list[tuple[str, JsonValue]]) -> dict[str, JsonValue]:
 
 def _program_index(payload: bytes) -> Iterable[_ProgramIndex]:
     for line in payload.splitlines():
-        row = json.loads(line)
+        row = json.loads(line, object_pairs_hook=_unique_keys)
         stem = row.pop("census")["stem"]
         yield _ProgramIndex.model_validate({**row, "stem": stem})
 
 
 def read_c2(c2: Path) -> dict[str, C2Reference]:
     """Validate all C2 identities and verdicts before selection, without reading program text."""
-    manifest = json.loads((c2 / "manifest.json").read_bytes())
+    manifest = json.loads((c2 / "manifest.json").read_bytes(), object_pairs_hook=_unique_keys)
     program_bytes = gzip.decompress((c2 / "programs.jsonl.gz").read_bytes())
     if _sha(program_bytes) != manifest["programs_sha256"]:
         raise ValueError("the C2 program index differs from its manifest hash")
@@ -289,15 +289,18 @@ def read_c2(c2: Path) -> dict[str, C2Reference]:
     if len(programs) != cadrecode.PROGRAMS:
         raise ValueError(f"C2 program index: expected {cadrecode.PROGRAMS} distinct stems")
     reports = _index(
-        map(
-            _OracleEntry.model_validate_json,
-            gzip.decompress((c2 / "oracle.jsonl.gz").read_bytes()).splitlines(),
+        (
+            _OracleEntry.model_validate(json.loads(line, object_pairs_hook=_unique_keys))
+            for line in gzip.decompress((c2 / "oracle.jsonl.gz").read_bytes()).splitlines()
         ),
         lambda row: row.stem,
         "C2 oracle reports",
     )
-    table = FidelityTable.from_json(
-        gzip.decompress((c2 / "fidelity.json.gz").read_bytes()).decode()
+    table = FidelityTable.model_validate(
+        json.loads(
+            gzip.decompress((c2 / "fidelity.json.gz").read_bytes()),
+            object_pairs_hook=_unique_keys,
+        )
     )
     entries = {entry.name: entry for entry in table.entries}
     _check_stems(reports, programs, "C2 oracle reports")
@@ -485,9 +488,18 @@ def capture(
     return manifest
 
 
+def _require_explicit(model: BaseModel, location: str, *fields: str) -> None:
+    # Constants supply defaults when writing new captures. Frozen evidence must carry them.
+    missing = set(fields or type(model).model_fields) - model.model_fields_set
+    if missing:
+        raise ValueError(f"{location}: missing fields {', '.join(sorted(missing))}")
+
+
 def _read_manifest(bundle: Path, c2: dict[str, C2Reference]) -> dict[str, CaptureRecord]:
     raw = json.loads((bundle / "manifest.json").read_bytes(), object_pairs_hook=_unique_keys)
     manifest = CaptureManifest.model_validate(raw)
+    _require_explicit(manifest, "capture manifest")
+    _require_explicit(manifest.cloud_recipe, "capture cloud recipe")
     if (
         manifest.source,
         manifest.config,
@@ -509,6 +521,15 @@ def _read_manifest(bundle: Path, c2: dict[str, C2Reference]) -> dict[str, Captur
     rows = _index(manifest.rows, lambda row: row.stem, "capture manifest")
     _check_stems(rows, c2, "capture manifest")
     for stem, row in rows.items():
+        _require_explicit(row, f"{stem}: capture row", "source", "config", "licence", "revision")
+        for label, artifact in (
+            ("export", row.export.payload),
+            ("quarantine", row.quarantine),
+            ("mesh", row.mesh.payload),
+            ("cloud", row.cloud.payload.artifact if row.cloud.payload is not None else None),
+        ):
+            if artifact is not None:
+                _require_explicit(artifact, f"{stem}: {label} payload")
         oracle = c2[stem].oracle
         if (
             row.source,
@@ -716,7 +737,7 @@ def replay(
     stems: Sequence[str] = (),
     target_timeout: float = DEFAULT_TIMEOUT,
 ) -> tuple[_ReferenceCheck, ...]:
-    """Write canonical selected reference rows after checking all C2 and capture identities."""
+    """Write canonical selected rows after checking explicit provenance in every reference."""
     check_timeout(target_timeout)
     references = read_c2(c2)
     bundle = bundle.resolve()

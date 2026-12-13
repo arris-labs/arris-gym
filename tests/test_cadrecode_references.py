@@ -478,6 +478,101 @@ def test_unselected_capture_identity_is_checked_before_payloads(tmp_path: Path) 
         references.replay(bundle, c2, tmp_path / "replay", stems=("0",))
 
 
+@pytest.fixture(scope="module")
+def provenance_control(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
+    path = tmp_path_factory.mktemp("provenance")
+    bundle, c2, _ = _replay_control(path, {"1": _native_step("two-cubes")}, {}, {"1"})
+    return bundle, c2
+
+
+@pytest.mark.parametrize(
+    ("location", "field"),
+    [
+        ("manifest", "version"),
+        ("manifest", "source"),
+        ("manifest", "config"),
+        ("manifest", "revision"),
+        ("manifest", "licence"),
+        ("manifest", "licence_url"),
+        ("manifest", "attribution"),
+        ("recipe", "demo_revision"),
+        ("recipe", "demo_sha256"),
+        ("recipe", "numpy_version"),
+        ("row", "source"),
+        ("row", "config"),
+        ("row", "revision"),
+        ("row", "licence"),
+        ("export", "licence"),
+        ("mesh", "licence"),
+        ("cloud", "licence"),
+        ("quarantine", "licence"),
+    ],
+)
+def test_replay_requires_explicit_capture_provenance(
+    provenance_control: tuple[Path, Path], tmp_path: Path, location: str, field: str
+) -> None:
+    original, c2 = provenance_control
+    raw = json.loads((original / "manifest.json").read_bytes())
+    row = next(item for item in raw["rows"] if item["stem"] == "1")
+    if location == "quarantine":
+        row["quarantine"] = row["export"]["payload"]
+        row["export"] = {
+            "status": "failed",
+            "message": "the STEP DATA hash differs from C2",
+        }
+        row["step_data_sha256"] = "0" * 64
+    locations = {
+        "manifest": raw,
+        "recipe": raw["cloud_recipe"],
+        "row": row,
+        "export": row["export"].get("payload"),
+        "mesh": row["mesh"]["payload"],
+        "cloud": row["cloud"]["payload"]["artifact"],
+        "quarantine": row["quarantine"],
+    }
+    del locations[location][field]
+    (tmp_path / "manifest.json").write_text(json.dumps(raw))
+    out = tmp_path / "replay"
+    with pytest.raises(ValueError, match=rf"missing.*\b{field}\b"):
+        references.replay(tmp_path, c2, out, stems=("0",))
+    assert not out.exists()
+
+
+@pytest.mark.parametrize(
+    ("filename", "key"),
+    [
+        ("manifest.json", "programs_sha256"),
+        ("programs.jsonl.gz", "revision"),
+        ("oracle.jsonl.gz", "licence"),
+        ("fidelity.json.gz", "source"),
+    ],
+)
+def test_replay_refuses_duplicate_c2_provenance_keys(
+    provenance_control: tuple[Path, Path], tmp_path: Path, filename: str, key: str
+) -> None:
+    bundle, original = provenance_control
+    c2 = tmp_path / "c2"
+    shutil.copytree(original, c2)
+    path = c2 / filename
+    compressed = path.suffix == ".gz"
+    raw = gzip.decompress(path.read_bytes()) if compressed else path.read_bytes()
+    field = f'"{key}":'.encode()
+    assert field in raw
+    # Keep the correct value last so a reader that accepts duplicates sees the pin.
+    raw = raw.replace(field, field + b'"ambiguous", ' + field, 1)
+    path.write_bytes(gzip.compress(raw, mtime=0) if compressed else raw)
+    if filename == "programs.jsonl.gz":
+        manifest_path = c2 / "manifest.json"
+        manifest = json.loads(manifest_path.read_bytes())
+        manifest["programs_sha256"] = _sha(raw)
+        manifest_path.write_text(json.dumps(manifest))
+
+    out = tmp_path / "replay"
+    with pytest.raises(ValueError, match=f"duplicate JSON key {key}"):
+        references.replay(bundle, c2, out, stems=("0",))
+    assert not out.exists()
+
+
 @pytest.mark.parametrize("problem", ["sample", "seed", "transform", "full STEP", "DATA", "pieces"])
 def test_replay_refuses_changed_frozen_evidence(tmp_path: Path, problem: str) -> None:
     bundle, c2, rows = _replay_control(tmp_path, {"0": _unit_step()}, {}, {"0"})

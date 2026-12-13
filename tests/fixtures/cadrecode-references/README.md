@@ -64,6 +64,8 @@ uv run --locked --extra corpus python tools/cadrecode_references.py capture \
 ```
 
 Replay the frozen bundle offline using the locked main environment.
+Replay requires explicit provenance on the manifest, cloud recipe, every
+capture row and its payload metadata before applying any `--stem` selection.
 
 ```sh
 uv sync --locked --extra corpus
