@@ -27,6 +27,7 @@ _DEADLINE = _BUNDLE.parent / "regression" / "compound-impeller-check-deadline"
 _GRIDFINITY = "gridfinity_bin_003403_s20260505"
 _BORDERLINE_IMPELLER = "impeller_007795_s20260505"
 _REPLAY_DIGEST = "3df0ce585bd01ac231fbefcdb8e5f287584fdbcae5df42c7fbe81050d487a4ad"
+_COMPOUND_REPLAY_TIMEOUT = 1800.0  # ADR-0049's calibrated per-target deadline.
 _CUBES = """import cadquery as cq
 first = cq.Solid.makeBox(1, 1, 1, cq.Vector(0, 0, 0))
 second = cq.Solid.makeBox(1, 1, 1, cq.Vector(3, 0, 0))
@@ -413,12 +414,31 @@ def test_borderline_impeller_replay_is_stable() -> None:
     assert observed == expected
 
 
-@pytest.fixture(scope="module")
-def regression_replay(frozen_replay: _ReplayRecord) -> _ReplayRecord:
-    """Read the pinned outcomes, or a fresh diagnostic replay of selected inputs."""
-    if path := os.environ.get("BENCHCAD_COMPOUND_REPLAY"):
-        return _ReplayRecord.model_validate_json((Path(path) / "replay.json").read_bytes())
-    return frozen_replay
+def _replay_regression(stem: str, out: Path) -> _ReplayRow:
+    _replay_compounds(
+        _BUNDLE, out, _C2_ORACLE.parent, [stem], target_timeout=_COMPOUND_REPLAY_TIMEOUT
+    )
+    (row,) = _ReplayRecord.model_validate_json((out / "replay.json").read_bytes()).rows
+    if row.export_check != "verified":
+        pytest.fail(f"{stem}: frozen STEP export was {row.export_check}")
+    return row
+
+
+def test_regression_replay_runs_the_frozen_target(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    read_target = Sandbox.read_target
+    reads = []
+
+    def observe(sandbox: Sandbox, step: str, *, timeout: float) -> TargetResult:
+        reads.append((_sha(step.encode()), timeout))
+        return read_target(sandbox, step, timeout=timeout)
+
+    monkeypatch.setattr(Sandbox, "read_target", observe)
+    monkeypatch.setenv("BENCHCAD_COMPOUND_REPLAY", str(_BUNDLE))
+    row = _replay_regression(_GRIDFINITY, tmp_path / "replay")
+    assert row.export is not None
+    assert reads == [(row.export.file_sha256, _COMPOUND_REPLAY_TIMEOUT)]
 
 
 @pytest.mark.xfail(
@@ -426,13 +446,9 @@ def regression_replay(frozen_replay: _ReplayRecord) -> _ReplayRecord:
     raises=AssertionError,
     strict=True,
 )
-def test_compound_target_torsion_spring_returns_a_verdict(regression_replay: _ReplayRecord) -> None:
+def test_compound_target_torsion_spring_returns_a_verdict(tmp_path: Path) -> None:
     """The pair check should reach a verdict within the worker limits."""
-    row = next(
-        row
-        for row in regression_replay.rows
-        if row.reference.record_id == "torsion_spring_011508_s20260505"
-    )
+    row = _replay_regression("torsion_spring_011508_s20260505", tmp_path / "replay")
     assert row.target is not None
     assert row.target.status in {
         Status.OK,
@@ -447,15 +463,9 @@ def test_compound_target_torsion_spring_returns_a_verdict(regression_replay: _Re
     raises=AssertionError,
     strict=True,
 )
-def test_compound_target_worm_screw_has_no_internal_refusal(
-    regression_replay: _ReplayRecord,
-) -> None:
+def test_compound_target_worm_screw_has_no_internal_refusal(tmp_path: Path) -> None:
     """The section query can finish with geometry or an ordinary typed refusal."""
-    row = next(
-        row
-        for row in regression_replay.rows
-        if row.reference.record_id == "worm_screw_016605_s20260505"
-    )
+    row = _replay_regression("worm_screw_016605_s20260505", tmp_path / "replay")
     assert row.target is not None
     assert row.target.status in {
         Status.OK,
@@ -475,9 +485,9 @@ def test_compound_target_worm_screw_has_no_internal_refusal(
     raises=AssertionError,
     strict=True,
 )
-def test_compound_target_preserves_measures(regression_replay: _ReplayRecord, stem: str) -> None:
+def test_compound_target_preserves_measures(tmp_path: Path, stem: str) -> None:
     """A checked body should preserve the measured geometry of its separated pieces."""
-    row = next(row for row in regression_replay.rows if row.reference.record_id == stem)
+    row = _replay_regression(stem, tmp_path / "replay")
     assert row.target is not None
     assert row.target.status is Status.OK
     assert row.target.measures is not None
