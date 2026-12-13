@@ -34,7 +34,7 @@ from arris_gym.fidelity import (
     fidelity_table,
     program_sha256,
 )
-from arris_gym.sandbox import Measures, Sandbox, Status, TargetResult, Versions
+from arris_gym.sandbox import Measures, Sandbox, Status, TargetResult, Versions, _run
 from arris_gym.sandbox._exec import ExecSpec
 from arris_gym.sandbox._isolate import Ending, EndKind
 from arris_gym.sandbox._target import step_sha256
@@ -780,6 +780,35 @@ def test_replay_counts_every_input_and_target_combination(tmp_path: Path) -> Non
     assert all(len(row["target"]["body_sha256"]) == 64 for row in rows[:2])
 
 
+@pytest.mark.parametrize("filename", ["rows.jsonl", "summary.json"])
+def test_replay_canonical_files_exclude_the_gym_version(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, filename: str
+) -> None:
+    bundle, c2, _ = _replay_control(tmp_path, {"0": _native_step("two-cubes")}, {}, set())
+    one, two = tmp_path / "replay-one", tmp_path / "replay-two"
+    versions = Versions(arris="arris-pin", numpy="numpy-pin", arris_gym="gym-dev")
+    monkeypatch.setattr(references, "current_versions", lambda: versions)
+    monkeypatch.setattr(_run, "current_versions", lambda: versions)
+    references.replay(bundle, c2, one, stems=("0",))
+    versions = versions.model_copy(update={"arris_gym": "gym-release"})
+    references.replay(bundle, c2, two, stems=("0",))
+
+    for output, gym in ((one, "gym-dev"), (two, "gym-release")):
+        diagnostics = json.loads((output / "diagnostics.json").read_bytes())
+        assert diagnostics["versions"]["arris_gym"] == gym
+    assert (one / filename).read_bytes() == (two / filename).read_bytes()
+    row = json.loads((two / "rows.jsonl").read_bytes())
+    summary = json.loads((two / "summary.json").read_bytes())
+    assert (
+        row["target"]["versions"]
+        == summary["versions"]
+        == {
+            "arris": "arris-pin",
+            "numpy": "numpy-pin",
+        }
+    )
+
+
 def test_pinned_replay_covers_every_frozen_reference() -> None:
     bundle = C2.parents[1] / "cadrecode-references"
     profile = json.loads((bundle / "local-profile.json").read_bytes())
@@ -792,7 +821,8 @@ def test_pinned_replay_covers_every_frozen_reference() -> None:
 
     for field in ("licence", "licence_url", "attribution", "source", "config", "revision"):
         assert profile[field] == manifest[field]
-    assert profile["versions"] == summary["versions"]
+    profile_versions = Versions.model_validate(profile["versions"])
+    assert profile_versions.model_dump(exclude={"arris_gym"}) == summary["versions"]
     assert _sha(manifest_bytes) == profile["manifest_sha256"]
     assert _sha(row_bytes) == summary["rows_sha256"] == profile["rows_sha256"]
     assert _sha(summary_bytes) == profile["summary_sha256"]

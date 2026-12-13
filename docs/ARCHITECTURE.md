@@ -1466,9 +1466,11 @@ measures under ADR-0005. The cloud and target admissions are independent.
 target status, body digest, measures, material-piece count and any dispute
 checks. `summary.json` counts all outcomes and records the row file's
 SHA-256 and a digest over the counts and their evidence. Reordering the
-capture records leaves both files byte-identical.
-`diagnostics.json` records native target messages and per-stem timing,
-including the shared STEP and body worker deadline set by `--target-timeout`.
+capture records leaves both files byte-identical. Both canonical files
+record the arris and NumPy versions (ADR-0011).
+`diagnostics.json` also records Gym's version, native target messages and
+per-stem timing, including the shared STEP and body worker deadline set by
+`--target-timeout`.
 The frozen validation replay uses one worker and a 10 s target deadline.
 Each CI architecture checks the 16 slowest local stems against the pinned
 rows before either starts the full replay. Both full jobs require byte

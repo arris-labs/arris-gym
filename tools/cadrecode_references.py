@@ -678,10 +678,11 @@ def _canonical_json(data: dict[str, JsonValue]) -> bytes:
 
 
 def _write_replay(out: Path, rows: Sequence[_ReferenceCheck], corpus_programs: int) -> None:
+    # ADR-0011 keeps Gym's own version in diagnostics, outside the digest.
     row_bytes = b"".join(
         _canonical_json(
             {
-                **row.model_dump(mode="json"),
+                **row.model_dump(mode="json", exclude={"target": {"versions": {"arris_gym"}}}),
                 "input_usable": row.input_usable,
                 "target_admitted": row.admitted,
             }
@@ -718,7 +719,7 @@ def _write_replay(out: Path, rows: Sequence[_ReferenceCheck], corpus_programs: i
         neither=sum(not row.input_usable and not row.admitted for row in rows),
         rows_sha256=_sha(row_bytes),
     )
-    data = summary.model_dump(mode="json")
+    data = summary.model_dump(mode="json", exclude={"versions": {"arris_gym"}})
     digest = _sha(_canonical_json(data))
     _write_atomic(out / "rows.jsonl", row_bytes)
     _write_atomic(

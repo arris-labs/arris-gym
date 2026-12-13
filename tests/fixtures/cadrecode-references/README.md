@@ -34,22 +34,21 @@ verify every program hash against C2 before execution. The manifest
 SHA-256 is
 `bf75c39d8991d3e3a45cdfe6c93b7cbbc2d05271b9cf4d371b8c556c3c3f0fbf`.
 
-`local-profile.json` ranks the 16 slowest stems across two local runs
-at the default 5 s deadline. Both CI timing jobs reproduced those rows
-at the calibrated 10 s deadline. The local pin and both full CI replays
-at 10 s have identical canonical files and digest with one worker.
-The local profile and each replay's `diagnostics.json` carry the corpus
-source, revision, licence, attribution and replay software versions.
+`local-profile.json` records timing for the 16 slowest stems from the
+original two 5 s replays. Both CI timing jobs reproduced those stems at
+the calibrated 10 s deadline. The canonical files include the arris and
+NumPy versions. The local profile and each replay's `diagnostics.json`
+also record Gym's version, alongside the corpus provenance.
 
 | Evidence | SHA-256 |
 | --- | --- |
-| `replay/rows.jsonl` file | `a3b7f3291d12d5c1e305ed3d204a4ec86f6df53183ebb1f8199754b0c7efe824` |
-| `replay/summary.json` file | `78909f6dde9b52dfbbe9394875f0df8232ee2eba6ea3f7440c65f904d60a99c8` |
-| Canonical digest | `7a01d6be5b32aef9387cb06852e1ecd0566bf4c9d7c09998ace12c247ad28403` |
+| `replay/rows.jsonl` file | `5e910a724b7f30e2e7dc0ca19aea0787d60f7d964a50d69f2ea9c03e1fdeda10` |
+| `replay/summary.json` file | `40d893fe63f0e924fcd94ff145b43804e4abd3e041cbf8776fed6bb3f2a4369e` |
+| Canonical digest | `05a7066483536f6b214f88ca2c3f575d7da2d6cfe7a16632e55bfe735b8675a6` |
 
 [Deadline calibration](../../../docs/adr/0052-calibrate-the-cad-recode-reference-replay-deadline.md) ·
 [30 s timing probe](https://github.com/arris-labs/arris-gym/actions/runs/49136387064) ·
-[10 s timing and full replay](https://github.com/arris-labs/arris-gym/actions/runs/49141159404)
+[10 s timing and full calibration](https://github.com/arris-labs/arris-gym/actions/runs/49141159404)
 
 ## Reproduce
 
