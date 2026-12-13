@@ -82,10 +82,10 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# `oracle` tests need the oracle environment (`uv sync --project tools/oracle`),
-# so the gate leaves them out; `uv run pytest -m oracle` runs them.
+# `oracle` tests need the separate environment (`uv sync --locked --project tools/oracle`).
+# The gate selects the offline CAD-Recode oracle tests when it is present.
 addopts = "-q --strict-markers --strict-config -m 'not oracle'"
-markers = ["oracle: needs the synced oracle environment; not in the gate"]
+markers = ["oracle: needs the synced oracle environment"]
 pythonpath = ["tools"]
 # A regression fixture is xfail with the desired assertion. Strict, so the
 # commit that fixes it has to lift the mark (.agents/rules/gym.md).

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The gate (.agents/rules/git.md): every stage runs, and the last lines name
 # each red one. Run by .githooks/pre-commit and by CI's `test` matrix. Offline
-# once the environment is synced: no stage fetches a corpus.
+# once the environments are synced: no stage fetches a corpus.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
 red=()
@@ -22,6 +22,11 @@ stage ruff-format uv run --locked ruff format --check --quiet
 stage ruff-lint uv run --locked ruff check --quiet
 stage mypy uv run --locked mypy
 stage pytest uv run --locked pytest
+if [ -x tools/oracle/.venv/bin/python ]; then
+  stage pytest-cadrecode-oracle uv run --locked pytest -m oracle tests/test_cadrecode_references.py
+else
+  echo "gate: pytest-cadrecode-oracle skipped (run uv sync --locked --project tools/oracle to enable)"
+fi
 if [ ${#red[@]} -gt 0 ]; then
   echo "gate: RED: ${red[*]}" >&2
   exit 1

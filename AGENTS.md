@@ -24,6 +24,10 @@ git config core.hooksPath .githooks   # the gate (tools/gate.sh) before every co
 uv sync                               # the locked environment, Python 3.12
 ```
 
+Run `uv sync --locked --project tools/oracle` to enable the gate's offline
+CAD-Recode oracle worker tests locally. The CI test matrix syncs both
+environments before running the gate.
+
 ## Current state
 
 **C1 closed** (2026-11-10). The sandbox, `cq` subset, oracle, fidelity and
