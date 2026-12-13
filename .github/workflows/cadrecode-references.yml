@@ -1,0 +1,62 @@
+name: CAD-Recode validation reference replay
+
+on:
+  push:
+    branches: [plan/cadrecode-validation-model-rescoring]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  TARGET_TIMEOUT: 30
+
+jobs:
+  timing:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Record machine data
+        run: |
+          mkdir "$RUNNER_TEMP/cadrecode-timing"
+          {
+            printf 'commit=%s\nrunner_os=%s\nworkers=1\ntarget_timeout_seconds=%s\n' \
+              "$GITHUB_SHA" "$RUNNER_OS" "$TARGET_TIMEOUT"
+            uname -a
+            lscpu
+            getconf GNU_LIBC_VERSION
+          } | tee "$RUNNER_TEMP/cadrecode-timing/machine.txt"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --extra corpus
+      - name: Time the slowest 16 targets from the local replay
+        run: |
+          out="$RUNNER_TEMP/cadrecode-timing"
+          bundle=tests/fixtures/cadrecode-references
+          mapfile -t stems < <(jq -r '.slow_stems[].stem' "$bundle/local-profile.json")
+          test "${#stems[@]}" = 16
+          selection=()
+          for stem in "${stems[@]}"; do
+            selection+=(--stem "$stem")
+          done
+          /usr/bin/time --output="$out/wall.txt" --format='wall_seconds=%e' \
+            uv run --locked --offline --extra corpus python tools/cadrecode_references.py replay \
+              --bundle "$bundle" --c2 tests/fixtures/c2/cadrecode \
+              --out "$out/replay" --target-timeout "$TARGET_TIMEOUT" \
+              "${selection[@]}" 2>&1 | tee "$out/replay.log"
+          jq -e '.records == 16 and ((.target.timeout // 0) == 0)' "$out/replay/summary.json"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: cadrecode-timing-${{ matrix.os }}
+          path: ${{ runner.temp }}/cadrecode-timing/
+          if-no-files-found: error
