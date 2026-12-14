@@ -54,3 +54,44 @@ The [offline capture tests](../../test_cadrecode_model.py) cover multiple
 selected stems, corrupt unselected inputs, resumed attempts, response
 failures and arbitrary response text. The
 [metric controls](metric-controls.json) give hand-computed cases for ADR-0053.
+
+## Full validation capture
+
+The [frozen manifest](predictions/manifest.json) contains 968 terminal
+records with one attempt each. It preserves 868 extracted programs and
+100 truncated responses. Each truncated response retains its raw bytes.
+The full capture resumed from the verified stem `0` proof on the same
+RTX 5090 setup and made one attempt for each of the other 967 stems.
+
+| Capture evidence | SHA-256 |
+| --- | --- |
+| [Prediction manifest](predictions/manifest.json) | `7fabc040adbbdd3049b02893a88e060d173b831ad803058abf94b556b840aebf` |
+| [Reference manifest](../cadrecode-references/manifest.json) | `bf75c39d8991d3e3a45cdfe6c93b7cbbc2d05271b9cf4d371b8c556c3c3f0fbf` |
+| [Inference settings](../../../tools/cadrecode_inference/settings.json) | `a67a2de78fdfed7172ae2ac3f0725177e232e98bd6736a2d9e992bbfca4ac816` |
+| [Inference lock](../../../tools/cadrecode_inference/uv.lock) | `26272504afec339fe6b3d70d09c4fb15790a6cc799fa495e6823e758b4587576` |
+| [Decoder worker](../../../tools/cadrecode_inference/worker.py) | `8dfe89a8d05ab12c9f864b45beaae91f416ba0e7c205ebbe2fab5fb28de11d1b` |
+
+After the local capture setup above, reproduce the full capture by
+seeding a fresh output directory with the one-cloud manifest and
+omitting `--stem`.
+
+```sh
+capture_out=$(mktemp -d .scratch/cadrecode-model-capture.XXXXXX)
+cp .scratch/cadrecode-model-smoke/manifest.json "$capture_out/manifest.json"
+uv run --locked python tools/cadrecode_model.py capture \
+  --bundle tests/fixtures/cadrecode-references --c2 tests/fixtures/c2/cadrecode \
+  --out "$capture_out"
+sha256sum "$capture_out/manifest.json"
+```
+
+Verify the committed capture offline with the locked Gym environment.
+With all 968 attempts present, capture verifies the pins, every cloud
+and each extraction from its stored response, then exits without starting
+the inference worker or changing the manifest.
+
+```sh
+uv run --locked --offline python tools/cadrecode_model.py capture \
+  --bundle tests/fixtures/cadrecode-references --c2 tests/fixtures/c2/cadrecode \
+  --out tests/fixtures/cadrecode-model/predictions
+sha256sum tests/fixtures/cadrecode-model/predictions/manifest.json
+```

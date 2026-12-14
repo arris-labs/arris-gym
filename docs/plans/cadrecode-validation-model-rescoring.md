@@ -72,7 +72,7 @@ and `tools/cadrecode_model.py` with `--bundle "$R" --c2 "$F/c2/cadrecode"`.
   cloud. Add `capture` with atomic resume by verified identity. Test a fake
   decoder, truncated and empty responses, and Hypothesis arbitrary text.
   Test repeated `--stem` against full inputs including unselected records.
-- [ ] Step 3 **[2]** **[conductor-run]** — Run `capture --out "$P/predictions"`
+- [x] Step 3 **[2]** **[conductor-run]** — Run `capture --out "$P/predictions"`
   on all inputs. Pin the manifest digest and reproduction command in
   `$P/README.md`. Verify 968 terminal records, one attempt per input,
   extraction from raw bytes and rejection of changed clouds or settings.
