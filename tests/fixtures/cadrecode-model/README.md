@@ -139,7 +139,8 @@ Repeat `--stem` for a slice.
 uv run --locked --offline python tools/cadrecode_model.py replay \
   --bundle tests/fixtures/cadrecode-references --c2 tests/fixtures/c2/cadrecode \
   --frozen tests/fixtures/cadrecode-model --out .scratch/cadrecode-model-replay \
-  --target-timeout 10
+  --workers 1 --target-timeout 10 --program-timeout 5 --alignment-timeout 5 \
+  --score-timeout 30
 cmp .scratch/cadrecode-model-replay/rows.jsonl tests/fixtures/cadrecode-model/replay/rows.jsonl
 cmp .scratch/cadrecode-model-replay/summary.json tests/fixtures/cadrecode-model/replay/summary.json
 ```
@@ -188,3 +189,12 @@ The oracle returned typed allocation errors on 268, 579 and 831.
 A separate mesh capture reproduced all three rows. Gym rejected these
 programs at sketch construction, reporting crossing loops on 268 and
 579 and free edges that do not form one closed loop on 831.
+
+### Native CI replay
+
+At `df4b873b`, both Ubuntu 24.04 runners reproduced the 16 profiled rows
+including 262 and then all 968 canonical rows and the summary above byte
+for byte. Every timing and full replay job reported zero timeouts. Each
+job uploaded machine diagnostics and per-stem timing measurements.
+[Calibration](../../../docs/adr/0055-calibrate-the-cad-recode-model-replay-deadlines.md) ·
+[CI run](https://github.com/arris-labs/arris-gym/actions/runs/49395952494)
