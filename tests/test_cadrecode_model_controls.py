@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from collections import Counter
@@ -11,8 +12,19 @@ from pathlib import Path
 from typing import TypedDict, cast
 
 import numpy as np
+import pytest
 
-from _cadrecode_capture import Point
+from _cadrecode_capture import FaceMesh, Point, ReferenceMesh, SolidMesh, Stage
+from _cadrecode_metrics import (
+    _chamfer,
+    _coordinates,
+    _mesh_iou,
+    _prediction_coordinates,
+    _reference_coordinates,
+    _seed,
+    _surface_points,
+    grade_meshes,
+)
 from _cadrecode_sampling import CloudTransform
 from arris_gym.reward._surface import nearest_squared
 
@@ -62,6 +74,38 @@ _PATH = Path(__file__).parent / "fixtures" / "cadrecode-model" / "metric-control
 _CONTROLS = cast(_Controls, json.loads(_PATH.read_bytes()))
 
 
+def _triangulated_box(bounds: _Box) -> SolidMesh:
+    lo, hi = bounds
+    x, y, z = lo
+    u, v, w = hi
+    vertices = (
+        (x, y, z),
+        (u, y, z),
+        (u, v, z),
+        (x, v, z),
+        (x, y, w),
+        (u, y, w),
+        (u, v, w),
+        (x, v, w),
+    )
+    quads = ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))
+    return SolidMesh(
+        faces=tuple(
+            FaceMesh(
+                vertices=(vertices[a], vertices[b], vertices[c], vertices[d]),
+                triangles=((0, 1, 2), (0, 2, 3)),
+                triangle_count=2,
+            )
+            for a, b, c, d in quads
+        ),
+        face_count=6,
+    )
+
+
+def _box_mesh(boxes: list[_Box]) -> ReferenceMesh:
+    return ReferenceMesh(solids=tuple(_triangulated_box(box) for box in boxes))
+
+
 def test_reference_scale_and_translation_agree_in_both_frames() -> None:
     """The same prediction lands on all bounds in world and metric coordinates."""
     frame = _CONTROLS["frame"]
@@ -73,8 +117,8 @@ def test_reference_scale_and_translation_agree_in_both_frames() -> None:
     generated = np.array(frame["generated_bounds"])
     metric = np.array(frame["metric_bounds"])
     np.testing.assert_array_equal(world, transform.to_world(generated / 50))
-    np.testing.assert_array_equal(metric, transform.to_cloud(world) / 2 + 0.5)
-    np.testing.assert_array_equal(metric, generated / 100 + 0.5)
+    np.testing.assert_array_equal(metric, _reference_coordinates(world, transform))
+    np.testing.assert_array_equal(metric, _prediction_coordinates(generated))
 
 
 def test_chamfer_controls_sum_means_of_squared_distances() -> None:
@@ -86,6 +130,7 @@ def test_chamfer_controls_sum_means_of_squared_distances() -> None:
         backward = math.fsum(nearest_squared(b, a).tolist()) / len(b)
         assert [forward, backward] == control["directional_means"]
         assert 1000 * (forward + backward) == control["distance_times_1000"]
+        assert _chamfer(a, b) == control["distance_times_1000"]
 
 
 def test_box_controls_cover_overlap_and_complete_union() -> None:
@@ -111,6 +156,9 @@ def test_box_controls_cover_overlap_and_complete_union() -> None:
         assert intersection == control["intersection_volume"]
         assert union == control["union_volume"]
         assert intersection / union == Fraction(*control["iou_ratio"])
+        ref_mesh = _coordinates(_box_mesh(reference), lambda xyz: xyz)
+        pred_mesh = _coordinates(_box_mesh(prediction), lambda xyz: xyz)
+        assert _mesh_iou(ref_mesh, pred_mesh) == pytest.approx(float(intersection / union))
 
 
 def test_invalidity_controls_preserve_surface_and_volume_evidence() -> None:
@@ -131,3 +179,79 @@ def test_invalidity_controls_preserve_surface_and_volume_evidence() -> None:
         assert volume_times_6 == control["signed_volume_times_6"]
         assert has_surface is control["has_surface_area"]
         assert (not unpaired and volume_times_6 > 0) is control["valid_for_iou"]
+        face = FaceMesh(
+            vertices=tuple(control["vertices"]),
+            triangles=tuple(control["triangles"]),
+            triangle_count=len(control["triangles"]),
+        )
+        reference = ReferenceMesh(solids=(SolidMesh(faces=(face,), face_count=1),))
+        grade = grade_meshes(
+            Stage[ReferenceMesh](status="ok", payload=reference),
+            Stage[ReferenceMesh](status="ok", payload=reference),
+            reference_sha256="1" * 64,
+            prediction_sha256="2" * 64,
+            transform=CloudTransform(center_mm=(0, 0, 0), cloud_units_per_mm=0.02),
+            revision="controls",
+            stem="0",
+        )
+        if control["valid_for_iou"]:
+            assert grade.iou.status == "ok", grade.iou.message
+            assert grade.iou.payload == 1
+        else:
+            assert grade.iou.status == "failed"
+        assert (grade.chamfer.status == "ok") is has_surface
+
+
+def test_solid_union_preserves_inner_shell_and_refuses_vertex_contact() -> None:
+    outer, inner = _box_mesh(
+        [((0, 0, 0), (1, 1, 1)), ((0.25, 0.25, 0.25), (0.75, 0.75, 0.75))]
+    ).solids
+    inner_reversed = tuple(
+        face.model_copy(update={"triangles": tuple((a, c, b) for a, b, c in face.triangles)})
+        for face in inner.faces
+    )
+    hollow = ReferenceMesh(solids=(SolidMesh(faces=outer.faces + inner_reversed, face_count=12),))
+    solid = ReferenceMesh(solids=(outer,))
+    assert _mesh_iou(
+        _coordinates(hollow, lambda xyz: xyz), _coordinates(solid, lambda xyz: xyz)
+    ) == pytest.approx(7 / 8)
+
+    touching = _triangulated_box(((1, 1, 1), (2, 2, 2)))
+    pinched = ReferenceMesh(solids=(SolidMesh(faces=outer.faces + touching.faces, face_count=12),))
+    with pytest.raises(ValueError, match="non-manifold vertex"):
+        _mesh_iou(_coordinates(pinched, lambda xyz: xyz), _coordinates(solid, lambda xyz: xyz))
+
+
+def test_face_local_welding_uses_eight_decimal_places_with_ties_to_even() -> None:
+    box = _triangulated_box(((0, 0, 0), (1, 1, 1)))
+    unchanged = _coordinates(ReferenceMesh(solids=(box,)), lambda xyz: xyz)
+
+    def offset_side(offset: float) -> ReferenceMesh:
+        side = box.faces[-1]
+        shifted_side = side.model_copy(
+            update={"vertices": tuple((x + offset, y, z) for x, y, z in side.vertices)}
+        )
+        return ReferenceMesh(
+            solids=(box.model_copy(update={"faces": (*box.faces[:-1], shifted_side)}),)
+        )
+
+    at_tie = _coordinates(offset_side(0.5e-8), lambda xyz: xyz)
+    assert _mesh_iou(at_tie, unchanged) == 1
+    outside_key = _coordinates(offset_side(0.6e-8), lambda xyz: xyz)
+    with pytest.raises(ValueError, match="open boundary"):
+        _mesh_iou(outside_key, unchanged)
+
+
+def test_seeded_reference_and_prediction_samples_repeat_and_are_independent() -> None:
+    path = "cadrecode-v1-demo-mesh-v1:controls/0/reference"
+    seed = int.from_bytes(hashlib.sha256(path.encode()).digest()[:8], "big")
+    assert _seed("controls", "0", "reference") == seed
+    assert _seed("controls", "1", "reference") != seed
+    mesh = _coordinates(_box_mesh([((0, 0, 0), (1, 1, 1)), ((3, 0, 0), (4, 1, 1))]), lambda p: p)
+    reference = _surface_points(mesh, seed)
+    assert reference.shape == (8192, 3)
+    assert np.any(reference[:, 0] <= 1)
+    assert np.any(reference[:, 0] >= 3)
+    np.testing.assert_array_equal(reference, _surface_points(mesh, seed))
+    prediction = _surface_points(mesh, _seed("controls", "0", "prediction"))
+    assert not np.array_equal(reference, prediction)

@@ -23,7 +23,8 @@ stage ruff-lint uv run --locked ruff check --quiet
 stage mypy uv run --locked mypy
 stage pytest uv run --locked pytest
 if [ -x tools/oracle/.venv/bin/python ]; then
-  stage pytest-cadrecode-oracle uv run --locked pytest -m oracle tests/test_cadrecode_references.py
+  stage pytest-cadrecode-oracle uv run --locked pytest -m oracle \
+    tests/test_cadrecode_references.py tests/test_cadrecode_model_mesh.py
 else
   echo "gate: pytest-cadrecode-oracle skipped (see tools/oracle/README.md for setup)"
 fi

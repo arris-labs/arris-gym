@@ -44,7 +44,7 @@ import struct
 import sys
 import time
 import traceback
-from typing import Any
+from typing import Any, Literal
 
 import cadquery as cq
 from OCP.Bnd import Bnd_Box
@@ -215,6 +215,8 @@ def run_program(text: str) -> dict[str, Any]:
 _MESH_DEFLECTION = 0.001
 _MESH_ANGLE = 0.1
 REFERENCE_FLAG = "--cadrecode-reference"
+PREDICTION_MESH_FLAG = "--cadrecode-prediction-mesh"
+type _Mode = Literal["fidelity", "reference", "prediction_mesh"]
 
 
 def _face_mesh(face: cq.Face) -> dict[str, Any]:
@@ -252,6 +254,13 @@ def _mesh_shape(shape: cq.Shape) -> dict[str, Any]:
     return {"solids": solids}
 
 
+def _mesh_stage(shape: cq.Shape) -> dict[str, Any]:
+    try:
+        return {"payload": _mesh_shape(shape), "message": ""}
+    except Exception as exc:  # noqa: BLE001 - tessellation has its own outcome
+        return {"payload": None, "message": f"{type(exc).__name__}: {exc}"}
+
+
 def _reference_report(text: str) -> dict[str, Any]:
     report, shape = _evaluate(text)
     report.update(solids=None, export=None, mesh=None)
@@ -272,10 +281,23 @@ def _reference_report(text: str) -> dict[str, Any]:
         }
     except Exception as exc:  # noqa: BLE001 - record failures independently
         report["export"] = {"payload": None, "message": f"{type(exc).__name__}: {exc}"}
-    try:
-        report["mesh"] = {"payload": _mesh_shape(shape), "message": ""}
-    except Exception as exc:  # noqa: BLE001 - record failures independently
-        report["mesh"] = {"payload": None, "message": f"{type(exc).__name__}: {exc}"}
+    report["mesh"] = _mesh_stage(shape)
+    return report
+
+
+def _prediction_mesh_report(text: str) -> dict[str, Any]:
+    report, shape = _evaluate(text)
+    report.update(solids=None, mesh=None)
+    if shape is None:
+        return report
+    solids = _count(shape, TopAbs_SOLID)
+    if not solids:
+        report.update(status="no_result", message="the shape has no solids")
+        return report
+    report["solids"] = solids
+    if not BRepCheck_Analyzer(shape.wrapped).IsValid():
+        report.update(status="invalid", message="BRepCheck_Analyzer: shape is not valid")
+    report["mesh"] = _mesh_stage(shape)
     return report
 
 
@@ -336,7 +358,7 @@ def _close_all_but(keep: tuple[int, ...]) -> None:
         os.closerange(low + 1, high)
 
 
-def _child(result_w: int, stderr_w: int, payload: int, *, reference: bool) -> None:
+def _child(result_w: int, stderr_w: int, payload: int, *, mode: _Mode) -> None:
     """Run the program in ``payload`` as an exec'd oracle worker would; never returns."""
     code = _RAISED
     try:
@@ -349,7 +371,12 @@ def _child(result_w: int, stderr_w: int, payload: int, *, reference: bool) -> No
         _close_all_but((0, 1, 2, result_w, payload))
         child = os.getpid()
         text = _read_all(payload).decode("utf-8", "surrogatepass")
-        frame = _reference_report(text) if reference else run_program(text)
+        report_for = {
+            "fidelity": run_program,
+            "reference": _reference_report,
+            "prediction_mesh": _prediction_mesh_report,
+        }
+        frame = report_for[mode](text)
         report = json.dumps(frame, sort_keys=True) + "\n"
         # A child the program forked returns here too; only the child reports.
         if os.getpid() == child:
@@ -380,7 +407,7 @@ def _sweep() -> None:
 
 
 def _serve_one(
-    deadline: float, result_w: int, stderr_w: int, payload: int, *, reference: bool
+    deadline: float, result_w: int, stderr_w: int, payload: int, *, mode: _Mode
 ) -> bytes:
     """Run one program in a child under this zygote's warding; its status record."""
     sys.stdout.flush()
@@ -390,7 +417,7 @@ def _serve_one(
     except OSError as e:
         return _STATUS.pack(_UNAVAILABLE, e.errno or errno.EAGAIN, 0)
     if pid == 0:
-        _child(result_w, stderr_w, payload, reference=reference)
+        _child(result_w, stderr_w, payload, mode=mode)
     for fd in (result_w, stderr_w, payload):
         os.close(fd)
     pidfd = os.pidfd_open(pid)
@@ -412,7 +439,7 @@ def _serve_one(
     return _STATUS.pack(_EXITED, os.waitstatus_to_exitcode(status), 1)
 
 
-def serve(channel_fd: int, *, reference: bool = False) -> None:
+def serve(channel_fd: int, *, mode: _Mode = "fidelity") -> None:
     """The oracle zygote: say ready on the channel, then serve jobs to its end."""
     # PID 1 of its namespace receives from inside it only the signals it
     # handles; Python handles SIGINT, which a child could send, so it is
@@ -432,7 +459,7 @@ def serve(channel_fd: int, *, reference: bool = False) -> None:
         (deadline,) = _JOB.unpack(message)
         status_w, result_w, stderr_w, payload = fds
         try:
-            record = _serve_one(deadline, result_w, stderr_w, payload, reference=reference)
+            record = _serve_one(deadline, result_w, stderr_w, payload, mode=mode)
             with contextlib.suppress(OSError):  # a caller that gave the job up
                 os.write(status_w, record)
         finally:
@@ -442,18 +469,22 @@ def serve(channel_fd: int, *, reference: bool = False) -> None:
 def main() -> None:
     worker = os.getpid()
     args = sys.argv[1:]
-    reference = args[:1] == [REFERENCE_FLAG]
-    if reference:
+    mode: _Mode = "fidelity"
+    if args[:1] == [REFERENCE_FLAG]:
+        mode = "reference"
+    elif args[:1] == [PREDICTION_MESH_FLAG]:
+        mode = "prediction_mesh"
+    if mode != "fidelity":
         args = args[1:]
     if len(args) == 4 and args[0] == ZYGOTE_FLAG:
         # The payload holds no program and the result carries nothing: the
         # zygote answers on its channel, its children on their own pipes.
         os.close(int(args[1]))
         os.close(int(args[2]))
-        serve(int(args[3]), reference=reference)
+        serve(int(args[3]), mode=mode)
         return
-    if reference:
-        raise ValueError(f"{REFERENCE_FLAG} requires an oracle zygote")
+    if mode != "fidelity":
+        raise ValueError(f"{sys.argv[1]} requires an oracle zygote")
     if len(sys.argv) == 3:  # the oracle worker: payload and result descriptors
         text = _read_all(int(sys.argv[1])).decode("utf-8", "surrogatepass")
         out = int(sys.argv[2])

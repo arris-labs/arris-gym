@@ -41,6 +41,7 @@ dev = [
     "actionlint-py==1.7.12.25",
     "huggingface-hub==2.4.0",
     "hypothesis>=6.140",
+    "manifold3d==3.1.1", # Offline CAD-Recode mesh grading (ADR-0053).
     "mypy>=1.18",
     "pyarrow==26.0.1",
     "pytest>=8.4",

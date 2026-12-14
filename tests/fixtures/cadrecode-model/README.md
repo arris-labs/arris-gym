@@ -95,3 +95,27 @@ uv run --locked --offline python tools/cadrecode_model.py capture \
   --out tests/fixtures/cadrecode-model/predictions
 sha256sum tests/fixtures/cadrecode-model/predictions/manifest.json
 ```
+
+## Prediction mesh capture
+
+Sync the locked oracle environment with system CPython 3.12. Capture a
+slice by repeating `--stem`, or omit the option to capture the full
+validated prediction manifest.
+
+```sh
+uv sync --locked --project tools/oracle --python /usr/bin/python3.12
+uv run --locked --offline python tools/cadrecode_model.py mesh \
+  --bundle tests/fixtures/cadrecode-references --c2 tests/fixtures/c2/cadrecode \
+  --predictions tests/fixtures/cadrecode-model/predictions \
+  --out .scratch/cadrecode-model-mesh --stem 103 --stem 900
+```
+
+The mesh manifest records the reference and prediction manifest hashes,
+oracle worker and lock hashes, and the CAD-Recode mesh grade recipe.
+Each selected stem retains its attributed cloud and program identities,
+the oracle's checked program outcome if attempted, and the mesh outcome.
+Successful meshes are gzip files named for their uncompressed SHA-256.
+Offline grading uses these files and the complete reference mesh with
+Manifold 3.1.1 from the locked development environment. The two metrics
+and their missing prerequisites are specified in
+[ADR-0053](../../../docs/adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md).

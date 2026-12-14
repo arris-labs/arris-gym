@@ -105,30 +105,43 @@ def sample_cloud(mesh: ReferenceMesh, seed: int) -> tuple[CloudTransform, bytes]
 
 
 def _sample_triangles(triangles: _Points, face_sizes: list[int], seed: int) -> bytes:
-    a, b, c = np.moveaxis(triangles, 1, 0)
-    ab, ac = b - a, c - a
-    cross = np.cross(ab, ac)
-    # Rescale before taking lengths so squaring cannot underflow a small face.
-    largest = np.abs(cross).max(axis=1)
-    scaled = cross / np.where(largest > 0, largest, 1.0)[:, None]
-    nx, ny, nz = scaled.T
-    lengths = np.sqrt(nx * nx + ny * ny + nz * nz)
-    twice_areas = largest * lengths
+    scaled, lengths, twice_areas = _surface_areas(triangles)
     first = 0
     for size in face_sizes:
         end = first + size
         if not np.any(twice_areas[first:end] > 0):
             raise ValueError("a mesh face has no area to sample")
         first = end
-    cumulative = np.asarray(list(itertools.accumulate(twice_areas.tolist())), dtype=np.float64)
-    rng = np.random.Generator(np.random.PCG64(seed))
-    total = cumulative[-1]
-    draws = np.minimum(rng.random(_POINTS) * total, np.nextafter(total, 0.0))
-    selected = np.searchsorted(cumulative, draws, side="right")
-    offsets = rng.random((_POINTS, 2))
-    u, v = np.where(offsets.sum(axis=1)[:, None] > 1.0, 1.0 - offsets, offsets).T
-    xyz = a[selected] + u[:, None] * ab[selected] + v[:, None] * ac[selected]
+    selected, xyz = _draw_surface(triangles, twice_areas, _POINTS, seed)
     normals = scaled[selected] / lengths[selected, None]
     order = np.lexsort((xyz[:, 0], xyz[:, 1], xyz[:, 2]))
     data = np.asarray(np.concatenate((xyz, normals), axis=1)[order], dtype=np.dtype(_DTYPE))
     return data.tobytes(order="C")
+
+
+def _surface_areas(triangles: _Points) -> tuple[_Points, _Points, _Points]:
+    a, b, c = np.moveaxis(triangles, 1, 0)
+    cross = np.cross(b - a, c - a)
+    # Rescale before taking lengths so squaring cannot underflow a small face.
+    largest = np.abs(cross).max(axis=1)
+    scaled = cross / np.where(largest > 0, largest, 1.0)[:, None]
+    nx, ny, nz = scaled.T
+    lengths = np.sqrt(nx * nx + ny * ny + nz * nz)
+    return scaled, lengths, largest * lengths
+
+
+def _draw_surface(
+    triangles: _Points, twice_areas: _Points, count: int, seed: int
+) -> tuple[npt.NDArray[np.intp], _Points]:
+    cumulative = np.asarray(list(itertools.accumulate(twice_areas.tolist())), dtype=np.float64)
+    total = cumulative[-1]
+    if not np.isfinite(total) or total <= 0.0:
+        raise ValueError("the mesh has no finite positive surface area")
+    rng = np.random.Generator(np.random.PCG64(seed))
+    draws = np.minimum(rng.random(count) * total, np.nextafter(total, 0.0))
+    selected = np.searchsorted(cumulative, draws, side="right")
+    offsets = rng.random((count, 2))
+    u, v = np.where(offsets.sum(axis=1)[:, None] > 1.0, 1.0 - offsets, offsets).T
+    a, b, c = np.moveaxis(triangles, 1, 0)
+    xyz = a[selected] + u[:, None] * (b - a)[selected] + v[:, None] * (c - a)[selected]
+    return selected, xyz

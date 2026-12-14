@@ -76,7 +76,7 @@ and `tools/cadrecode_model.py` with `--bundle "$R" --c2 "$F/c2/cadrecode"`.
   on all inputs. Pin the manifest digest and reproduction command in
   `$P/README.md`. Verify 968 terminal records, one attempt per input,
   extraction from raw bytes and rejection of changed clouds or settings.
-- [ ] Step 4 **[3]** — Add `mesh --predictions "$P/predictions"` and offline
+- [x] Step 4 **[3]** — Add `mesh --predictions "$P/predictions"` and offline
   metric computation. Test all pieces of a separated compound, malformed
   text, invalid meshes, worker death and recovery, seeded repeatability
   and Hypothesis text through the oracle path. Run step 1 controls.

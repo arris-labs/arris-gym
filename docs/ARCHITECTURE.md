@@ -22,7 +22,7 @@ src/arris_gym/
 tools/oracle/  its own uv env: CadQuery/OCP, run and never imported
 tools/benchcad/  Vision2Code prediction capture and offline replay (ADR-0032)
 tools/cadrecode_references.py  CAD-Recode validation reference capture and offline replay
-tools/cadrecode_model.py  original CAD-Recode prediction capture
+tools/cadrecode_model.py  original CAD-Recode prediction and oracle mesh capture
 tools/cadrecode_inference/  locked CUDA decoder environment, invoked as a subprocess
 ```
 
@@ -966,6 +966,10 @@ measurements below give the tested scope.
 - CAD-Recode prediction capture pins the assets, prompt, greedy decoding,
   seed, precision and CUDA environment. Cross-architecture scoring uses
   the frozen response and program bytes from that capture.
+- The CAD-Recode mesh grade uses digests of the two frozen mesh payloads
+  and records the metric recipe and its dependency versions. The Chamfer
+  draws use independent per-stem, per-side PCG64 seeds and the distance
+  reduction follows a fixed order (ADR-0053).
 - **Body bytes depend on the model's history** (ADR-0001), and a fresh model
   reproduces them exactly: across processes, under different `PYTHONHASHSEED`,
   with `write_step` likewise. So the body's digest is the SHA-256 of the
@@ -1127,6 +1131,15 @@ The original CAD-Recode decoder runs in its own locked CUDA environment.
 It loads the pinned safetensors checkpoint and tokenizer, accepts the
 verified cloud bytes and returns text. Execution of that text belongs to
 isolated program workers (ADRs 0001–0004).
+
+The CAD-Recode prediction mesh worker runs the extracted program bytes in
+an oracle zygote child. It checks shapes that contain solids with Open
+CASCADE's B-Rep checker and records the complete attributed tessellation
+at the same settings as reference capture. A shape that fails the checker
+can still yield mesh evidence. A failed tessellation keeps the completed
+program outcome. The caller verifies the frame's program hash and solid,
+face and triangle counts before freezing the mesh.
+[Prediction mesh commands](../tests/fixtures/cadrecode-model/README.md#prediction-mesh-capture)
 
 Two measurements **agree** when volume, area, centroid and bounds are each
 inside the **agreement tolerance** (`fidelity/_agreement.py`, ADR-0005), set
@@ -1470,6 +1483,15 @@ triangle normals. The manifest binds the versioned recipe to the original
 demo and records a per-stem PCG64 seed, reversible bounds-based transform
 and cloud hash. See
 [ADR-0051](adr/0051-freeze-complete-cad-recode-references-and-seeded-clouds.md).
+
+The CAD-Recode mesh grade places the complete reference and prediction
+meshes in the shared frame defined by ADR-0053. It computes the scaled
+squared Chamfer distance on seeded surface points and volumetric mesh
+IoU with the pinned Manifold Boolean operations. The two metrics have
+independent outcomes. Open or inward-wound geometry can supply a
+Chamfer distance if it has finite triangles and positive surface area.
+The mesh grade reads the frozen reference mesh independently of the
+Gym target's admission.
 
 Offline `tools/cadrecode_references.py replay --bundle DIR --c2 C2 --out DIR`
 joins every capture and C2 identity before reading any selected payloads.
