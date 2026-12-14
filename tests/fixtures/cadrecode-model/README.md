@@ -1,5 +1,7 @@
 # CAD-Recode validation model replay
 
+[Comparative report and regeneration command](../../../docs/reports/cadrecode-validation-model-rescoring.md)
+
 The [frozen validation inputs](../cadrecode-references/README.md) use the
 world transform and seeded clouds from ADR-0051. The original model and the
 validation data are by Danila Rukhovich, Elona Dupont, Dimitrios Mallis,

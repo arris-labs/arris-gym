@@ -99,7 +99,7 @@ and `tools/cadrecode_model.py` with `--bundle "$R" --c2 "$F/c2/cadrecode"`.
   record the calibration in an ADR. Require matching slice bytes without
   timeouts at final settings before full replay. Compare both runs to
   local pins, investigate differences and rerun affected checks.
-- [ ] Step 9 **[2]** — Generate `docs/reports/cadrecode-validation-model-rescoring.md`
+- [x] Step 9 **[2]** — Generate `docs/reports/cadrecode-validation-model-rescoring.md`
   from verified rows. Test regeneration against the committed tables.
   Include commands, hashes, CI evidence, exceptions and source citations.
 
