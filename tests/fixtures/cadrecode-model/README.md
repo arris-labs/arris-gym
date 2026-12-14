@@ -123,6 +123,10 @@ Offline grading uses these files and the complete reference mesh with
 Manifold 3.1.1 from the locked development environment. The two metrics
 and their missing prerequisites are specified in
 [ADR-0053](../../../docs/adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md).
+The v2 mesh grade reduces the Boolean meshes to exact signed volumes
+before rounding IoU. The frozen mesh capture carries the original
+recipe pin and the Chamfer draws use its seed domain.
+[ADR-0054](../../../docs/adr/0054-reduce-cad-recode-mesh-volumes-exactly.md)
 
 ## Offline comparative replay
 
@@ -153,9 +157,9 @@ fixture.
 | Replay evidence | SHA-256 |
 | --- | --- |
 | [Mesh manifest](meshes/manifest.json) | `c889f7d0003b19c8a172742fea93a4d60162b9bba757bbbab1fb4f93ccfea146` |
-| [Canonical rows](replay/rows.jsonl) | `fc169d95213c5a9e95ce2a8fb25e56b849506317fb3e1e01123c872968610fb9` |
-| [Canonical summary](replay/summary.json) | `c110ec908faa09d8475f3055df398b398ad18a9d191977e3e3986926b7c35781` |
-| Replay digest | `659cf916176d8839e18c7e79cc1687c3eca8e2dfcec4d78707f7d3934d8d6d18` |
+| [Canonical rows](replay/rows.jsonl) | `ef29a2f9affc74a534059dbed86cf769eba063fe6a3121ad255e0681c6564966` |
+| [Canonical summary](replay/summary.json) | `eaa5efdf7c0368d7285eadbd17663a599edfd65482f732c0c444ae8f50f730f0` |
+| Replay digest | `b68fcdc91892c08266efa0165294a144a9851769568e002fbef07d7783ebe78b` |
 
 Two local x86-64 replays on arris 0.14.0 produced identical canonical rows
 and summary bytes with one worker and zero crashes or timeouts. They used
@@ -169,7 +173,7 @@ disputed targets passed admission and their independent checks.
 The [local profile](local-profile.json) gives both wall times, stage
 totals and the four slowest stems per stage ranked by the longer of
 their two measurements. Stem 262 was slowest at target admission
-in both runs, taking 2.126 s and 2.105 s.
+in both runs, taking 2.162 s and 2.204 s.
 
 Mesh IoU succeeded on 139 stems and Gym IoU succeeded on 25, all
 shared with the mesh grader. The three largest paired gaps, on 750,

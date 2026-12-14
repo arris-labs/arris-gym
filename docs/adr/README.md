@@ -70,3 +70,4 @@ training cycle starts from.
 | [0051](0051-freeze-complete-cad-recode-references-and-seeded-clouds.md) | Freeze complete CAD-Recode references and seeded clouds | accepted |
 | [0052](0052-calibrate-the-cad-recode-reference-replay-deadline.md) | Calibrate the CAD-Recode reference replay deadline | accepted |
 | [0053](0053-grade-cad-recode-predictions-in-the-reference-frame.md) | Grade CAD-Recode predictions in the reference frame | accepted |
+| [0054](0054-reduce-cad-recode-mesh-volumes-exactly.md) | Reduce CAD-Recode mesh volumes exactly | accepted |

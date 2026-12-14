@@ -161,6 +161,31 @@ def test_box_controls_cover_overlap_and_complete_union() -> None:
         assert _mesh_iou(ref_mesh, pred_mesh) == pytest.approx(float(intersection / union))
 
 
+def test_nested_cube_mesh_grade_is_exact() -> None:
+    """Concentric dyadic cubes give an exact IoU of the cube of their side ratio."""
+    path = _PATH.parent.parent / "regression" / "cadrecode-mesh-volume" / "expected.json"
+    expected = json.loads(path.read_bytes())
+    outer = float(expected["reference_half_side"])
+    inner = float(expected["prediction_half_side"])
+    reference = _box_mesh([((-outer, -outer, -outer), (outer, outer, outer))])
+    prediction = _box_mesh([((-inner, -inner, -inner), (inner, inner, inner))])
+    measure = grade_meshes(
+        Stage[ReferenceMesh](status="ok", payload=reference),
+        Stage[ReferenceMesh](status="ok", payload=prediction),
+        reference_sha256="1" * 64,
+        prediction_sha256="2" * 64,
+        transform=CloudTransform(
+            center_mm=(0, 0, 0), cloud_units_per_mm=expected["cloud_units_per_mm"]
+        ),
+        revision="controls",
+        stem="0",
+    )
+    iou = Fraction(*expected["iou"])
+    assert iou == (Fraction(inner) / Fraction(outer)) ** 3
+    assert measure.iou.status == "ok", measure.iou.message
+    assert measure.iou.payload == float(iou)
+
+
 def test_invalidity_controls_preserve_surface_and_volume_evidence() -> None:
     """A missing face or inward winding invalidates volume even with surface area."""
     for control in _CONTROLS["validity"]:

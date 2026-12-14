@@ -974,7 +974,9 @@ measurements below give the tested scope.
 - The CAD-Recode mesh grade uses digests of the two frozen mesh payloads
   and records the metric recipe and its dependency versions. The Chamfer
   draws use independent per-stem, per-side PCG64 seeds and the distance
-  reduction follows a fixed order (ADR-0053).
+  reduction follows a fixed order (ADR-0053). Mesh IoU reduces the returned
+  Boolean triangles to exact signed volumes, then rounds the ratio once
+  (ADR-0054).
 - **Body bytes depend on the model's history** (ADR-0001), and a fresh model
   reproduces them exactly: across processes, under different `PYTHONHASHSEED`,
   with `write_step` likewise. So the body's digest is the SHA-256 of the
@@ -1492,9 +1494,10 @@ and cloud hash. See
 The CAD-Recode mesh grade places the complete reference and prediction
 meshes in the shared frame defined by ADR-0053. It computes the scaled
 squared Chamfer distance on seeded surface points and volumetric mesh
-IoU with the pinned Manifold Boolean operations. The two metrics have
-independent outcomes. Open or inward-wound geometry can supply a
-Chamfer distance if it has finite triangles and positive surface area.
+IoU with the pinned Manifold Boolean operations and exact signed-volume
+reduction (ADR-0054). The two metrics have independent outcomes. Open or
+inward-wound geometry can supply a Chamfer distance if it has finite
+triangles and positive surface area.
 The mesh grade reads the frozen reference mesh independently of the
 Gym target's admission.
 

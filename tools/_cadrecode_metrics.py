@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import math
 from collections.abc import Callable
+from fractions import Fraction
 from importlib.metadata import version
 from typing import Final, Literal
 
@@ -18,7 +19,8 @@ from _cadrecode_sampling import CloudRecipe, CloudTransform, _draw_surface, _sur
 from arris_gym.reward._surface import nearest_squared
 
 _CONFIG = ConfigDict(frozen=True, extra="forbid")
-_RECIPE_ID: Final = "cadrecode-v1-demo-mesh-v1"
+_V1_RECIPE_ID: Final = "cadrecode-v1-demo-mesh-v1"
+_RECIPE_ID: Final = "cadrecode-v1-demo-mesh-v2"
 _SAMPLES: Final = 8192
 _SEED_BYTES = 8  # unsigned 64-bit prefix of SHA-256
 _CLOUD_DIVISOR = 2.0  # cloud [-1, 1] maps to the metric unit cube
@@ -35,11 +37,11 @@ type _Mesh = tuple[_Solid, ...]
 
 
 class MeshRecipe(BaseModel):
-    """Pins the distance sampling and the native Boolean implementation."""
+    """Pins the mesh measurement recipe and its dependency versions."""
 
     model_config = _CONFIG
 
-    id: Literal["cadrecode-v1-demo-mesh-v1"] = _RECIPE_ID
+    id: Literal["cadrecode-v1-demo-mesh-v1", "cadrecode-v1-demo-mesh-v2"] = _RECIPE_ID
     demo_revision: str = CloudRecipe().demo_revision
     demo_sha256: Sha256 = CloudRecipe().demo_sha256
     numpy_version: str = np.__version__
@@ -79,7 +81,8 @@ def _prediction_coordinates(points: _Points) -> _Points:
 
 
 def _seed(revision: str, stem: str, side: _Side) -> int:
-    key = f"{_RECIPE_ID}:{revision}/{stem}/{side}".encode()
+    # Keep the ADR-0053 Chamfer samples when the volume calculation changes.
+    key = f"{_V1_RECIPE_ID}:{revision}/{stem}/{side}".encode()
     return int.from_bytes(hashlib.sha256(key).digest()[:_SEED_BYTES], "big")
 
 
@@ -121,7 +124,7 @@ def _require_oriented_manifold(triangles: _Triangles) -> None:
             neighbor = links[vertex, neighbor]
 
 
-def _solid_manifold(solid: _Solid) -> mf.Manifold:
+def _solid_manifold(solid: _Solid) -> tuple[mf.Manifold, Fraction]:
     indices: dict[tuple[float, ...], int] = {}
     points: list[list[float]] = []
     triangles: list[_Triangles] = []
@@ -147,33 +150,46 @@ def _solid_manifold(solid: _Solid) -> mf.Manifold:
         raise ValueError("the mesh solid collapsed during welding")
     _require_oriented_manifold(faces)
     manifold = mf.Manifold(mf.Mesh(coords.astype(np.float32), faces.astype(np.uint32)))
-    _positive_volume(manifold, "mesh solid")
-    return manifold
+    return manifold, _positive_volume(manifold, "mesh solid")
 
 
-def _operation_volume(manifold: mf.Manifold, operation: str) -> float:
+def _operation_volume(manifold: mf.Manifold, operation: str) -> Fraction:
     status = manifold.status()
     if status != mf.Error.NoError:
         raise ValueError(f"{operation}: {status.name}")
-    volume = float(manifold.volume())
-    if not math.isfinite(volume):
+    mesh = manifold.to_mesh64()
+    coordinates = np.asarray(mesh.vert_properties[:, :3], dtype=np.float64)
+    if not np.isfinite(coordinates).all():
         raise ValueError(f"{operation} has a nonfinite volume")
-    return volume
+
+    # Binary floats are exact rationals with power-of-two denominators.
+    # Lift all coordinates to one integer lattice before summing the
+    # signed tetrahedra formed by the oriented triangles and the origin.
+    ratios = [tuple(value.as_integer_ratio() for value in point) for point in coordinates.tolist()]
+    denominator = max((d for point in ratios for _, d in point), default=1)
+    vertices = [tuple(n * (denominator // d) for n, d in point) for point in ratios]
+    six_volume = 0
+    for a, b, c in mesh.tri_verts.tolist():
+        ax, ay, az = vertices[a]
+        bx, by, bz = vertices[b]
+        cx, cy, cz = vertices[c]
+        six_volume += ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx)
+    return Fraction(six_volume, 6 * denominator**3)
 
 
-def _positive_volume(manifold: mf.Manifold, operation: str) -> float:
+def _positive_volume(manifold: mf.Manifold, operation: str) -> Fraction:
     volume = _operation_volume(manifold, operation)
-    if volume <= 0.0:
+    if volume <= 0:
         raise ValueError(f"{operation} has nonpositive signed volume")
     return volume
 
 
-def _union(mesh: _Mesh) -> tuple[mf.Manifold, float]:
+def _union(mesh: _Mesh) -> tuple[mf.Manifold, Fraction]:
     first, *rest = mesh
-    result = _solid_manifold(first)
-    volume = _positive_volume(result, "mesh solid")
+    result, volume = _solid_manifold(first)
     for solid in rest:
-        result = result + _solid_manifold(solid)
+        addition, _ = _solid_manifold(solid)
+        result = result + addition
         volume = _positive_volume(result, "mesh union")
     return result, volume
 
@@ -183,12 +199,12 @@ def _mesh_iou(reference: _Mesh, prediction: _Mesh) -> float:
     b, b_volume = _union(prediction)
     intersection = _operation_volume(a ^ b, "mesh intersection")
     union = a_volume + b_volume - intersection
-    if not math.isfinite(union) or union <= 0.0:
+    if union <= 0:
         raise ValueError("the mesh pair has an invalid union volume")
     ratio = intersection / union
-    if not 0.0 <= ratio <= 1.0:
+    if not 0 <= ratio <= 1:
         raise ValueError("the mesh pair has an IoU outside [0, 1]")
-    return ratio
+    return float(ratio)
 
 
 def _metric(measure: Callable[[], float]) -> Stage[FiniteFloat]:

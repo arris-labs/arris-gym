@@ -88,6 +88,7 @@ def frozen(
                 )
         rows.append(model._mesh_row(prediction, capture, oracle))
     manifest = model._mesh_manifest(pins, predictions, tuple(rows))
+    assert manifest.recipe.id == "cadrecode-v1-demo-mesh-v1"
     (mesh_directory / "manifest.json").write_bytes(model._manifest_bytes(manifest))
     return directory
 
@@ -134,9 +135,11 @@ def test_replay_preserves_reference_rows_and_writes_selected_stems_in_order(
         assert row["target_admitted"] is expected.pop("target_admitted")
         assert row["input_usable"] is expected.pop("input_usable")
         assert row["gym"]["reference"] == expected
+        assert row["mesh"]["recipe"]["id"] == "cadrecode-v1-demo-mesh-v2"
         assert "arris_gym" not in row["gym"]["versions"]
         assert "timings" not in row["gym"]
     summary = json.loads((first / "summary.json").read_bytes())
+    assert summary["mesh_recipe"] == rows[0]["mesh"]["recipe"]
     assert summary["rows_sha256"] == references._sha((first / "rows.jsonl").read_bytes())
     assert summary["digest"] == references._sha(
         references._canonical_json({k: v for k, v in summary.items() if k != "digest"})
