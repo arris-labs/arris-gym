@@ -369,6 +369,15 @@ merging and usable joined boundaries.
   `../arris/docs/ideas/arris-gym-0-14-bounds-and-tessellation.md`.
   [Reduced picture fixture](../tests/fixtures/regression/cq-sketch-contact-394/).
 
+### cadrecode-prediction-score-tessellation
+
+- Checked CAD-Recode prediction bodies for stems `26`, `297` and `954`
+  return `MeshFaceError` on arris 0.14.0 during scoring on both CI
+  architectures. The reduced predictions reproduce the errors when
+  self-scored. The arris follow-up is
+  `../arris/docs/ideas/cadrecode-prediction-score-tessellation.md`.
+  [Strict regression fixtures](../tests/fixtures/regression/cadrecode-prediction-score/).
+
 ### spindle-torus-revolve
 - What: arris refuses a revolve of an arc that stays on one side of the axis while its circle crosses it (the outer part of a spindle torus), `OpDegenerateError` "an arc's circle crosses the revolve axis: a spindle torus"; Open CASCADE builds it, V = pi (236 + 225 pi - 225 asin(4/5)) / 3 on the fixtures; the horn-torus finding (a circle that touches the axis) is its neighbour
 - Where: arris 0.10.0 and 0.11.1 `revolve`, reached by `cq`'s `Workplane.revolve` after `threePointArc`

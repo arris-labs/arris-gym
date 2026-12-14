@@ -306,8 +306,13 @@ The 51 torsion spring worker crashes remain in the denominator.
 968 usable inputs and 740 checked targets on x86-64 and aarch64 with zero
 timeouts. Of the 22 disputed stems, 19 pass the independent checks and
 three fail target admission before the checks can run.
-[Milestone 2](plans/cadrecode-validation-model-rescoring.md) compares both
-graders on one frozen prediction per usable input.
+
+**CAD-Recode validation milestone 2 complete.** The
+[model rescoring replay](reports/cadrecode-validation-model-rescoring.md)
+compares both graders on 968 frozen one-attempt records. It reproduces
+all rows and the summary byte for byte on x86-64 and aarch64 with zero
+timeouts. Mesh IoU succeeds on 139 stems and Gym IoU succeeds on 25,
+all shared with the mesh grader.
 
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
 Text2CAD-Bench if its data is released and the licence permits use. Run one-shot

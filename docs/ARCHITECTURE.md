@@ -22,7 +22,8 @@ src/arris_gym/
 tools/oracle/  its own uv env: CadQuery/OCP, run and never imported
 tools/benchcad/  Vision2Code prediction capture and offline replay (ADR-0032)
 tools/cadrecode_references.py  CAD-Recode validation reference capture and offline replay
-tools/cadrecode_model.py  original CAD-Recode prediction and oracle mesh capture
+tools/cadrecode_model.py  CAD-Recode prediction capture, oracle mesh capture and offline comparative replay
+tools/cadrecode_model_report.py  reproducible report from verified CAD-Recode replay rows
 tools/cadrecode_inference/  locked CUDA decoder environment, invoked as a subprocess
 ```
 
@@ -970,7 +971,10 @@ measurements below give the tested scope.
   binds each STEP, mesh and cloud to its uncompressed SHA-256.
 - CAD-Recode prediction capture pins the assets, prompt, greedy decoding,
   seed, precision and CUDA environment. Cross-architecture scoring uses
-  the frozen response and program bytes from that capture.
+  the frozen response and program bytes from that capture. The
+  [model rescoring replay](reports/cadrecode-validation-model-rescoring.md)
+  reproduces all 968 canonical rows and the summary on x86-64 and
+  aarch64 with zero timeouts at the limits in ADR-0055.
 - The CAD-Recode mesh grade uses digests of the two frozen mesh payloads
   and records the metric recipe and its dependency versions. The Chamfer
   draws use independent per-stem, per-side PCG64 seeds and the distance
@@ -1554,7 +1558,10 @@ successful distances and gives separate missing and failed counts. Native
 Gym process termination diagnostics and stage timings are in
 `diagnostics.json`. The two canonical files include the pinned dependency
 versions and omit the Gym version under ADR-0011.
-[ADR-0053](adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md)
+`tools/cadrecode_model_report.py` verifies and summarizes the canonical
+rows and summary to regenerate the committed comparison.
+[ADR-0053](adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md) ·
+[ADR-0055](adr/0055-calibrate-the-cad-recode-model-replay-deadlines.md)
 
 `arris-gym rescore benchcad [--slice F] [--targets F] [--out DIR] [--workers N] [--program-timeout SECONDS] [--score-timeout SECONDS]`
 (the `[corpus]` extra) runs the 300 slice programs under `cq`, scores each

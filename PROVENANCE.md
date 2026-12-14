@@ -366,6 +366,11 @@ the benchmark scorers used for comparison. No source code is copied.
   [ADR-0053](docs/adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md) ·
   [ADR-0054](docs/adr/0054-reduce-cad-recode-mesh-volumes-exactly.md)
 
+  The [validation comparison](docs/reports/cadrecode-validation-model-rescoring.md)
+  records 968 single-attempt inputs and the frozen replay hashes. Its
+  mesh grades use the demo-derived recipe above and keep the two graders'
+  failures in the report denominators.
+
   The CAD-Recode author directs readers to Cadrille's `evaluate.py`.
   The last commit touching that file before the answer is
   `07f396735f8a225f3a0ecae27caab0791f5244c0`. It confirms the

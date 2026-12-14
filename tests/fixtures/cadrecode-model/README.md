@@ -203,3 +203,8 @@ for byte. Every timing and full replay job reported zero timeouts. Each
 job uploaded machine diagnostics and per-stem timing measurements.
 [Calibration](../../../docs/adr/0055-calibrate-the-cad-recode-model-replay-deadlines.md) ·
 [CI run](https://github.com/arris-labs/arris-gym/actions/runs/49395952494)
+
+The verification replay at `03acfece` matched the same canonical files
+on both architectures with zero timeouts. Its artifacts also regenerate the
+[comparison report](../../../docs/reports/cadrecode-validation-model-rescoring.md)
+byte for byte. [Verification replay](https://github.com/arris-labs/arris-gym/actions/runs/49412829846)
