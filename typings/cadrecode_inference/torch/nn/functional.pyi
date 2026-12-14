@@ -1,0 +1,3 @@
+from torch import Tensor
+
+def linear(input: Tensor, weight: Tensor, bias: Tensor | None = ...) -> Tensor: ...

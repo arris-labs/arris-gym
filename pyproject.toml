@@ -74,7 +74,8 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PT", "T20", "BLE"]
 strict = true
 python_version = "3.12"
 files = ["src", "tests", "tools"]
-exclude = ["^tools/oracle/", "^tools/cadrecode_inference/", "^tests/fixtures/"]
+# The CUDA worker is checked in its own gate stage with version-specific stubs.
+exclude = ["^tools/oracle/", "^tools/cadrecode_inference/worker[.]py$", "^tests/fixtures/"]
 
 # pyarrow ships neither stubs nor py.typed; it is used in the corpus reader only.
 [[tool.mypy.overrides]]

@@ -86,12 +86,23 @@ for all three stems, including two with verdicts.
 | 152 | 1 | `a43fc6ccf8cb9dbd25bd1daa176ade298f11637b92714215a6e236bc759226a6` |
 | 166 | 2 | `69eb577b6a061cf7beaa90172c124f4e401ed0206ff3410a2501c173eb2f62d4` |
 
+## CAD-Recode prediction mesh capture
+
+`tools/cadrecode_model.py mesh` verifies the frozen prediction manifest
+against the reference inputs and sends each extracted program to an
+isolated oracle zygote child. The worker checks the result and meshes
+every solid in the prediction frame. The manifest retains failures at
+their original stage and records each complete mesh by its uncompressed
+SHA-256. The comparative replay reads these meshes offline.
+[Capture and replay commands](../../tests/fixtures/cadrecode-model/README.md#prediction-mesh-capture)
+
 ## Checks
 
 With the oracle environment synced, `tools/gate.sh` runs the offline
-CAD-Recode oracle worker controls and property in
-`tests/test_cadrecode_references.py`. The x86-64 CI test job syncs the oracle
-environment with Ubuntu 24.04's system CPython 3.12 before the gate. The
+CAD-Recode reference and prediction mesh worker controls and properties in
+`tests/test_cadrecode_references.py` and `tests/test_cadrecode_model_mesh.py`.
+The x86-64 CI test job syncs the oracle environment with Ubuntu 24.04's
+system CPython 3.12 before the gate. The
 locked `nlopt==2.7.1` provides only an x86-64 Linux wheel and has no source
 distribution. Both architectures run the gate and replay the frozen
 artefacts offline. The gate prints a skip notice for the oracle worker

@@ -21,6 +21,9 @@ stage arris-api uv run --locked tools/gen_arris_api.py --check
 stage ruff-format uv run --locked ruff format --check --quiet
 stage ruff-lint uv run --locked ruff check --quiet
 stage mypy uv run --locked mypy
+# Check the CUDA worker with its pinned API stubs in the root environment.
+stage mypy-cadrecode-inference env MYPYPATH=typings/cadrecode_inference \
+  uv run --locked mypy tools/cadrecode_inference/worker.py typings/cadrecode_inference
 stage pytest uv run --locked pytest
 if [ -x tools/oracle/.venv/bin/python ]; then
   stage pytest-cadrecode-oracle uv run --locked pytest -m oracle \

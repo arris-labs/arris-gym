@@ -71,3 +71,4 @@ training cycle starts from.
 | [0052](0052-calibrate-the-cad-recode-reference-replay-deadline.md) | Calibrate the CAD-Recode reference replay deadline | accepted |
 | [0053](0053-grade-cad-recode-predictions-in-the-reference-frame.md) | Grade CAD-Recode predictions in the reference frame | accepted |
 | [0054](0054-reduce-cad-recode-mesh-volumes-exactly.md) | Reduce CAD-Recode mesh volumes exactly | accepted |
+| [0055](0055-calibrate-the-cad-recode-model-replay-deadlines.md) | Calibrate the CAD-Recode model replay deadlines | accepted |

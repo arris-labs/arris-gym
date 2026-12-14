@@ -93,13 +93,13 @@ and `tools/cadrecode_model.py` with `--bundle "$R" --c2 "$F/c2/cadrecode"`.
   files to `$P/replay/`. Record SHA-256 hashes in `$P/README.md`.
   Save slow stems and stage timings in `$P/local-profile.json`. Reduce
   crashes, hangs and unexplained disagreements to regression fixtures.
-- [ ] Step 8 **[3]** **[CI]** **[conductor-run]** — Add
+- [x] Step 8 **[3]** **[CI]** **[conductor-run]** — Add
   `.github/workflows/cadrecode-model.yml`. Probe slow stems including 262
   on both architectures with one worker. Measure any new deadlines here and
   record the calibration in an ADR. Require matching slice bytes without
   timeouts at final settings before full replay. Compare both runs to
   local pins, investigate differences and rerun affected checks.
-- [ ] Step 9 **[2]** — Generate `docs/reports/cadrecode-validation-model-rescoring.md`
+- [x] Step 9 **[2]** — Generate `docs/reports/cadrecode-validation-model-rescoring.md`
   from verified rows. Test regeneration against the committed tables.
   Include commands, hashes, CI evidence, exceptions and source citations.
 
@@ -136,4 +136,12 @@ and `tools/cadrecode_model.py` with `--bundle "$R" --c2 "$F/c2/cadrecode"`.
   attention in the CUDA 12.8 environment for the RTX 5090. The
   [one-cloud proof](../../tests/fixtures/cadrecode-model/README.md#one-cloud-proof)
   records the exact capture and the pinned settings.
-- ⚠ OPEN: Which replay deadlines suffice? Agent decides from step 8 timings.
+- **Settled in step 8.** Keep one worker and deadlines of 10/5/5/30 s for
+  target/program/alignment/score. The initial CI probe was blocked by the
+  aarch64 mesh IoUs on 26 and 750. The ADR-0054 reduction fixed both.
+  The rerun at `df4b873b` matched all 16 profiled rows, including 262,
+  then all 968 rows and the summary on both architectures with zero
+  timeouts. The reference replay passed at the same commit.
+  [ADR-0055](../adr/0055-calibrate-the-cad-recode-model-replay-deadlines.md) ·
+  [Model CI](https://github.com/arris-labs/arris-gym/actions/runs/49395952494) ·
+  [Reference CI](https://github.com/arris-labs/arris-gym/actions/runs/49395952768)
