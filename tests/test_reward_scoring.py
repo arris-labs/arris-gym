@@ -88,6 +88,27 @@ def test_a_body_against_itself_scores_exactly_one(sandbox: ag.Sandbox) -> None:
         assert got.reward_version == DEFAULT_REWARD.version
 
 
+@pytest.mark.parametrize("stem", ["26", "297", "954"])
+@pytest.mark.xfail(
+    reason="arris 0.14.0 reports crossing polygon segments while tessellating checked bodies",
+    raises=AssertionError,
+    strict=True,
+)
+def test_checked_cadrecode_prediction_self_scores(sandbox: ag.Sandbox, stem: str) -> None:
+    path = fixture_cases.ROOT / "regression" / "cadrecode-prediction-score" / stem / "program.py"
+    candidate = sandbox.run(path.read_text(encoding="utf-8"), dialect="cq")
+    if candidate.status is not ag.Status.OK or candidate.body is None:
+        pytest.fail(f"{stem} did not build a checked body: {candidate.status}: {candidate.message}")
+    got = ag.score(candidate, candidate.body, sandbox=sandbox)
+    if got.status is not ag.Status.OK and (
+        got.status is not ag.Status.RUNTIME or not got.message.startswith("arris.MeshFaceError:")
+    ):
+        pytest.fail(f"{stem} unexpectedly scored {got.status}: {got.message}")
+    assert got.status is ag.Status.OK, got.message
+    if (got.iou_route, got.iou, got.reward) != (ag.IouRoute.EXACT, 1.0, 1.0):
+        pytest.fail(f"{stem} did not self-score exactly one: {got}")
+
+
 @pytest.mark.parametrize("slug", SLUGS)
 def test_the_worker_gives_the_in_process_terms_bit_for_bit(sandbox: ag.Sandbox, slug: str) -> None:
     candidate, target = _fixture(slug)

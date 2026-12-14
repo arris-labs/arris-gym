@@ -186,6 +186,9 @@ Gym scoring and returned native `arris.MeshFaceError` diagnostics for
 crossing polygon segments. Each retains its diagnostic and reward in
 the canonical row. A seven-stem offline probe reproduced the rows for
 262, the three sampled pairs and the three tessellation failures.
+The [reduced prediction bodies](../regression/cadrecode-prediction-score/)
+also reproduce tessellation failures when scored against themselves in
+the prediction frame.
 
 The oracle returned typed allocation errors on 268, 579 and 831.
 A separate mesh capture reproduced all three rows. Gym rejected these
