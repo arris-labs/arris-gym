@@ -88,7 +88,7 @@ and `tools/cadrecode_model.py` with `--bundle "$R" --c2 "$F/c2/cadrecode"`.
   Reject duplicate, missing, extra and mismatched identities. Test shuffled
   inputs, altered payloads and repeated `--stem` on full mesh and replay
   inputs. Assert the four-row accounting fixture below.
-- [ ] Step 7 **[2]** **[conductor-run]** — Run step 4 with `--out "$P/meshes"`
+- [x] Step 7 **[2]** **[conductor-run]** — Run step 4 with `--out "$P/meshes"`
   and step 6 twice locally. Pin the mesh manifest and copy verified canonical
   files to `$P/replay/`. Record SHA-256 hashes in `$P/README.md`.
   Save slow stems and stage timings in `$P/local-profile.json`. Reduce

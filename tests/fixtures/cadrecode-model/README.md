@@ -1,4 +1,4 @@
-# CAD-Recode validation predictions
+# CAD-Recode validation model replay
 
 The [frozen validation inputs](../cadrecode-references/README.md) use the
 world transform and seeded clouds from ADR-0051. The original model and the
@@ -98,16 +98,17 @@ sha256sum tests/fixtures/cadrecode-model/predictions/manifest.json
 
 ## Prediction mesh capture
 
-Sync the locked oracle environment with system CPython 3.12. Capture a
-slice by repeating `--stem`, or omit the option to capture the full
-validated prediction manifest.
+Sync the locked oracle environment with system CPython 3.12. Capture the
+full prediction manifest into a fresh output directory. Repeat `--stem`
+to capture a slice.
 
 ```sh
 uv sync --locked --project tools/oracle --python /usr/bin/python3.12
 uv run --locked --offline python tools/cadrecode_model.py mesh \
   --bundle tests/fixtures/cadrecode-references --c2 tests/fixtures/c2/cadrecode \
   --predictions tests/fixtures/cadrecode-model/predictions \
-  --out .scratch/cadrecode-model-mesh --stem 103 --stem 900
+  --out .scratch/cadrecode-model-mesh
+sha256sum .scratch/cadrecode-model-mesh/manifest.json
 ```
 
 The mesh manifest records the reference and prediction manifest hashes,
@@ -115,6 +116,9 @@ oracle worker and lock hashes, and the CAD-Recode mesh grade recipe.
 Each selected stem retains its attributed cloud and program identities,
 the oracle's checked program outcome if attempted, and the mesh outcome.
 Successful meshes are gzip files named for their uncompressed SHA-256.
+The [frozen manifest](meshes/manifest.json) has 968 mesh records with
+214 complete prediction meshes. The oracle reported zero worker crashes
+and zero timeouts at its 30 s program deadline.
 Offline grading uses these files and the complete reference mesh with
 Manifold 3.1.1 from the locked development environment. The two metrics
 and their missing prerequisites are specified in
@@ -122,16 +126,18 @@ and their missing prerequisites are specified in
 
 ## Offline comparative replay
 
-The frozen directory must contain the complete `predictions/` and
-`meshes/` captures. The following command verifies their identities and
-payloads and grades two selected stems using the locked Gym environment.
-Omit `--stem` to grade every validation stem.
+The frozen directory contains the complete `predictions/` and
+`meshes/` captures. The command verifies their identities and payloads
+and grades every validation stem using the locked Gym environment.
+Repeat `--stem` for a slice.
 
 ```sh
 uv run --locked --offline python tools/cadrecode_model.py replay \
   --bundle tests/fixtures/cadrecode-references --c2 tests/fixtures/c2/cadrecode \
   --frozen tests/fixtures/cadrecode-model --out .scratch/cadrecode-model-replay \
-  --target-timeout 10 --stem 103 --stem 900
+  --target-timeout 10
+cmp .scratch/cadrecode-model-replay/rows.jsonl tests/fixtures/cadrecode-model/replay/rows.jsonl
+cmp .scratch/cadrecode-model-replay/summary.json tests/fixtures/cadrecode-model/replay/summary.json
 ```
 
 `rows.jsonl` contains the attributed records in stem order. `summary.json`
@@ -141,3 +147,40 @@ native Gym messages, per-stem stage timings, versions and replay settings.
 The [offline replay tests](../../test_cadrecode_model_replay.py) exercise
 selection order, full-input verification and the four-row accounting
 fixture.
+
+### Local replay pins
+
+| Replay evidence | SHA-256 |
+| --- | --- |
+| [Mesh manifest](meshes/manifest.json) | `c889f7d0003b19c8a172742fea93a4d60162b9bba757bbbab1fb4f93ccfea146` |
+| [Canonical rows](replay/rows.jsonl) | `fc169d95213c5a9e95ce2a8fb25e56b849506317fb3e1e01123c872968610fb9` |
+| [Canonical summary](replay/summary.json) | `c110ec908faa09d8475f3055df398b398ad18a9d191977e3e3986926b7c35781` |
+| Replay digest | `659cf916176d8839e18c7e79cc1687c3eca8e2dfcec4d78707f7d3934d8d6d18` |
+
+Two local x86-64 replays on arris 0.14.0 produced identical canonical rows
+and summary bytes with one worker and zero crashes or timeouts. They used
+deadlines of 10 s for targets, 5 s for programs and alignment, and 30 s
+for scoring. The reference fields and admission flags in all 968 rows
+reproduce the [milestone 1 rows](../cadrecode-references/replay/rows.jsonl)
+byte for byte. Of 968 usable inputs, 740 targets were admitted and 228
+failed, including the disputed stems 380, 983 and 986. The other 19
+disputed targets passed admission and their independent checks.
+
+The [local profile](local-profile.json) gives both wall times, stage
+totals and the four slowest stems per stage ranked by the longer of
+their two measurements. Stem 262 was slowest at target admission
+in both runs, taking 2.126 s and 2.105 s.
+
+Mesh IoU succeeded on 139 stems and Gym IoU succeeded on 25, all
+shared with the mesh grader. The three largest paired gaps, on 750,
+215 and 739, are on the sampled Gym route. The largest gap on
+the exact Gym route is 0.000098, on 912. Stems 26, 297 and 954 reached
+Gym scoring and returned native `arris.MeshFaceError` diagnostics for
+crossing polygon segments. Each retains its diagnostic and reward in
+the canonical row. A seven-stem offline probe reproduced the rows for
+262, the three sampled pairs and the three tessellation failures.
+
+The oracle returned typed allocation errors on 268, 579 and 831.
+A separate mesh capture reproduced all three rows. Gym rejected these
+programs at sketch construction, reporting crossing loops on 268 and
+579 and free edges that do not form one closed loop on 831.
