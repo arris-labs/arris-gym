@@ -8,15 +8,19 @@ import base64
 import fcntl
 import math
 import os
+import platform
 import subprocess
 import sys
 import time
+from collections import Counter
 from collections.abc import Callable, Iterator, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import AbstractContextManager, ExitStack, contextmanager
 from pathlib import Path
+from statistics import median
 from typing import Literal
 
-from pydantic import Base64Bytes, BaseModel, ConfigDict, Field
+from pydantic import Base64Bytes, BaseModel, ConfigDict, Field, JsonValue
 
 import cadrecode_references as references
 import oracle_run
@@ -33,12 +37,22 @@ from _cadrecode_sampling import CloudRecipe, CloudTransform
 from arris_gym.census import cadrecode
 from arris_gym.reward import IouRoute, score
 from arris_gym.reward._scoring import DEFAULT_SCORE_TIMEOUT
-from arris_gym.sandbox import ArrisRefusal, BodyRef, ExecResult, Measures, Sandbox, Status, Versions
+from arris_gym.sandbox import (
+    ArrisRefusal,
+    BodyRef,
+    ExecResult,
+    Measures,
+    Sandbox,
+    SandboxUnavailable,
+    Status,
+    Versions,
+)
 from arris_gym.sandbox._body import TransformJob
 from arris_gym.sandbox._run import (
     DEFAULT_MEMORY,
     DEFAULT_TIMEOUT,
     Verdict,
+    check_timeout,
     current_versions,
     transform_body,
 )
@@ -212,6 +226,28 @@ class _GymGrade(BaseModel):
     score: _GymScore | None = None
     timings: dict[str, float] = Field(exclude=True)
     target_message: str | None = Field(exclude=True)
+
+
+class _ReplayRow(BaseModel):
+    model_config = _CONFIG
+
+    capture_status: _CaptureStatus
+    capture_attempts: Literal[0, 1]
+    capture_message: str
+    raw_sha256: Sha256 | None
+    oracle: PredictionMeshCapture[references.Artifact] | None
+    mesh: MeshGrade
+    gym: _GymGrade
+
+
+class _ReplaySettings(BaseModel):
+    model_config = _CONFIG
+
+    target_timeout: float = DEFAULT_TIMEOUT
+    program_timeout: float = DEFAULT_TIMEOUT
+    alignment_timeout: float = DEFAULT_TIMEOUT
+    score_timeout: float = DEFAULT_SCORE_TIMEOUT
+    workers: int = Field(default=1, strict=True, gt=0)
 
 
 class _DecodeFailure(Exception):
@@ -700,6 +736,302 @@ def _grade_gym_row(
     )
 
 
+def _distribution(values: Sequence[float]) -> dict[str, JsonValue]:
+    return {
+        "min": min(values) if values else None,
+        "median": median(values) if values else None,
+        "mean": math.fsum(values) / len(values) if values else None,
+        "max": max(values) if values else None,
+    }
+
+
+def _stage_status(outcome: _GymOutcome | _GymScore | references._TargetRead | None) -> str:
+    return outcome.status.value if outcome is not None else "unavailable"
+
+
+def _summarize(rows: Sequence[_ReplayRow]) -> dict[str, JsonValue]:
+    stages: dict[str, Counter[str]] = {
+        name: Counter()
+        for name in (
+            "input",
+            "capture",
+            "target_admission",
+            "target_read",
+            "dispute",
+            "oracle_program",
+            "reference_mesh",
+            "prediction_mesh",
+            "mesh_iou",
+            "mesh_chamfer",
+            "gym_program",
+            "gym_alignment",
+            "gym_score",
+        )
+    }
+    overlaps: Counter[tuple[str, ...]] = Counter()
+    routes: Counter[str] = Counter()
+    timeouts: dict[str, JsonValue] = {}
+    mesh_ious: list[float] = []
+    gym_ious: list[float] = []
+    chamfers: list[float] = []
+    signed_gaps: list[float] = []
+    rewards: list[float] = []
+    disputed_admissions = 0
+    disputed_failures: list[JsonValue] = []
+
+    for row in rows:
+        gym, oracle = row.gym, row.oracle
+        reference = gym.reference
+        stem = gym.input.stem
+        states = {
+            "input": reference.capture.cloud.status,
+            "capture": row.capture_status,
+            "target_admission": "ok" if reference.admitted else "failed",
+            "target_read": _stage_status(reference.target),
+            "dispute": reference.dispute.check,
+            "oracle_program": oracle.status.value if oracle is not None else "unavailable",
+            "reference_mesh": reference.capture.mesh.status,
+            "prediction_mesh": oracle.mesh.status if oracle is not None else "unavailable",
+            "mesh_iou": row.mesh.iou.status,
+            "mesh_chamfer": row.mesh.chamfer.status,
+            "gym_program": _stage_status(gym.execution),
+            "gym_alignment": _stage_status(gym.alignment),
+            "gym_score": _stage_status(gym.score),
+        }
+        for name, state in states.items():
+            stages[name][state] += 1
+        failed = tuple(
+            name
+            for name, state in states.items()
+            if name not in ("target_read", "dispute")
+            and state != "ok"
+            and (name in ("input", "capture", "target_admission") or state != "unavailable")
+        )
+        overlaps[failed] += 1
+        timed_out = [name for name, state in states.items() if state == Status.TIMEOUT.value]
+        if timed_out:
+            timeouts[stem] = list(timed_out)
+        if reference.dispute.check != "not_applicable":
+            disputed_admissions += reference.admitted
+            if not reference.admitted:
+                disputed_failures.append(stem)
+
+        mesh_iou = row.mesh.iou.payload
+        gym_iou = gym.score.iou if gym.score is not None and gym.score.status is Status.OK else None
+        if mesh_iou is not None:
+            mesh_ious.append(mesh_iou)
+        if gym_iou is not None:
+            gym_ious.append(gym_iou)
+        if mesh_iou is not None and gym_iou is not None:
+            signed_gaps.append(gym_iou - mesh_iou)
+        if row.mesh.chamfer.payload is not None:
+            chamfers.append(row.mesh.chamfer.payload)
+        if gym.score is not None:
+            rewards.append(gym.score.reward)
+            if gym.score.iou_route is not None:
+                routes[gym.score.iou_route.value] += 1
+
+    total = len(rows)
+    common = len(signed_gaps)
+    attempts: dict[str, JsonValue] = {}
+    for name in ("oracle_program", "gym_program"):
+        counts = stages[name]
+        attempted = total - counts["unavailable"]
+        invalid = attempted - counts["ok"]
+        attempts[name] = {
+            "attempts": attempted,
+            "invalid": invalid,
+            "invalid_rate": invalid / attempted if attempted else None,
+        }
+    return {
+        "records": total,
+        "usable_inputs": stages["input"]["ok"],
+        "admitted_targets": stages["target_admission"]["ok"],
+        "target_failures": stages["target_admission"]["failed"],
+        "disputed_admitted_targets": disputed_admissions,
+        "disputed_failed_stems": disputed_failures,
+        "stage_counts": {name: dict(counts) for name, counts in stages.items()},
+        "failure_overlaps": [
+            {"stages": list(failed), "records": records}
+            for failed, records in sorted(overlaps.items())
+        ],
+        "program_validity": attempts,
+        "timeouts": timeouts,
+        "iou": {
+            "denominator": total,
+            "mesh_successes": len(mesh_ious),
+            "gym_successes": len(gym_ious),
+            "mesh_only_successes": len(mesh_ious) - common,
+            "gym_only_successes": len(gym_ious) - common,
+            "neither_successes": total - len(mesh_ious) - len(gym_ious) + common,
+            "mesh_zero_filled_mean": math.fsum(mesh_ious) / total,
+            "gym_zero_filled_mean": math.fsum(gym_ious) / total,
+            "common_successes": common,
+            "gym_minus_mesh": _distribution(signed_gaps),
+            "absolute_gap": _distribution([abs(gap) for gap in signed_gaps]),
+        },
+        "mesh_chamfer": {
+            "denominator": total,
+            "successes": len(chamfers),
+            "missing": stages["mesh_chamfer"]["unavailable"],
+            "failed": stages["mesh_chamfer"]["failed"],
+            "distribution": _distribution(chamfers),
+        },
+        "gym_rewards": {
+            "denominator": total,
+            "recorded": len(rewards),
+            "missing": total - len(rewards),
+            "distribution": _distribution(rewards),
+        },
+        "gym_iou_routes": dict(routes),
+    }
+
+
+def _canonical_row(row: _ReplayRow) -> bytes:
+    # ADR-0011 excludes Gym's own version. Keep process termination text in diagnostics.
+    gym = row.gym
+    normalized = {}
+    for name, outcome in (
+        ("execution", gym.execution),
+        ("alignment", gym.alignment),
+        ("score", gym.score),
+    ):
+        if outcome is not None and outcome.status is Status.CRASH:
+            normalized[name] = outcome.model_copy(update={"message": ""})
+    row = row.model_copy(update={"gym": gym.model_copy(update=normalized)})
+    body = row.model_dump(
+        mode="json",
+        exclude={
+            "gym": {"versions": {"arris_gym"}, "reference": {"target": {"versions": {"arris_gym"}}}}
+        },
+    )
+    return (
+        references._canonical_json(
+            {
+                **body,
+                "input_usable": gym.reference.input_usable,
+                "target_admitted": gym.reference.admitted,
+            }
+        )
+        + b"\n"
+    )
+
+
+def _replay(
+    bundle: Path,
+    c2: Path,
+    frozen: Path,
+    out: Path,
+    *,
+    stems: Sequence[str],
+    settings: _ReplaySettings,
+) -> dict[str, JsonValue]:
+    """Verify complete frozen inputs and replay selected stems in canonical order."""
+    for timeout in (
+        settings.target_timeout,
+        settings.program_timeout,
+        settings.alignment_timeout,
+        settings.score_timeout,
+    ):
+        check_timeout(timeout)
+    bundle = bundle.resolve()
+    c2_index = references.read_c2(c2)
+    pins, inputs, captures, predictions = _verified_predictions(bundle, c2, frozen / "predictions")
+    selected = _selected_stems(stems, inputs)
+    mesh_directory = frozen / "meshes"
+    meshes = _read_meshes(mesh_directory, pins, predictions, captures, expected=sorted(inputs))
+    for capture in captures.values():
+        references._verify_step(bundle, capture)
+
+    rows = []
+    diagnostics: dict[str, JsonValue] = {}
+    with (
+        _locked(out),
+        Sandbox() as sandbox,
+        ThreadPoolExecutor(max_workers=settings.workers) as pool,
+    ):
+
+        def replay_stem(stem: str) -> tuple[_ReplayRow, dict[str, JsonValue]]:
+            prediction = predictions[stem]
+            started = time.monotonic()
+            mesh = grade_mesh_row(bundle, mesh_directory, captures[stem], meshes[stem])
+            mesh_seconds = time.monotonic() - started
+            gym = _grade_gym_row(
+                sandbox,
+                bundle,
+                c2_index[stem],
+                captures[stem],
+                prediction,
+                target_timeout=settings.target_timeout,
+                program_timeout=settings.program_timeout,
+                alignment_timeout=settings.alignment_timeout,
+                score_timeout=settings.score_timeout,
+            )
+            row = _ReplayRow(
+                capture_status=prediction.status,
+                capture_attempts=prediction.attempts,
+                capture_message=prediction.message,
+                raw_sha256=prediction.raw_sha256,
+                oracle=meshes[stem].oracle,
+                mesh=mesh,
+                gym=gym,
+            )
+            return row, {
+                "seconds": time.monotonic() - started,
+                "stage_seconds": {"mesh_grade": mesh_seconds, **gym.timings},
+                "target_message": gym.target_message,
+                "program_message": gym.execution.message if gym.execution else None,
+                "alignment_message": gym.alignment.message if gym.alignment else None,
+                "score_message": gym.score.message if gym.score else None,
+            }
+
+        for stem, (row, profile) in zip(selected, pool.map(replay_stem, selected), strict=True):
+            rows.append(row)
+            diagnostics[stem] = profile
+            if len(rows) % _CAPTURE_PROGRESS == 0:
+                print(f"replayed {len(rows)}/{len(selected)} stems", file=sys.stderr, flush=True)
+
+        manifest = _mesh_manifest(pins, predictions, tuple(meshes[stem] for stem in sorted(meshes)))
+        row_bytes = b"".join(map(_canonical_row, rows))
+        provenance = {
+            "source": cadrecode.REPO,
+            "config": cadrecode.CONFIG,
+            "revision": cadrecode.REVISION,
+            "licence": cadrecode.LICENCE,
+            "licence_url": references._LICENCE_URL,
+            "attribution": references._ATTRIBUTION,
+        }
+        summary: dict[str, JsonValue] = {
+            **provenance,
+            **_summarize(rows),
+            "version": 1,
+            "corpus_programs": len(inputs),
+            "reference_manifest_sha256": pins.reference_manifest_sha256,
+            "prediction_manifest_sha256": manifest.prediction_manifest_sha256,
+            "mesh_manifest_sha256": references._sha(_manifest_bytes(manifest)),
+            "mesh_recipe": manifest.recipe.model_dump(mode="json"),
+            "versions": current_versions().model_dump(mode="json", exclude={"arris_gym"}),
+            "rows_sha256": references._sha(row_bytes),
+        }
+        summary["digest"] = references._sha(references._canonical_json(summary))
+        references._write_atomic(out / "rows.jsonl", row_bytes)
+        references._write_atomic(out / "summary.json", references._canonical_json(summary) + b"\n")
+        references._write_atomic(
+            out / "diagnostics.json",
+            references._canonical_json(
+                {
+                    **provenance,
+                    **settings.model_dump(mode="json"),
+                    "machine": platform.machine(),
+                    "versions": current_versions().model_dump(mode="json"),
+                    "jobs": diagnostics,
+                }
+            )
+            + b"\n",
+        )
+    return summary
+
+
 @contextmanager
 def _local_decoder(assets: Path) -> Iterator[_Decode]:
     python = _INFERENCE / ".venv" / "bin" / "python"
@@ -760,13 +1092,41 @@ def main(argv: Sequence[str] | None = None) -> int:
     mesh = actions.add_parser("mesh", help="freeze oracle meshes of the captured predictions")
     mesh.add_argument("--predictions", type=Path, required=True)
     mesh.add_argument("--timeout", type=float, default=oracle_run.DEFAULT_TIMEOUT)
-    for action in (command, mesh):
+    replay = actions.add_parser("replay", help="verify and grade the frozen predictions offline")
+    replay.add_argument("--frozen", type=Path, required=True)
+    defaults = _ReplaySettings()
+    for stage in ("target", "program", "alignment", "score"):
+        replay.add_argument(
+            f"--{stage}-timeout", type=float, default=getattr(defaults, f"{stage}_timeout")
+        )
+    replay.add_argument("--workers", type=int, default=defaults.workers)
+    for action in (command, mesh, replay):
         action.add_argument("--bundle", type=Path, required=True)
         action.add_argument("--c2", type=Path, required=True)
         action.add_argument("--out", type=Path, required=True)
         action.add_argument("--stem", action="append", default=[])
     args = parser.parse_args(argv)
     try:
+        if args.action == "replay":
+            summary = _replay(
+                args.bundle,
+                args.c2,
+                args.frozen,
+                args.out,
+                stems=args.stem,
+                settings=_ReplaySettings(
+                    target_timeout=args.target_timeout,
+                    program_timeout=args.program_timeout,
+                    alignment_timeout=args.alignment_timeout,
+                    score_timeout=args.score_timeout,
+                    workers=args.workers,
+                ),
+            )
+            print(
+                f"{summary['records']}/{summary['corpus_programs']} replayed rows, "
+                f"{summary['digest']}"
+            )
+            return 0
         if args.action == "mesh":
             meshes = capture_meshes(
                 args.bundle,
@@ -787,7 +1147,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         manifest = capture(
             args.bundle, args.c2, args.out, stems=args.stem, decoder=_local_decoder(args.assets)
         )
-    except (OSError, ValueError, oracle_run.ZygoteUnavailable) as exc:
+    except (EOFError, OSError, ValueError, oracle_run.ZygoteUnavailable, SandboxUnavailable) as exc:
         print(str(exc), file=sys.stderr)
         return 1
     print(

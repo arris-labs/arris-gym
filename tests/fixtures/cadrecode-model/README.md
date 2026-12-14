@@ -119,3 +119,25 @@ Offline grading uses these files and the complete reference mesh with
 Manifold 3.1.1 from the locked development environment. The two metrics
 and their missing prerequisites are specified in
 [ADR-0053](../../../docs/adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md).
+
+## Offline comparative replay
+
+The frozen directory must contain the complete `predictions/` and
+`meshes/` captures. The following command verifies their identities and
+payloads and grades two selected stems using the locked Gym environment.
+Omit `--stem` to grade every validation stem.
+
+```sh
+uv run --locked --offline python tools/cadrecode_model.py replay \
+  --bundle tests/fixtures/cadrecode-references --c2 tests/fixtures/c2/cadrecode \
+  --frozen tests/fixtures/cadrecode-model --out .scratch/cadrecode-model-replay \
+  --target-timeout 10 --stem 103 --stem 900
+```
+
+`rows.jsonl` contains the attributed records in stem order. `summary.json`
+includes the hashes of the frozen manifests and canonical rows, the stage
+counts, overlapping failures and paired measures. Diagnostics keep the
+native Gym messages, per-stem stage timings, versions and replay settings.
+The [offline replay tests](../../test_cadrecode_model_replay.py) exercise
+selection order, full-input verification and the four-row accounting
+fixture.

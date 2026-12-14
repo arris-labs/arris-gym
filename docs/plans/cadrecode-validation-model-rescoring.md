@@ -84,7 +84,7 @@ and `tools/cadrecode_model.py` with `--bundle "$R" --c2 "$F/c2/cadrecode"`.
   asymmetric translated box with nonunit scale, volume and centroid,
   exact IoU 1, and a failed transform. Exercise arbitrary text with
   Hypothesis and a successful program with a rejected target.
-- [ ] Step 6 **[2]** — Join and summarize via `replay --frozen "$P" --out "$O"`.
+- [x] Step 6 **[2]** — Join and summarize via `replay --frozen "$P" --out "$O"`.
   Reject duplicate, missing, extra and mismatched identities. Test shuffled
   inputs, altered payloads and repeated `--stem` on full mesh and replay
   inputs. Assert the four-row accounting fixture below.

@@ -1540,6 +1540,19 @@ input identity, inference pins and extraction, then finalizes any pending
 reservation as interrupted. Completed and interrupted attempts retain their
 one recorded attempt. See the [capture commands and proof](../tests/fixtures/cadrecode-model/README.md).
 
+`tools/cadrecode_model.py replay --frozen DIR` verifies the complete prediction
+and prediction mesh manifests against the reference bundle before grading.
+Each selected stem produces one canonical row with capture evidence, the
+oracle execution and mesh capture, and both grades. The summary records
+stage outcomes and their overlaps. Operational invalidity uses the program
+attempt count for each engine. Zero-filled IoU uses all selected stems and
+the IoU gap uses common successes. The Chamfer distribution uses the
+successful distances and gives separate missing and failed counts. Native
+Gym process termination diagnostics and stage timings are in
+`diagnostics.json`. The two canonical files include the pinned dependency
+versions and omit the Gym version under ADR-0011.
+[ADR-0053](adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md)
+
 `arris-gym rescore benchcad [--slice F] [--targets F] [--out DIR] [--workers N] [--program-timeout SECONDS] [--score-timeout SECONDS]`
 (the `[corpus]` extra) runs the 300 slice programs under `cq`, scores each
 against the oracle's STEP of the same program (the target), read into arris,
