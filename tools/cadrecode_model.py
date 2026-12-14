@@ -10,12 +10,13 @@ import math
 import os
 import subprocess
 import sys
+import time
 from collections.abc import Callable, Iterator, Sequence
 from contextlib import AbstractContextManager, ExitStack, contextmanager
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Base64Bytes, BaseModel, ConfigDict
+from pydantic import Base64Bytes, BaseModel, ConfigDict, Field
 
 import cadrecode_references as references
 import oracle_run
@@ -30,6 +31,17 @@ from _cadrecode_capture import (
 from _cadrecode_metrics import MeshGrade, MeshRecipe, grade_meshes
 from _cadrecode_sampling import CloudRecipe, CloudTransform
 from arris_gym.census import cadrecode
+from arris_gym.reward import IouRoute, score
+from arris_gym.reward._scoring import DEFAULT_SCORE_TIMEOUT
+from arris_gym.sandbox import ArrisRefusal, BodyRef, ExecResult, Measures, Sandbox, Status, Versions
+from arris_gym.sandbox._body import TransformJob
+from arris_gym.sandbox._run import (
+    DEFAULT_MEMORY,
+    DEFAULT_TIMEOUT,
+    Verdict,
+    current_versions,
+    transform_body,
+)
 from arris_gym.sandbox._zygote import Zygote
 
 _INFERENCE = Path(__file__).resolve().with_name("cadrecode_inference")
@@ -164,6 +176,42 @@ class MeshManifest(BaseModel):
     oracle_worker_sha256: Sha256
     recipe: MeshRecipe
     rows: tuple[MeshRow, ...]
+
+
+class _GymOutcome(BaseModel):
+    model_config = _CONFIG
+
+    status: Status
+    message: str
+    body_sha256: Sha256 | None
+    measures: Measures | None
+    refusal: ArrisRefusal | None
+    violations: tuple[str, ...]
+
+
+class _GymScore(BaseModel):
+    model_config = _CONFIG
+
+    status: Status
+    message: str
+    iou: float | None
+    iou_route: IouRoute | None
+    reward: float
+    reward_version: int
+
+
+class _GymGrade(BaseModel):
+    model_config = _CONFIG
+
+    input: _Input
+    program_sha256: Sha256 | None
+    versions: Versions
+    reference: references._ReferenceCheck
+    execution: _GymOutcome | None = None
+    alignment: _GymOutcome | None = None
+    score: _GymScore | None = None
+    timings: dict[str, float] = Field(exclude=True)
+    target_message: str | None = Field(exclude=True)
 
 
 class _DecodeFailure(Exception):
@@ -547,6 +595,108 @@ def grade_mesh_row(
         transform=row.input.transform,
         revision=row.input.revision,
         stem=stem,
+    )
+
+
+def _align_gym_result(
+    sandbox: Sandbox, body: BodyRef, transform: CloudTransform, *, timeout: float
+) -> Verdict:
+    units = CloudRecipe().prediction_units_per_cloud_unit
+    job = TransformJob(
+        body=body.data,
+        scale=(1.0 / units) / transform.cloud_units_per_mm,
+        translation=transform.center_mm,
+    )
+    return transform_body(sandbox._live_zygote(), job, timeout=timeout, memory=DEFAULT_MEMORY)
+
+
+def _gym_outcome(result: ExecResult | Verdict, body: BodyRef | None) -> _GymOutcome:
+    return _GymOutcome(
+        status=result.status,
+        message=result.message,
+        body_sha256=body.sha256 if body is not None else None,
+        measures=result.measures,
+        refusal=result.refusal,
+        violations=result.violations,
+    )
+
+
+def _grade_gym_row(
+    sandbox: Sandbox,
+    bundle: Path,
+    reference: references.C2Reference,
+    capture: references.CaptureRecord,
+    prediction: Prediction,
+    *,
+    target_timeout: float = DEFAULT_TIMEOUT,
+    program_timeout: float = DEFAULT_TIMEOUT,
+    alignment_timeout: float = DEFAULT_TIMEOUT,
+    score_timeout: float = DEFAULT_SCORE_TIMEOUT,
+) -> _GymGrade:
+    """Replay the verified prediction and target, then score their checked world bodies."""
+    identity = prediction.input
+    if not identity.stem == reference.stem == capture.stem:
+        raise ValueError(f"{identity.stem}: Gym inputs refer to different validation stems")
+    cloud = capture.cloud.payload
+    expected_cloud = (cloud.artifact.sha256, cloud.transform) if cloud is not None else (None, None)
+    if (identity.cloud_sha256, identity.transform) != expected_cloud:
+        raise ValueError(f"{identity.stem}: Gym input differs from the frozen cloud")
+    step = references._verify_step(bundle.resolve(), capture)
+    target = None
+    timings = {}
+    if step is not None:
+        started = time.monotonic()
+        target = sandbox.read_target(step, timeout=target_timeout)
+        timings["target"] = time.monotonic() - started
+    checked = references._check_target(capture, reference, target)
+    execution = alignment = None
+    grade = None
+    if prediction.program is not None:
+        started = time.monotonic()
+        result = sandbox.run(
+            prediction.program.decode("utf-8"), dialect="cq", timeout=program_timeout
+        )
+        timings["program"] = time.monotonic() - started
+        if result.program_sha256 != prediction.program_sha256:
+            raise ValueError(f"{identity.stem}: Gym program differs from the frozen prediction")
+        execution = _gym_outcome(result, result.body)
+        if result.status is Status.OK:
+            assert result.body is not None
+            assert identity.transform is not None
+            started = time.monotonic()
+            aligned = _align_gym_result(
+                sandbox, result.body, identity.transform, timeout=alignment_timeout
+            )
+            timings["alignment"] = time.monotonic() - started
+            body = BodyRef.of(aligned.body) if aligned.body is not None else None
+            alignment = _gym_outcome(aligned, body)
+            if aligned.status is Status.OK and checked.admitted:
+                assert target is not None
+                assert target.body is not None
+                assert body is not None
+                assert aligned.measures is not None
+                world = result.model_copy(update={"body": body, "measures": aligned.measures})
+                started = time.monotonic()
+                scored = score(world, target.body, sandbox=sandbox, timeout=score_timeout)
+                timings["score"] = time.monotonic() - started
+                grade = _GymScore(
+                    status=scored.status,
+                    message=scored.message,
+                    iou=scored.iou,
+                    iou_route=scored.iou_route,
+                    reward=scored.reward,
+                    reward_version=scored.reward_version,
+                )
+    return _GymGrade(
+        input=identity,
+        program_sha256=prediction.program_sha256,
+        versions=current_versions(),
+        reference=checked,
+        execution=execution,
+        alignment=alignment,
+        score=grade,
+        timings=timings,
+        target_message=target.message if target is not None else None,
     )
 
 

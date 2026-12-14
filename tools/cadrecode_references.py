@@ -674,6 +674,27 @@ def _disputed(
     return _DisputeCheck(check="passed" if within_tolerance(deltas) else "failed", deltas=deltas)
 
 
+def _check_target(
+    capture: CaptureRecord, reference: C2Reference, result: TargetResult | None
+) -> _ReferenceCheck:
+    oracle = reference.oracle.measures
+    assert oracle is not None
+    target = _target_read(result, capture) if result is not None else None
+    piece_count: _Check = "unavailable"
+    if target is not None and target.measures is not None:
+        piece_count = "passed" if target.measures.solids == oracle.solids else "failed"
+    return _ReferenceCheck(
+        capture=capture,
+        expected_solids=oracle.solids,
+        fidelity_outcome=reference.fidelity.outcome,
+        disagreement=reference.fidelity.disagreement,
+        verdict=reference.verdict,
+        target=target,
+        piece_count=piece_count,
+        dispute=_disputed(reference, target, piece_count),
+    )
+
+
 def _canonical_json(data: dict[str, JsonValue]) -> bytes:
     return json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
 
@@ -766,22 +787,7 @@ def replay(
                 target_started = time.monotonic()
                 result = sandbox.read_target(step, timeout=target_timeout)
                 target_seconds = time.monotonic() - target_started
-            target = _target_read(result, capture) if result is not None else None
-            piece_count: _Check = "unavailable"
-            if target is not None and target.measures is not None:
-                piece_count = "passed" if target.measures.solids == oracle.solids else "failed"
-            rows.append(
-                _ReferenceCheck(
-                    capture=capture,
-                    expected_solids=oracle.solids,
-                    fidelity_outcome=reference.fidelity.outcome,
-                    disagreement=reference.fidelity.disagreement,
-                    verdict=reference.verdict,
-                    target=target,
-                    piece_count=piece_count,
-                    dispute=_disputed(reference, target, piece_count),
-                )
-            )
+            rows.append(_check_target(capture, reference, result))
             diagnostics[stem] = {
                 "seconds": time.monotonic() - started,
                 "target_seconds": target_seconds,

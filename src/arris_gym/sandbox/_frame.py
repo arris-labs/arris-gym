@@ -154,6 +154,28 @@ class BodyFrame(BaseModel):
         return self
 
 
+class TransformFrame(BaseModel):
+    """An isolated body transform's checked readback or native refusal."""
+
+    model_config = _CONFIG
+
+    body: bytes | None = None
+    checked: BodyFrame | None = None
+    refusal: ArrisRefusal | None = None
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        if (self.checked is None) == (self.refusal is None):
+            raise ValueError("a body transform delivers either a readback or a refusal")
+        has_body = self.checked is not None and self.checked.status in (
+            Status.OK,
+            Status.CHECKER_FAIL,
+        )
+        if bool(self.body) != has_body:
+            raise ValueError("a body requires an ok or checker_fail readback")
+        return self
+
+
 class MeshFrame(BaseModel):
     """A mesh worker's account of the body bytes it was given: a tessellation.
 

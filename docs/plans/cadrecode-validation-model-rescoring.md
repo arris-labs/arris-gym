@@ -80,7 +80,7 @@ and `tools/cadrecode_model.py` with `--bundle "$R" --c2 "$F/c2/cadrecode"`.
   metric computation. Test all pieces of a separated compound, malformed
   text, invalid meshes, worker death and recovery, seeded repeatability
   and Hypothesis text through the oracle path. Run step 1 controls.
-- [ ] Step 5 **[3]** — Add Gym replay and checked world mapping. Test an
+- [x] Step 5 **[3]** — Add Gym replay and checked world mapping. Test an
   asymmetric translated box with nonunit scale, volume and centroid,
   exact IoU 1, and a failed transform. Exercise arbitrary text with
   Hypothesis and a successful program with a rejected target.

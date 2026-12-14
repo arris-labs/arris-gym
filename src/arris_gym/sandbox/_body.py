@@ -10,13 +10,15 @@ measures, and writes one `BodyFrame` to the result pipe. Private.
 
 from __future__ import annotations
 
+import math
 import os
 import re
 
 import arris
+from pydantic import BaseModel, ConfigDict, FiniteFloat
 
-from arris_gym.sandbox._frame import BodyFrame
-from arris_gym.sandbox._program import exception_line, read_all, write_frame
+from arris_gym.sandbox._frame import BodyFrame, TransformFrame
+from arris_gym.sandbox._program import exception_line, read_all, refusal_of, write_frame
 from arris_gym.sandbox.outcome import Measures, Status
 
 # The level of the checker every delivered body must pass.
@@ -28,6 +30,22 @@ FAILED_FULL_CHECK = f'the body read back fails check(body, "{CHECK_LEVEL}")'
 # The AP214 writer emits one of these entities per outer shell, including
 # when that shell contains cavities. Match entity records only.
 _STEP_SOLID = re.compile(r"^#[0-9]+ = (?:MANIFOLD_SOLID_BREP|BREP_WITH_VOIDS)\(", re.MULTILINE)
+
+
+class TransformJob(BaseModel):
+    """A body in source coordinates, uniform scale about zero and world translation."""
+
+    model_config = ConfigDict(
+        frozen=True,
+        extra="forbid",
+        ser_json_bytes="base64",
+        val_json_bytes="base64",
+        ser_json_inf_nan="constants",
+    )
+
+    body: bytes
+    scale: float
+    translation: tuple[FiniteFloat, FiniteFloat, FiniteFloat]
 
 
 def _solid_count(model: arris.Model, body: arris.Body, shells: int) -> int | None:
@@ -111,16 +129,46 @@ def verdict(data: bytes, *, tight_bounds: bool = False) -> BodyFrame:
     try:
         return _verdict(data, tight_bounds=tight_bounds)
     except BaseException as error:  # noqa: BLE001 - MemoryError and the kernel's other refusals
-        return BodyFrame(
-            status=Status.RUNTIME,
-            message=exception_line(error),
-            measures=None,
-            violations=(),
-            out_of_memory=isinstance(error, MemoryError),
-        )
+        return _runtime(error)
+
+
+def _runtime(error: BaseException) -> BodyFrame:
+    return BodyFrame(
+        status=Status.RUNTIME,
+        message=exception_line(error),
+        measures=None,
+        violations=(),
+        out_of_memory=isinstance(error, MemoryError),
+    )
+
+
+def _transform(data: bytes) -> TransformFrame:
+    try:
+        job = TransformJob.model_validate_json(data)
+        if not math.isfinite(job.scale) or job.scale <= 0.0:
+            raise ValueError("the body scale must be finite and positive")
+        model = arris.Model()
+        body = model.read_body(job.body).body
+        scaled, _ = model.scale_body(body, job.scale)
+        moved, _ = model.transform(scaled, job.translation)
+        delivered = model.write_body(moved)
+    except arris.ArrisError as error:
+        return TransformFrame(refusal=refusal_of(error))
+    except BaseException as error:  # noqa: BLE001 - the worker reports MemoryError too
+        return TransformFrame(checked=_runtime(error))
+    checked = verdict(delivered)
+    return TransformFrame(
+        checked=checked, body=delivered if checked.status is not Status.RUNTIME else None
+    )
 
 
 def execute(payload_fd: int, result_fd: int, *, tight_bounds: bool = False) -> None:
     """Read the body bytes on `payload_fd`; write one frame to `result_fd`."""
     worker = os.getpid()  # a forked child writes no frame (`write_frame`)
     write_frame(result_fd, verdict(read_all(payload_fd), tight_bounds=tight_bounds), worker)
+
+
+def execute_transform(payload_fd: int, result_fd: int) -> None:
+    """Read a transform job and deliver one native refusal or a checked readback."""
+    worker = os.getpid()
+    write_frame(result_fd, _transform(read_all(payload_fd)), worker)

@@ -305,6 +305,11 @@ caller ─ socket ─▶ zygote ──fork──▶ warden ──fork──▶ p
   a `TargetResult` (status, message, refusal, body, measures, violations,
   `step_sha256` of the text's data section, versions). A step frame that is
   not whole or contradicts its status is a `crash`, as any frame is.
+- A **body worker** on a transform job (`sandbox/_body.py`) reads the candidate
+  into a fresh model, scales it about the world origin, translates it and
+  reads the serialized result into a fresh model for the same full check
+  and measures as a body worker. It preserves native refusals and checker
+  reports, and runs under its own deadline and memory limit.
 - The **warden** is one fork per program. It enters new user, network, PID,
   mount and IPC namespaces, makes every mount read-only, forks the program
   worker and reports how it ended on a status pipe the worker never holds,
@@ -1492,6 +1497,15 @@ independent outcomes. Open or inward-wound geometry can supply a
 Chamfer distance if it has finite triangles and positive surface area.
 The mesh grade reads the frozen reference mesh independently of the
 Gym target's admission.
+
+Gym executes the same CAD-Recode prediction through the `cq` sandbox even
+when the reference target is rejected. A separate body transform job maps
+successful predictions to world mm using `g / 50 / s + c` with the frozen
+cloud scale and midpoint. A checked aligned body and an admitted STEP
+target can reach `score`. The CAD-Recode Gym grade keeps execution, alignment and
+scoring outcomes, with the IoU route and reward returned by the scorer.
+Per-stage timings sit outside the canonical record.
+[ADR-0053](adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md)
 
 Offline `tools/cadrecode_references.py replay --bundle DIR --c2 C2 --out DIR`
 joins every capture and C2 identity before reading any selected payloads.
