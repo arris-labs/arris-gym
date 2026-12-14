@@ -41,6 +41,7 @@ dev = [
     "actionlint-py==1.7.12.25",
     "huggingface-hub==2.4.0",
     "hypothesis>=6.140",
+    "manifold3d==3.1.1", # Offline CAD-Recode mesh grading (ADR-0053).
     "mypy>=1.18",
     "pyarrow==26.0.1",
     "pytest>=8.4",
@@ -73,7 +74,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PT", "T20", "BLE"]
 strict = true
 python_version = "3.12"
 files = ["src", "tests", "tools"]
-exclude = ["^tools/oracle/", "^tests/fixtures/"]
+exclude = ["^tools/oracle/", "^tools/cadrecode_inference/", "^tests/fixtures/"]
 
 # pyarrow ships neither stubs nor py.typed; it is used in the corpus reader only.
 [[tool.mypy.overrides]]

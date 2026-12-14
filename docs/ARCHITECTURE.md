@@ -22,6 +22,8 @@ src/arris_gym/
 tools/oracle/  its own uv env: CadQuery/OCP, run and never imported
 tools/benchcad/  Vision2Code prediction capture and offline replay (ADR-0032)
 tools/cadrecode_references.py  CAD-Recode validation reference capture and offline replay
+tools/cadrecode_model.py  original CAD-Recode prediction and oracle mesh capture
+tools/cadrecode_inference/  locked CUDA decoder environment, invoked as a subprocess
 ```
 
 Later cycles add `describe/`, `synth/`, `train/` (behind the `[train]` extra)
@@ -303,6 +305,11 @@ caller ─ socket ─▶ zygote ──fork──▶ warden ──fork──▶ p
   a `TargetResult` (status, message, refusal, body, measures, violations,
   `step_sha256` of the text's data section, versions). A step frame that is
   not whole or contradicts its status is a `crash`, as any frame is.
+- A **body worker** on a transform job (`sandbox/_body.py`) reads the candidate
+  into a fresh model, scales it about the world origin, translates it and
+  reads the serialized result into a fresh model for the same full check
+  and measures as a body worker. It preserves native refusals and checker
+  reports, and runs under its own deadline and memory limit.
 - The **warden** is one fork per program. It enters new user, network, PID,
   mount and IPC namespaces, makes every mount read-only, forks the program
   worker and reports how it ended on a status pipe the worker never holds,
@@ -956,6 +963,18 @@ With the same dependency pins and limits, successful runs are intended
 to reproduce the same body bytes, IDs and score. The cross-architecture
 measurements below give the tested scope.
 
+- The [CAD-Recode reference replay](reports/cadrecode-validation-references.md)
+  regenerates each cloud from its frozen mesh and per-stem PCG64 seed.
+  At a 10 s target deadline, the local run and both CI architectures
+  reproduce the same 968 canonical rows and summary. The capture manifest
+  binds each STEP, mesh and cloud to its uncompressed SHA-256.
+- CAD-Recode prediction capture pins the assets, prompt, greedy decoding,
+  seed, precision and CUDA environment. Cross-architecture scoring uses
+  the frozen response and program bytes from that capture.
+- The CAD-Recode mesh grade uses digests of the two frozen mesh payloads
+  and records the metric recipe and its dependency versions. The Chamfer
+  draws use independent per-stem, per-side PCG64 seeds and the distance
+  reduction follows a fixed order (ADR-0053).
 - **Body bytes depend on the model's history** (ADR-0001), and a fresh model
   reproduces them exactly: across processes, under different `PYTHONHASHSEED`,
   with `write_step` likewise. So the body's digest is the SHA-256 of the
@@ -1109,7 +1128,23 @@ The mesh keeps face and triangle counts, per-solid face meshes, and
 triangle winding for world-space normals. The caller validates STEP hashes
 and mesh completeness independently. An export that differs from the C2
 DATA hash goes into quarantine, and the capture retains its mesh outcome.
+Both outcomes travel in one worker reply. If the worker dies or times out
+before replying, both payloads are unavailable.
 [Capture commands](../tools/oracle/README.md#cad-recode-reference-capture)
+
+The original CAD-Recode decoder runs in its own locked CUDA environment.
+It loads the pinned safetensors checkpoint and tokenizer, accepts the
+verified cloud bytes and returns text. Execution of that text belongs to
+isolated program workers (ADRs 0001–0004).
+
+The CAD-Recode prediction mesh worker runs the extracted program bytes in
+an oracle zygote child. It checks shapes that contain solids with Open
+CASCADE's B-Rep checker and records the complete attributed tessellation
+at the same settings as reference capture. A shape that fails the checker
+can still yield mesh evidence. A failed tessellation keeps the completed
+program outcome. The caller verifies the frame's program hash and solid,
+face and triangle counts before freezing the mesh.
+[Prediction mesh commands](../tests/fixtures/cadrecode-model/README.md#prediction-mesh-capture)
 
 Two measurements **agree** when volume, area, centroid and bounds are each
 inside the **agreement tolerance** (`fidelity/_agreement.py`, ADR-0005), set
@@ -1454,6 +1489,24 @@ demo and records a per-stem PCG64 seed, reversible bounds-based transform
 and cloud hash. See
 [ADR-0051](adr/0051-freeze-complete-cad-recode-references-and-seeded-clouds.md).
 
+The CAD-Recode mesh grade places the complete reference and prediction
+meshes in the shared frame defined by ADR-0053. It computes the scaled
+squared Chamfer distance on seeded surface points and volumetric mesh
+IoU with the pinned Manifold Boolean operations. The two metrics have
+independent outcomes. Open or inward-wound geometry can supply a
+Chamfer distance if it has finite triangles and positive surface area.
+The mesh grade reads the frozen reference mesh independently of the
+Gym target's admission.
+
+Gym executes the same CAD-Recode prediction through the `cq` sandbox even
+when the reference target is rejected. A separate body transform job maps
+successful predictions to world mm using `g / 50 / s + c` with the frozen
+cloud scale and midpoint. A checked aligned body and an admitted STEP
+target can reach `score`. The CAD-Recode Gym grade keeps execution, alignment and
+scoring outcomes, with the IoU route and reward returned by the scorer.
+Per-stage timings sit outside the canonical record.
+[ADR-0053](adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md)
+
 Offline `tools/cadrecode_references.py replay --bundle DIR --c2 C2 --out DIR`
 joins every capture and C2 identity before reading any selected payloads.
 Repeat `--stem` to check a subset from the full capture. The replay verifies
@@ -1476,6 +1529,29 @@ Each CI architecture checks the 16 slowest local stems against the pinned
 rows before either starts the full replay. Both full jobs require byte
 equality with the local rows and summary and zero timeouts.
 [ADR-0052](adr/0052-calibrate-the-cad-recode-reference-replay-deadline.md)
+
+`tools/cadrecode_model.py capture` verifies the entire set of frozen clouds
+and C2 identities before selecting stems. It freezes the response and
+the UTF-8 bytes between the original prompt and end marker, with hashes,
+or records a capture failure. The attributed manifest binds each row to
+its validation stem, corpus revision, cloud hash and world transform.
+An atomic write reserves each attempt before inference. Resume checks the
+input identity, inference pins and extraction, then finalizes any pending
+reservation as interrupted. Completed and interrupted attempts retain their
+one recorded attempt. See the [capture commands and proof](../tests/fixtures/cadrecode-model/README.md).
+
+`tools/cadrecode_model.py replay --frozen DIR` verifies the complete prediction
+and prediction mesh manifests against the reference bundle before grading.
+Each selected stem produces one canonical row with capture evidence, the
+oracle execution and mesh capture, and both grades. The summary records
+stage outcomes and their overlaps. Operational invalidity uses the program
+attempt count for each engine. Zero-filled IoU uses all selected stems and
+the IoU gap uses common successes. The Chamfer distribution uses the
+successful distances and gives separate missing and failed counts. Native
+Gym process termination diagnostics and stage timings are in
+`diagnostics.json`. The two canonical files include the pinned dependency
+versions and omit the Gym version under ADR-0011.
+[ADR-0053](adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md)
 
 `arris-gym rescore benchcad [--slice F] [--targets F] [--out DIR] [--workers N] [--program-timeout SECONDS] [--score-timeout SECONDS]`
 (the `[corpus]` extra) runs the 300 slice programs under `cq`, scores each

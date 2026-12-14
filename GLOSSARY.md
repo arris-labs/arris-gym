@@ -100,6 +100,8 @@ _Avoid_: runner, executor
 **Body worker**:
 The worker that reads a program worker's body bytes back, checks and measures
 them, under the same limits: nothing a program delivers is trusted (ADR-0002).
+A body transform job scales and translates the body, then checks and measures
+the serialized result under its own deadline (ADR-0053).
 _Avoid_: verifier
 
 **Mesh worker**:
@@ -527,6 +529,16 @@ graders use the same captured program.
 The model and tokenizer revisions, frozen point cloud hash, decoding
 settings and raw response for one validation stem and sampling, with
 its extracted program or capture failure.
+
+**CAD-Recode mesh grade**:
+The volumetric mesh IoU and scaled squared Chamfer distance outcomes
+for one CAD-Recode prediction and its complete reference mesh, in the
+shared frame defined by ADR-0053.
+
+**CAD-Recode Gym grade**:
+The reference admission and the execution, world alignment and score
+outcomes for one CAD-Recode prediction. A checked aligned body and an
+admitted target are required to score it (ADR-0053).
 
 **One-shot generation**:
 One model generation per official record ID within a configuration. The

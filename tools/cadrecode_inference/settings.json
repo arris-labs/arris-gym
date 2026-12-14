@@ -1,0 +1,39 @@
+{
+  "checkpoint": {
+    "repository": "filapro/cad-recode",
+    "revision": "1e070ab9a4ccd56a768444ffb01732230548be45",
+    "files": {
+      "config.json": "9124de6362ba82084d239d7596d881b8169f8e32976f0cc6302c7d98db4f5e5f",
+      "generation_config.json": "770c8d35e5f5227334bb49744df45228cbb12861aca3cd83f71a0a179aaacdbd",
+      "model.safetensors": "1ea6708c7e270fa623d05210354056867bb0c31ed88ebb351a49b408633a594a"
+    }
+  },
+  "tokenizer": {
+    "repository": "Qwen/Qwen2-1.5B",
+    "revision": "8a16abf2848eda07cc5253dec660bf1ce007ad7a",
+    "files": {
+      "config.json": "f8c6c681f7c28386e333775bb78de28f9de3ce6a676059dc35792022adcb7e36",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "tokenizer.json": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+      "tokenizer_config.json": "80d64fccf954f022eb43b7425eb45a133cbb92c76a5f24d4cea6dbe3d45548d9",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "demo": {
+    "repository": "filaPro/cad-recode",
+    "revision": "3d51f94d06fc602e155b332b162e31a93f678bab",
+    "sha256": "73c91363a39d82ab50f241990fc179cd712e8c374db5d0b98ad1b98db19f5367"
+  },
+  "seed": 42,
+  "cloud_points": 256,
+  "pad_token": "<|im_end|>",
+  "start_token": "<|im_start|>",
+  "end_token": "<|endoftext|>",
+  "max_new_tokens": 768,
+  "do_sample": false,
+  "num_beams": 1,
+  "attention": "eager",
+  "decoder_dtype": "bfloat16",
+  "point_encoder_dtype": "float32",
+  "device": "cuda:0"
+}

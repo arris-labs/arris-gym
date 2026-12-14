@@ -69,3 +69,4 @@ training cycle starts from.
 | [0050](0050-checker-failures-preserve-the-diagnostic-body.md) | Checker failures preserve the diagnostic body | accepted |
 | [0051](0051-freeze-complete-cad-recode-references-and-seeded-clouds.md) | Freeze complete CAD-Recode references and seeded clouds | accepted |
 | [0052](0052-calibrate-the-cad-recode-reference-replay-deadline.md) | Calibrate the CAD-Recode reference replay deadline | accepted |
+| [0053](0053-grade-cad-recode-predictions-in-the-reference-frame.md) | Grade CAD-Recode predictions in the reference frame | accepted |

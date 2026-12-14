@@ -238,7 +238,8 @@ merging and usable joined boundaries.
 - State — The reduced open-loop fixtures require checked STEP readback
   with matching measures. The reduced contact fixtures require the
   ordinary touching exclusion under ADR-0048.
-  [Local profile](../tests/fixtures/cadrecode-references/README.md#local-profile) ·
+  [Local profile](../tests/fixtures/cadrecode-references/local-profile.json) ·
+  [Arris consumer idea](../../arris/docs/ideas/cadrecode-step-readback-and-contact.md) ·
   [Open loops](../tests/fixtures/regression/cadrecode-step-open-loops/) ·
   [Contact](../tests/fixtures/regression/cadrecode-compound-contact/)
 

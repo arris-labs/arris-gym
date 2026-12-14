@@ -301,6 +301,14 @@ reproduces all 827 rows on x86-64 and aarch64 with zero timeouts.
 Gym admits 86 checked targets, of which 83 pass upstream preflight.
 The 51 torsion spring worker crashes remain in the denominator.
 
+**CAD-Recode validation milestone 1 complete.** The
+[reference replay](reports/cadrecode-validation-references.md) reproduces
+968 usable inputs and 740 checked targets on x86-64 and aarch64 with zero
+timeouts. Of the 22 disputed stems, 19 pass the independent checks and
+three fail target admission before the checks can run.
+[Milestone 2](plans/cadrecode-validation-model-rescoring.md) compares both
+graders on one frozen prediction per usable input.
+
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
 Text2CAD-Bench if its data is released and the licence permits use. Run one-shot
 frontier baselines and up to three retries with error feedback, plus open

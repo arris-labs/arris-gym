@@ -1,134 +1,139 @@
 # Plan: cadrecode-validation-model-rescoring
 
-- Started: 2026-12-13
-- Milestone: 1 of 2, references and frozen inputs ([C3](../ROADMAP.md#c3--re-scored-benchmarks))
-- Idea: docs/ideas/cadrecode-validation-model-rescoring.md (reference policy and inputs absorbed)
-- [Accepted A/A](../ideas/cadrecode-validation-model-rescoring.md#decision), 2026-12-13
-- CI on `plan/cadrecode-validation-model-rescoring`. Run both architectures
-  together for timing, gated full replay and any affected reruns on that ref.
-  Use the same ref for diagnostics. Branch and push await authorization.
+- Started: 2026-12-14
+- Milestone: 2 of 2, prediction capture and comparative replay ([C3](../ROADMAP.md#c3--re-scored-benchmarks))
+- Idea: docs/ideas/cadrecode-validation-model-rescoring.md (absorbed)
+- [Accepted A/A, 2026-12-13](https://github.com/arris-labs/arris-gym/blob/cd8aa49f23f00578c1336de24c30ea2337acd733/docs/ideas/cadrecode-validation-model-rescoring.md#decision)
+- CI on `plan/cadrecode-validation-model-rescoring`. Seek branch and push
+  authorization together for standard CI, timing probes, gated full replay
+  and affected reruns on both architectures. Use this ref for diagnostics.
 
 ## Goal
 
-Measure how many of the 968 original validation stems yield a checked Gym
-target and how many yield a usable input for the original CAD-Recode model.
-Freeze one seeded cloud per usable stem and its complete reference mesh,
-STEP where available and coordinate transform. Reproduce the reference
-table from frozen artefacts on x86-64 and aarch64 before inference.
+Compare Gym and mesh grading on the same single prediction from the original
+CAD-Recode model for each of the 968 [frozen validation inputs](../reports/cadrecode-validation-references.md).
+Show where scoring rates or geometry differ, including all failed and disputed
+targets. Reproduce the comparison offline on x86-64 and aarch64.
 
 ## Non-goals
 
-- Milestone 2 covers one CAD-Recode prediction per usable input, both
-  graders, metric verification and comparative replay.
-- No candidate selection, training, paid calls, publication, new `cq` forms,
-  reward changes, new library dependencies or changes to C2 pins.
+No resampling, ranking, retries for quality, published test-score deltas,
+training, paid calls, publication, new `cq` forms or changes to reference
+admission, library dependencies, public types, signatures, statuses or reward.
 
 ## Design deltas
 
 - `docs/ARCHITECTURE.md` §§Modules, The oracle, Determinism, The re-scored
-  table. Tools only. All public types, signatures, statuses and deadlines
-  in the library stay fixed. Use the existing glossary terms.
-- ADR-0051 records CAD-Recode reference admission and sampling. Apply
-  ADRs 0004, 0011, 0030 and 0048. Join the pinned `census.cadrecode` reader
-  to `tests/fixtures/c2/cadrecode/` programs, oracle reports, fidelity rows
-  and verdicts by stem. Reject duplicate, missing, extra or mismatched
-  identities, revision, licence or program hashes before processing.
-- Run reference text only in isolated oracle workers. Export STEP and
-  triangulate every solid from the same world-space shape in one execution.
-  Keep separate outcomes for export and mesh generation. Verify the full
-  STEP hash against the frozen manifest and the DATA hash against C2.
-  Quarantine hash discrepancies and resolve before pinning. Trace triangles to
-  solids, preserving placement, winding and normals. A missing piece
-  invalidates the mesh. Neither path depends on success of the other.
-- Feed verified STEP to `Sandbox.read_target`. Require the oracle material
-  count even for one piece. For all 22 `occt_wrong` stems additionally
-  compare checked whole-body volume, area, centroid and bounds against
-  `verdicts.json` evidence with ADR-0005 constants. Record deltas or the
-  failed prerequisite. Withhold failed targets. Preserve native diagnostics.
-  No filtering by `cq` outcome or BenchCAD dispatch rules.
-- Freeze mesh and cloud hashes, sampling recipe, explicit PCG64 seed per
-  stem, 256 points with normals, units, axes, forward and inverse transforms.
-  Bind the recipe to a pinned original model input implementation. Keep
-  world-space mesh bytes for later grading. Replay verifies frozen bytes
-  offline without CadQuery, OCP, inference or downloads.
-  Capture manifest version 2 records `CloudRecipe` and a cloud stage with
-  `CapturedCloud`, including `CloudTransform` for coordinate conversion.
-- Use frozen typed rows in stem order. Include attribution, CC-BY-NC-4.0,
-  revision, versions and hashes on derived records and label all artefacts.
-  Keep source programs out of git. Record export, mesh, cloud, target and
-  dispute checks independently, including unavailable checks and overlaps.
-  Hash canonical rows including body digests, measures, failures and totals.
-  Keep elapsed times and machine diagnostics separate. The tool's `replay`
-  joins the complete capture and C2 evidence before optional stem selection.
+  table. Add `tools/cadrecode_model.py` with separate capture, mesh and replay
+  commands. Lock inference outside Gym. Keep CadQuery/OCP in `tools/oracle/`.
+  Execute extracted text only in isolated program workers (ADRs 0001–0004).
+- Pin the [original checkpoint](https://huggingface.co/filapro/cad-recode),
+  tokenizer, model code, prompt, decoding, seed, dtype and environment.
+  Bind each CAD-Recode prediction to stem, revision, cloud hash and ADR-0051
+  transform. Freeze raw output, extracted UTF-8 bytes and hashes or explicit
+  failure. Preserve attribution and CC-BY-NC-4.0 on every derived row and
+  artefact. Keep weights and the source corpus out of git.
+- ADR-0053 settles metric conventions and accounting. Check the
+  [paper §§4.3–5.1](https://arxiv.org/html/2412.14042v1) against the
+  [pinned demo](https://github.com/filaPro/cad-recode/blob/3d51f94d06fc602e155b332b162e31a93f678bab/demo.ipynb)
+  and available scoring code. Record frames, units, sampling, distance powers
+  and reductions, IoU algorithm, validity predicates and failure treatment.
+  Label each approximation. Exclude ADR-0010 metrics from the mesh comparison.
+- As in ADRs 0032–0034, verify identities before joining. Both graders get
+  identical bytes. Freeze complete oracle meshes or failures and verify
+  their hashes offline. Bind mesh grades to both meshes and the recipe.
+  Compute against the complete reference even when Gym rejects its STEP.
+- Reuse ADRs 0051–0052 reference replay, including piece counts and all 22
+  ADR-0005 checks where possible. Match admission and checked body digests.
+  Use Sandbox execution independently of target success. Map generated
+  coordinates to world mm via `g / 50 / s + c` in an isolated body worker
+  using `scale_body` then `transform`. Validate before calling `score`.
+  Preserve native diagnostics, execution status, IoU route and reward.
+- Wrap outcomes by stem outside `rescore`, which requires program and STEP.
+  Distinguish missing, failed and successful stages. Never invent execution
+  statuses or rewards. Count input, capture, target, program, alignment,
+  mesh and scoring failures independently and show overlaps. Keep genuine
+  zero IoUs distinct from failures. Record versions and hashes in canonical
+  stem order, with timing outside digests (ADR-0011).
 
 ## Steps
 
-**[1]** routine, mechanical tests. **[2]** careful, numeric or semantic
-work within the design. **[3]** unproven, establish the rule or guarantee.
-Grade sets the tier. **[CI]** needs a push. **[conductor-run]** runs in
-the background. Each step is one commit. Below, `ref` abbreviates
-`uv run --locked --extra corpus python tools/cadrecode_references.py`,
-`F` is `tests/fixtures/cadrecode-references` and `C` is `tests/fixtures/c2/cadrecode`.
+One commit each. Grade sets tier. **[1]** routine, mechanical checks.
+**[2]** careful numerical or semantic work. **[3]** unproven rule or algorithm.
+Use `F=tests/fixtures`, `R=$F/cadrecode-references`, `P=$F/cadrecode-model`,
+`O=.scratch/cadrecode-model`. Commands below use the locked environments
+and `tools/cadrecode_model.py` with `--bundle "$R" --c2 "$F/c2/cadrecode"`.
 
-- [x] Step 1 **[3]** — Prove paired export in `tools/oracle/` and add
-  `ref capture --c2 C --out F --stem STEM`. Probe 0, 152 and 166 for
-  two, one and two solids and C2 STEP hashes. Test full inputs with one
-  stem selected and unselected verdicts. Check separated translated boxes,
-  dropped triangles, independent export failures and a Hypothesis property
-  over arbitrary program text for one bounded worker outcome per job.
-- [x] Step 2 **[3]** — Pin and cite original preprocessing. Derive the
-  transform and sampling rule, measuring any mesh tolerances here. Test
-  repeatable cloud bytes, finite unit normals and asymmetric translated
-  boxes with known bounds before and after inversion. Detect axis swaps,
-  omitted translation and scale errors. Record admission and sampling in ADR-0051 and index it.
-- [x] Step 3 **[2]** — Implement target checks and `ref replay --bundle F
-  --c2 C --out DIR [--stem STEM] [--target-timeout SECONDS]`. Test selection
-  with both complete inputs, altered hashes, lost pieces, and passing and
-  failing evidence for single and compound bodies at ADR-0005 boundaries.
-- [x] Step 4 **[2]** — Write canonical `rows.jsonl` and `summary.json`.
-  Test all four input/target success combinations once each, yielding
-  2/4 inputs, 2/4 targets, 1/4 both and 1/4 neither. Require equal digests
-  after input permutation and reject missing, duplicate or corrupt records.
-- [x] Step 5 **[2]** **[conductor-run]** — Run `ref capture --c2 C --out F`
-  with the locked oracle. Freeze `F/manifest.json` and hashed payloads.
-  Verify 968 identities and all available STEP hashes. Profile full local
-  replay at one worker. Save slow stems and reduce new failures to fixtures.
-- [x] Step 6 **[3]** **[CI]** **[conductor-run]** — Measure the replay
-  deadline here using step 5 and both CI architectures at one worker (ADR-0049
-  method). In `cadrecode-references.yml` time slow and near-limit stems
-  before full jobs. Pin local rows and summary in `F/replay/` at the chosen
-  deadline. Record the choice in an indexed ADR. Repeat timing at the chosen
-  deadline and require agreement with local rows before proceeding.
-- [x] Step 7 **[2]** **[CI]** **[conductor-run]** — Compare both full
-  offline replays with the local pin byte for byte. Commit the verified
-  counts, digests, run links and reproduction commands in
-  `docs/reports/cadrecode-validation-references.md` and `F/README.md`.
+- [x] Step 1 **[3]** — Write ADR-0053 and prove the metric and frame rules
+  against pinned sources. Commit hand-computed controls for coincident and
+  displaced samples, identical and disjoint boxes and invalid geometry.
+  Record source hashes and any gaps in `PROVENANCE.md`.
+- [x] Step 2 **[3]** — Prove local original-model inference on an ADR-0051
+  cloud. Add `capture` with atomic resume by verified identity. Test a fake
+  decoder, truncated and empty responses, and Hypothesis arbitrary text.
+  Test repeated `--stem` against full inputs including unselected records.
+- [x] Step 3 **[2]** **[conductor-run]** — Run `capture --out "$P/predictions"`
+  on all inputs. Pin the manifest digest and reproduction command in
+  `$P/README.md`. Verify 968 terminal records, one attempt per input,
+  extraction from raw bytes and rejection of changed clouds or settings.
+- [x] Step 4 **[3]** — Add `mesh --predictions "$P/predictions"` and offline
+  metric computation. Test all pieces of a separated compound, malformed
+  text, invalid meshes, worker death and recovery, seeded repeatability
+  and Hypothesis text through the oracle path. Run step 1 controls.
+- [x] Step 5 **[3]** — Add Gym replay and checked world mapping. Test an
+  asymmetric translated box with nonunit scale, volume and centroid,
+  exact IoU 1, and a failed transform. Exercise arbitrary text with
+  Hypothesis and a successful program with a rejected target.
+- [x] Step 6 **[2]** — Join and summarize via `replay --frozen "$P" --out "$O"`.
+  Reject duplicate, missing, extra and mismatched identities. Test shuffled
+  inputs, altered payloads and repeated `--stem` on full mesh and replay
+  inputs. Assert the four-row accounting fixture below.
+- [x] Step 7 **[2]** **[conductor-run]** — Run step 4 with `--out "$P/meshes"`
+  and step 6 twice locally. Pin the mesh manifest and copy verified canonical
+  files to `$P/replay/`. Record SHA-256 hashes in `$P/README.md`.
+  Save slow stems and stage timings in `$P/local-profile.json`. Reduce
+  crashes, hangs and unexplained disagreements to regression fixtures.
+- [ ] Step 8 **[3]** **[CI]** **[conductor-run]** — Add
+  `.github/workflows/cadrecode-model.yml`. Probe slow stems including 262
+  on both architectures with one worker. Measure any new deadlines here and
+  record the calibration in an ADR. Require matching slice bytes without
+  timeouts at final settings before full replay. Compare both runs to
+  local pins, investigate differences and rerun affected checks.
+- [ ] Step 9 **[2]** — Generate `docs/reports/cadrecode-validation-model-rescoring.md`
+  from verified rows. Test regeneration against the committed tables.
+  Include commands, hashes, CI evidence, exceptions and source citations.
 
 ## Acceptance
 
-- `tools/gate.sh` includes the offline controls and properties above.
-- Run `ref replay --bundle F --c2 C --out DIR --target-timeout T` with
-  step 6's T. Require identical rows, summary and SHA-256 on both CI architectures,
-  zero unresolved hash discrepancies and zero replay timeouts.
-- Account for 384 single and 584 multi-solid references, 918 agreements,
-  28 arris refusals and 22 disputed rows (17 single, 5 multi-solid).
-  Report actual input and target counts, their intersection, every failure
-  over 968 and disputed admissions over 22. Every usable cloud has shape
-  (256, 6). No minimum success count is assumed.
+- `tools/gate.sh` passes including the new properties and controls. For
+  four rows (both IoUs 1, mesh-only 1 with failed target, Gym-only 0,
+  missing prediction with failed target), require two successes per grader,
+  one common success, two target failures and three Gym program attempts.
+  Zero-filled mesh and Gym means are 0.5 and 0.25 respectively.
+- Step 6 offline without inference or oracle reproduces `$P/replay/rows.jsonl`
+  and `summary.json` byte for byte on both architectures with zero timeouts.
+  Require 968 unique rows, 968 usable inputs, 740 admitted targets, 228
+  failures, 19 disputed admissions and failures on 380, 983 and 986.
+- Report each grader's successes, invalidity where defined, zero-filled
+  IoU over 968, Gym routes and rewards, and IoU differences on common
+  successes with counts. Show Chamfer distributions with missing and
+  failed counts separately. Never fill missing distances with zero.
 
 ## Docs to update on completion
 
-- `docs/ARCHITECTURE.md` sections above and `PROVENANCE.md` for sampling.
-- `docs/ROADMAP.md` C3 and `AGENTS.md` current state link the measured report.
-- `docs/adr/README.md` indexes decisions. Retain the remaining idea for milestone 2.
+- `docs/ARCHITECTURE.md` sections above, `PROVENANCE.md`, fixture README
+  and report with pins, attribution, metric limits and reproduction.
+- `docs/ROADMAP.md` C3 and `AGENTS.md` current state with measured counts
+  and report link. Reuse `GLOSSARY.md`'s CAD-Recode prediction.
 
 ## Open questions
 
-- **Settled in step 2.** Use v1's mesh bounds and oriented triangle
-  normals, with deterministic per-stem sampling and the demo's factor
-  of 50 from cloud to generated CAD coordinates.
-  [ADR-0051](../adr/0051-freeze-complete-cad-recode-references-and-seeded-clouds.md)
-- **Settled in step 6.** Use a 10 s target deadline with one worker for the
-  frozen validation replay. Both CI timing jobs match the selected rows
-  from the local pin at that deadline.
-  [ADR-0052](../adr/0052-calibrate-the-cad-recode-reference-replay-deadline.md)
+- **Settled in step 1.** The demo's shared frame, Chamfer formula and
+  volumetric mesh IoU define the comparison. The deterministic sampling,
+  complete solid unions, validity rules and denominators are specified in
+  [ADR-0053](../adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md).
+- **Settled in step 2.** Run the original weights with deterministic eager
+  attention in the CUDA 12.8 environment for the RTX 5090. The
+  [one-cloud proof](../../tests/fixtures/cadrecode-model/README.md#one-cloud-proof)
+  records the exact capture and the pinned settings.
+- ⚠ OPEN: Which replay deadlines suffice? Agent decides from step 8 timings.

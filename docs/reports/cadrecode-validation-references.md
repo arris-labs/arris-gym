@@ -1,11 +1,12 @@
 # CAD-Recode validation references
 
 All 968 original validation stems have a usable model input. Gym admits
-740/968 targets, all of which also have an input. The local replays
-reproduce all 968 canonical rows and their summary byte for byte with
-one worker. There are zero unresolved hash discrepancies and zero replay
-timeouts.
+740/968 targets, all of which also have an input. The local, x86-64 CI
+and aarch64 CI replays reproduce all 968 canonical rows and their summary
+byte for byte with one worker and a 10 s target deadline. There are zero
+unresolved hash discrepancies and zero replay timeouts.
 [Frozen bundle](../../tests/fixtures/cadrecode-references/) ·
+[Cross-architecture verification](https://github.com/arris-labs/arris-gym/actions/runs/49155622461) ·
 [Deadline calibration](../adr/0052-calibrate-the-cad-recode-reference-replay-deadline.md)
 
 The references and inputs are derived from CAD-Recode by Danila Rukhovich,
@@ -110,6 +111,19 @@ summary data, including the rows' SHA-256 and the arris and NumPy
 versions. Elapsed times, machine data and Gym's version are recorded
 in `diagnostics.json`.
 [Digest version policy](../adr/0011-a-target-is-the-oracles-step-read-in-a-step-worker-and-committed.md)
+
+Both [verification jobs](https://github.com/arris-labs/arris-gym/actions/runs/49155622461)
+at `fa43c22491fabd7ccd1ee27862a4556d7331faeb` reproduced the files below
+byte for byte. Stem 262 was slowest in both full replays, taking 3.130 s
+on x86-64 and 3.280 s on aarch64. The full runs took 241.43 s and
+201.85 s respectively.
+
+The [final replay](https://github.com/arris-labs/arris-gym/actions/runs/49160853135)
+at `458a4e8f1e51398b5f75ca15531d398ba2b1f601` again matched both files
+on both architectures. [Standard CI](https://github.com/arris-labs/arris-gym/actions/runs/49160852671)
+passed at the same revision. The live oracle controls run on x86-64
+with Ubuntu 24.04's system Python. The frozen replay uses neither
+CadQuery nor OCP on either architecture.
 
 | Evidence | SHA-256 |
 | --- | --- |

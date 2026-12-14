@@ -28,6 +28,8 @@ _WORKER = "CAD-Recode oracle worker"
 _WORKER_STATUSES = frozenset(
     {OracleStatus.OK, OracleStatus.SYNTAX, OracleStatus.RUNTIME, OracleStatus.NO_RESULT}
 )
+_PREDICTION_MESH_STATUSES = _WORKER_STATUSES | {OracleStatus.INVALID}
+_MESHED_STATUSES = frozenset({OracleStatus.OK, OracleStatus.INVALID})
 type Sha256 = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 type Coordinate = Annotated[float, Field(strict=True, allow_inf_nan=False)]
 type Point = tuple[Coordinate, Coordinate, Coordinate]
@@ -130,6 +132,32 @@ class PairedCapture(BaseModel):
     mesh: Stage[ReferenceMesh]
 
 
+class PredictionMeshCapture[Payload](BaseModel):
+    """The oracle's checked program outcome and independent complete mesh outcome."""
+
+    model_config = _CONFIG
+
+    status: OracleStatus
+    message: str
+    program_sha256: Sha256
+    versions: OracleVersions | None = None
+    solids: Annotated[int, Field(strict=True, gt=0)] | None = None
+    mesh: Stage[Payload]
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        if (self.versions is not None) != (self.status in _PREDICTION_MESH_STATUSES):
+            raise ValueError("the oracle versions contradict the program outcome")
+        has_solids = self.status in _MESHED_STATUSES
+        if (self.solids is not None) != has_solids or (
+            self.mesh.status != "unavailable"
+        ) != has_solids:
+            raise ValueError("the solid count or mesh stage contradicts the program outcome")
+        if bool(self.message) != (self.status is not OracleStatus.OK):
+            raise ValueError("the program diagnostic contradicts its outcome")
+        return self
+
+
 class _WorkerFrame(BaseModel):
     model_config = _CONFIG
 
@@ -139,6 +167,17 @@ class _WorkerFrame(BaseModel):
     versions: OracleVersions
     solids: Count | None
     export: JsonValue
+    mesh: JsonValue
+
+
+class _PredictionMeshFrame(BaseModel):
+    model_config = _CONFIG
+
+    status: OracleStatus
+    message: str
+    program_sha256: Sha256
+    versions: OracleVersions
+    solids: Count | None
     mesh: JsonValue
 
 
@@ -218,3 +257,49 @@ def reference_spec() -> _exec.ExecSpec:
     """Return the oracle zygote's paired export mode in its ordinary isolation."""
     spec = oracle_run.spec()
     return replace(spec, argv=(*spec.argv, "--cadrecode-reference"))
+
+
+def prediction_mesh_spec() -> _exec.ExecSpec:
+    """Return the isolated oracle zygote's checked prediction mesh mode."""
+    spec = oracle_run.spec()
+    return replace(spec, argv=(*spec.argv, "--cadrecode-prediction-mesh"))
+
+
+def parse_prediction_mesh(
+    outcome: Outcome, program: str, *, timeout: float
+) -> PredictionMeshCapture[ReferenceMesh]:
+    """Validate a prediction worker's frame or return its timeout or crash outcome."""
+    sha = program_sha256(program)
+
+    def unavailable(status: OracleStatus, message: str) -> PredictionMeshCapture[ReferenceMesh]:
+        return PredictionMeshCapture[ReferenceMesh](
+            status=status,
+            message=message,
+            program_sha256=sha,
+            mesh=Stage(status="unavailable", message=status.value),
+        )
+
+    early = ended(replace(outcome, stderr=b""), _WORKER, timeout)
+    if early is not None:
+        status = OracleStatus.TIMEOUT if early.status is Status.TIMEOUT else OracleStatus.CRASH
+        return unavailable(status, early.message)
+    try:
+        frame = _PredictionMeshFrame.model_validate_json(outcome.data)
+        if frame.program_sha256 != sha or frame.status not in _PREDICTION_MESH_STATUSES:
+            raise ValueError("the frame contradicts its job")
+        if (frame.mesh is not None) != (frame.status in _MESHED_STATUSES):
+            raise ValueError("the frame contradicts its mesh stage")
+        if frame.solids is None:
+            mesh = Stage[ReferenceMesh](status="unavailable", message=frame.status.value)
+        else:
+            mesh = _stage(frame.mesh, ReferenceMesh, solids=frame.solids)
+        return PredictionMeshCapture[ReferenceMesh](
+            status=frame.status,
+            message=frame.message,
+            program_sha256=sha,
+            versions=frame.versions,
+            solids=frame.solids,
+            mesh=mesh,
+        )
+    except (ValueError, RecursionError):
+        return unavailable(OracleStatus.CRASH, f"the {_WORKER} delivered an invalid frame")

@@ -312,10 +312,11 @@ Read in cadquery 2.3.0 (the oracle's pin); none of its code is carried over.
   [Boundary fixtures](tests/fixtures/cq-wire/) ·
   [Replay report](docs/reports/benchcad-vision2code-cq-wire.md)
 
-## Benchmark scorers read
+## Benchmark inputs and scorers
 
-Read to reproduce the field's metrics in `src/arris_gym/reward/_field.py`;
-none of their code is carried over, and the module cites each step.
+The reference capture tool implements the original CAD-Recode input
+convention. The field metrics in `src/arris_gym/reward/_field.py` cite
+the benchmark scorers used for comparison. No source code is copied.
 
 - **CAD-Recode v1 input**. The authors' demo at revision
   `3d51f94d06fc602e155b332b162e31a93f678bab` supplies the mesh midpoint
@@ -328,6 +329,63 @@ none of their code is carried over, and the module cites each step.
   [Trimesh bounds](https://github.com/mikedh/trimesh/blob/4.6.1/trimesh/base.py#L499-L516) ·
   [Trimesh sampling](https://github.com/mikedh/trimesh/blob/4.6.1/trimesh/sample.py#L14-L97) ·
   [ADR-0051](docs/adr/0051-freeze-complete-cad-recode-references-and-seeded-clouds.md)
+
+- **CAD-Recode v1 checkpoint and decoding**. The original weights and
+  generation settings are from `filapro/cad-recode` at
+  `1e070ab9a4ccd56a768444ffb01732230548be45`. The Qwen2 tokenizer is from
+  `Qwen/Qwen2-1.5B` at `8a16abf2848eda07cc5253dec660bf1ce007ad7a`.
+  [The inference pins](tools/cadrecode_inference/settings.json) give SHA-256
+  values for each downloaded asset and the original demo. The local decoder
+  implements the demo's six-channel Fourier point encoder and replaces
+  the prompt's 256 point slots with its projected embeddings. It keeps
+  the float32 point encoder, bfloat16 Qwen2 weights and 768-token ceiling.
+  It uses deterministic eager attention and PyTorch 2.7.1 with CUDA 12.8
+  for the RTX 5090. The demo's GPU configuration uses FlashAttention 2
+  and PyTorch 2.5.1 with CUDA 12.4. The captured prediction inherits the
+  model and validation data's CC-BY-NC-4.0 licence as recorded in every row.
+  [Pinned checkpoint](https://huggingface.co/filapro/cad-recode/tree/1e070ab9a4ccd56a768444ffb01732230548be45) ·
+  [Pinned tokenizer](https://huggingface.co/Qwen/Qwen2-1.5B/tree/8a16abf2848eda07cc5253dec660bf1ce007ad7a) ·
+  [Pinned original demo](https://github.com/filaPro/cad-recode/blob/3d51f94d06fc602e155b332b162e31a93f678bab/demo.ipynb) ·
+  [Local proof](tests/fixtures/cadrecode-model/README.md)
+
+- **CAD-Recode v1 metrics**. The first paper release (§§4.3–5.1) describes
+  8,192 samples, the CD report multiplier, volume IoU and invalidity.
+  At commit `3d51f94d06fc602e155b332b162e31a93f678bab`, the demo's
+  metric cell gives the shared frame, squared directional means and
+  pairwise mesh Boolean volumes. Its Dockerfile pins CadQuery commit
+  `e99a15df3cf6a88b69101c405326305b5db8ed94`, Open CASCADE 7.7.2,
+  Trimesh 4.5.3 and Manifold 3.0.0. The mesh grader uses the original
+  demo's frame with the frozen reference transform and runs its
+  Boolean operations on complete solids using Manifold 3.1.1.
+  [Paper v1](https://arxiv.org/html/2412.14042v1#S4.SS3) ·
+  [Pinned original demo](https://github.com/filaPro/cad-recode/blob/3d51f94d06fc602e155b332b162e31a93f678bab/demo.ipynb) ·
+  [Demo environment](https://github.com/filaPro/cad-recode/blob/3d51f94d06fc602e155b332b162e31a93f678bab/Dockerfile) ·
+  [ADR-0053](docs/adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md)
+
+  The CAD-Recode author directs readers to Cadrille's `evaluate.py`.
+  The last commit touching that file before the answer is
+  `07f396735f8a225f3a0ecae27caab0791f5244c0`. It confirms the
+  distance and volume formulas, uses per-prediction normalization
+  and independent best-candidate metrics, and aggregates successful
+  scores with optional CD trimming. The original paper run's exact
+  validity predicate, seed streams, failed-row handling and per-row
+  outputs are unverified. The pinned original repository contains
+  the demo and Dockerfile. The synthetic validation split and its
+  frozen inputs are distinct from the paper's test corpora.
+  [Author's answer](https://github.com/filaPro/cad-recode/issues/9#issuecomment-3009044652) ·
+  [Pinned Cadrille evaluator](https://github.com/col14m/cadrille/blob/07f396735f8a225f3a0ecae27caab0791f5244c0/evaluate.py)
+
+  | Source bytes | SHA-256 |
+  | --- | --- |
+  | [arXiv v1 PDF](https://arxiv.org/pdf/2412.14042v1) | `d04e40d3edbe860cbcd2a35c461a497b6bcfff6de68892ded66eff961968801e` |
+  | Original `demo.ipynb` | `73c91363a39d82ab50f241990fc179cd712e8c374db5d0b98ad1b98db19f5367` |
+  | Original `Dockerfile` | `e8f7a14be6f8b4f5546783e9ba628b604f104bc9b058636849ed4ff0ee3131d0` |
+  | Cadrille `evaluate.py` | `03e3d8c720d2a9f851e21676403034740d1ba18f63b19f451ea71d760d549873` |
+  | [Trimesh 4.5.3 `sample.py`](https://github.com/mikedh/trimesh/blob/4.5.3/trimesh/sample.py) | `d6e81a7334b1ceebb7fd4add51704b0631a415bcb626165d84f52b41331e47ad` |
+  | [Trimesh 4.5.3 `boolean.py`](https://github.com/mikedh/trimesh/blob/4.5.3/trimesh/boolean.py) | `7a51a989e0896049b0a533fbb3d8ee51ae9bef4596df1e38041655ab98b7fa11` |
+  | [Trimesh 4.5.3 `graph.py`](https://github.com/mikedh/trimesh/blob/4.5.3/trimesh/graph.py) | `42246a04b240b9b0f2d61e6f289be910debbc5c238c175b29579949ddf3ed105` |
+  | [Trimesh 4.5.3 `grouping.py`](https://github.com/mikedh/trimesh/blob/4.5.3/trimesh/grouping.py) | `f6eaf461f9a20f14833cc4ffd61b5d8e471a4238c63d4d390a28ed3c443d90a3` |
+  | [Trimesh 4.5.3 `constants.py`](https://github.com/mikedh/trimesh/blob/4.5.3/trimesh/constants.py) | `c49d659f6035a2eb59c318a7884818ede68a85e642b091af9fa4beae8dfacb78` |
 
 - **BenchCAD** (MIT), `BenchCAD/BenchCAD-main` at commit
   `77fd16a80a4e5fc39964ee23b6cc3225beefac8f`:

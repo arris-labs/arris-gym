@@ -19,7 +19,8 @@ from dataclasses import dataclass
 import pydantic
 
 from arris_gym.sandbox import _isolate, _program
-from arris_gym.sandbox._frame import BodyFrame, ProgramFrame
+from arris_gym.sandbox._body import TransformJob
+from arris_gym.sandbox._frame import BodyFrame, ProgramFrame, TransformFrame
 from arris_gym.sandbox._zygote import MAX_RESULT_BYTES, JobKind, Outcome, Zygote
 from arris_gym.sandbox.outcome import (
     ArrisRefusal,
@@ -38,6 +39,7 @@ DEFAULT_MEMORY = 512 * 2**20
 # The workers as a crash's or a timeout's message names them.
 PROGRAM_WORKER = "program worker"
 BODY_WORKER = "body worker"
+TRANSFORM_WORKER = "body transform worker"
 
 
 @functools.cache
@@ -163,15 +165,42 @@ def body_verdict(outcome: Outcome, body: bytes, timeout: float) -> Verdict:
         frame = BodyFrame.model_validate_json(outcome.data)
     except pydantic.ValidationError:
         return not_a_frame(BODY_WORKER, outcome)
-    has_body = frame.status in (Status.OK, Status.CHECKER_FAIL)
+    return _checked_verdict(
+        frame, body if frame.status in (Status.OK, Status.CHECKER_FAIL) else None
+    )
+
+
+def _checked_verdict(frame: BodyFrame, body: bytes | None) -> Verdict:
     return Verdict(
         frame.status,
         frame.message,
-        body=body if has_body else None,
+        body=body,
         measures=frame.measures,
         violations=frame.violations,
         cacheable=not frame.out_of_memory,
     )
+
+
+def transform_body(zygote: Zygote, job: TransformJob, *, timeout: float, memory: int) -> Verdict:
+    """Return the checked scaled and translated body or the worker's native failure."""
+    check_arguments(Dialect.ARRIS, timeout, memory)
+    outcome = zygote.execute(
+        JobKind.TRANSFORM_BODY,
+        job.model_dump_json().encode(),
+        deadline=time.monotonic() + timeout,
+        memory=memory,
+    )
+    early = ended(outcome, TRANSFORM_WORKER, timeout)
+    if early is not None:
+        return early
+    try:
+        frame = TransformFrame.model_validate_json(outcome.data)
+    except pydantic.ValidationError:
+        return not_a_frame(TRANSFORM_WORKER, outcome)
+    if frame.refusal is not None:
+        return Verdict(Status.ARRIS_REFUSAL, frame.refusal.message, refusal=frame.refusal)
+    assert frame.checked is not None
+    return _checked_verdict(frame.checked, frame.body)
 
 
 @dataclass(frozen=True)
