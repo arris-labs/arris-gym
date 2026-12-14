@@ -1,0 +1,6 @@
+{
+  "reference_half_side": 25,
+  "prediction_half_side": 6.25,
+  "cloud_units_per_mm": 0.02,
+  "iou": [1, 64]
+}

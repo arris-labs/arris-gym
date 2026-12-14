@@ -32,7 +32,7 @@ from _cadrecode_capture import (
     parse_prediction_mesh,
     prediction_mesh_spec,
 )
-from _cadrecode_metrics import MeshGrade, MeshRecipe, grade_meshes
+from _cadrecode_metrics import _V1_RECIPE_ID, MeshGrade, MeshRecipe, grade_meshes
 from _cadrecode_sampling import CloudRecipe, CloudTransform
 from arris_gym.census import cadrecode
 from arris_gym.reward import IouRoute, score
@@ -503,7 +503,8 @@ def _mesh_manifest(
         prediction_manifest_sha256=references._sha(_manifest_bytes(prediction_manifest)),
         oracle_lock_sha256=references._sha((oracle_run.ORACLE / "uv.lock").read_bytes()),
         oracle_worker_sha256=references._sha(oracle_run.WORKER.read_bytes()),
-        recipe=MeshRecipe(),
+        # The capture pins the original recipe. Offline grading records its own recipe.
+        recipe=MeshRecipe(id=_V1_RECIPE_ID),
         rows=rows,
     )
 
@@ -1009,7 +1010,7 @@ def _replay(
             "reference_manifest_sha256": pins.reference_manifest_sha256,
             "prediction_manifest_sha256": manifest.prediction_manifest_sha256,
             "mesh_manifest_sha256": references._sha(_manifest_bytes(manifest)),
-            "mesh_recipe": manifest.recipe.model_dump(mode="json"),
+            "mesh_recipe": MeshRecipe().model_dump(mode="json"),
             "versions": current_versions().model_dump(mode="json", exclude={"arris_gym"}),
             "rows_sha256": references._sha(row_bytes),
         }

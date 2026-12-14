@@ -356,11 +356,15 @@ the benchmark scorers used for comparison. No source code is copied.
   `e99a15df3cf6a88b69101c405326305b5db8ed94`, Open CASCADE 7.7.2,
   Trimesh 4.5.3 and Manifold 3.0.0. The mesh grader uses the original
   demo's frame with the frozen reference transform and runs its
-  Boolean operations on complete solids using Manifold 3.1.1.
+  Boolean operations on complete solids using Manifold 3.1.1. The
+  `cadrecode-v1-demo-mesh-v2` grade computes exact signed volumes from
+  the Boolean's oriented triangles at float64 vertex precision.
+  The Chamfer draws use the original grade's seed domain.
   [Paper v1](https://arxiv.org/html/2412.14042v1#S4.SS3) ·
   [Pinned original demo](https://github.com/filaPro/cad-recode/blob/3d51f94d06fc602e155b332b162e31a93f678bab/demo.ipynb) ·
   [Demo environment](https://github.com/filaPro/cad-recode/blob/3d51f94d06fc602e155b332b162e31a93f678bab/Dockerfile) ·
-  [ADR-0053](docs/adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md)
+  [ADR-0053](docs/adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md) ·
+  [ADR-0054](docs/adr/0054-reduce-cad-recode-mesh-volumes-exactly.md)
 
   The CAD-Recode author directs readers to Cadrille's `evaluate.py`.
   The last commit touching that file before the answer is
