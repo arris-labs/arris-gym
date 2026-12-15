@@ -7,8 +7,10 @@ cd "$(git rev-parse --show-toplevel)"
 red=()
 stage() {
   local name=$1; shift
+  local start=$SECONDS
   echo "gate: $name"
   "$@" || red+=("$name")
+  echo "gate: $name elapsed=$((SECONDS - start))s"
 }
 stage adr-index python3 tools/check-adr-index.py
 stage lock uv lock --check --quiet
