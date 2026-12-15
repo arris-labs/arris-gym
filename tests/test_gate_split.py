@@ -348,6 +348,26 @@ def test_gate_comparison_validates_complete_pairs(
     assert len(summary["errors"]) == int(bool(diagnostic))
     if diagnostic:
         assert diagnostic in summary["errors"][0]
+        return
+
+    def verify(sha: str = "fixture-sha") -> int:
+        monkeypatch.setattr(sys, "argv", ["compare_gate.py", "--verify", str(out), "--sha", sha])
+        return compare_gate._main()
+
+    assert verify() == 0
+    assert verify("another-sha") == 1
+    grouped = out / "grouped-first"
+    outcomes = grouped / "outcomes.json"
+    original = outcomes.read_bytes()
+    outcomes.write_bytes(b"{}")
+    assert verify() == 1
+    assert outcomes.read_bytes() == b"{}"
+    outcomes.write_bytes(original)
+    report = grouped / "pytest/report.json"
+    report.write_bytes(report.read_bytes().replace(b"original reason", b"modified reason"))
+    assert verify() == 1
+    report.unlink()
+    assert verify() == 1
 
 
 def _group_suite(tmp_path: Path, sources: dict[str, str]) -> Path:

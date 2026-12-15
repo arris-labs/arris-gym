@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import platform
 import re
@@ -20,6 +21,12 @@ from gate_groups import DEFAULT_ASSIGNMENTS, DEFAULT_CAP
 from gate_pytest import PytestReport, canonical_outcomes, compare_reports
 
 type _Mode = Literal["serial", "grouped"]
+_PAIRS: tuple[tuple[str, _Mode], ...] = (
+    ("serial-first", "serial"),
+    ("grouped-second", "grouped"),
+    ("grouped-first", "grouped"),
+    ("serial-second", "serial"),
+)
 _ROOT = Path(__file__).resolve().parents[1]
 _STAGES = (
     "adr-index",
@@ -58,8 +65,12 @@ def _git_state() -> str:
     return sha
 
 
+def _json_bytes(value: object) -> bytes:
+    return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
+
+
 def _write_json(path: Path, value: object) -> str:
-    data = (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
+    data = _json_bytes(value)
     path.write_bytes(data)
     return hashlib.sha256(data).hexdigest()
 
@@ -119,6 +130,20 @@ def _run_gate(
         "ARRIS_GATE_ASSIGNMENTS": str(assignments),
     }
     exitstatus, seconds = _capture(log, env)
+    return _read_run(out, name, mode, oracle_stage, cap, exitstatus, seconds, verify=False)
+
+
+def _read_run(
+    out: Path,
+    name: str,
+    mode: _Mode,
+    oracle_stage: str,
+    cap: int,
+    exitstatus: int,
+    seconds: float,
+    *,
+    verify: bool,
+) -> _Run:
     errors: list[str] = []
     if exitstatus:
         errors.append(f"gate exit {exitstatus}")
@@ -130,7 +155,7 @@ def _run_gate(
         "wall_seconds": seconds,
     }
     try:
-        summary["stage_seconds"] = _validate_stages(log, oracle_stage, exitstatus)
+        summary["stage_seconds"] = _validate_stages(out / "gate.log", oracle_stage, exitstatus)
     except ValueError as error:
         errors.append(str(error))
     reports: dict[str, PytestReport] = {}
@@ -156,10 +181,15 @@ def _run_gate(
         }
         for stage, report in reports.items()
     }
-    summary["outcomes_sha256"] = _write_json(
-        out / "outcomes.json",
-        {stage: canonical_outcomes(report) for stage, report in reports.items()},
-    )
+    outcomes = {stage: canonical_outcomes(report) for stage, report in reports.items()}
+    path = out / "outcomes.json"
+    if verify:
+        data = path.read_bytes()
+        if data != _json_bytes(outcomes):
+            errors.append("outcomes.json differs from recorded reports")
+        summary["outcomes_sha256"] = hashlib.sha256(data).hexdigest()
+    else:
+        summary["outcomes_sha256"] = _write_json(path, outcomes)
     return _Run(name, seconds, reports, summary, errors)
 
 
@@ -196,9 +226,47 @@ def _compare(runs: list[_Run]) -> list[str]:
     return errors
 
 
+def _verify(out: Path, sha: str, assignments: Path) -> None:
+    summary = json.loads((out / "summary.json").read_bytes())
+    if not isinstance(summary, dict) or summary.get("sha") != sha:
+        raise ValueError(f"expected comparison SHA {sha}")
+    if summary.get("assignments_sha256") != hashlib.sha256(assignments.read_bytes()).hexdigest():
+        raise ValueError("group assignments digest mismatch")
+    oracle = summary.get("oracle_mode")
+    if oracle not in ("collect-oracle", "pytest-oracle"):
+        raise ValueError("invalid oracle mode")
+    cap = summary.get("cap")
+    if type(cap) is not int or cap < 1:
+        raise ValueError("invalid comparison cap")
+    records = summary.get("runs")
+    if summary.get("errors") != [] or not isinstance(records, list) or len(records) != len(_PAIRS):
+        raise ValueError("expected four successful gate runs")
+    runs: list[_Run] = []
+    for (name, mode), record in zip(_PAIRS, records, strict=True):
+        seconds = record.get("wall_seconds") if isinstance(record, dict) else None
+        if (
+            not isinstance(seconds, (float, int))
+            or isinstance(seconds, bool)
+            or seconds <= 0
+            or not math.isfinite(seconds)
+        ):
+            raise ValueError(f"{name}: invalid wall time")
+        run = _read_run(out / name, name, mode, oracle, cap, 0, seconds, verify=True)
+        if run.errors:
+            raise ValueError(f"{name}: {', '.join(run.errors)}")
+        if run.summary != record:
+            raise ValueError(f"{name}: summary differs from gate evidence")
+        runs.append(run)
+    if errors := _compare(runs):
+        raise ValueError(", ".join(errors))
+
+
 def _main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, required=True, help="fresh evidence directory")
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--verify", type=Path, help="check an existing paired comparison")
+    parser.add_argument("--sha", help="expected full comparison commit SHA for --verify")
+    action.add_argument("--out", type=Path, help="fresh evidence directory")
     parser.add_argument(
         "--profile", action="store_true", help="run one serial gate with module timings"
     )
@@ -210,6 +278,18 @@ def _main() -> int:
         help="JSON mapping group names to modules",
     )
     args = parser.parse_args()
+    if args.verify is not None:
+        if not args.sha or args.profile:
+            parser.error("--verify requires --sha and excludes --profile")
+        try:
+            _verify(args.verify, args.sha, args.assignments)
+        except (OSError, ValueError) as error:
+            print(f"compare gate: {error}", file=sys.stderr)
+            return 1
+        print(f"compare gate: verified {args.verify} at {args.sha}")
+        return 0
+    if args.sha is not None:
+        parser.error("--sha requires --verify")
     if args.cap < 1:
         parser.error("--cap must be positive")
     if os.environ.get("PYTEST_ADDOPTS"):
@@ -225,14 +305,7 @@ def _main() -> int:
         assignments_sha = hashlib.sha256(assignments.read_bytes()).hexdigest()
         out.mkdir(parents=True)
         schedule: tuple[tuple[str, _Mode], ...] = (
-            (("profile", "serial"),)
-            if args.profile
-            else (
-                ("serial-first", "serial"),
-                ("grouped-second", "grouped"),
-                ("grouped-first", "grouped"),
-                ("serial-second", "serial"),
-            )
+            (("profile", "serial"),) if args.profile else _PAIRS
         )
         runs = [
             _run_gate(out / name, name, mode, oracle_stage, cap, assignments)

@@ -48,6 +48,13 @@ with a fresh directory. Add `--profile` for a single serial run with
 module timings. The **Compare offline gates** workflow runs both orders
 on both architectures by manual dispatch. See the [timing report](docs/reports/split-gate.md).
 
+To check a local comparison or an extracted CI artifact without rerunning
+the gates, use `uv run --locked python tools/compare_gate.py --verify DIR --sha SHA`.
+Use the directory containing `summary.json` for one architecture and the
+full commit SHA from the run. The verifier checks the assignment digest,
+stage logs, pytest reports, outcome files and both timing pairs. If the
+assignments have changed, pass `--assignments` with the file from that commit.
+
 ## Licence
 
 Unless you say otherwise, any contribution you submit for inclusion in
