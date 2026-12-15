@@ -14,4 +14,15 @@ if ! grep -qvE '^(docs/.*|\.agents/.*|\.claude/.*|[A-Z]+[A-Z-]*\.md|CITATION\.cf
   echo "pre-commit: prose only, gate skipped"
   exit 0
 fi
+# A linked worktree starts without the main checkout's environment.
+# Avoid letting the first uv run silently choose another interpreter.
+if [[ $(git rev-parse --git-dir) != "$(git rev-parse --git-common-dir)" &&
+      ! -x ${UV_PROJECT_ENVIRONMENT:-.venv}/bin/python ]]; then
+  setup="uv sync --locked"
+  if [[ -x /usr/bin/python3.12 ]]; then
+    setup+=" --python /usr/bin/python3.12"
+  fi
+  echo "pre-commit: missing root environment in linked worktree. Run $setup" >&2
+  exit 1
+fi
 exec tools/gate.sh

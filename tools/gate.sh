@@ -18,6 +18,7 @@ stage workflows uv run --locked tools/check-workflows.sh
 stage layers uv run --locked tools/check_layers.py
 stage fixtures tools/check-fixtures.sh
 stage bash-guard tools/bash-guard-test.sh
+stage pre-commit tools/pre-commit-test.sh
 stage release-check tools/release-check-test.sh
 stage arris-api uv run --locked tools/gen_arris_api.py --check
 stage ruff-format uv run --locked ruff format --check --quiet
