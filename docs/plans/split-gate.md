@@ -43,6 +43,10 @@ No package, dependency, API, reward, glossary or architecture changes.
   typed `PytestReport` evidence. `canonical_outcomes` validates selection
   and complete execution and omits durations. `compare_reports` checks
   exact selected IDs, phase outcomes and skip reasons within one mode.
+- `tools/gate_groups.py --out DIR --cap N [--assignments FILE]` accepts a
+  JSON object from group names to lists of module paths. It reserves
+  `compound` and `default` and writes typed collection, group and merged
+  reports, per-group logs and a summary with time to first failure.
 - Use independent pytest processes with private temporary, pytest cache
   and Hypothesis storage directories. Keep the gate offline. Limit live
   processes by the caps measured in steps 3 and 5, bounded by available
@@ -66,7 +70,7 @@ Grade gives tier. **[CI]** needs a push. **[conductor-run]** marks long runs.
   markers, parameter IDs, setup skips and teardown errors. Reject misattributed,
   missing or duplicate outcomes even when totals match. Check collection-only
   oracle evidence separately from executed cases.
-- [ ] Step 2 **[3]** — Add the bounded group scheduler and exact partition
+- [x] Step 2 **[3]** — Add the bounded group scheduler and exact partition
   check. Exercise new and mixed-marker modules, module fixture reuse,
   private paths, process limits and reversed completion. Inject a collection
   error, strict XPASS, lost report and failed child. Each must fail the

@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+import json
 import os
+import signal
 import subprocess
 import sys
+import time
 from collections import Counter
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from textwrap import dedent
 
@@ -241,3 +246,340 @@ def test_comparator_checks_exact_selected_ids(non_oracle: PytestReport) -> None:
         compare_reports(
             non_oracle, non_oracle.model_copy(update={"selected": (new, *other), "phases": phases})
         )
+
+
+def _group_suite(tmp_path: Path, sources: dict[str, str]) -> Path:
+    suite = tmp_path / "suite"
+    suite.mkdir()
+    (suite / "pyproject.toml").write_bytes((_ROOT / "pyproject.toml").read_bytes())
+    for name, source in sources.items():
+        path = suite / "tests" / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(dedent(source), encoding="utf-8")
+    return suite
+
+
+def _group_command(suite: Path, groups: dict[str, list[str]], cap: int) -> list[str]:
+    assignments = suite / "groups.json"
+    assignments.write_text(json.dumps(groups), encoding="utf-8")
+    return [
+        sys.executable,
+        str(_ROOT / "tools/gate_groups.py"),
+        "--out",
+        "evidence",
+        "--assignments",
+        str(assignments),
+        "--cap",
+        str(cap),
+    ]
+
+
+def _group_env() -> dict[str, str]:
+    return {**os.environ, "PYTEST_ADDOPTS": "", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"}
+
+
+def _group_report(suite: Path, name: str = "report.json") -> PytestReport:
+    return PytestReport.model_validate_json((suite / "evidence" / name).read_bytes())
+
+
+@contextmanager
+def _background_groups(
+    suite: Path, groups: dict[str, list[str]], cap: int
+) -> Iterator[subprocess.Popen[bytes]]:
+    with (suite / "scheduler.log").open("wb") as log:
+        process = subprocess.Popen(
+            _group_command(suite, groups, cap),
+            env=_group_env(),
+            cwd=suite,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+        )
+        try:
+            yield process
+        finally:
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+
+
+def _wait_for(path: Path, content: str, process: subprocess.Popen[bytes]) -> str:
+    deadline = time.monotonic() + 30
+    while process.poll() is None and time.monotonic() < deadline:
+        if path.is_file() and content in (value := path.read_text()):
+            return value
+        time.sleep(0.01)
+    raise AssertionError(f"missing {content!r} in {path} (scheduler exit {process.poll()})")
+
+
+@pytest.mark.skipif(len(os.sched_getaffinity(0)) < 2, reason="needs two concurrent groups")
+def test_group_scheduler_keeps_modules_whole_and_reports_completion_order(tmp_path: Path) -> None:
+    suite = _group_suite(
+        tmp_path,
+        {
+            "conftest.py": """\
+            import os
+            from pathlib import Path
+            import tempfile
+            import time
+            import pytest
+            from hypothesis import settings
+
+            @pytest.fixture
+            def wait_for():
+                def wait(file):
+                    deadline = time.monotonic() + 30
+                    while not Path(file).exists():
+                        assert time.monotonic() < deadline, file
+                        time.sleep(0.01)
+                return wait
+
+            @pytest.fixture
+            def private_paths(tmp_path, pytestconfig):
+                temporary = Path(tempfile.gettempdir())
+                hypothesis = Path(os.environ["HYPOTHESIS_STORAGE_DIRECTORY"])
+                pytestconfig.cache.set("gate/check", True)
+                settings.get_profile("default").database.save(b"gate", b"group")
+                group = temporary.parent.name
+                assert temporary == Path.cwd() / "evidence" / group / "tmp"
+                assert hypothesis == temporary.parent / "hypothesis"
+                assert b"group" in [file.read_bytes() for file in hypothesis.glob("examples/*/*")]
+                assert tmp_path.is_relative_to(temporary.parent / "pytest-tmp")
+                assert (temporary.parent / "pytest-cache/v/gate/check").read_text() == "true"
+        """,
+            "test_slow.py": """\
+            from pathlib import Path
+            import pytest
+
+            @pytest.fixture(scope="module")
+            def once():
+                with Path("slow-started").open("x"):
+                    pass
+                yield
+                Path("slow-teardown").touch()
+
+            @pytest.mark.parametrize("value", [
+                pytest.param(1, id="kept[k]::part"),
+                pytest.param(2, id="oracle", marks=pytest.mark.oracle),
+                pytest.param(3, id="kept-again"),
+            ])
+            def test_slow(once, wait_for, private_paths, value):
+                assert value in (1, 3)
+                wait_for("release-slow")
+        """,
+            "test_fast.py": """\
+            from pathlib import Path
+
+            def test_fast(wait_for, private_paths):
+                Path("fast-started").touch()
+                wait_for("release-fast")
+        """,
+            "test_new.py": """\
+            from pathlib import Path
+
+            def test_new(private_paths):
+                assert Path("release-fast").exists()
+                assert not Path("slow-teardown").exists()
+        """,
+            "test_other.py": "def test_other(private_paths): pass\n",
+            "test_unavailable.py": """\
+                import pytest
+                pytest.skip("no module", allow_module_level=True)
+            """,
+        },
+    )
+    groups = {"slow": ["tests/test_slow.py"], "fast": ["tests/test_fast.py"]}
+    log = suite / "scheduler.log"
+    with _background_groups(suite, groups, 2) as process:
+        _wait_for(suite / "slow-started", "", process)
+        _wait_for(suite / "fast-started", "", process)
+        assert not (suite / "evidence/default").exists()
+        (suite / "release-fast").touch()
+        _wait_for(log, "gate pytest: default: passed", process)
+        (suite / "release-slow").touch()
+        assert process.wait(timeout=30) == 0, log.read_text()
+    output = log.read_text()
+    assert (
+        output.index("fast: passed")
+        < output.index("default: passed")
+        < output.index("slow: passed")
+    )
+    assert "summary: collection=green, slow=green, fast=green, default=green" in output
+    assert (suite / "slow-teardown").is_file()
+    reference = _group_report(suite, "collection/report.json")
+    merged = _group_report(suite)
+    assert (
+        merged.selected
+        == reference.selected
+        == (
+            "tests/test_fast.py::test_fast",
+            "tests/test_new.py::test_new",
+            "tests/test_other.py::test_other",
+            "tests/test_slow.py::test_slow[kept[k]::part]",
+            "tests/test_slow.py::test_slow[kept-again]",
+        )
+    )
+    assert tuple(canonical_outcomes(merged)["cases"]) == tuple(sorted(reference.selected))
+    assert merged.collection_issues == reference.collection_issues
+    assert merged.collection_issues[0].nodeid == "tests/test_unavailable.py"
+    assert _group_report(suite, "default/report.json").selected == reference.selected[1:3]
+
+
+def test_group_scheduler_bounds_requested_cap_by_cpu_affinity(tmp_path: Path) -> None:
+    suite = _group_suite(
+        tmp_path,
+        {
+            "test_benchcad_compound_replay.py": "def test_compound(): pass\n",
+            "test_new.py": "def test_new(): pass\n",
+        },
+    )
+    run = subprocess.run(
+        ["taskset", "-c", str(min(os.sched_getaffinity(0))), *_group_command(suite, {}, 64)],
+        env=_group_env(),
+        cwd=suite,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+    summary = json.loads((suite / "evidence/summary.json").read_text())
+    assert summary["cap"] == summary["cpu_count"] == 1
+    assert "summary: collection=green, compound=green, default=green" in run.stdout
+    assert _group_report(suite, "compound/report.json").selected == (
+        "tests/test_benchcad_compound_replay.py::test_compound",
+    )
+
+
+@pytest.mark.parametrize(
+    ("source", "diagnostic"),
+    [
+        pytest.param(
+            """\
+        import os
+        from pathlib import Path
+
+        if Path(os.environ["TMPDIR"]).parent.name == "broken":
+            raise RuntimeError("injected collection error")
+
+        def test_collected():
+            pass
+        """,
+            "injected collection error",
+            id="collection",
+        ),
+        pytest.param(
+            """\
+        import pytest
+
+        @pytest.mark.xfail(reason="injected strict XPASS")
+        def test_xpass():
+            pass
+        """,
+            "[XPASS(strict)] injected strict XPASS",
+            id="strict-xpass",
+        ),
+        pytest.param(
+            """\
+        import atexit
+
+        def test_lose_report(pytestconfig):
+            atexit.register(pytestconfig.getoption("--gate-report").unlink)
+        """,
+            "pytest exit 0, invalid report",
+            id="lost-report",
+        ),
+        pytest.param(
+            """\
+        import os
+
+        def test_child_exit():
+            os._exit(17)
+        """,
+            "pytest exit 17, invalid report",
+            id="failed-child",
+        ),
+        pytest.param(
+            """\
+        import os
+        from pathlib import Path
+        import pytest
+
+        group = Path(os.environ["TMPDIR"]).parent.name
+
+        @pytest.mark.parametrize("value", [pytest.param(1, id=f"{group}::id[k]")])
+        def test_id(value):
+            assert value
+        """,
+            "selection changed: missing ['tests/test_broken.py::test_id[collection::id[k]]']",
+            id="selection",
+        ),
+    ],
+)
+def test_group_failure_is_reported_with_completed_siblings(
+    tmp_path: Path, source: str, diagnostic: str
+) -> None:
+    suite = _group_suite(
+        tmp_path,
+        {
+            "test_broken.py": source,
+            "test_sibling.py": "def test_sibling(): pass\n",
+        },
+    )
+    run = subprocess.run(
+        _group_command(suite, {"broken": ["tests/test_broken.py"]}, 1),
+        env=_group_env(),
+        cwd=suite,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    assert run.returncode == 1, run.stdout + run.stderr
+    assert diagnostic in run.stdout
+    assert run.stdout.index(diagnostic) < run.stdout.index("default: passed")
+    assert "summary: collection=green, broken=red, default=green" in run.stdout
+    assert _group_report(suite, "default/report.json").selected == (
+        "tests/test_sibling.py::test_sibling",
+    )
+    summary = json.loads((suite / "evidence/summary.json").read_text())
+    assert summary["first_failure_seconds"] > 0
+
+
+@pytest.mark.parametrize("signum", [signal.SIGINT, signal.SIGTERM])
+def test_group_interruption_reaps_pytest_and_detached_child(tmp_path: Path, signum: int) -> None:
+    suite = _group_suite(
+        tmp_path,
+        {
+            "test_blocked.py": """\
+            import os
+            from pathlib import Path
+            import subprocess
+            import sys
+            import time
+
+            def test_blocked():
+                child = subprocess.Popen(
+                    [sys.executable, "-c", "import time; time.sleep(60)"],
+                    start_new_session=True,
+                )
+                Path("running").write_text(f"{os.getpid()} {child.pid} ready")
+                time.sleep(60)
+        """,
+            "test_completed.py": "def test_completed(): pass\n",
+        },
+    )
+    groups = {"completed": ["tests/test_completed.py"]}
+    with _background_groups(suite, groups, 1) as process:
+        running = _wait_for(suite / "running", "ready", process)
+        pids = [int(pid) for pid in running.split()[:2]]
+        process.send_signal(signum)
+        assert process.wait(timeout=15) == 128 + signum, (suite / "scheduler.log").read_text()
+        for pid in pids:
+            with pytest.raises(ProcessLookupError):
+                os.kill(pid, 0)
+    assert "completed: passed" in (suite / "scheduler.log").read_text()
+    assert _group_report(suite, "completed/report.json").exitstatus == 0
