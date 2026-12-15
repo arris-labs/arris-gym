@@ -3,7 +3,8 @@
 The offline gate runs from pre-commit and CI. The split runs fixed groups
 of non-oracle pytest modules in separate processes, keeps the preceding
 checks serial and still runs the oracle stage after a failed group.
-Serial pytest is the default during comparison.
+[ADR-0056](../adr/0056-split-the-offline-gate-into-fixed-pytest-groups.md)
+records the decision.
 
 ## Local serial baseline
 
@@ -38,7 +39,7 @@ The profile evidence is in `/tmp/gate-profile`.
 
 `tools/gate-groups.json` assigns the eight longest remaining modules to
 the long group. The compound replay has its own group and every unlisted
-module enters the default group. The candidate cap is three concurrent
+module enters the default group. The verified cap is three concurrent
 processes, bounded by the available CPUs, so each group can start together
 where three CPUs are available.
 
@@ -46,6 +47,55 @@ The comparison workflow runs both gate orders on Ubuntu 24.04 x86-64 and
 aarch64. The x86-64 checkout executes the offline oracle tests and the
 aarch64 checkout collects them. Both upload the comparison summary,
 per-run outcomes and pytest evidence.
+
+## Paired comparisons
+
+The local and both native CI comparisons used the same clean checkout
+at `a1b0ef194e2acb720480550d33b34a7028dbf2a3` and locked environments.
+The SHA-256 of `tools/gate-groups.json` was
+`869175b0b388b056fd43620c5677c8be027d94919ba1b65d5bff15e29fa6e2f2`.
+The serial control used one process. Each grouped run used a cap of
+three. Local evidence is in `/tmp/gate-pairs`. The two native jobs
+uploaded `gate-pairs-x86_64` and `gate-pairs-aarch64` with the full
+stage timings, logs and pytest reports.
+[Native comparison run](https://github.com/arris-labs/arris-gym/actions/runs/49504198447)
+
+Each timing cell shows serial → grouped seconds. The order column
+shows which gate ran first in the pair. Wall time covers the complete
+gate, including collection and orchestration. Stage times are reported
+to whole seconds in the gate logs.
+
+| Environment | Available CPUs | Pair order | Full gate (s) | Non-oracle pytest (s) | Oracle stage (s) |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Local x86-64 | 32 | Serial first | 975.34 → 417.30 | 896 → 337 | 77 → 78 |
+| Local x86-64 | 32 | Grouped first | 976.37 → 419.72 | 897 → 339 | 77 → 79 |
+| CI x86-64 | 4 | Serial first | 1,255.38 → 672.02 | 1,129 → 562 | 115 → 108 |
+| CI x86-64 | 4 | Grouped first | 1,271.03 → 668.26 | 1,151 → 550 | 118 → 117 |
+| CI aarch64 | 4 | Serial first | 1,347.74 → 553.57 | 1,333 → 548 | 3 → 3 |
+| CI aarch64 | 4 | Grouped first | 1,335.30 → 547.38 | 1,330 → 542 | 3 → 3 |
+
+All twelve gates were green. Every non-oracle stage selected 5,838
+tests, with 5,633 passed, 133 skipped and 72 xfailed. For each grouped
+run the union of the three groups matched independent collection and
+the serial test IDs exactly. Setup, call and teardown outcomes and skip
+reasons matched, with zero missing, repeated or changed outcomes and
+zero new timeouts. Every oracle stage selected the same 68 IDs.
+The x86-64 oracle stage executed them in all eight runs (66 passed and
+2 xfailed). The four aarch64 runs collected them.
+
+The outcome SHA-256 values were recomputed from each run's canonical
+reports. They include oracle mode and leave out timings.
+
+| Evidence | Oracle mode | Outcome SHA-256 for each run |
+| --- | --- | --- |
+| Local and CI x86-64 | Run | `1b648366ac864eca1fefef890cd551f56aafd9af229392a373c7bb6257be88a8` |
+| CI aarch64 | Collect | `4c9808380ae8d1b90d95f6d9aad9a842dd230562790c567946ccc05bd7fc248c` |
+
+The test digest assertions were unchanged and passed in all runs.
+Ordinary CI on the comparison commit also passed both gates and both
+rescore jobs. Each rescore digest matched the committed
+`ff59d6cc2ec6d4b5e240642948376dff2c05b0047d8b432bcab62bd4259cb154`.
+[Ordinary CI on the comparison commit](https://github.com/arris-labs/arris-gym/actions/runs/49504198122)
 
 ## Injected failure
 

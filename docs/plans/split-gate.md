@@ -24,7 +24,8 @@ No package, dependency, API, reward, glossary or architecture changes.
 
 ## Design deltas
 
-- Proposed ADR-0056 records the split required by `.agents/rules/git.md`.
+- [ADR-0056](../adr/0056-split-the-offline-gate-into-fixed-pytest-groups.md)
+  records the split required by `.agents/rules/git.md`.
   At `4124ca99` the local x86-64 gate took 3 s through decoder mypy,
   910 s in pytest and 78 s in offline oracle pytest. Five compound calls
   took 280.16 s including a 149.70 s worm screw. Reproduce the profile
@@ -91,7 +92,7 @@ Grade gives tier. **[CI]** needs a push. **[conductor-run]** marks long runs.
   The conductor runs both orders locally from this clean commit.
   Check `uv run --locked tools/check-workflows.sh` and test that the
   comparator rejects a slower pair, changed skip or missing gate stage.
-- [ ] Step 5 **[2] [CI] [conductor-run]** — Verify both native comparison
+- [x] Step 5 **[2] [CI] [conductor-run]** — Verify both native comparison
   artifacts against the pushed SHA. Record the local comparison and the
   CI run links, caps, times, counts and outcome digests in the report.
   Tune caps if needed and repeat both architectures on the same final
@@ -136,7 +137,7 @@ Grade gives tier. **[CI]** needs a push. **[conductor-run]** marks long runs.
   pairs run after step 4 commits the configuration, with their evidence
   recorded in step 5. This keeps the command and configuration in clean
   checkouts for each measurement.
-- ⚠ OPEN: Which grouping and concurrency caps preserve equivalence and
-  improve both pairs? The agent measures locally in step 3 and settles
-  the caps in step 5. If no configuration passes, retain the serial gate
-  and report the evidence before reconsidering the accepted design.
+- Settled: Keep the fixed compound, long and default groups with a cap
+  of three, bounded by CPU availability. Both pairs improved with
+  identical test outcomes locally and on each native CI architecture
+  at `a1b0ef19`. [Paired evidence](../reports/split-gate.md#paired-comparisons)
