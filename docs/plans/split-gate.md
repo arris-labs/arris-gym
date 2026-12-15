@@ -43,10 +43,12 @@ No package, dependency, API, reward, glossary or architecture changes.
   typed `PytestReport` evidence. `canonical_outcomes` validates selection
   and complete execution and omits durations. `compare_reports` checks
   exact selected IDs, outcomes and skip reasons within one mode.
-- `tools/gate_groups.py --out DIR --cap N [--assignments FILE]` accepts a
+- `tools/gate_groups.py --out DIR [--cap N] [--assignments FILE]` accepts a
   JSON object from group names to lists of module paths. It reserves
   `compound` and `default` and writes typed collection, group and merged
   reports, per-group logs and a summary with time to first failure.
+  The grouped gate and comparator use the same committed assignments and
+  concurrency cap by default.
 - Use independent pytest processes with private temporary, pytest cache
   and Hypothesis storage directories. Keep the gate offline. Limit live
   processes by the caps measured in steps 3 and 5, bounded by available
@@ -80,12 +82,13 @@ Grade gives tier. **[CI]** needs a push. **[conductor-run]** marks long runs.
   Record the initial local evidence in `docs/reports/split-gate.md`. Test
   with a failing group that the oracle stage still runs and both failures print.
   The conductor runs the serial profile from this clean commit.
-- [ ] Step 4 **[2]** — Add a comparison workflow triggered by pushes to
+- [x] Step 4 **[2]** — Add a comparison workflow triggered by pushes to
   the plan ref, mirroring `.github/workflows/ci.yml` setup on both Ubuntu
   24.04 machines. Freeze assignments and a candidate cap from the serial
   profile's full module times including setup and teardown. Run paired
-  comparisons and always upload evidence. The conductor runs both orders
-  locally from this clean commit.
+  comparisons and always upload evidence. Ensure `/usr/bin/bwrap` is
+  installed in both x86-64 gate workflows before the offline oracle tests.
+  The conductor runs both orders locally from this clean commit.
   Check `uv run --locked tools/check-workflows.sh` and test that the
   comparator rejects a slower pair, changed skip or missing gate stage.
 - [ ] Step 5 **[2] [CI] [conductor-run]** — Verify both native comparison

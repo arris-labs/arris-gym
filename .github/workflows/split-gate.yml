@@ -1,0 +1,48 @@
+name: Compare offline gates
+
+on:
+  push:
+    branches: [plan/split-gate]
+
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            arch: x86_64
+          - os: ubuntu-24.04-arm
+            arch: aarch64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Ensure bubblewrap for offline oracle tests
+        if: matrix.arch == 'x86_64'
+        run: |
+          if [ ! -x /usr/bin/bwrap ]; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+          test -x /usr/bin/bwrap
+      - name: Sync the oracle environment
+        if: matrix.arch == 'x86_64'
+        run: uv sync --locked --project tools/oracle --python /usr/bin/python3.12
+      # pytest fixtures create UNIX sockets under the evidence directory.
+      - name: Compare both gate orders
+        run: uv run --locked python tools/compare_gate.py --out /tmp/gp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-pairs-${{ matrix.arch }}
+          path: |
+            /tmp/gp/summary.json
+            /tmp/gp/*/gate.log
+            /tmp/gp/*/outcomes.json
+            /tmp/gp/*/*/report.json
+            /tmp/gp/*/pytest/summary.json
+            /tmp/gp/*/pytest/*/pytest.log
+            /tmp/gp/*/pytest/*/report.json

@@ -21,6 +21,32 @@ digest fixture setup took 20.29 s. Group assignments use the full module
 timings from `uv run --locked python tools/compare_gate.py --profile --out /tmp/gate-profile`,
 including fixture setup and teardown.
 
+## Profile and candidate groups
+
+The serial profile at `ac86a2a2` on x86-64 with 32 available CPUs and
+the synced oracle finished green in 977.89 s. The non-oracle stage took
+898 s and selected 5,834 tests. The oracle stage took 77 s and selected
+68 tests. The outcome digest was
+`8833adc28051b87dc23bdaef05bab7a10a7a405eedf06617ef2fddb9df540e89`.
+The profile evidence is in `/tmp/gate-profile`.
+
+| Group | Profiled modules | Sum of module times |
+| --- | ---: | ---: |
+| Compound | 1 | 273.46 s |
+| Long | 8 | 303.41 s |
+| Default | 144 | 317.94 s |
+
+`tools/gate-groups.json` assigns the eight longest remaining modules to
+the long group. The compound replay has its own group and every unlisted
+module enters the default group. The candidate cap is three concurrent
+processes, bounded by the available CPUs, so each group can start together
+where three CPUs are available.
+
+The comparison workflow runs both gate orders on Ubuntu 24.04 x86-64 and
+aarch64. The x86-64 checkout executes the offline oracle tests and the
+aarch64 checkout collects them. Both upload the comparison summary,
+per-run outcomes and pytest evidence.
+
 ## Injected failure
 
 The strict XPASS case of

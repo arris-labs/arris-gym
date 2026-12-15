@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
+from gate_groups import DEFAULT_ASSIGNMENTS, DEFAULT_CAP
 from gate_pytest import PytestReport, canonical_outcomes, compare_reports
 
 type _Mode = Literal["serial", "grouped"]
@@ -105,7 +106,7 @@ def _capture(log_path: Path, env: dict[str, str]) -> tuple[int, float]:
 
 
 def _run_gate(
-    out: Path, name: str, mode: _Mode, oracle_stage: str, cap: int, assignments: Path | None
+    out: Path, name: str, mode: _Mode, oracle_stage: str, cap: int, assignments: Path
 ) -> _Run:
     out.mkdir()
     log = out / "gate.log"
@@ -115,7 +116,7 @@ def _run_gate(
         "ARRIS_GATE_MODE": mode,
         "ARRIS_GATE_EVIDENCE": str(out),
         "ARRIS_GATE_CAP": str(cap),
-        "ARRIS_GATE_ASSIGNMENTS": str(assignments) if assignments is not None else "",
+        "ARRIS_GATE_ASSIGNMENTS": str(assignments),
     }
     exitstatus, seconds = _capture(log, env)
     errors: list[str] = []
@@ -201,8 +202,13 @@ def _main() -> int:
     parser.add_argument(
         "--profile", action="store_true", help="run one serial gate with module timings"
     )
-    parser.add_argument("--cap", type=int, default=1, help="maximum live group processes")
-    parser.add_argument("--assignments", type=Path, help="JSON mapping group names to modules")
+    parser.add_argument("--cap", type=int, default=DEFAULT_CAP, help="maximum live group processes")
+    parser.add_argument(
+        "--assignments",
+        type=Path,
+        default=DEFAULT_ASSIGNMENTS,
+        help="JSON mapping group names to modules",
+    )
     args = parser.parse_args()
     if args.cap < 1:
         parser.error("--cap must be positive")
@@ -215,10 +221,8 @@ def _main() -> int:
         cap = min(args.cap, len(cpus))
         oracle_python = _ROOT / "tools/oracle/.venv/bin/python"
         oracle_stage = "pytest-oracle" if os.access(oracle_python, os.X_OK) else "collect-oracle"
-        assignments = args.assignments.resolve() if args.assignments is not None else None
-        assignments_sha = (
-            hashlib.sha256(assignments.read_bytes()).hexdigest() if assignments else None
-        )
+        assignments = args.assignments.resolve()
+        assignments_sha = hashlib.sha256(assignments.read_bytes()).hexdigest()
         out.mkdir(parents=True)
         schedule: tuple[tuple[str, _Mode], ...] = (
             (("profile", "serial"),)
@@ -243,10 +247,7 @@ def _main() -> int:
         try:
             if _git_state() != sha:
                 raise ValueError("checkout SHA changed during gate comparison")
-            if (
-                assignments
-                and hashlib.sha256(assignments.read_bytes()).hexdigest() != assignments_sha
-            ):
+            if hashlib.sha256(assignments.read_bytes()).hexdigest() != assignments_sha:
                 raise ValueError("group assignments changed during gate comparison")
         except (OSError, ValueError, subprocess.CalledProcessError) as error:
             errors.append(str(error))

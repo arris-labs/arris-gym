@@ -25,6 +25,14 @@ jobs:
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
+      - name: Ensure bubblewrap for offline oracle tests
+        if: matrix.os == 'ubuntu-24.04'
+        run: |
+          if [ ! -x /usr/bin/bwrap ]; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+          test -x /usr/bin/bwrap
       # The oracle lock's nlopt 2.7.1 has only an x86-64 Linux wheel.
       # Use the system Python so OCP's system libraries are under its prefix.
       - name: Sync the oracle environment

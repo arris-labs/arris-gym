@@ -22,6 +22,9 @@ from pydantic import TypeAdapter
 
 from gate_pytest import PytestReport, canonical_outcomes
 
+# Candidate configuration measured by the split-gate profile.
+DEFAULT_CAP = 3
+DEFAULT_ASSIGNMENTS = Path(__file__).with_name("gate-groups.json").resolve()
 _COMPOUND = "tests/test_benchcad_compound_replay.py"
 _PYTHONPATH = str(Path(__file__).resolve().parent)
 _PR_SET_CHILD_SUBREAPER = 36  # Linux prctl(2), to adopt and reap detached test descendants.
@@ -50,10 +53,8 @@ class _Child:
     started: float
 
 
-def _assignments(path: Path | None) -> tuple[dict[str, str], tuple[str, ...]]:
-    groups = (
-        {} if path is None else TypeAdapter(dict[str, list[str]]).validate_json(path.read_bytes())
-    )
+def _assignments(path: Path) -> tuple[dict[str, str], tuple[str, ...]]:
+    groups = TypeAdapter(dict[str, list[str]]).validate_json(path.read_bytes())
     assignments = {_COMPOUND: "compound"}
     for name, modules in groups.items():
         if name in {"collection", "compound", "default"} or not re.fullmatch(
@@ -309,8 +310,13 @@ def _main() -> int:
     started = time.monotonic()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True, help="fresh evidence directory")
-    parser.add_argument("--cap", type=int, required=True, help="maximum live group processes")
-    parser.add_argument("--assignments", type=Path, help="JSON mapping group names to modules")
+    parser.add_argument("--cap", type=int, default=DEFAULT_CAP, help="maximum live group processes")
+    parser.add_argument(
+        "--assignments",
+        type=Path,
+        default=DEFAULT_ASSIGNMENTS,
+        help="JSON mapping group names to modules",
+    )
     args = parser.parse_args()
     if args.cap < 1:
         parser.error("--cap must be positive")

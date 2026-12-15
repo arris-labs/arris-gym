@@ -48,12 +48,15 @@ grouped_pytest() {
     evidence=$(mktemp -d) || return
     echo "gate: pytest evidence at $evidence"
   fi
-  local assignments=()
+  local options=()
   if [ -n "${ARRIS_GATE_ASSIGNMENTS:-}" ]; then
-    assignments=(--assignments "$ARRIS_GATE_ASSIGNMENTS")
+    options+=(--assignments "$ARRIS_GATE_ASSIGNMENTS")
+  fi
+  if [ -n "${ARRIS_GATE_CAP:-}" ]; then
+    options+=(--cap "$ARRIS_GATE_CAP")
   fi
   uv run --locked python tools/gate_groups.py --out "$evidence/pytest" \
-    --cap "${ARRIS_GATE_CAP:-1}" "${assignments[@]}"
+    "${options[@]}"
 }
 case ${ARRIS_GATE_MODE:-serial} in
   serial) stage pytest recorded_pytest pytest -m 'not oracle' ;;

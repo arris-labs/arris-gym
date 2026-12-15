@@ -1,0 +1,12 @@
+{
+  "long": [
+    "tests/test_benchcad_arris_0_14_0_replay.py",
+    "tests/test_benchcad_cq_solid_replay.py",
+    "tests/test_c2_baseline.py",
+    "tests/test_cadrecode_model.py",
+    "tests/test_cq.py",
+    "tests/test_cq_closed_forms.py",
+    "tests/test_regression.py",
+    "tests/test_reward_digest.py"
+  ]
+}

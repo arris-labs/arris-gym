@@ -17,7 +17,8 @@ from textwrap import dedent
 
 import pytest
 
-from gate_pytest import PytestReport, canonical_outcomes, compare_reports
+import compare_gate
+from gate_pytest import PhaseReport, PytestReport, canonical_outcomes, compare_reports
 
 _ROOT = Path(__file__).resolve().parents[1]
 _PREFIX = "test_mixed.py::"
@@ -247,6 +248,106 @@ def test_comparator_checks_exact_selected_ids(non_oracle: PytestReport) -> None:
         compare_reports(
             non_oracle, non_oracle.model_copy(update={"selected": (new, *other), "phases": phases})
         )
+
+
+@pytest.mark.parametrize(
+    ("fault", "diagnostic"),
+    [
+        ("none", ""),
+        ("slower", "grouped-first (2.500s) did not beat serial-second (2.000s)"),
+        ("skip", "grouped-first pytest: pytest phase outcomes changed"),
+        ("missing-stage", "grouped-first: incomplete gate stages"),
+    ],
+)
+def test_gate_comparison_validates_complete_pairs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fault: str, diagnostic: str
+) -> None:
+    out = tmp_path / "pairs"
+    monkeypatch.setattr(compare_gate, "_ROOT", tmp_path)
+    monkeypatch.setattr(compare_gate, "_git_state", lambda: "fixture-sha")
+    monkeypatch.setattr(sys, "argv", ["compare_gate.py", "--out", str(out)])
+    monkeypatch.delenv("PYTEST_ADDOPTS", raising=False)
+    stages = (
+        "adr-index",
+        "lock",
+        "workflows",
+        "layers",
+        "fixtures",
+        "bash-guard",
+        "pre-commit",
+        "release-check",
+        "arris-api",
+        "ruff-format",
+        "ruff-lint",
+        "mypy-coverage",
+        "mypy",
+        "mypy-cadrecode-inference",
+        "pytest",
+        "collect-oracle",
+    )
+
+    def capture(log_path: Path, env: dict[str, str]) -> tuple[int, float]:
+        assert Path(env["ARRIS_GATE_ASSIGNMENTS"]) == _ROOT / "tools/gate-groups.json"
+        assert int(env["ARRIS_GATE_CAP"]) == min(3, len(os.sched_getaffinity(0)))
+        directory = Path(env["ARRIS_GATE_EVIDENCE"])
+        injected = fault if directory.name == "grouped-first" else "none"
+        log_path.write_text(
+            "".join(
+                f"gate: {stage}\ngate: {stage} elapsed=0s\n"
+                for stage in stages
+                if (injected, stage) != ("missing-stage", "fixtures")
+            )
+            + "gate: green\n",
+            encoding="utf-8",
+        )
+        nodeid = "test_part.py::test_part"
+        reason = "changed reason" if injected == "skip" else "original reason"
+        non_oracle = PytestReport(
+            mode="run",
+            selected=(nodeid,),
+            collection_finished=True,
+            collection_issues=(),
+            phases=(
+                PhaseReport(
+                    nodeid=nodeid, phase="setup", outcome="skipped", reason=reason, duration=0
+                ),
+                PhaseReport(
+                    nodeid=nodeid, phase="teardown", outcome="passed", reason=None, duration=0
+                ),
+            ),
+            exitstatus=0,
+        )
+        oracle = PytestReport(
+            mode="collect",
+            selected=("test_oracle.py::test_oracle",),
+            collection_finished=True,
+            collection_issues=(),
+            phases=(),
+            exitstatus=0,
+        )
+        for stage, report in (("pytest", non_oracle), ("oracle", oracle)):
+            (directory / stage).mkdir()
+            (directory / stage / "report.json").write_text(
+                report.model_dump_json(), encoding="utf-8"
+            )
+        if injected == "slower":
+            return 0, 2.5
+        return 0, 1.0 if env["ARRIS_GATE_MODE"] == "grouped" else 2.0
+
+    monkeypatch.setattr(compare_gate, "_capture", capture)
+    assert compare_gate._main() == int(bool(diagnostic))
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert [run["name"] for run in summary["runs"]] == [
+        "serial-first",
+        "grouped-second",
+        "grouped-first",
+        "serial-second",
+    ]
+    assert all(run["exitstatus"] == 0 for run in summary["runs"])
+    assert len({run["outcomes_sha256"] for run in summary["runs"]}) == (2 if fault == "skip" else 1)
+    assert len(summary["errors"]) == int(bool(diagnostic))
+    if diagnostic:
+        assert diagnostic in summary["errors"][0]
 
 
 def _group_suite(tmp_path: Path, sources: dict[str, str]) -> Path:
@@ -555,6 +656,7 @@ def test_gate_runs_offline_oracle_after_a_failing_group(tmp_path: Path) -> None:
         tmp_path,
         {
             "test_broken.py": "def test_group_failure(): assert False\n",
+            "test_cq.py": "def test_long_group(): pass\n",
             "test_oracle.py": """\
                 import pytest
 
@@ -572,7 +674,7 @@ def test_gate_runs_offline_oracle_after_a_failing_group(tmp_path: Path) -> None:
     subprocess.run(["git", "init", "--quiet"], cwd=suite, check=True)
     tools_path = suite / "tools"
     tools_path.mkdir()
-    for filename in ("gate.sh", "gate_groups.py", "gate_pytest.py"):
+    for filename in ("gate.sh", "gate_groups.py", "gate_pytest.py", "gate-groups.json"):
         shutil.copy2(_ROOT / "tools" / filename, tools_path)
     (tools_path / "check-adr-index.py").touch()
     for filename in (
@@ -611,7 +713,7 @@ fi
             "ARRIS_GATE_MODE": "grouped",
             "ARRIS_GATE_EVIDENCE": str(evidence),
             "ARRIS_GATE_ASSIGNMENTS": "",
-            "ARRIS_GATE_CAP": "1",
+            "ARRIS_GATE_CAP": "",
         },
         capture_output=True,
         text=True,
@@ -622,6 +724,9 @@ fi
     assert "gate: RED: pytest pytest-oracle" in run.stderr
     assert "FAILED tests/test_broken.py::test_group_failure" in run.stdout
     assert "FAILED tests/test_oracle.py::test_offline_oracle_failure" in run.stdout
+    assert "summary: collection=green, long=green, default=red" in run.stdout
+    summary = json.loads((evidence / "pytest/summary.json").read_text())
+    assert summary["cap"] == min(3, len(os.sched_getaffinity(0)))
     oracle = PytestReport.model_validate_json((evidence / "oracle/report.json").read_bytes())
     assert oracle.selected == ("tests/test_oracle.py::test_offline_oracle_failure",)
     assert oracle.exitstatus == 1
