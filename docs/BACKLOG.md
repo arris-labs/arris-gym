@@ -95,6 +95,17 @@ A defect a run measured, one block each:
 - State: raw | measured | regression/<slug> | fixed
 ```
 
+### workplane-clean-body-deadline
+
+- One x86-64 [CI gate](https://github.com/arris-labs/arris-gym/actions/runs/49518135426)
+  at `982f3dff` on 2026-12-15 reported a 5 s body worker timeout for
+  `lobed_knob_007894_s20260505` in the [expansion](../tests/fixtures/benchcad-vision2code/expansion/README.md)
+  on BenchCAD revision `5919f578ab09ec283603a082fab07c7639ab56eb`.
+- Replay with `uv run --locked pytest 'tests/test_benchcad_workplane_clean_replay.py::test_cleanup_scores_each_changed_program_offline[expansion/gpt-6.1-terra]'`.
+  The existing fixture requires an exact match to the frozen rows.
+- Measured once. The isolated test and [repeat comparisons](reports/split-gate.md#final-verification)
+  passed. Investigate runner load and worker timing if it recurs.
+
 ### arris-cone-revolve-short-profiles
 
 - What — a full cone revolve refuses short axial or radial profile segments

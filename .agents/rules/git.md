@@ -3,8 +3,15 @@
 - **Every commit** passes `.githooks/pre-commit`; never `--no-verify`. The
   hook runs `tools/gate.sh` unless the commit stages prose only (`*.md`,
   `.agents/`, `docs/`): the layer and fixture checks, the generated API
-  reference, ruff, `mypy --strict` and pytest. When the gate passes a minute,
-  it is split by an ADR, not by skipping stages.
+  reference, ruff, `mypy --strict` and pytest. A gate over one minute
+  requires an ADR for the split. Keep every stage required.
+- [ADR-0056](../../docs/adr/0056-split-the-offline-gate-into-fixed-pytest-groups.md)
+  groups non-oracle pytest by whole module. Compound replay runs alone,
+  [listed modules](../../tools/gate-groups.json) run together and new
+  modules enter the default group. Check the first failing group's log
+  and the final summary. The oracle stage still runs after a failure.
+  Use `ARRIS_GATE_MODE=serial tools/gate.sh` for the control and the
+  [paired comparison](../../CONTRIBUTING.md#offline-gate) to measure changes.
 - **No foreground waits.** Start a run expected to take over a minute, and
   any CI watch, as a background job. Continue independent work. A foreground
   `until`, `while` or `sleep`

@@ -159,6 +159,10 @@ IoU 1 using four workers and a 60 s score deadline (ADR-0031). Across
 720 frozen Vision2Code arm records, the graders produce 300 paired
 scores and 278 useful pairs. Gym has zero timeouts. [Pin replay](reports/arris-0.14.0.md)
 
+The [offline gate](reports/split-gate.md#final-verification) runs fixed
+pytest groups under ADR-0056. Both native CI architectures reproduced
+the serial test outcomes in both orders and matched the C1 rescore digest.
+
 **Original comparisons.** In the 300-record Vision2Code pilot, BenchCAD
 scores two programs and Gym scores zero on both architectures. The
 original run has no paired geometry scores.

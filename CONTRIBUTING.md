@@ -22,6 +22,32 @@ Set up the hook once per clone (`git config core.hooksPath .githooks`). For
 anything larger than a fix, open a discussion first: the design may already
 be settled in `docs/adr/`.
 
+## Offline gate
+
+Run `tools/gate.sh` after [setup](AGENTS.md#setup-once-per-clone). On
+x86-64, the offline oracle tests also need `/usr/bin/bwrap` (Ubuntu
+package `bubblewrap`). The hook and CI use the same gate.
+
+[ADR-0056](docs/adr/0056-split-the-offline-gate-into-fixed-pytest-groups.md)
+keeps modules together in three groups. Compound replay runs alone,
+[eight long modules](tools/gate-groups.json) run together and every other
+module, including a new one, runs in the default group. The scheduler
+checks each test ID against independent collection and runs up to three
+groups within CPU affinity. Set `ARRIS_GATE_CAP=1` to run one group at a time.
+
+A failed group prints its log when it finishes. Check the fixed-order
+summary and the evidence path printed by the gate for logs and reports.
+The oracle stage still runs. Successful grouped runs remove their temporary
+evidence. To keep it, set `ARRIS_GATE_EVIDENCE` to a fresh, short absolute
+path under `/tmp` so test socket paths fit.
+
+Use `ARRIS_GATE_MODE=serial tools/gate.sh` for the original single pytest
+invocation. To compare both orders from a clean checkout, run
+`uv run --locked python tools/compare_gate.py --out /tmp/gate-pairs`
+with a fresh directory. Add `--profile` for a single serial run with
+module timings. The **Compare offline gates** workflow runs both orders
+on both architectures by manual dispatch. See the [timing report](docs/reports/split-gate.md).
+
 ## Licence
 
 Unless you say otherwise, any contribution you submit for inclusion in
