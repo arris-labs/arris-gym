@@ -651,13 +651,29 @@ def test_group_failure_is_reported_with_completed_siblings(
     assert summary["first_failure_seconds"] > 0
 
 
-def test_gate_runs_offline_oracle_after_a_failing_group(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    ("exitstatus", "mode", "keep_evidence"),
+    [
+        pytest.param(0, None, False, id="default-green"),
+        pytest.param(1, None, False, id="default-red"),
+        pytest.param(1, None, True, id="recorded-red"),
+        pytest.param(0, "serial", True, id="serial-green"),
+    ],
+)
+def test_gate_keeps_running_through_the_offline_oracle_stage(
+    tmp_path: Path, exitstatus: int, mode: str | None, keep_evidence: bool
+) -> None:
+    passes = exitstatus == 0
     suite = _group_suite(
         tmp_path,
         {
-            "test_broken.py": "def test_group_failure(): assert False\n",
+            "test_broken.py": f"""\
+                def test_group_assertion(tmp_path):
+                    (tmp_path / "scratch").touch()
+                    assert {passes}
+                """,
             "test_cq.py": "def test_long_group(): pass\n",
-            "test_oracle.py": """\
+            "test_oracle.py": f"""\
                 import pytest
 
                 @pytest.mark.oracle
@@ -666,8 +682,8 @@ def test_gate_runs_offline_oracle_after_a_failing_group(tmp_path: Path) -> None:
                     assert False
 
                 @pytest.mark.oracle
-                def test_offline_oracle_failure():
-                    assert False
+                def test_offline_oracle():
+                    assert {passes}
                 """,
         },
     )
@@ -702,34 +718,69 @@ fi
         encoding="utf-8",
     )
     uv.chmod(0o755)
+    temporary = tmp_path / "temp"
+    temporary.mkdir()
     evidence = tmp_path / "evidence"
+    env = {
+        **{key: value for key, value in _group_env().items() if not key.startswith("ARRIS_GATE_")},
+        "PATH": os.pathsep.join((str(tmp_path), os.environ["PATH"])),
+        "TMPDIR": str(temporary),
+        "GATE_TEST_PYTHON": sys.executable,
+    }
+    if keep_evidence:
+        env["ARRIS_GATE_EVIDENCE"] = str(evidence)
+    if mode is not None:
+        env["ARRIS_GATE_MODE"] = mode
     run = subprocess.run(
         ["tools/gate.sh"],
         cwd=suite,
-        env={
-            **_group_env(),
-            "PATH": os.pathsep.join((str(tmp_path), os.environ["PATH"])),
-            "GATE_TEST_PYTHON": sys.executable,
-            "ARRIS_GATE_MODE": "grouped",
-            "ARRIS_GATE_EVIDENCE": str(evidence),
-            "ARRIS_GATE_ASSIGNMENTS": "",
-            "ARRIS_GATE_CAP": "",
-        },
+        env=env,
         capture_output=True,
         text=True,
         timeout=30,
         check=False,
     )
-    assert run.returncode == 1, run.stdout + run.stderr
-    assert "gate: RED: pytest pytest-oracle" in run.stderr
-    assert "FAILED tests/test_broken.py::test_group_failure" in run.stdout
-    assert "FAILED tests/test_oracle.py::test_offline_oracle_failure" in run.stdout
-    assert "summary: collection=green, long=green, default=red" in run.stdout
-    summary = json.loads((evidence / "pytest/summary.json").read_text())
-    assert summary["cap"] == min(3, len(os.sched_getaffinity(0)))
-    oracle = PytestReport.model_validate_json((evidence / "oracle/report.json").read_bytes())
-    assert oracle.selected == ("tests/test_oracle.py::test_offline_oracle_failure",)
-    assert oracle.exitstatus == 1
+    assert run.returncode == exitstatus, run.stdout + run.stderr
+    if passes:
+        assert run.stdout.splitlines()[-1] == "gate: green"
+        assert "gate: pytest-oracle elapsed=" in run.stdout
+    else:
+        assert "gate: RED: pytest pytest-oracle" in run.stderr
+        assert "FAILED tests/test_broken.py::test_group_assertion" in run.stdout
+        assert "FAILED tests/test_oracle.py::test_offline_oracle" in run.stdout
+    if mode is None:
+        verdict = "green" if passes else "red"
+        assert f"summary: collection=green, long=green, default={verdict}" in run.stdout
+    else:
+        assert "gate pytest:" not in run.stdout
+    if keep_evidence:
+        oracle = PytestReport.model_validate_json((evidence / "oracle/report.json").read_bytes())
+        assert oracle.selected == ("tests/test_oracle.py::test_offline_oracle",)
+        assert oracle.exitstatus == exitstatus
+        pytest_report = PytestReport.model_validate_json(
+            (evidence / "pytest/report.json").read_bytes()
+        )
+        assert pytest_report.selected == (
+            "tests/test_broken.py::test_group_assertion",
+            "tests/test_cq.py::test_long_group",
+        )
+    if mode is None and not passes:
+        if not keep_evidence:
+            (evidence,) = temporary.iterdir()
+            assert f"gate: pytest evidence at {evidence}" in run.stdout
+        summary = json.loads((evidence / "pytest/summary.json").read_text())
+        assert summary["cap"] == min(3, len(os.sched_getaffinity(0)))
+        default = evidence / "pytest/default"
+        assert (
+            "FAILED tests/test_broken.py::test_group_assertion"
+            in (default / "pytest.log").read_text()
+        )
+        assert (default / "report.json").is_file()
+        assert (default / "pytest-tmp").exists() is keep_evidence
+        if not keep_evidence:
+            assert {path.name for path in default.iterdir()} == {"report.json", "pytest.log"}
+    else:
+        assert not list(temporary.iterdir())
 
 
 @pytest.mark.parametrize("signum", [signal.SIGINT, signal.SIGTERM])

@@ -99,7 +99,7 @@ Grade gives tier. **[CI]** needs a push. **[conductor-run]** marks long runs.
   configuration. Require acceptance below before enabling the split.
   Record the decision and evidence in ADR-0056 and its index. Check
   `python3 tools/check-adr-index.py`.
-- [ ] Step 6 **[2] [conductor-run]** — Make the verified grouped path the
+- [x] Step 6 **[2] [conductor-run]** — Make the verified grouped path the
   default for hook and CI, retaining the serial comparison control. Retire
   the plan-only trigger in favor of manual dispatch. Test default selection
   and final red/green exits. Run `tools/gate.sh` locally and verify ordinary

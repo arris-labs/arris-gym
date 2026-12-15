@@ -22,7 +22,7 @@ from pydantic import TypeAdapter
 
 from gate_pytest import PytestReport, canonical_outcomes
 
-# Candidate configuration measured by the split-gate profile.
+# Configuration verified by the paired gate comparisons (ADR-0056).
 DEFAULT_CAP = 3
 DEFAULT_ASSIGNMENTS = Path(__file__).with_name("gate-groups.json").resolve()
 _COMPOUND = "tests/test_benchcad_compound_replay.py"

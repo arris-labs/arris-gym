@@ -1,8 +1,7 @@
 name: Compare offline gates
 
 on:
-  push:
-    branches: [plan/split-gate]
+  workflow_dispatch:
 
 jobs:
   compare:

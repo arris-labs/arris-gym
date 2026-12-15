@@ -44,9 +44,10 @@ recorded_pytest() {
 }
 grouped_pytest() {
   local evidence=${ARRIS_GATE_EVIDENCE:-}
+  local temporary=false
   if [ -z "$evidence" ]; then
     evidence=$(mktemp -d) || return
-    echo "gate: pytest evidence at $evidence"
+    temporary=true
   fi
   local options=()
   if [ -n "${ARRIS_GATE_ASSIGNMENTS:-}" ]; then
@@ -55,10 +56,21 @@ grouped_pytest() {
   if [ -n "${ARRIS_GATE_CAP:-}" ]; then
     options+=(--cap "$ARRIS_GATE_CAP")
   fi
+  local status=0
   uv run --locked python tools/gate_groups.py --out "$evidence/pytest" \
-    "${options[@]}"
+    "${options[@]}" || status=$?
+  if [ "$temporary" = true ]; then
+    if [ "$status" -eq 0 ]; then
+      rm -rf -- "$evidence" || return
+    else
+      # Keep the reports and logs, and remove temporary test data.
+      rm -rf -- "$evidence"/pytest/*/{tmp,pytest-tmp,pytest-cache,hypothesis}
+      echo "gate: pytest evidence at $evidence"
+    fi
+  fi
+  return "$status"
 }
-case ${ARRIS_GATE_MODE:-serial} in
+case ${ARRIS_GATE_MODE:-grouped} in
   serial) stage pytest recorded_pytest pytest -m 'not oracle' ;;
   grouped) stage pytest grouped_pytest ;;
   *) stage pytest false
