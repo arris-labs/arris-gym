@@ -126,11 +126,15 @@ question, a second miss). Reporting after one step and waiting for another
    still needs the human. When pausing for external approval, record the
    prepared commit, worktree, completed checks and remaining authorization
    in the active plan. On resumption, inspect that commit before preparing
-   another.
+   another. Tell the human which step resumes and that the run continues
+   through retirement unless another stop applies.
 2. Group the steps in order into **batches**: up to 3 consecutive steps
    whose tier is 1 or 2 share one subagent (one context), on the highest
    tier among them. A tier-3 step is always a batch of its own and ends the
-   batch before it; a **[CI]** step is never batched. Start one fresh
+   batch before it; a **[CI]** step is never batched. At each transition,
+   report completed steps, the next batch and tier, and any remaining
+   external stop. Flag substantial runtime overruns as soon as they become
+   apparent. Start one fresh
    subagent per batch on its tier (`.agents/tiers.md` says how in this
    harness), and wait for its hand-back: the harness delivers it, never a
    poll. Its prompt: "Work step N (or steps N-M, in order) of
