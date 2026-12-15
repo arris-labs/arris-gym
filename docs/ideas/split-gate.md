@@ -1,6 +1,6 @@
 # Idea: Split the offline commit gate
 
-- Status: Open
+- Status: Accepted (A)
 - Raised: 2026-12-15
 - Prompt (verbatim from the human): "$idea split-gate"
 
@@ -107,3 +107,10 @@ on both architectures, or B, a fixed wall-time target you specify?
 An ADR is required for the split. *Later* — none.
 
 ## Decision
+
+Round 1, 2026-12-15 — the human answered “yes” to both questions.
+
+- **Q1 — A.** Run fixed groups of non-oracle pytest modules concurrently.
+  Keep every check required and preserve shared module fixtures.
+- **Q2 — A.** Require repeated improvement over serial execution on both
+  x86-64 and aarch64 with identical test outcomes and unchanged digests.
