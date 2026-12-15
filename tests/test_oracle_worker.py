@@ -1,7 +1,7 @@
 """The oracle worker under the warden (ADR-0004): M0's hostile corpus, contained.
 
 Needs the oracle environment (`uv sync --project tools/oracle`), so it is
-marked `oracle` and left out of the gate: `uv run pytest -m oracle`. Each
+marked `oracle`. Only the corpus replay needs external inputs. Each
 program goes through the zygote as an exec job, as `tools/oracle_run.py`
 sends it, and the test reads the raw outcome: the warden's `Ending` and the
 worker's one JSON frame. The oracle zygote (ADR-0013) is held to the same:
@@ -414,6 +414,7 @@ def test_a_program_in_a_zygotes_child_starts_in_well_under_the_import(
     assert time.monotonic() - start < ZYGOTE_START_BOUND
 
 
+@pytest.mark.external
 def test_the_slices_rows_through_oracle_zygotes_are_c1s_bytes() -> None:
     # ADR-0013's acceptance: `oracle.jsonl` was written by fresh workers
     # (ADR-0004); through oracle zygotes it is the same bytes. Reads the

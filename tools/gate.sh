@@ -23,16 +23,19 @@ stage release-check tools/release-check-test.sh
 stage arris-api uv run --locked tools/gen_arris_api.py --check
 stage ruff-format uv run --locked ruff format --check --quiet
 stage ruff-lint uv run --locked ruff check --quiet
+decoder=tools/cadrecode_inference/worker.py
+stage mypy-coverage uv run --locked python tools/check_gate_coverage.py "$decoder"
 stage mypy uv run --locked mypy
 # Check the CUDA worker with its pinned API stubs in the root environment.
 stage mypy-cadrecode-inference env MYPYPATH=typings/cadrecode_inference \
-  uv run --locked mypy tools/cadrecode_inference/worker.py typings/cadrecode_inference
-stage pytest uv run --locked pytest
+  uv run --locked mypy "$decoder" typings/cadrecode_inference
+stage pytest uv run --locked pytest -m 'not oracle'
+oracle_tests=(uv run --locked pytest -m 'oracle and not external')
 if [ -x tools/oracle/.venv/bin/python ]; then
-  stage pytest-cadrecode-oracle uv run --locked pytest -m oracle \
-    tests/test_cadrecode_references.py tests/test_cadrecode_model_mesh.py
+  stage pytest-oracle "${oracle_tests[@]}"
 else
-  echo "gate: pytest-cadrecode-oracle skipped (see tools/oracle/README.md for setup)"
+  stage collect-oracle "${oracle_tests[@]}" --collect-only -q
+  echo "gate: pytest-oracle skipped (see tools/oracle/README.md for setup)"
 fi
 if [ ${#red[@]} -gt 0 ]; then
   echo "gate: RED: ${red[*]}" >&2

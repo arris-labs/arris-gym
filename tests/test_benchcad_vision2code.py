@@ -101,6 +101,7 @@ def box(upstream: Upstream) -> bytes:
 
 
 @pytest.mark.oracle
+@pytest.mark.external
 def test_regrader_parity(upstream: Upstream, box: bytes) -> None:
     def compare(raw: str | None, outcome: str) -> float:
         code = None if raw is None else upstream.extract(raw)
@@ -129,6 +130,7 @@ def test_regrader_parity(upstream: Upstream, box: bytes) -> None:
 
 
 @pytest.mark.oracle
+@pytest.mark.external
 @pytest.mark.xfail(
     reason="pinned upstream voxel subdivision exceeds the isolated address-space limit",
     raises=AssertionError,
@@ -145,6 +147,7 @@ def test_upstream_lobed_cap_identity(upstream: Upstream) -> None:
 
 
 @pytest.mark.oracle
+@pytest.mark.external
 def test_upstream_box_round_trip_retains_the_surface_term(box: bytes) -> None:
     entry = RescoreEntry(
         name="upstream box",
@@ -165,6 +168,7 @@ def test_upstream_box_round_trip_retains_the_surface_term(box: bytes) -> None:
 
 
 @pytest.mark.oracle
+@pytest.mark.external
 def test_regrader_parity_on_frozen_slice_parts(upstream: Upstream) -> None:
     rows = json.loads((_FIXTURE / "smoke.json").read_bytes())["rows"]
     for row in rows:
@@ -178,6 +182,7 @@ def test_regrader_parity_on_frozen_slice_parts(upstream: Upstream) -> None:
 
 
 @pytest.mark.oracle
+@pytest.mark.external
 def test_export_jobs_isolate_scratch_inputs_credentials_and_network(
     upstream: Upstream, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -226,6 +231,7 @@ Path("/tmp/test-marker").write_text("only in this job")
 
 
 @pytest.mark.oracle
+@pytest.mark.external
 def test_deadline_bounds_export_and_next_job_runs(checkout: Path, box: bytes) -> None:
     with open_upstream(checkout, timeout=3.0) as helper:
         # A bounded wait in a fresh session also holds the export child's pipe open.
@@ -242,6 +248,7 @@ subprocess.Popen([sys.executable, "-c", "import time; time.sleep(12)"], start_ne
 
 
 @pytest.mark.oracle
+@pytest.mark.external
 @settings(max_examples=20, deadline=None)
 @given(st.text(max_size=120))
 def test_every_utf8_program_has_an_upstream_grade(
@@ -372,6 +379,7 @@ def bundle(tmp_path: Path) -> Path:
 
 
 @pytest.mark.oracle
+@pytest.mark.external
 def test_pinned_prompt_uses_the_frozen_canonical_render(
     upstream: Upstream, monkeypatch: pytest.MonkeyPatch
 ) -> None:

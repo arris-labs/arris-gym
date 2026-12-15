@@ -98,9 +98,11 @@ SHA-256. The comparative replay reads these meshes offline.
 
 ## Checks
 
-With the oracle environment synced, `tools/gate.sh` runs the offline
-CAD-Recode reference and prediction mesh worker controls and properties in
-`tests/test_cadrecode_references.py` and `tests/test_cadrecode_model_mesh.py`.
+With the oracle environment synced, `tools/gate.sh` runs every test selected
+by `-m 'oracle and not external'`, including the CAD-Recode reference and
+prediction mesh worker controls. Mark oracle tests that require a corpus
+or an upstream checkout with `@pytest.mark.external` as well as
+`@pytest.mark.oracle`. Without the interpreter the gate checks collection only.
 The x86-64 CI test job syncs the oracle environment with Ubuntu 24.04's
 system CPython 3.12 before the gate. The
 locked `nlopt==2.7.1` provides only an x86-64 Linux wheel and has no source

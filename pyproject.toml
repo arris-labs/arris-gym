@@ -85,9 +85,12 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 # `oracle` tests need the separate environment (see tools/oracle/README.md).
-# The gate selects the offline CAD-Recode oracle tests when it is present.
+# The gate selects offline oracle tests separately when the environment is present.
 addopts = "-q --strict-markers --strict-config -m 'not oracle'"
-markers = ["oracle: needs the synced oracle environment"]
+markers = [
+    "oracle: needs the synced oracle environment",
+    "external: oracle test requiring a corpus or upstream checkout",
+]
 pythonpath = ["tools"]
 # A regression fixture is xfail with the desired assertion. Strict, so the
 # commit that fixes it has to lift the mark (.agents/rules/gym.md).

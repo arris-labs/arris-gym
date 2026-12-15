@@ -164,6 +164,7 @@ def test_frozen_meshes_cover_each_piece_and_grade_omissions(evidence: dict[str, 
 
 
 @pytest.mark.oracle
+@pytest.mark.external
 @pytest.mark.parametrize("stem", [*_BOX_CASES, _BALL_KNOB, _HINGE])
 def test_upstream_exports_and_renders_all_control_pieces(
     upstream: Upstream, evidence: dict[str, Any], stem: str
@@ -177,6 +178,7 @@ def test_upstream_exports_and_renders_all_control_pieces(
 
 
 @pytest.mark.oracle
+@pytest.mark.external
 @pytest.mark.parametrize("case", list(_EXPECTED_GRADES))
 def test_upstream_grades_the_frozen_step_bytes(
     upstream: Upstream, evidence: dict[str, Any], case: str
@@ -190,6 +192,7 @@ def test_upstream_grades_the_frozen_step_bytes(
 
 
 @pytest.mark.oracle
+@pytest.mark.external
 def test_ordinary_grader_reports_the_hinge_voxelization_failure(upstream: Upstream) -> None:
     frozen = _step(_HINGE)
     # The trace does not introduce the failure.
@@ -197,6 +200,7 @@ def test_ordinary_grader_reports_the_hinge_voxelization_failure(upstream: Upstre
 
 
 @pytest.mark.oracle
+@pytest.mark.external
 @pytest.mark.xfail(
     reason="pinned upstream voxelization of the compound hinge exceeds ADR-0032's limit",
     raises=AssertionError,

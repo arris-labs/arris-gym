@@ -189,6 +189,7 @@ def upstream() -> Iterator[Upstream]:
 
 
 @pytest.mark.oracle
+@pytest.mark.external
 @pytest.mark.parametrize("stem", _MISSING_FACE_CONTROLS)
 @pytest.mark.xfail(
     reason="CadQuery has no triangulation for a face of the exported solid",
@@ -205,6 +206,7 @@ def test_upstream_renders_the_complete_transferred_shape(
 
 
 @pytest.mark.oracle
+@pytest.mark.external
 @pytest.mark.parametrize("stem", _MISSING_FACE_CONTROLS)
 @pytest.mark.xfail(
     reason="the pinned grader returns zero when CadQuery cannot triangulate a face",
