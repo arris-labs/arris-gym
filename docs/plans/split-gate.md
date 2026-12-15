@@ -39,6 +39,10 @@ No package, dependency, API, reward, glossary or architecture changes.
   group. Give `tests/test_benchcad_compound_replay.py` its own group.
   Commit fixed assignments measured by step 3. Unlisted modules always
   enter a default group. Never use live timings to change membership.
+- Load `tools/gate_pytest.py` with `-p gate_pytest --gate-report PATH` for
+  typed `PytestReport` evidence. `canonical_outcomes` validates selection
+  and complete execution and omits durations. `compare_reports` checks
+  exact selected IDs, phase outcomes and skip reasons within one mode.
 - Use independent pytest processes with private temporary, pytest cache
   and Hypothesis storage directories. Keep the gate offline. Limit live
   processes by the caps measured in steps 3 and 5, bounded by available
@@ -56,7 +60,7 @@ No package, dependency, API, reward, glossary or architecture changes.
 case within the design. **[3]** unproven algorithm or isolation guarantee.
 Grade gives tier. **[CI]** needs a push. **[conductor-run]** marks long runs.
 
-- [ ] Step 1 **[3]** — Add a typed pytest recorder and comparator under
+- [x] Step 1 **[3]** — Add a typed pytest recorder and comparator under
   `tools/` for selected IDs, setup, call and teardown outcomes, skip/xfail/XPASS and timings.
   In `tests/test_gate_split.py`, use a small real pytest suite with mixed
   markers, parameter IDs, setup skips and teardown errors. Reject misattributed,
