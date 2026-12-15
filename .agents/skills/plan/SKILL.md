@@ -28,6 +28,9 @@ and the human can read in two minutes: under ~150 lines and ~10 steps.
    - *Goal* is one paragraph of what is true when done; *Non-goals* fence the
      scope; overflow past the milestone's "out" list goes to
      `docs/BACKLOG.md`.
+   - Carry forward measurements from the idea with the revision, environment,
+     command, result and evidence path. Say whether acceptance requires a
+     fresh measurement.
    - *Design deltas* name each design doc section, public type and
      signature, and module boundary that changes. A non-obvious decision
      becomes an ADR — list it as a step. A `⚠ OPEN:` in a design doc that
