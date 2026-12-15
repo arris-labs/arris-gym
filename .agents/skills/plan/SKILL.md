@@ -72,6 +72,9 @@ and the human can read in two minutes: under ~150 lines and ~10 steps.
      the full command's inputs with the selection. For oracle replay, pass
      `--slice` with the pinned oracle reports and a verdict file that also
      names an unselected corpus stem.
+   - When process isolation or cleanup depends on a wrapper, test the
+     outermost command in the step that wires it in. Interrupt it with live
+     descendants and verify they exit before expensive acceptance runs.
    - *Acceptance* is an executable fixture run, ideally the milestone's own:
      which fixtures, which numbers (statuses, measures, rewards, fidelity
      rows, digests), which property tests. If a known corpus row is close to
