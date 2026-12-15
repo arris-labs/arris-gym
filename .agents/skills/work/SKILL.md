@@ -42,7 +42,11 @@ question, a second miss). Reporting after one step and waiting for another
    `hypothesis` property. A lift that admits a new context (what a stack
    holds, a pending wire, a result kind) runs the subset's other operations
    in that context on both sides; each that disagrees is refused, with its
-   fixture, in the same commit. An ADR or design doc the step writes is run through
+   fixture, in the same commit. Before committing a corpus replay, list each
+   unexpected failure class and disagreement alongside its regression fixture.
+   Reduce and commit any missing cases in that step following
+   `.agents/rules/gym.md`. Include the fixture links in the hand-back.
+   An ADR or design doc the step writes is run through
    `tools/glossary-avoid.py` (an ADR keeps its words for good). A new public
    item is in the plan's *Design deltas* (add it if missing) and its new word
    gets its `GLOSSARY.md` entry, in the same commit.
