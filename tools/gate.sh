@@ -42,6 +42,17 @@ recorded_pytest() {
     uv run --locked pytest -p gate_pytest --gate-report "$directory/report.json" \
       --basetemp "$directory/pytest-tmp" -o "cache_dir=$directory/pytest-cache" "$@"
 }
+interrupt_grouped_pytest() {
+  # These locals belong to the active grouped_pytest call.
+  if [ "$interrupted" -eq 0 ]; then
+    interrupted=$1
+    if [ -n "$child" ]; then
+      kill -s "$interrupted" "$child" 2>/dev/null || :
+    else
+      pending_signal=$interrupted
+    fi
+  fi
+}
 grouped_pytest() {
   local evidence=${ARRIS_GATE_EVIDENCE:-}
   local temporary=false
@@ -56,9 +67,29 @@ grouped_pytest() {
   if [ -n "${ARRIS_GATE_CAP:-}" ]; then
     options+=(--cap "$ARRIS_GATE_CAP")
   fi
-  local status=0
+  local status=0 child= interrupted=0 pending_signal=0
+  trap 'interrupt_grouped_pytest 2' INT
+  trap 'interrupt_grouped_pytest 15' TERM
+  # wait runs traps immediately. Job control keeps SIGINT enabled in uv, which
+  # forwards signals to the scheduler and waits for its descendant cleanup.
+  set -m
   uv run --locked python tools/gate_groups.py --out "$evidence/pytest" \
-    "${options[@]}" || status=$?
+    "${options[@]}" &
+  child=$!
+  set +m
+  if [ "$pending_signal" -ne 0 ]; then
+    kill -s "$pending_signal" "$child" 2>/dev/null || :
+  fi
+  wait "$child" || status=$?
+  if [ "$interrupted" -ne 0 ]; then
+    # A trapped signal interrupts wait before uv has finished.
+    trap '' INT TERM
+    wait "$child" || :
+  fi
+  trap - INT TERM
+  if [ "$interrupted" -ne 0 ]; then
+    status=$((128 + interrupted))
+  fi
   if [ "$temporary" = true ]; then
     if [ "$status" -eq 0 ]; then
       rm -rf -- "$evidence" || return
@@ -68,6 +99,7 @@ grouped_pytest() {
       echo "gate: pytest evidence at $evidence"
     fi
   fi
+  case "$status" in 130|143) exit "$status" ;; esac
   return "$status"
 }
 case ${ARRIS_GATE_MODE:-grouped} in

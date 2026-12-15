@@ -11,7 +11,7 @@ import sys
 import time
 from collections import Counter
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from pathlib import Path
 from textwrap import dedent
 
@@ -538,8 +538,15 @@ def test_group_scheduler_bounds_requested_cap_by_cpu_affinity(tmp_path: Path) ->
             "test_new.py": "def test_new(): pass\n",
         },
     )
+    one_cpu = """\
+import os
+import sys
+
+os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+os.execv(sys.argv[1], sys.argv[1:])
+"""
     run = subprocess.run(
-        ["taskset", "-c", str(min(os.sched_getaffinity(0))), *_group_command(suite, {}, 64)],
+        [sys.executable, "-c", one_cpu, *_group_command(suite, {}, 64)],
         env=_group_env(),
         cwd=suite,
         capture_output=True,
@@ -651,6 +658,51 @@ def test_group_failure_is_reported_with_completed_siblings(
     assert summary["first_failure_seconds"] > 0
 
 
+def _gate_env(suite: Path, tmp_path: Path) -> dict[str, str]:
+    subprocess.run(["git", "init", "--quiet"], cwd=suite, check=True)
+    tools_path = suite / "tools"
+    tools_path.mkdir()
+    for filename in ("gate.sh", "gate_groups.py", "gate_pytest.py", "gate-groups.json"):
+        shutil.copy2(_ROOT / "tools" / filename, tools_path)
+    (tools_path / "check-adr-index.py").touch()
+    for filename in (
+        "check-fixtures.sh",
+        "bash-guard-test.sh",
+        "pre-commit-test.sh",
+        "release-check-test.sh",
+    ):
+        (tools_path / filename).symlink_to("/usr/bin/true")
+    oracle_python = tools_path / "oracle/.venv/bin/python"
+    oracle_python.parent.mkdir(parents=True)
+    oracle_python.symlink_to(sys.executable)
+    uv = tmp_path / "uv"
+    uv.write_text(
+        """#!/usr/bin/env bash
+if [ "$1" = run ] && [ "$3" = pytest ]; then
+  shift 3
+  exec "$GATE_TEST_PYTHON" -m pytest "$@"
+fi
+if [ "$1" = run ] && [ "$3" = python ] && [ "$4" = tools/gate_groups.py ]; then
+  shift 3
+  exec "$GATE_TEST_UV" run --offline --no-project --python "$GATE_TEST_PYTHON" "$@"
+fi
+""",
+        encoding="utf-8",
+    )
+    uv.chmod(0o755)
+    temporary = tmp_path / "temp"
+    temporary.mkdir()
+    real_uv = shutil.which("uv")
+    assert real_uv is not None
+    return {
+        **{key: value for key, value in _group_env().items() if not key.startswith("ARRIS_GATE_")},
+        "PATH": os.pathsep.join((str(tmp_path), os.environ["PATH"])),
+        "TMPDIR": str(temporary),
+        "GATE_TEST_PYTHON": sys.executable,
+        "GATE_TEST_UV": real_uv,
+    }
+
+
 @pytest.mark.parametrize(
     ("exitstatus", "mode", "keep_evidence"),
     [
@@ -687,46 +739,9 @@ def test_gate_keeps_running_through_the_offline_oracle_stage(
                 """,
         },
     )
-    subprocess.run(["git", "init", "--quiet"], cwd=suite, check=True)
-    tools_path = suite / "tools"
-    tools_path.mkdir()
-    for filename in ("gate.sh", "gate_groups.py", "gate_pytest.py", "gate-groups.json"):
-        shutil.copy2(_ROOT / "tools" / filename, tools_path)
-    (tools_path / "check-adr-index.py").touch()
-    for filename in (
-        "check-fixtures.sh",
-        "bash-guard-test.sh",
-        "pre-commit-test.sh",
-        "release-check-test.sh",
-    ):
-        (tools_path / filename).symlink_to("/usr/bin/true")
-    oracle_python = tools_path / "oracle/.venv/bin/python"
-    oracle_python.parent.mkdir(parents=True)
-    oracle_python.symlink_to(sys.executable)
-    uv = tmp_path / "uv"
-    uv.write_text(
-        """#!/usr/bin/env bash
-if [ "$1" = run ] && [ "$3" = pytest ]; then
-  shift 3
-  exec "$GATE_TEST_PYTHON" -m pytest "$@"
-fi
-if [ "$1" = run ] && [ "$3" = python ] && [ "$4" = tools/gate_groups.py ]; then
-  shift 3
-  exec "$GATE_TEST_PYTHON" "$@"
-fi
-""",
-        encoding="utf-8",
-    )
-    uv.chmod(0o755)
-    temporary = tmp_path / "temp"
-    temporary.mkdir()
+    env = _gate_env(suite, tmp_path)
+    temporary = Path(env["TMPDIR"])
     evidence = tmp_path / "evidence"
-    env = {
-        **{key: value for key, value in _group_env().items() if not key.startswith("ARRIS_GATE_")},
-        "PATH": os.pathsep.join((str(tmp_path), os.environ["PATH"])),
-        "TMPDIR": str(temporary),
-        "GATE_TEST_PYTHON": sys.executable,
-    }
     if keep_evidence:
         env["ARRIS_GATE_EVIDENCE"] = str(evidence)
     if mode is not None:
@@ -783,9 +798,8 @@ fi
         assert not list(temporary.iterdir())
 
 
-@pytest.mark.parametrize("signum", [signal.SIGINT, signal.SIGTERM])
-def test_group_interruption_reaps_pytest_and_detached_child(tmp_path: Path, signum: int) -> None:
-    suite = _group_suite(
+def _blocking_suite(tmp_path: Path) -> Path:
+    return _group_suite(
         tmp_path,
         {
             "test_blocked.py": """\
@@ -806,6 +820,11 @@ def test_group_interruption_reaps_pytest_and_detached_child(tmp_path: Path, sign
             "test_completed.py": "def test_completed(): pass\n",
         },
     )
+
+
+@pytest.mark.parametrize("signum", [signal.SIGINT, signal.SIGTERM])
+def test_group_interruption_reaps_pytest_and_detached_child(tmp_path: Path, signum: int) -> None:
+    suite = _blocking_suite(tmp_path)
     groups = {"completed": ["tests/test_completed.py"]}
     with _background_groups(suite, groups, 1) as process:
         running = _wait_for(suite / "running", "ready", process)
@@ -817,3 +836,58 @@ def test_group_interruption_reaps_pytest_and_detached_child(tmp_path: Path, sign
                 os.kill(pid, 0)
     assert "completed: passed" in (suite / "scheduler.log").read_text()
     assert _group_report(suite, "completed/report.json").exitstatus == 0
+
+
+def _parent_pid(pid: int) -> int:
+    for line in Path(f"/proc/{pid}/status").read_text().splitlines():
+        if line.startswith("PPid:"):
+            return int(line.split()[1])
+    raise AssertionError(f"missing PPid for process {pid}")
+
+
+@pytest.mark.parametrize("signum", [signal.SIGINT, signal.SIGTERM])
+def test_gate_interruption_reaps_the_uv_process_tree(
+    tmp_path: Path, signum: signal.Signals
+) -> None:
+    suite = _blocking_suite(tmp_path)
+    env = _gate_env(suite, tmp_path)
+    log_path = suite / "gate.log"
+    with (
+        log_path.open("wb") as log,
+        subprocess.Popen(
+            ["tools/gate.sh"],
+            cwd=suite,
+            env=env,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+        ) as gate,
+    ):
+        scheduler_fd = None
+        try:
+            running = _wait_for(suite / "running", "ready", gate)
+            pytest_pid, detached_pid = [int(pid) for pid in running.split()[:2]]
+            scheduler_pid = _parent_pid(pytest_pid)
+            scheduler_fd = os.pidfd_open(scheduler_pid)
+            uv_pid = _parent_pid(scheduler_pid)
+            assert _parent_pid(uv_pid) == gate.pid
+            gate.send_signal(signum)
+            assert gate.wait(timeout=10) == 128 + signum, log_path.read_text()
+            for pid in (uv_pid, scheduler_pid, pytest_pid, detached_pid):
+                with pytest.raises(ProcessLookupError):
+                    os.kill(pid, 0)
+        finally:
+            if scheduler_fd is not None:
+                # Clean up the scheduler even if the gate exited without signaling it.
+                with suppress(ProcessLookupError):
+                    signal.pidfd_send_signal(scheduler_fd, signal.SIGTERM)
+                os.close(scheduler_fd)
+            if gate.poll() is None:
+                try:
+                    gate.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    gate.kill()
+    output = log_path.read_text()
+    assert f"gate pytest: interrupted by {signum.name}" in output
+    assert "gate: pytest-oracle" not in output
+    assert "gate: collect-oracle" not in output
