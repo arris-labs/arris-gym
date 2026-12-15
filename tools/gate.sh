@@ -29,8 +29,39 @@ stage mypy uv run --locked mypy
 # Check the CUDA worker with its pinned API stubs in the root environment.
 stage mypy-cadrecode-inference env MYPYPATH=typings/cadrecode_inference \
   uv run --locked mypy "$decoder" typings/cadrecode_inference
-stage pytest uv run --locked pytest -m 'not oracle'
-oracle_tests=(uv run --locked pytest -m 'oracle and not external')
+recorded_pytest() {
+  local name=$1; shift
+  local evidence=${ARRIS_GATE_EVIDENCE:-}
+  if [ -z "$evidence" ]; then
+    uv run --locked pytest "$@"
+    return
+  fi
+  local directory="$evidence/$name"
+  mkdir -p "$directory/tmp" || return
+  TMPDIR="$directory/tmp" HYPOTHESIS_STORAGE_DIRECTORY="$directory/hypothesis" \
+    uv run --locked pytest -p gate_pytest --gate-report "$directory/report.json" \
+      --basetemp "$directory/pytest-tmp" -o "cache_dir=$directory/pytest-cache" "$@"
+}
+grouped_pytest() {
+  local evidence=${ARRIS_GATE_EVIDENCE:-}
+  if [ -z "$evidence" ]; then
+    evidence=$(mktemp -d) || return
+    echo "gate: pytest evidence at $evidence"
+  fi
+  local assignments=()
+  if [ -n "${ARRIS_GATE_ASSIGNMENTS:-}" ]; then
+    assignments=(--assignments "$ARRIS_GATE_ASSIGNMENTS")
+  fi
+  uv run --locked python tools/gate_groups.py --out "$evidence/pytest" \
+    --cap "${ARRIS_GATE_CAP:-1}" "${assignments[@]}"
+}
+case ${ARRIS_GATE_MODE:-serial} in
+  serial) stage pytest recorded_pytest pytest -m 'not oracle' ;;
+  grouped) stage pytest grouped_pytest ;;
+  *) stage pytest false
+     echo "gate: ARRIS_GATE_MODE must be serial or grouped" >&2 ;;
+esac
+oracle_tests=(recorded_pytest oracle -m 'oracle and not external')
 if [ -x tools/oracle/.venv/bin/python ]; then
   stage pytest-oracle "${oracle_tests[@]}"
 else

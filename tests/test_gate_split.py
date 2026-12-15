@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -547,6 +548,83 @@ def test_group_failure_is_reported_with_completed_siblings(
     )
     summary = json.loads((suite / "evidence/summary.json").read_text())
     assert summary["first_failure_seconds"] > 0
+
+
+def test_gate_runs_offline_oracle_after_a_failing_group(tmp_path: Path) -> None:
+    suite = _group_suite(
+        tmp_path,
+        {
+            "test_broken.py": "def test_group_failure(): assert False\n",
+            "test_oracle.py": """\
+                import pytest
+
+                @pytest.mark.oracle
+                @pytest.mark.external
+                def test_external_oracle_is_excluded():
+                    assert False
+
+                @pytest.mark.oracle
+                def test_offline_oracle_failure():
+                    assert False
+                """,
+        },
+    )
+    subprocess.run(["git", "init", "--quiet"], cwd=suite, check=True)
+    tools_path = suite / "tools"
+    tools_path.mkdir()
+    for filename in ("gate.sh", "gate_groups.py", "gate_pytest.py"):
+        shutil.copy2(_ROOT / "tools" / filename, tools_path)
+    (tools_path / "check-adr-index.py").touch()
+    for filename in (
+        "check-fixtures.sh",
+        "bash-guard-test.sh",
+        "pre-commit-test.sh",
+        "release-check-test.sh",
+    ):
+        (tools_path / filename).symlink_to("/usr/bin/true")
+    oracle_python = tools_path / "oracle/.venv/bin/python"
+    oracle_python.parent.mkdir(parents=True)
+    oracle_python.symlink_to(sys.executable)
+    uv = tmp_path / "uv"
+    uv.write_text(
+        """#!/usr/bin/env bash
+if [ "$1" = run ] && [ "$3" = pytest ]; then
+  shift 3
+  exec "$GATE_TEST_PYTHON" -m pytest "$@"
+fi
+if [ "$1" = run ] && [ "$3" = python ] && [ "$4" = tools/gate_groups.py ]; then
+  shift 3
+  exec "$GATE_TEST_PYTHON" "$@"
+fi
+""",
+        encoding="utf-8",
+    )
+    uv.chmod(0o755)
+    evidence = tmp_path / "evidence"
+    run = subprocess.run(
+        ["tools/gate.sh"],
+        cwd=suite,
+        env={
+            **_group_env(),
+            "PATH": os.pathsep.join((str(tmp_path), os.environ["PATH"])),
+            "GATE_TEST_PYTHON": sys.executable,
+            "ARRIS_GATE_MODE": "grouped",
+            "ARRIS_GATE_EVIDENCE": str(evidence),
+            "ARRIS_GATE_ASSIGNMENTS": "",
+            "ARRIS_GATE_CAP": "1",
+        },
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    assert run.returncode == 1, run.stdout + run.stderr
+    assert "gate: RED: pytest pytest-oracle" in run.stderr
+    assert "FAILED tests/test_broken.py::test_group_failure" in run.stdout
+    assert "FAILED tests/test_oracle.py::test_offline_oracle_failure" in run.stdout
+    oracle = PytestReport.model_validate_json((evidence / "oracle/report.json").read_bytes())
+    assert oracle.selected == ("tests/test_oracle.py::test_offline_oracle_failure",)
+    assert oracle.exitstatus == 1
 
 
 @pytest.mark.parametrize("signum", [signal.SIGINT, signal.SIGTERM])

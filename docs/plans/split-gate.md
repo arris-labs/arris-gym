@@ -42,7 +42,7 @@ No package, dependency, API, reward, glossary or architecture changes.
 - Load `tools/gate_pytest.py` with `-p gate_pytest --gate-report PATH` for
   typed `PytestReport` evidence. `canonical_outcomes` validates selection
   and complete execution and omits durations. `compare_reports` checks
-  exact selected IDs, phase outcomes and skip reasons within one mode.
+  exact selected IDs, outcomes and skip reasons within one mode.
 - `tools/gate_groups.py --out DIR --cap N [--assignments FILE]` accepts a
   JSON object from group names to lists of module paths. It reserves
   `compound` and `default` and writes typed collection, group and merged
@@ -75,23 +75,26 @@ Grade gives tier. **[CI]** needs a push. **[conductor-run]** marks long runs.
   private paths, process limits and reversed completion. Inject a collection
   error, strict XPASS, lost report and failed child. Each must fail the
   stage, report completed siblings and leave no live children on interruption.
-- [ ] Step 3 **[2] [conductor-run]** — Add `tools/compare_gate.py` and an
+- [x] Step 3 **[2] [conductor-run]** — Add `tools/compare_gate.py` and an
   opt-in grouped path through the real gate. Keep serial as default.
-  Run the profile and paired commands below locally. Freeze assignments
-  and a candidate cap from full module times including setup and teardown.
-  Record local evidence in `docs/reports/split-gate.md`. Test with a
-  failing group that the oracle stage still runs and both failures print.
+  Record the initial local evidence in `docs/reports/split-gate.md`. Test
+  with a failing group that the oracle stage still runs and both failures print.
+  The conductor runs the serial profile from this clean commit.
 - [ ] Step 4 **[2]** — Add a comparison workflow triggered by pushes to
   the plan ref, mirroring `.github/workflows/ci.yml` setup on both Ubuntu
-  24.04 machines. Run paired comparisons and always upload evidence.
+  24.04 machines. Freeze assignments and a candidate cap from the serial
+  profile's full module times including setup and teardown. Run paired
+  comparisons and always upload evidence. The conductor runs both orders
+  locally from this clean commit.
   Check `uv run --locked tools/check-workflows.sh` and test that the
   comparator rejects a slower pair, changed skip or missing gate stage.
 - [ ] Step 5 **[2] [CI] [conductor-run]** — Verify both native comparison
-  artifacts against the pushed SHA. Record run links, caps, times, counts
-  and outcome digests in the report. Tune caps if needed and repeat both
-  architectures on the same final configuration. Require acceptance below
-  before enabling the split. Record the decision and evidence in ADR-0056
-  and its index. Check `python3 tools/check-adr-index.py`.
+  artifacts against the pushed SHA. Record the local comparison and the
+  CI run links, caps, times, counts and outcome digests in the report.
+  Tune caps if needed and repeat both architectures on the same final
+  configuration. Require acceptance below before enabling the split.
+  Record the decision and evidence in ADR-0056 and its index. Check
+  `python3 tools/check-adr-index.py`.
 - [ ] Step 6 **[2] [conductor-run]** — Make the verified grouped path the
   default for hook and CI, retaining the serial comparison control. Retire
   the plan-only trigger in favor of manual dispatch. Test default selection
@@ -125,6 +128,11 @@ Grade gives tier. **[CI]** needs a push. **[conductor-run]** marks long runs.
 
 ## Open questions
 
+- Settled: The profile runs after step 3 commits the comparison command.
+  Step 4 freezes the assignments and cap from that profile. Both local
+  pairs run after step 4 commits the configuration, with their evidence
+  recorded in step 5. This keeps the command and configuration in clean
+  checkouts for each measurement.
 - ⚠ OPEN: Which grouping and concurrency caps preserve equivalence and
   improve both pairs? The agent measures locally in step 3 and settles
   the caps in step 5. If no configuration passes, retain the serial gate
