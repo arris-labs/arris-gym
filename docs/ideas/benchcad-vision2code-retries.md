@@ -81,14 +81,17 @@ attempts or changes behind a provider alias.
 
 Keep the frozen `gpt-6.2-astra` one-shot predictions. Use
 [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
-for the Astra probe and every Astra retry. Report the single eligible
-expansion record as a cross-model repair. Its outcome reflects both the
-model change and the opportunity to revise with feedback. It cannot
-establish Astra 6.3 one-shot performance. Keep Luna and Terra on their
-original models.
+with `reasoning.effort="medium"` for the Astra probe and every Astra
+retry. This overrides ADR-0033's low effort for new Astra calls only.
+Report the single eligible expansion record as a cross-model repair.
+The model, reasoning effort and feedback all change together, so the
+result cannot isolate their effects. Luna and Terra retain their original
+models and low effort.
 
-Use fresh stateless requests with ADR-0033 controls, the original prompt
-and PNG, and only the immediately preceding extracted program and Gym
+Keep the remaining ADR-0033 controls, including the 4,096-token output
+cap covering reasoning and answer tokens. Use fresh stateless requests
+with the original prompt and PNG, and only the immediately preceding
+extracted program and Gym
 status, message, refusal kind and entities where present. Treat these as
 quoted data. Exclude target geometry, reference code, grades and reward.
 Stop at the first program `ok` or after three retries. A low IoU, upstream
@@ -166,3 +169,8 @@ Model amendment on 2026-12-16 — “I mean 6.3, not 6.33”.
 
 - Use `gpt-6.3-astra` for new Astra calls. The frozen baseline stays on
   `gpt-6.2-astra`. The reservation and combined $2 ceiling are unchanged.
+
+Effort amendment on 2026-12-16 — “with medium effort”.
+
+- Use medium reasoning effort for the Astra 6.3 probe and all Astra
+  retries. The output cap and combined $2 ceiling stay unchanged.
