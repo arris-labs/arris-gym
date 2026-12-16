@@ -42,11 +42,7 @@ has no Gym execution error to send back.
   Verify eligibility from program outcomes before capture. Score statuses
   alone cannot establish the failure stage.
 
-**Proposed glossary entry — Vision2Code retry.** One additional model
-generation for the same official ID and model after a failed Gym program
-execution, given the preceding program and its execution diagnostic.
-The one-shot prediction is attempt 1. Replaying a grade or resending an
-HTTP request does not count as a model repair.
+See [Vision2Code retry](../../GLOSSARY.md#benchcad-vision2code).
 
 ## Options
 
@@ -118,9 +114,36 @@ or B (keep the definition local to the experiment)?
 
 ➡️ A distinguishes a model repair from a transport retry across reports.
 
-**Later.** For the selected protocol, confirm the dated rates, input
-allowance including diagnostics, probe count and combined USD ceiling
-before any paid call. Reserve every dispatch including uncertain delivery
-under ADR-0035. The previous approvals cover only the original captures.
+### Round 2
+
+The [Standard short-context rates](https://developers.openai.com/api/docs/pricing)
+checked 2026-12-16 give these reservations in USD. Use the 30-minute
+cache-write rate for all input as in ADR-0035. Reserve 16,384 input tokens
+and cap output at 4,096 per call. The longest extracted program among the
+three affected arms is 1,881 UTF-8 bytes. The larger input estimate leaves
+room for the original image, prompt, a longer replacement and diagnostics.
+
+| Model | Input write / million | Output / million | Probes | Max retries | Reserve |
+|---|---:|---:|---:|---:|---:|
+| Luna | 0.125 | 0.50 | 1 | 21 | 0.090112 |
+| Terra | 1.25 | 5 | 1 | 9 | 0.409600 |
+| Astra | 10 | 40 | 1 | 3 | 1.310720 |
+| Total | | | 3 | 33 | 1.810432 |
+
+Sol has no eligible failures. Keep all 30 rows without a new call.
+Recheck rates at capture, verify input size before dispatch and reserve
+every call including uncertain delivery. Pause if the allowance or total
+would be exceeded. Preserve diagnostics in full.
+
+❓ **Q4 — Spend.** Approve A (a combined $2 USD ceiling for these probes
+and retries during future capture) or B (defer paid capture)?
+
+➡️ A covers the full reservation even if all eleven programs need three retries.
 
 ## Decision
+
+Round 1 — “yes” on 2026-12-16.
+
+- Q1 A. Include all four frozen API models without a control arm.
+- Q2 A. Stop at the first successful Gym program execution.
+- Q3 A. Add Vision2Code retry to the glossary.
