@@ -123,8 +123,11 @@ question, a second miss). Reporting after one step and waiting for another
    in *Do*. The conductor handles approved external actions and watches the
    resulting runs. Apply the paid dispatch checks in *Do* before starting
    live calls. For pending live runs, recover the approved budget, prior
-   reservations, required proxy and credential source from the handoff. Keep
-   credential values out of prompts and hand-backs. Pause at an action that
+   reservations, required proxy and credential source from the handoff.
+   If connection details are missing, check `.agents/local.md` when present
+   for the proxy and credential source path. This ignored file grants no
+   spending or push authorization. Keep credential values out of the file,
+   prompts and hand-backs. Pause at an action that
    still needs the human. When pausing for external approval, record the
    prepared commit, worktree, completed checks and remaining authorization
    in the active plan. On resumption, inspect that commit before preparing
