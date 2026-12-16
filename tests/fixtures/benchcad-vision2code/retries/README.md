@@ -1,4 +1,4 @@
-# Vision2Code retry eligibility
+# BenchCAD Vision2Code retries
 
 `eligibility.json` records the eleven eligible originals and their verbatim
 Gym program diagnostics. The preparation command replays all 300 originals
@@ -34,9 +34,11 @@ files hold the extracted text and Gym execution observations.
 
 ## Retry grades and replay
 
-After freezing a capture, grade the delivered retries on x86-64 with the
-locked oracle environment and the local BenchCAD checkout. Copy both grade
-files into the capture directory before replay.
+`upstream.jsonl` and `grades.json` contain the frozen grades from Linux
+x86-64 with the locked oracle and BenchCAD checkout pinned in `grades.json`.
+To regenerate the grades, run `grade-retries` against that checkout and
+compare both files. The offline replay reads the frozen grades and regenerates
+the three files under `replay/`.
 
 ```sh
 V=tools/benchcad/vision2code.py
@@ -44,8 +46,12 @@ R=tests/fixtures/benchcad-vision2code/retries
 W=.scratch/vision2code-retries
 uv run --locked --offline python "$V" grade-retries \
   --upstream CHECKOUT --capture "$R" --out "$W/grades"
-cp "$W/grades/upstream.jsonl" "$W/grades/grades.json" "$R/"
+cmp "$W/grades/upstream.jsonl" "$R/upstream.jsonl"
+cmp "$W/grades/grades.json" "$R/grades.json"
 uv run --locked --offline python "$V" replay-retries --capture "$R" --out "$W/replay"
+for name in attempts.jsonl comparison.json comparison.md; do
+  cmp "$W/replay/$name" "$R/replay/$name"
+done
 ```
 
 The grade manifest binds the dispatch journal, dated rates, observed
@@ -58,3 +64,26 @@ without a recorded delivery remains in dispatch accounting and leaves the
 last evaluated attempt in the comparison. A recorded delivery without an
 observation gets an empty-program row and retains the original response in
 the journal.
+
+The local replay used arris 0.14.0, four workers, 5 s program and target
+deadlines and a 60 s scoring deadline. It produced 317 attempts and retained
+300 tasks at each budget. `replay/SHA256SUMS` records the file digests.
+The comparison digest is
+`40d4f238166db5012a5c7df3001a31c55604aefcd2beae52c43d0e4901c952a8`.
+
+The upstream grader scored 14 retries and recorded three export errors.
+All three are attempts 2–4 for matched Luna's `venturi_tube_002867_s20260505`
+and report `ValueError: No pending wires present`. Gym refuses the bare
+`cq.Workplane()` or the unsupported `cq.Plane` form earlier in each program.
+The [first retry file](matched-gpt-6-luna-venturi_tube_002867_s20260505-2.json)
+and the [frozen grades](upstream.jsonl) retain the programs' identities and
+diagnostics.
+
+Upstream scored five retries that Gym rejected. Gym refused
+`Solid.makeLoft` on Luna's [phone stand](matched-gpt-6-luna-phone_stand_003541_s20260505-2.json),
+wire-only `Workplane.val` or `Wire.makeCircle` on all three retries of
+Luna's [venturi tube](matched-gpt-6-luna-venturi_tube_000483_s20260507-2.json),
+and a self-crossing profile on Terra's [phone stand](expansion-gpt-6.1-terra-phone_stand_005044_s20260505-2.json).
+The replay had zero Gym timeouts and carried the frozen upstream scoring
+timeout for expansion Terra's `lobed_knob_004155_s20260505` through all
+budgets. [Original timeout evidence](../expansion/README.md#grading-evidence)

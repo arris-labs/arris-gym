@@ -108,7 +108,7 @@ Use `W=.scratch/vision2code-retries` for durable local evidence.
   once. Validate probes before official calls. Freeze
   exact request bodies without credentials, raw responses, usage, reservations, hashes,
   requested and returned model IDs, controls and failures in R. Reconcile spend and all attempts.
-- [ ] Step 7 **[2]** **[conductor-run]** — `V grade-retries --upstream CHECKOUT --capture "$R" --out "$W/grades"`
+- [x] Step 7 **[2]** **[conductor-run]** — `V grade-retries --upstream CHECKOUT --capture "$R" --out "$W/grades"`
   on Linux x86-64 with the locked oracle. Freeze `upstream.jsonl` and
   `grades.json` in R.
   Run acceptance locally and commit canonical tables and digest expectations.
