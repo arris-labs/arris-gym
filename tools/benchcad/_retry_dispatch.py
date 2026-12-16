@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import os
 from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from fcntl import LOCK_EX, LOCK_NB, flock
 from pathlib import Path
 from threading import Lock
@@ -63,10 +64,28 @@ _Entry = TypeAdapter(_Reservation | _Delivery)
 
 
 def _overage(attempt: _Attempt) -> bool:
-    usage = None if attempt.response is None else attempt.response.usage
-    return usage is not None and (
-        (usage.input_tokens is not None and usage.input_tokens > _RETRY_INPUT_TOKENS)
-        or (usage.output_tokens is not None and usage.output_tokens > _MAX_OUTPUT_TOKENS)
+    if attempt.response is not None:
+        usage = attempt.response.usage
+        return usage is not None and (
+            (usage.input_tokens is not None and usage.input_tokens > _RETRY_INPUT_TOKENS)
+            or (usage.output_tokens is not None and usage.output_tokens > _MAX_OUTPUT_TOKENS)
+        )
+    if attempt.failure != "invalid_response" or attempt.payload is None:
+        return False
+    # A rejected response can still report usage. Use the raw counts only for
+    # the dispatch stop, with exact comparisons and no coercion of strings.
+    try:
+        payload: object = json.loads(attempt.payload, parse_int=Decimal, parse_float=Decimal)
+    except (ValueError, RecursionError, InvalidOperation):
+        return False
+    if not isinstance(payload, dict) or not isinstance(raw_usage := payload.get("usage"), dict):
+        return False
+    return any(
+        isinstance(count := raw_usage.get(field), Decimal) and count > limit
+        for field, limit in (
+            ("input_tokens", _RETRY_INPUT_TOKENS),
+            ("output_tokens", _MAX_OUTPUT_TOKENS),
+        )
     )
 
 

@@ -12,11 +12,12 @@ import time
 from collections.abc import Callable
 from contextlib import nullcontext
 from datetime import date
+from http.client import HTTPConnection
 from pathlib import Path
 from queue import Queue
 from threading import Thread
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
@@ -24,7 +25,7 @@ from arris_gym import Sandbox
 from arris_gym.sandbox._zygote import Zygote
 from benchcad import _retry_capture, vision2code
 from benchcad._matched import _member
-from benchcad._responses import _Attempt, _PreparedRequest, _Response
+from benchcad._responses import _Attempt, _PreparedRequest, _Response, _send_response
 from benchcad._retry_dispatch import _Call, _Reservation, _RetryDispatch
 from benchcad._retry_requests import _RetryRates
 from benchcad_replay_cases import FIXTURES
@@ -72,6 +73,18 @@ def _response(
         http_status=200,
         payload=raw,
         response=_Response.model_validate_json(raw),
+    )
+
+
+def _raw_delivery(request: _PreparedRequest, payload: bytes) -> _Attempt:
+    incoming = SimpleNamespace(status=200, getheader=lambda _: None, read=lambda: payload)
+    connection = SimpleNamespace(
+        request=lambda *args, **kwargs: None,
+        getresponse=lambda: nullcontext(incoming),
+        close=lambda: None,
+    )
+    return _send_response(
+        request, api_key="offline-test-key", connect=lambda: cast(HTTPConnection, connection)
     )
 
 
@@ -229,6 +242,74 @@ def test_command_stops_after_non_program_delivery(
     assert row.failure == outcome
     assert row.diagnostic is None
     assert len(_journal(out)) == 5
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        b'{"model":"gpt-6-luna","usage":{"input_tokens":16385}}',
+        b'{"model":"gpt-6-luna","usage":{"input_tokens":"unknown","output_tokens":4097}}',
+        b'{"model":"gpt-6-luna","usage":{"input_tokens":16384.000000000001}}',
+    ],
+)
+def test_command_stops_all_dispatch_on_usage_in_an_invalid_response(
+    command: Callable[..., Path], tmp_path: Path, capsys: pytest.CaptureFixture[str], payload: bytes
+) -> None:
+    sent: list[_PreparedRequest] = []
+
+    def respond(request: _PreparedRequest) -> _Attempt:
+        sent.append(request)
+        if _feedback(request) is None:
+            return _response(request, "red")
+        if len(sent) == 2:
+            return _raw_delivery(request, payload)
+        return _response(request, _BOX)
+
+    out = tmp_path / "out"
+    with pytest.raises(SystemExit, match="2"):
+        command(respond)
+    assert "observed retry usage exceeds its reservation" in capsys.readouterr().err
+    assert len(sent) == 2
+    assert not _observations(out)
+    journal = (out / "dispatch.jsonl").read_bytes()
+    entries = _journal(out)
+    assert len(entries) == 5
+    delivery = _Attempt.model_validate_json(json.dumps(entries[-1]["attempt"]))
+    assert delivery.http_status == 200
+    assert delivery.payload == payload
+    assert delivery.failure == "invalid_response"
+    assert delivery.response is None
+
+    with pytest.raises(SystemExit, match="2"):
+        command(respond)
+    assert "observed retry usage exceeds its reservation" in capsys.readouterr().err
+    assert (out / "dispatch.jsonl").read_bytes() == journal
+    assert len(sent) == 2
+
+
+def test_command_continues_after_invalid_response_without_numeric_overage(
+    command: Callable[..., Path],
+) -> None:
+    sent: list[_PreparedRequest] = []
+
+    def respond(request: _PreparedRequest) -> _Attempt:
+        sent.append(request)
+        if _feedback(request) is None:
+            return _response(request, "red")
+        if len(sent) == 2:
+            return _raw_delivery(
+                request,
+                b'{"model":"gpt-6-luna","usage":{"input_tokens":"16385","output_tokens":4096}}',
+            )
+        return _response(request, _BOX)
+
+    out = command(respond)
+    assert len(sent) == 3
+    first, second = _observations(out)
+    assert first.failure == "delivery_failed"
+    assert first.observed_usd is None
+    assert second.diagnostic is not None
+    assert second.diagnostic.status.value == "ok"
 
 
 def test_command_requires_all_probes_to_pass(command: Callable[..., Path]) -> None:
