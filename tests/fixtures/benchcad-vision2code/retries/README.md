@@ -22,6 +22,16 @@ predictions carry OpenAI API terms.
 [Matched capture](../matched/README.md) · [Expansion capture](../expansion/README.md) ·
 [arris 0.14.0 evidence](../arris-0.14.0/README.md)
 
+## Live retry capture
+
+The 2026-12-16 capture validated three probes and delivered 17 retries
+across the eleven eligible IDs. The 20 calls reserved $0.913408 in
+total and reported usage priced at $0.037058900 under the Standard rates
+in `rates.json`. Every reservation has a recorded delivery. The journal
+holds the exact request and raw response bodies, and the per-attempt
+files hold the extracted text and Gym execution observations.
+[OpenAI API pricing](https://developers.openai.com/api/docs/pricing)
+
 ## Retry grades and replay
 
 After freezing a capture, grade the delivered retries on x86-64 with the

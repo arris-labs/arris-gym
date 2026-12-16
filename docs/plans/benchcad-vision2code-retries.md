@@ -102,7 +102,7 @@ Use `W=.scratch/vision2code-retries` for durable local evidence.
   `replay-retries`. Hypothesis checks attempt order and program identity.
   Hand-computed fixtures cover lost upstream overlap, scored zero, missing
   output, scoring failure, carried rows and tampered history.
-- [ ] Step 6 **[2]** **[conductor-run]** — After green gates for steps 1–5,
+- [x] Step 6 **[2]** **[conductor-run]** — After green gates for steps 1–5,
   archive verified rates in `$W/rates.json` and run
   `V capture-retries --upstream CHECKOUT --base "$W/base" --rates "$W/rates.json" --out "$W/live"`
   once. Validate probes before official calls. Freeze
@@ -146,7 +146,7 @@ predictions via the empty program convention. No minimum gain required.
 None. The approved ceiling includes uncertain deliveries. Any increase
 requires a new human decision before further spending.
 
-## Resume at step 6
+## Capture handoff
 
 The normal checkout on `main` is prepared through `60d5245c`. All five
 step gates passed, and the offline retry test suite passed. The scratch
@@ -157,9 +157,10 @@ one frozen upstream scoring timeout and zero Gym timeouts.
 
 The approved ceiling is $2. The rate snapshot at
 `.scratch/vision2code-retries/rates.json` was verified on 2026-12-16 and
-reserves $1.810432. Recheck rates on the capture date. Step 6 awaits the
-credential source and approved proxy. No paid calls or reservations have
-been made. Step 8 still requires authorization to create and push
+reserves $1.810432 for the full schedule. Step 6 completed through Mihomo
+on 2026-12-16 with three validated probes and 17 retries across 11 IDs.
+The journal reserved $0.913408 and complete usage telemetry priced those
+20 calls at $0.037058900. Step 8 still requires authorization to create and push
 `plan/benchcad-vision2code-retries` and to push same-ref fixes and run
 diagnostics and verification reruns. Continue through retirement when
 those dependencies are satisfied.
