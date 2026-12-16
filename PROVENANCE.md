@@ -406,6 +406,9 @@ the benchmark scorers used for comparison. No source code is copied.
   empty union scored 0, and Chamfer as the mean squared nearest distance both
   ways between 2,048 area-weighted samples per body. Their samples are
   unseeded; ours are seeded.
+  Offline Vision2Code retry replay reproduces the text selection rules
+  of `benchcad_core/scoring/exec_cq.py` (`extract_code`). Upstream grading
+  independently checks the selected bytes with the pinned extractor.
 - **trimesh** 4.12.2 (MIT), the sdist from PyPI: `trimesh/base.py`
   (`Trimesh.voxelized`), `trimesh/voxel/creation.py` (`voxelize`,
   `voxelize_subdivide`), `trimesh/remesh.py` (`subdivide`,

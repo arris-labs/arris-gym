@@ -133,6 +133,20 @@ def _check_replay(arm: str, pins: _Pins, inputs: dict[str, _Input], table: Resco
         raise ValueError(f"fresh replay differs from arris 0.14.0 evidence for {arm}: {summary}")
 
 
+def _stage_originals(staging: Path) -> dict[tuple[_Cohort, str], tuple[_Pins, dict[str, _Input]]]:
+    loaded = {}
+    for cohort, (frozen, models) in _ARMS.items():
+        bundle = staging / cohort
+        _stage_matched(bundle, _PILOT, frozen, cohort, controls=False)
+        _stage_api_arms(bundle, bundle, frozen, models=models)
+        for model in models:
+            pins, inputs = _load(bundle / model)
+            _check_inputs(inputs)
+            loaded[cohort, model] = pins, inputs
+    (staging / "eligibility.json").write_bytes((_RETRIES / "eligibility.json").read_bytes())
+    return loaded
+
+
 def _prepare_retries(out: Path) -> None:
     """Materialize the verified API inputs, replay them and retain the eligible rows."""
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -140,15 +154,7 @@ def _prepare_retries(out: Path) -> None:
         raise FileExistsError(out)
     with tempfile.TemporaryDirectory(dir=out.parent) as temporary:
         staging = Path(temporary) / "base"
-        loaded = {}
-        for cohort, (frozen, models) in _ARMS.items():
-            bundle = staging / cohort
-            _stage_matched(bundle, _PILOT, frozen, cohort, controls=False)
-            _stage_api_arms(bundle, bundle, frozen, models=models)
-            for model in models:
-                pins, inputs = _load(bundle / model)
-                _check_inputs(inputs)
-                loaded[cohort, model] = pins, inputs
+        loaded = _stage_originals(staging)
 
         eligible: list[JsonValue] = []
         for (cohort, model), (pins, inputs) in loaded.items():
@@ -169,7 +175,6 @@ def _prepare_retries(out: Path) -> None:
         frozen_eligibility = _RETRIES / "eligibility.json"
         if data != frozen_eligibility.read_text(encoding="utf-8"):
             raise ValueError("fresh worker diagnostics differ from frozen eligibility")
-        (staging / "eligibility.json").write_text(data, encoding="utf-8")
         out.mkdir(exist_ok=False)
         staging.replace(out)
         print(f"{len(eligible)} eligible originals")

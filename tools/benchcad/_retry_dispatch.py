@@ -175,16 +175,20 @@ class _RetryDispatch:
             self._dispatch_lock.release()
 
 
-@contextmanager
-def _own_dispatch(out: Path, costs: Mapping[_Call, Decimal]) -> Iterator[_RetryDispatch]:
-    """Hold the capture directory exclusively and verify its full reservation schedule."""
+def _schedule(costs: Mapping[_Call, Decimal]) -> _Schedule:
     reservations = tuple(
         _Reservation(call=call, reserved_usd=costs[call])
         for call in sorted(costs, key=lambda call: call.model_dump_json())
     )
     if sum((entry.reserved_usd for entry in reservations), Decimal(0)) > _RETRY_CAP:
         raise _DispatchStopped("full retry reservations exceed the approved $2 ceiling")
-    schedule = _Schedule(reservations=reservations)
+    return _Schedule(reservations=reservations)
+
+
+@contextmanager
+def _own_dispatch(out: Path, costs: Mapping[_Call, Decimal]) -> Iterator[_RetryDispatch]:
+    """Hold the capture directory exclusively and verify its full reservation schedule."""
+    schedule = _schedule(costs)
     out.mkdir(exist_ok=True)
     fd = os.open(out, os.O_RDONLY | os.O_DIRECTORY)
     try:

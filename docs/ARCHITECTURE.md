@@ -1823,6 +1823,17 @@ upstream-scored records still stop at a refusal and three at an
 unsupported form. Reward version 1 applies to the new results.
 [Pin report](reports/arris-0.14.0.md#vision2code-replay)
 
+Vision2Code retries keep a separate attempt history keyed by cohort,
+original model, official ID and attempt. Upstream grading uses the pinned
+extractor and grades extracted programs against the original STEP in
+isolated jobs. Offline replay verifies the recorded model inputs and responses,
+extraction and upstream grade hashes and re-executes each program through
+Gym. Budgets zero through three retain every original task and carry the
+last outcome forward for a stopped task. The attempt history records
+delivery failures with the empty program convention and the dispatch
+journal keeps interrupted reservations.
+[ADR-0057](adr/0057-bound-and-replay-benchcad-vision2code-retries.md)
+
 ## Inspection
 
 Everything is checkable without a GUI: a result dumps to text that diffs in a

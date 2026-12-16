@@ -48,6 +48,7 @@ from benchcad._replay import _replay
 from benchcad._responses import _MODELS, _connect, _respond, _send_response, _validate_api_key
 from benchcad._retry_baseline import _prepare_retries
 from benchcad._retry_capture import _capture_retries
+from benchcad._retry_replay import _grade_retries, _replay_retries
 
 _SOURCES = (
     "Vision2Code/pipeline/prompt.py",
@@ -340,6 +341,15 @@ def _main() -> None:
     retry_capture.add_argument("--base", type=Path, required=True)
     retry_capture.add_argument("--rates", type=Path, required=True)
     retry_capture.add_argument("--out", type=Path, required=True)
+    retry_grade = commands.add_parser("grade-retries", help="grade retries with pinned BenchCAD")
+    retry_grade.add_argument("--upstream", type=Path, required=True)
+    retry_grade.add_argument("--capture", type=Path, required=True)
+    retry_grade.add_argument("--out", type=Path, required=True)
+    retry_replay = commands.add_parser(
+        "replay-retries", help="replay frozen retry histories offline"
+    )
+    retry_replay.add_argument("--capture", type=Path, required=True)
+    retry_replay.add_argument("--out", type=Path, required=True)
     qwen = commands.add_parser(
         "prepare-qwen", help="validate and materialize Qwen prompt comparison inputs offline"
     )
@@ -475,6 +485,25 @@ def _main() -> None:
                     extract=upstream.extract,
                 )
         except (ValueError, OSError, RuntimeError, subprocess.CalledProcessError) as exc:
+            parser.error(str(exc))
+    elif args.command == "grade-retries":
+        try:
+            with open_upstream(args.upstream) as upstream:
+                _grade_retries(
+                    args.capture, args.out, extract=upstream.extract, grade=upstream.grade
+                )
+        except (
+            ValueError,
+            OSError,
+            RuntimeError,
+            tarfile.TarError,
+            subprocess.CalledProcessError,
+        ) as exc:
+            parser.error(str(exc))
+    elif args.command == "replay-retries":
+        try:
+            _replay_retries(args.capture, args.out)
+        except (ValueError, OSError, RuntimeError, tarfile.TarError) as exc:
             parser.error(str(exc))
     elif args.command == "prepare-qwen":
         try:

@@ -98,7 +98,7 @@ Use `W=.scratch/vision2code-retries` for durable local evidence.
   transport, hostile output and interruption with live descendants. Verify
   cleanup, no resend, all stop paths, partial text and the three-retry cap.
   Repeat both step 1 overage injections through the wired command.
-- [ ] Step 5 **[2]** — Add isolated upstream grading and offline
+- [x] Step 5 **[2]** — Add isolated upstream grading and offline
   `replay-retries`. Hypothesis checks attempt order and program identity.
   Hand-computed fixtures cover lost upstream overlap, scored zero, missing
   output, scoring failure, carried rows and tampered history.
@@ -108,8 +108,9 @@ Use `W=.scratch/vision2code-retries` for durable local evidence.
   once. Validate probes before official calls. Freeze
   exact request bodies without credentials, raw responses, usage, reservations, hashes,
   requested and returned model IDs, controls and failures in R. Reconcile spend and all attempts.
-- [ ] Step 7 **[2]** **[conductor-run]** — `V grade-retries --capture "$R" --out "$W/grades"`
-  on Linux x86-64 with the locked oracle. Freeze upstream grades in R.
+- [ ] Step 7 **[2]** **[conductor-run]** — `V grade-retries --upstream CHECKOUT --capture "$R" --out "$W/grades"`
+  on Linux x86-64 with the locked oracle. Freeze `upstream.jsonl` and
+  `grades.json` in R.
   Run acceptance locally and commit canonical tables and digest expectations.
 - [ ] Step 8 **[2]** **[CI]** **[conductor-run]** — Add a branch-only offline
   replay workflow on Ubuntu 24.04 x86-64 and aarch64. Upload tables, digests,

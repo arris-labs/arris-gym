@@ -972,3 +972,13 @@ The payload check counts the escaped UTF-8 text bytes plus allowances
 for one frozen-size PNG and message framing. Probe validation checks
 echoed controls and reconciles usage, including reasoning within the
 output cap.
+
+## Vision2Code retries
+
+Use `prepare-retries` to verify the 300 original API rows and their eleven
+eligible program failures. `grade-retries` uses the pinned local BenchCAD
+checkout and the locked x86-64 oracle environment to check extraction and
+grade delivered retries. `replay-retries` runs offline with the frozen
+capture and both grade files. It writes one attempt history and comparison
+tables for budgets zero through three.
+[Commands and evidence](../../tests/fixtures/benchcad-vision2code/retries/README.md)
