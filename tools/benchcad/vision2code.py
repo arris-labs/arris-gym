@@ -45,8 +45,9 @@ from benchcad._qwen_comparison import _compare_qwen
 from benchcad._qwen_grading import _Compile, _grade_qwen, _GradeWorker
 from benchcad._qwen_inputs import _QWEN_ARMS, _QWEN_COHORTS, _prepare_qwen
 from benchcad._replay import _replay
-from benchcad._responses import _MODELS, _connect, _respond, _validate_api_key
+from benchcad._responses import _MODELS, _connect, _respond, _send_response, _validate_api_key
 from benchcad._retry_baseline import _prepare_retries
+from benchcad._retry_capture import _capture_retries
 
 _SOURCES = (
     "Vision2Code/pipeline/prompt.py",
@@ -332,6 +333,13 @@ def _main() -> None:
         "prepare-retries", help="replay 300 frozen API predictions and select retry IDs offline"
     )
     retries.add_argument("--out", type=Path, required=True)
+    retry_capture = commands.add_parser(
+        "capture-retries", help="capture retries for verified Gym execution failures"
+    )
+    retry_capture.add_argument("--upstream", type=Path, required=True)
+    retry_capture.add_argument("--base", type=Path, required=True)
+    retry_capture.add_argument("--rates", type=Path, required=True)
+    retry_capture.add_argument("--out", type=Path, required=True)
     qwen = commands.add_parser(
         "prepare-qwen", help="validate and materialize Qwen prompt comparison inputs offline"
     )
@@ -452,6 +460,21 @@ def _main() -> None:
         try:
             _prepare_retries(args.out)
         except (ValueError, OSError, tarfile.TarError) as exc:
+            parser.error(str(exc))
+    elif args.command == "capture-retries":
+        try:
+            api_key = os.environ.get("OPENAI_API_KEY", "")
+            _validate_api_key(api_key)
+            _connect().close()  # Validate local configuration before reserving a call.
+            with open_upstream(args.upstream) as upstream:
+                _capture_retries(
+                    args.base,
+                    args.rates,
+                    args.out,
+                    transport=partial(_send_response, api_key=api_key),
+                    extract=upstream.extract,
+                )
+        except (ValueError, OSError, RuntimeError, subprocess.CalledProcessError) as exc:
             parser.error(str(exc))
     elif args.command == "prepare-qwen":
         try:

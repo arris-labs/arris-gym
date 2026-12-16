@@ -30,6 +30,30 @@ are the frozen captured bytes and the upstream IoU record. Fresh capture
 generates fresh STEP headers. Use the frozen files when checking the
 recorded full-file hashes.
 
+## Vision2Code retry capture
+
+Run `prepare-retries` to verify the 300 original API records and write the
+eligible Gym execution failures. The capture needs the pinned upstream
+checkout, a Standard rate snapshot verified on the capture date and
+`OPENAI_API_KEY`. It validates each model's synthetic probe before sending
+official retries under the combined USD 2 ceiling.
+[ADR-0057](../../docs/adr/0057-bound-and-replay-benchcad-vision2code-retries.md)
+
+```sh
+uv run --locked --offline python tools/benchcad/vision2code.py prepare-retries \
+  --out .scratch/vision2code-retries/base
+uv run --locked python tools/benchcad/vision2code.py capture-retries \
+  --upstream .scratch/benchcad-upstream --base .scratch/vision2code-retries/base \
+  --rates .scratch/vision2code-retries/rates.json --out .scratch/vision2code-retries/live
+```
+
+The dispatch journal retains each reservation with its exact API payload
+and any response or transport outcome. The capture extracts response text
+in the pinned BenchCAD worker and executes each extracted program in a
+fresh Gym sandbox. A resumed capture retains every reservation. An
+interrupted official reservation ends that ID's trajectory. An interrupted
+probe stops the capture.
+
 ## Compound STEP controls
 
 Capture the six controls from their pinned program bytes using the same

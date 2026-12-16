@@ -93,7 +93,7 @@ Use `W=.scratch/vision2code-retries` for durable local evidence.
   probes, payload bounds and telemetry. Assert exact bodies per model,
   $1.810432 reservation, wrong effort rejection and no Sol call. Hypothesis
   round-trips arbitrary program and diagnostic text without context leakage.
-- [ ] Step 4 **[3]** — Wire `capture-retries` to isolated extraction and
+- [x] Step 4 **[3]** — Wire `capture-retries` to isolated extraction and
   fresh Gym workers (ADR-0001/0032). Exercise the outer command with fake
   transport, hostile output and interruption with live descendants. Verify
   cleanup, no resend, all stop paths, partial text and the three-retry cap.
@@ -104,7 +104,7 @@ Use `W=.scratch/vision2code-retries` for durable local evidence.
   output, scoring failure, carried rows and tampered history.
 - [ ] Step 6 **[2]** **[conductor-run]** — After green gates for steps 1–5,
   archive verified rates in `$W/rates.json` and run
-  `V capture-retries --base "$W/base" --rates "$W/rates.json" --out "$W/live"`
+  `V capture-retries --upstream CHECKOUT --base "$W/base" --rates "$W/rates.json" --out "$W/live"`
   once. Validate probes before official calls. Freeze
   exact request bodies without credentials, raw responses, usage, reservations, hashes,
   requested and returned model IDs, controls and failures in R. Reconcile spend and all attempts.

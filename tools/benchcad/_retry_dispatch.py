@@ -43,8 +43,11 @@ class _Call(_Record):
 
 
 class _Reservation(_Record):
+    model_config = ConfigDict(ser_json_bytes="base64", val_json_bytes="base64")
+
     call: _Call
     reserved_usd: Annotated[Decimal, Field(gt=0, allow_inf_nan=False)]
+    request_body: bytes | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class _Schedule(_Record):
@@ -78,6 +81,7 @@ class _RetryDispatch:
         self._journal = journal
         self._costs = {entry.call: entry.reserved_usd for entry in schedule.reservations}
         self._history: dict[_Call, _Attempt | None] = {}
+        self._request_bodies: dict[_Call, bytes | None] = {}
         self._stopped = False
         self._journal_failed = False
         self._pending: _Call | None = None
@@ -118,6 +122,7 @@ class _RetryDispatch:
         if self._costs.get(entry.call) != entry.reserved_usd or entry.call in self._history:
             raise ValueError("retry dispatch journal has an unplanned or duplicate reservation")
         self._history[entry.call] = None
+        self._request_bodies[entry.call] = entry.request_body
 
     def _accept_delivery(self, entry: _Delivery) -> None:
         if entry.call not in self._history or self._history[entry.call] is not None:
@@ -136,13 +141,13 @@ class _RetryDispatch:
         if self._stopped:
             raise _DispatchStopped("observed retry usage exceeds its reservation")
 
-    def _reserve(self, call: _Call) -> None:
+    def _reserve(self, call: _Call, request_body: bytes | None = None) -> None:
         self._check_stop()
         if self._pending is not None:
             raise _DispatchStopped("a retry call is already pending")
         if call not in self._costs or call in self._history:
             raise _DispatchStopped("retry call is unplanned or already reserved")
-        entry = _Reservation(call=call, reserved_usd=self._costs[call])
+        entry = _Reservation(call=call, reserved_usd=self._costs[call], request_body=request_body)
         self._accept_reservation(entry)
         self._append(entry)
         self._pending = call
@@ -157,12 +162,14 @@ class _RetryDispatch:
         self._record_delivery(call, attempt)
         return attempt
 
-    def _dispatch(self, call: _Call, transport: Callable[[], _Attempt]) -> _Attempt:
+    def _dispatch(
+        self, call: _Call, transport: Callable[[], _Attempt], *, request_body: bytes | None = None
+    ) -> _Attempt:
         """Sync the reservation, send once and persist the attempt before another call."""
         if not self._dispatch_lock.acquire(blocking=False):
             raise _DispatchStopped("a retry dispatch is already in progress")
         try:
-            self._reserve(call)
+            self._reserve(call, request_body)
             return self._send(call, transport)
         finally:
             self._dispatch_lock.release()
