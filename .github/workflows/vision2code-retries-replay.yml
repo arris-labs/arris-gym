@@ -1,0 +1,98 @@
+name: Vision2Code retries replay
+
+on:
+  push:
+    branches: [plan/benchcad-vision2code-retries]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CAPTURE: tests/fixtures/benchcad-vision2code/retries
+
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            arch: x86_64
+          - os: ubuntu-24.04-arm
+            arch: aarch64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # The Gym sandbox needs unprivileged user namespaces (ADR-0002).
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Record revision and replay settings
+        env:
+          EXPECTED_ARCH: ${{ matrix.arch }}
+          CHECK_RUN_ID: ${{ job.check_run_id }}
+        run: |
+          OUT="$RUNNER_TEMP/vision2code-retries-replay"
+          mkdir "$OUT"
+          printf 'OUT=%s\n' "$OUT" >> "$GITHUB_ENV"
+          arch=$(uname -m)
+          {
+            printf 'commit=%s\nref=%s\nrun_id=%s\nrun_attempt=%s\ncheck_run_id=%s\n' \
+              "$(git rev-parse HEAD)" "$GITHUB_REF" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" \
+              "$CHECK_RUN_ID"
+            printf 'arch=%s\ncpus=%s\n' "$arch" "$(nproc)"
+            lscpu
+            getconf GNU_LIBC_VERSION
+            PYTHONPATH=tools uv run --locked --offline python - <<'PY'
+          from importlib.metadata import version
+          from inspect import signature
+          from platform import python_version
+
+          from arris_gym.rescore import rescore
+          from arris_gym.sandbox import read_target
+          from benchcad._retry_baseline import _SCORE_TIMEOUT, _WORKERS
+
+          program_timeout = signature(rescore).parameters["program_timeout"].default
+          target_timeout = signature(read_target).parameters["timeout"].default
+          print(f"python={python_version()}")
+          for package in ("arris-gym", "arris", "numpy"):
+              print(f"{package}={version(package)}")
+          print(f"workers={_WORKERS}")
+          print(f"program_timeout_seconds={program_timeout}")
+          print(f"target_timeout_seconds={target_timeout}")
+          print(f"score_timeout_seconds={_SCORE_TIMEOUT}")
+          PY
+          } | tee "$OUT/machine.txt"
+          test "$arch" = "$EXPECTED_ARCH"
+      - name: Replay frozen predictions and grades offline
+        run: |
+          /usr/bin/time --output="$OUT/timings.txt" --format='replay_wall_seconds=%e' \
+            uv run --locked --offline python tools/benchcad/vision2code.py replay-retries \
+              --capture "$CAPTURE" --out "$OUT/replay" 2>&1 | tee "$OUT/replay.log"
+      - name: Compare attempt rows and tables with the canonical replay
+        run: |
+          frozen="$CAPTURE/replay"
+          (
+            cd "$OUT/replay"
+            sha256sum attempts.jsonl comparison.json comparison.md > SHA256SUMS
+          )
+          jq '{originals, retries, digest, attempts_sha256, grade_manifest_sha256, timeouts}' \
+            "$OUT/replay/comparison.json" | tee "$OUT/digests.json"
+          diff -u "$frozen/SHA256SUMS" "$OUT/replay/SHA256SUMS"
+          for name in attempts.jsonl comparison.json comparison.md; do
+            cmp "$frozen/$name" "$OUT/replay/$name"
+          done
+      - name: Run offline retry tests
+        run: uv run --locked --offline pytest tests/test_benchcad_retries*.py
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: vision2code-retries-replay-${{ matrix.arch }}
+          path: ${{ runner.temp }}/vision2code-retries-replay/
+          if-no-files-found: error
