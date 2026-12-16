@@ -1654,6 +1654,15 @@ Gym and comparison digests on x86-64 and aarch64.
 [Expansion replay instructions](../tools/benchcad/README.md#expanded-model-comparison)
 · [Expansion report](reports/benchcad-vision2code-expansion.md)
 
+Vision2Code retries use a separate attempt history in `tools/benchcad/`,
+keyed by cohort, original model, official ID and attempt. The frozen
+matched and expansion predictions supply attempt 1. Only a failed Gym
+execution of an extracted program qualifies a task for another attempt.
+One owner sends paid calls serially with durable pre-send reservations.
+Probe and uncertain delivery reservations share the same ceiling as the
+official retries. Observed usage overage stops paid dispatch.
+[ADR-0057](adr/0057-bound-and-replay-benchcad-vision2code-retries.md)
+
 The Qwen prompt comparison captures fresh default and compact predictions
 for the same 30 matched tasks (ADR-0036). `prepare-qwen` verifies the
 canonical PNGs and frozen STEPs. `capture-qwen` binds generated token counts

@@ -73,3 +73,4 @@ training cycle starts from.
 | [0054](0054-reduce-cad-recode-mesh-volumes-exactly.md) | Reduce CAD-Recode mesh volumes exactly | accepted |
 | [0055](0055-calibrate-the-cad-recode-model-replay-deadlines.md) | Calibrate the CAD-Recode model replay deadlines | accepted |
 | [0056](0056-split-the-offline-gate-into-fixed-pytest-groups.md) | Split the offline gate into fixed pytest groups | accepted |
+| [0057](0057-bound-and-replay-benchcad-vision2code-retries.md) | Bound and replay BenchCAD Vision2Code retries | accepted |

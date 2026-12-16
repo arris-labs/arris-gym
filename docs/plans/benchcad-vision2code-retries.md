@@ -80,7 +80,7 @@ design, **[3]** unproven algorithm, isolation or semantic guarantee.
 Below, `V` stands for `uv run --locked python tools/benchcad/vision2code.py`.
 Use `W=.scratch/vision2code-retries` for durable local evidence.
 
-- [ ] Step 1 **[3]** — Record ADR-0057 and prove serial paid dispatch with
+- [x] Step 1 **[3]** — Record ADR-0057 and prove serial paid dispatch with
   exclusive ownership and durable pre-send reservations. Recording transport
   tests inject overage during the next reservation write and while reserved
   but queued. Assert neither reaches transport. Race two owners, interrupt
