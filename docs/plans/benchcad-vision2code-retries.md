@@ -160,7 +160,17 @@ The approved ceiling is $2. The rate snapshot at
 reserves $1.810432 for the full schedule. Step 6 completed through Mihomo
 on 2026-12-16 with three validated probes and 17 retries across 11 IDs.
 The journal reserved $0.913408 and complete usage telemetry priced those
-20 calls at $0.037058900. Step 8 still requires authorization to create and push
-`plan/benchcad-vision2code-retries` and to push same-ref fixes and run
-diagnostics and verification reruns. Continue through retirement when
-those dependencies are satisfied.
+20 calls at $0.037058900.
+
+## Resume at step 8
+
+The normal checkout on `main` is prepared through `1e6e9f8a`. Step 7
+passed its full gate and froze the local replay of 317 attempts and
+300 tasks per budget in `R/replay`.
+The workflow draft is
+`.scratch/vision2code-retries/step8/vision2code-retries-replay.yml`.
+Actionlint, Bash syntax, tracked input paths, and its metadata and
+comparison scripts passed locally. This step awaits authorization to
+create and push `plan/benchcad-vision2code-retries`, push same-ref fixes
+and run diagnostics and verification reruns. Continue through retirement
+after CI verifies the canonical artifacts on both architectures.
