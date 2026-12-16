@@ -85,7 +85,7 @@ Use `W=.scratch/vision2code-retries` for durable local evidence.
   tests inject overage during the next reservation write and while reserved
   but queued. Assert neither reaches transport. Race two owners, interrupt
   and resume without double spend. Count uncertain deliveries and probes.
-- [ ] Step 2 **[2]** **[conductor-run]** — `V prepare-retries --out "$W/base"`
+- [x] Step 2 **[2]** **[conductor-run]** — `V prepare-retries --out "$W/base"`
   freshly replays matched and expansion API records from F. Verify pinned
   hashes, source, licence, counts above, exact eligible IDs and full diagnostics from workers.
   Freeze eligibility in R. Test stale input, wrong stage and upstream-only failure.

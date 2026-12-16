@@ -923,3 +923,12 @@ BENCHCAD_ARRIS_0_14_0_BEFORE="$control" \
 
 [CI verification](../../docs/reports/arris-0.14.0.md#cross-architecture-verification) ·
 [Pin replay report](../../docs/reports/arris-0.14.0.md#vision2code-replay)
+
+## Vision2Code retry eligibility
+
+`prepare-retries` verifies the frozen matched and expansion API bundles
+and freshly replays all 300 originals. A nonempty extracted program that
+fails in the Gym program stage qualifies for a retry. The command writes
+the original bundles, Gym tables and the eleven eligible IDs with their
+full program diagnostics.
+[Offline preparation and attribution](../../tests/fixtures/benchcad-vision2code/retries/README.md)

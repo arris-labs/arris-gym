@@ -46,6 +46,7 @@ from benchcad._qwen_grading import _Compile, _grade_qwen, _GradeWorker
 from benchcad._qwen_inputs import _QWEN_ARMS, _QWEN_COHORTS, _prepare_qwen
 from benchcad._replay import _replay
 from benchcad._responses import _MODELS, _connect, _respond, _validate_api_key
+from benchcad._retry_baseline import _prepare_retries
 
 _SOURCES = (
     "Vision2Code/pipeline/prompt.py",
@@ -327,6 +328,10 @@ def _main() -> None:
         action="store_true",
         help="include the cohort's frozen API replay bundles",
     )
+    retries = commands.add_parser(
+        "prepare-retries", help="replay 300 frozen API predictions and select retry IDs offline"
+    )
+    retries.add_argument("--out", type=Path, required=True)
     qwen = commands.add_parser(
         "prepare-qwen", help="validate and materialize Qwen prompt comparison inputs offline"
     )
@@ -441,6 +446,11 @@ def _main() -> None:
     elif args.command == "prepare-matched":
         try:
             _prepare_matched(args.out, cohort=args.cohort, include_api_arms=args.include_api_arms)
+        except (ValueError, OSError, tarfile.TarError) as exc:
+            parser.error(str(exc))
+    elif args.command == "prepare-retries":
+        try:
+            _prepare_retries(args.out)
         except (ValueError, OSError, tarfile.TarError) as exc:
             parser.error(str(exc))
     elif args.command == "prepare-qwen":

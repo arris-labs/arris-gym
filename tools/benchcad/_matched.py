@@ -176,7 +176,9 @@ def _stage_pilot_assets(archive: tarfile.TarFile, staging: Path, manifest: _Mani
         (staging / name).write_bytes(data)
 
 
-def _stage_matched(staging: Path, pilot: Path, frozen: Path, cohort: _Cohort) -> None:
+def _stage_matched(
+    staging: Path, pilot: Path, frozen: Path, cohort: _Cohort, *, controls: bool = True
+) -> None:
     manifest_path = frozen / "manifest.json"
     manifest_bytes = manifest_path.read_bytes()
     manifest = _Manifest.model_validate_json(manifest_bytes)
@@ -196,7 +198,7 @@ def _stage_matched(staging: Path, pilot: Path, frozen: Path, cohort: _Cohort) ->
         _stage_pilot_assets(archive, staging, manifest)
         shutil.copyfile(manifest_path, staging / "manifest.json")
 
-        if cohort == "expansion":
+        if cohort == "expansion" or not controls:
             return
 
         qwen = staging / "qwen"
