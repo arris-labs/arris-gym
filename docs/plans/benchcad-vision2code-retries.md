@@ -145,3 +145,21 @@ predictions via the empty program convention. No minimum gain required.
 
 None. The approved ceiling includes uncertain deliveries. Any increase
 requires a new human decision before further spending.
+
+## Resume at step 6
+
+The normal checkout on `main` is prepared through `60d5245c`. All five
+step gates passed, and the offline retry test suite passed. The scratch
+baseline in `.scratch/vision2code-retries/base` verifies 300 originals and
+11 eligible IDs. Two local replays of a synthetic capture produced
+byte-identical tables with 311 attempt rows, 300 selected tasks per budget,
+one frozen upstream scoring timeout and zero Gym timeouts.
+
+The approved ceiling is $2. The rate snapshot at
+`.scratch/vision2code-retries/rates.json` was verified on 2026-12-16 and
+reserves $1.810432. Recheck rates on the capture date. Step 6 awaits the
+credential source and approved proxy. No paid calls or reservations have
+been made. Step 8 still requires authorization to create and push
+`plan/benchcad-vision2code-retries` and to push same-ref fixes and run
+diagnostics and verification reruns. Continue through retirement when
+those dependencies are satisfied.
