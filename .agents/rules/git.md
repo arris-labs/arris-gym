@@ -23,6 +23,9 @@
   `exec_command` and `yield_time_ms: 1000`. Keep the returned session ID
   and use `write_stdin` to wait for its exit status. Query individual jobs
   when a result can change the next action. Verify artifacts after the watch exits.
+  In Codex, when only waiting for a running command, use `write_stdin` with
+  `yield_time_ms: 300000` and an outer wait at least as long. Shorten the
+  wait only when another scheduled action is due.
 - Commit **directly to `main`**, one plan step per commit. Branch
   (`plan/<slug>`, rebased, `merge --ff-only`, deleted after) only when a
   plan may be thrown away or the human asked to review first.
