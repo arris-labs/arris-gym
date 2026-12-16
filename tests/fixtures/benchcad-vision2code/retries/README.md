@@ -65,6 +65,15 @@ last evaluated attempt in the comparison. A recorded delivery without an
 observation gets an empty-program row and retains the original response in
 the journal.
 
+The branch replay at `9287a45c63f200c14468f44b64c959e9998a6068` reproduced
+all three canonical files byte for byte on Ubuntu 24.04 x86-64 and
+aarch64. The downloaded checksums match `replay/SHA256SUMS`. Both jobs
+used four CPUs and workers, 5 s program and target deadlines and a 60 s
+scoring deadline. Replay took 380.42 s on x86-64 and 230.71 s on aarch64.
+[CI run](https://github.com/arris-labs/arris-gym/actions/runs/49894655397) ·
+[x86-64 artifact](https://github.com/arris-labs/arris-gym/actions/runs/49894655397/artifacts/17043444960) ·
+[aarch64 artifact](https://github.com/arris-labs/arris-gym/actions/runs/49894655397/artifacts/17045650348)
+
 The local replay used arris 0.14.0, four workers, 5 s program and target
 deadlines and a 60 s scoring deadline. It produced 317 attempts and retained
 300 tasks at each budget. `replay/SHA256SUMS` records the file digests.

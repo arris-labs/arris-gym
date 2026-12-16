@@ -112,7 +112,7 @@ Use `W=.scratch/vision2code-retries` for durable local evidence.
   on Linux x86-64 with the locked oracle. Freeze `upstream.jsonl` and
   `grades.json` in R.
   Run acceptance locally and commit canonical tables and digest expectations.
-- [ ] Step 8 **[2]** **[CI]** **[conductor-run]** — Add a branch-only offline
+- [x] Step 8 **[2]** **[CI]** **[conductor-run]** — Add a branch-only offline
   replay workflow on Ubuntu 24.04 x86-64 and aarch64. Upload tables, digests,
   revision, settings and timings. Verify downloaded artifacts against step 7.
 - [ ] Step 9 **[1]** — Write the report in docs with verified run links,
@@ -162,15 +162,10 @@ on 2026-12-16 with three validated probes and 17 retries across 11 IDs.
 The journal reserved $0.913408 and complete usage telemetry priced those
 20 calls at $0.037058900.
 
-## Resume at step 8
+## CI verification
 
-The normal checkout on `main` is prepared through `1e6e9f8a`. Step 7
-passed its full gate and froze the local replay of 317 attempts and
-300 tasks per budget in `R/replay`.
-The workflow draft is
-`.scratch/vision2code-retries/step8/vision2code-retries-replay.yml`.
-Actionlint, Bash syntax, tracked input paths, and its metadata and
-comparison scripts passed locally. This step awaits authorization to
-create and push `plan/benchcad-vision2code-retries`, push same-ref fixes
-and run diagnostics and verification reruns. Continue through retirement
-after CI verifies the canonical artifacts on both architectures.
+The branch-only workflow at `9287a45c63f200c14468f44b64c959e9998a6068`
+passed both Ubuntu 24.04 jobs. The downloaded artifacts are in
+`$W/step8/artifacts`. Their three canonical replay files and checksum
+lists match `R/replay` byte for byte.
+[Run](https://github.com/arris-labs/arris-gym/actions/runs/49894655397)
