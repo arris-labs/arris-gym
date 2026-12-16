@@ -52,7 +52,33 @@ and any response or transport outcome. The capture extracts response text
 in the pinned BenchCAD worker and executes each extracted program in a
 fresh Gym sandbox. A resumed capture retains every reservation. An
 interrupted official reservation ends that ID's trajectory. An interrupted
-probe stops the capture.
+probe stops the capture. Numeric token overage stops all dispatch even
+when other response fields fail validation. Resume uses the existing
+capture directory and its original evidence.
+
+Each retry request uses the frozen prompt and render. A separate input text
+item quotes the immediately preceding extracted program and Gym execution
+diagnostic as JSON. Luna and Terra use low reasoning effort. Astra retries
+use 6.3 medium, while its frozen originals are 6.2 low. All calls use the
+same Standard, tool-free and storage-disabled controls as the original capture.
+
+The capture-date rate snapshot records `as_of` as an ISO date, `service_tier`
+as `"default"` and `cache_write_minutes` as `30`. Its `models` object keys are
+the three requested retry models. Each rate has decimal strings for
+`input`, `cached_input`, `cache_write` and `output` in USD per million
+tokens. The schedule charges the full allowance for each call and probe.
+The payload check counts the escaped UTF-8 text bytes plus allowances
+for one frozen-size PNG and message framing. Probe validation checks
+echoed controls and reconciles usage, including reasoning within the
+output cap.
+
+`grade-retries` uses the pinned local BenchCAD checkout and the locked
+x86-64 oracle environment to check extraction and
+grade delivered retries. `replay-retries` runs offline with the frozen
+capture and both grade files. It writes one attempt history and comparison
+tables for budgets zero through three.
+[Commands, frozen inputs and CC BY 4.0 attribution](../../tests/fixtures/benchcad-vision2code/retries/README.md) ·
+[Retry report](../../docs/reports/benchcad-vision2code-retries.md)
 
 ## Compound STEP controls
 
@@ -947,38 +973,3 @@ BENCHCAD_ARRIS_0_14_0_BEFORE="$control" \
 
 [CI verification](../../docs/reports/arris-0.14.0.md#cross-architecture-verification) ·
 [Pin replay report](../../docs/reports/arris-0.14.0.md#vision2code-replay)
-
-## Vision2Code retry eligibility
-
-`prepare-retries` verifies the frozen matched and expansion API bundles
-and freshly replays all 300 originals. A nonempty extracted program that
-fails in the Gym program stage qualifies for a retry. The command writes
-the original bundles, Gym tables and the eleven eligible IDs with their
-full program diagnostics.
-[Offline preparation and attribution](../../tests/fixtures/benchcad-vision2code/retries/README.md)
-
-Each retry request uses the frozen prompt and render. A separate input text
-item quotes the immediately preceding extracted program and Gym execution
-diagnostic as JSON. Luna and Terra use low reasoning effort. Astra retries
-use 6.3 medium, while its frozen originals are 6.2 low. All calls use the
-same Standard, tool-free and storage-disabled controls as the original capture.
-
-The capture-date rate snapshot records `as_of` as an ISO date, `service_tier`
-as `"default"` and `cache_write_minutes` as `30`. Its `models` object keys are
-the three requested retry models. Each rate has decimal strings for
-`input`, `cached_input`, `cache_write` and `output` in USD per million
-tokens. The schedule charges the full allowance for each call and probe.
-The payload check counts the escaped UTF-8 text bytes plus allowances
-for one frozen-size PNG and message framing. Probe validation checks
-echoed controls and reconciles usage, including reasoning within the
-output cap.
-
-## Vision2Code retries
-
-Use `prepare-retries` to verify the 300 original API rows and their eleven
-eligible program failures. `grade-retries` uses the pinned local BenchCAD
-checkout and the locked x86-64 oracle environment to check extraction and
-grade delivered retries. `replay-retries` runs offline with the frozen
-capture and both grade files. It writes one attempt history and comparison
-tables for budgets zero through three.
-[Commands and evidence](../../tests/fixtures/benchcad-vision2code/retries/README.md)

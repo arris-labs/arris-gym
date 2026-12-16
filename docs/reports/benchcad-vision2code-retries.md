@@ -99,7 +99,7 @@ $2 ceiling. The full schedule would have reserved $1.810432.
 ## Offline verification
 
 The local replay and both Ubuntu 24.04 CI jobs reproduced all 317 attempt
-rows, the JSON and Markdown comparisons and the canonical checksums.
+rows, the JSON and Markdown comparisons and the canonical digests.
 The jobs ran commit `9287a45c63f200c14468f44b64c959e9998a6068` with
 arris 0.14.0, four workers, 5 s program and target deadlines and a 60 s
 scoring deadline. Replay took 380.42 s on x86-64 and 230.71 s on aarch64.
@@ -110,4 +110,4 @@ expansion Terra `lobed_knob_004155_s20260505` carries through every budget.
 [CI run](https://github.com/arris-labs/arris-gym/actions/runs/49894655397) ·
 [x86-64 artifact](https://github.com/arris-labs/arris-gym/actions/runs/49894655397/artifacts/17043444960) ·
 [aarch64 artifact](https://github.com/arris-labs/arris-gym/actions/runs/49894655397/artifacts/17045650348) ·
-[Replay commands and checksums](../../tests/fixtures/benchcad-vision2code/retries/README.md#retry-grades-and-replay)
+[Replay commands and digests](../../tests/fixtures/benchcad-vision2code/retries/README.md#retry-grades-and-replay)

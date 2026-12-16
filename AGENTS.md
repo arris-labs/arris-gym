@@ -36,11 +36,10 @@ Linux wheel.
 **C1 closed** (2026-11-10). The sandbox, `cq` subset, oracle, fidelity and
 scoring run end to end, and the 300-program rescore reproduces on x86-64
 and aarch64 (ADR-0001 to ADR-0011). **0.1.0 published** (2026-11-10).
-**C2 closed** (2026-11-28) with reach of 15,656/17,900 on BenchCAD and
-968/968 on CAD-Recode on arris 0.12.0, zero in-subset `cq_bug` rows,
-unclassified rows and timeouts, and matching fidelity digests on x86-64
-and aarch64 against committed oracle reports (ADR-0030).
-**0.4.1 published** (2026-12-13).
+**C2 closed** (2026-11-28). On arris 0.12.0, reach is 15,656/17,900 on
+BenchCAD and 968/968 on CAD-Recode, with zero in-subset `cq_bug` rows,
+unclassified rows and timeouts, and matching fidelity digests on both
+architectures (ADR-0030). **0.4.1 published** (2026-12-13).
 **C3 open.** The [offline gate](docs/reports/split-gate.md) runs three fixed pytest groups (ADR-0056).
 On x86-64 and aarch64 the [arris 0.14.0 replay](docs/reports/arris-0.14.0.md)
 reproduces 300 exact C1 self-comparisons, 13,106 BenchCAD and 918 CAD-Recode
@@ -51,6 +50,8 @@ The [compound replay](docs/reports/benchcad-compound-step-targets.md) matches wi
 The [CAD-Recode model replay](docs/reports/cadrecode-validation-model-rescoring.md)
 matches on both architectures across 968 inputs, with 740 admitted targets,
 139 mesh IoUs and 25 Gym IoUs.
+The [Vision2Code retry replay](docs/reports/benchcad-vision2code-retries.md)
+matches on both architectures, with nine repairs across eleven eligible IDs.
 
 ## Rules that are not derivable from the code
 

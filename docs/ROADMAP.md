@@ -179,6 +179,13 @@ held-out tasks shared by Terra and Astra. Terra has 49 paired scores and
 IoU gap is 0.071668 for Terra and 0.031391 for Astra.
 [Expansion report](reports/benchcad-vision2code-expansion.md)
 
+The [Vision2Code retry replay](reports/benchcad-vision2code-retries.md)
+matches byte for byte on x86-64 and aarch64 across 300 originals and 17
+retries. Nine of eleven eligible failures reach a successful Gym
+execution. Across all 300 tasks, mean Gym reward rises from 0.1861 to
+0.2106 and mean upstream voxel IoU from 0.4683 to 0.4712. The Astra retry
+changes both model and effort, from 6.2 low to 6.3 medium.
+
 The Qwen prompt probe reproduces 60 rows on both architectures. The compact
 prompt parses on 26 of 30 tasks, up from 2 of 30 with the default, and
 reaches the token ceiling on 9 of 30, down from 26 of 30. Both graders

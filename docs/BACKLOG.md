@@ -7,6 +7,9 @@ ideas keep one line below with the reason, so the same idea is not
 re-brainstormed. A *measured* defect is not a raw idea: it goes under
 [Findings](#findings) below, in the fixed shape.
 
+- Consider revalidating durable Vision2Code retry observations with the pinned extractor and a fresh Gym worker when resuming a capture after an interruption.
+- Consider validating echoed reasoning effort on official Vision2Code retry responses in addition to the probe checks.
+
 - Before applying the compound capture audit to new cohorts, handle independent render and grade failures and test both partial outcomes.
 - If upstream mesh settings diverge, compare world-space piece coverage across different triangulations before extending compound preflight beyond the frozen cohort.
 - Revisit [Luna's `Solid.makeLoft`](ideas/solid-makeloft-luna-venturi.md) when the three-section prefix meets ADR-0005 for volume, area, centroid and bounds.

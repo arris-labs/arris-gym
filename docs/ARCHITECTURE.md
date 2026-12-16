@@ -1661,7 +1661,16 @@ execution of an extracted program qualifies a task for another attempt.
 One owner sends paid calls serially with durable pre-send reservations.
 Probe and uncertain delivery reservations share the same ceiling as the
 official retries. Observed usage overage stops paid dispatch.
-[ADR-0057](adr/0057-bound-and-replay-benchcad-vision2code-retries.md)
+
+The pinned extractor and upstream grader run in isolated jobs. Grading
+binds extracted programs to the original STEP, and offline replay verifies
+model inputs and responses, extraction and grade hashes before
+re-executing the programs in Gym. Budgets zero through three retain every original task
+and carry the last outcome forward after a stop. A recorded delivery
+without a usable program takes the empty program outcome. An interrupted
+reservation stays in the dispatch journal.
+[ADR-0057](adr/0057-bound-and-replay-benchcad-vision2code-retries.md) ·
+[Retry report](reports/benchcad-vision2code-retries.md)
 
 The Qwen prompt comparison captures fresh default and compact predictions
 for the same 30 matched tasks (ADR-0036). `prepare-qwen` verifies the
@@ -1822,17 +1831,6 @@ change with identical body digests. Seven of the 310
 upstream-scored records still stop at a refusal and three at an
 unsupported form. Reward version 1 applies to the new results.
 [Pin report](reports/arris-0.14.0.md#vision2code-replay)
-
-Vision2Code retries keep a separate attempt history keyed by cohort,
-original model, official ID and attempt. Upstream grading uses the pinned
-extractor and grades extracted programs against the original STEP in
-isolated jobs. Offline replay verifies the recorded model inputs and responses,
-extraction and upstream grade hashes and re-executes each program through
-Gym. Budgets zero through three retain every original task and carry the
-last outcome forward for a stopped task. The attempt history records
-delivery failures with the empty program convention and the dispatch
-journal keeps interrupted reservations.
-[ADR-0057](adr/0057-bound-and-replay-benchcad-vision2code-retries.md)
 
 ## Inspection
 
