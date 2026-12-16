@@ -573,8 +573,9 @@ One configuration in a matched Vision2Code comparison. The Qwen prompt
 comparison has a default arm and a compact arm (ADR-0036).
 
 **Vision2Code retry**:
-One additional generation for the same official ID and model after a failed Gym program
-execution, given the preceding program and its execution diagnostic.
+One additional generation for the same official ID after a failed Gym
+program execution, given the preceding program and its execution diagnostic.
+Record the model for each attempt and identify any change of model.
 The one-shot prediction is attempt 1. Replaying a grade or resending an
 HTTP request does not count as a model repair.
 

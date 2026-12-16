@@ -16,9 +16,9 @@ gives a much smaller opportunity for repair.
 | Frozen API arm | Records | Gym ok | arris_refusal | unsupported_api | Paired scores |
 |---|---:|---:|---:|---:|---:|
 | Matched Luna | 30 | 23 | 3 | 4 | 23 |
-| Matched Terra, Sol and Astra | 90 | 90 | 0 | 0 | 90 |
+| Matched Terra, Sol and Astra 6.2 | 90 | 90 | 0 | 0 | 90 |
 | Expansion Terra | 90 | 87 | 3 | 0 | 86 |
-| Expansion Astra | 90 | 89 | 1 | 0 | 89 |
+| Expansion Astra 6.2 | 90 | 89 | 1 | 0 | 89 |
 | Total | 300 | 289 | 7 | 4 | 288 |
 
 These are model-task records over 120 distinct IDs. Upstream already
@@ -79,6 +79,14 @@ Choose A for descriptive evidence. Choose C if the question is how much
 the diagnostic itself helps. A cannot distinguish feedback from extra
 attempts or changes behind a provider alias.
 
+Keep the frozen `gpt-6.2-astra` one-shot predictions. Use
+[`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+for the Astra probe and every Astra retry. Report the single eligible
+expansion record as a cross-model repair. Its outcome reflects both the
+model change and the opportunity to revise with feedback. It cannot
+establish Astra 6.3 one-shot performance. Keep Luna and Terra on their
+original models.
+
 Use fresh stateless requests with ADR-0033 controls, the original prompt
 and PNG, and only the immediately preceding extracted program and Gym
 status, message, refusal kind and entities where present. Treat these as
@@ -127,7 +135,7 @@ room for the original image, prompt, a longer replacement and diagnostics.
 |---|---:|---:|---:|---:|---:|
 | Luna | 0.125 | 0.50 | 1 | 21 | 0.090112 |
 | Terra | 1.25 | 5 | 1 | 9 | 0.409600 |
-| Astra | 10 | 40 | 1 | 3 | 1.310720 |
+| Astra 6.3 | 10 | 40 | 1 | 3 | 1.310720 |
 | Total | | | 3 | 33 | 1.810432 |
 
 Sol has no eligible failures. Keep all 30 rows without a new call.
@@ -153,3 +161,8 @@ Round 2 — “yes” on 2026-12-16.
 - Q4 A. Approved a combined $2 USD ceiling for future capture, covering
   three probes and up to 33 retries. Count uncertain deliveries against
   the same ceiling.
+
+Model amendment on 2026-12-16 — “I mean 6.3, not 6.33”.
+
+- Use `gpt-6.3-astra` for new Astra calls. The frozen baseline stays on
+  `gpt-6.2-astra`. The reservation and combined $2 ceiling are unchanged.
