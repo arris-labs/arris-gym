@@ -1,6 +1,6 @@
 # Idea: benchcad-vision2code-retries
 
-- Status: Open
+- Status: Accepted (A)
 - Raised: 2026-12-16
 - Prompt (verbatim from the human): "$idea benchcad-vision2code-retries"
 
@@ -147,3 +147,9 @@ Round 1 — “yes” on 2026-12-16.
 - Q1 A. Include all four frozen API models without a control arm.
 - Q2 A. Stop at the first successful Gym program execution.
 - Q3 A. Add Vision2Code retry to the glossary.
+
+Round 2 — “yes” on 2026-12-16.
+
+- Q4 A. Approved a combined $2 USD ceiling for future capture, covering
+  three probes and up to 33 retries. Count uncertain deliveries against
+  the same ceiling.
