@@ -115,7 +115,7 @@ Use `W=.scratch/vision2code-retries` for durable local evidence.
 - [x] Step 8 **[2]** **[CI]** **[conductor-run]** — Add a branch-only offline
   replay workflow on Ubuntu 24.04 x86-64 and aarch64. Upload tables, digests,
   revision, settings and timings. Verify downloaded artifacts against step 7.
-- [ ] Step 9 **[1]** — Write the report in docs with verified run links,
+- [x] Step 9 **[1]** — Write the report in docs with verified run links,
   per-ID trajectories, losses and costs. Check every table against artifacts.
 
 ## Acceptance
