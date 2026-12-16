@@ -932,3 +932,19 @@ fails in the Gym program stage qualifies for a retry. The command writes
 the original bundles, Gym tables and the eleven eligible IDs with their
 full program diagnostics.
 [Offline preparation and attribution](../../tests/fixtures/benchcad-vision2code/retries/README.md)
+
+Each retry request uses the frozen prompt and render. A separate input text
+item quotes the immediately preceding extracted program and Gym execution
+diagnostic as JSON. Luna and Terra use low reasoning effort. Astra retries
+use 6.3 medium, while its frozen originals are 6.2 low. All calls use the
+same Standard, tool-free and storage-disabled controls as the original capture.
+
+The capture-date rate snapshot records `as_of` as an ISO date, `service_tier`
+as `"default"` and `cache_write_minutes` as `30`. Its `models` object keys are
+the three requested retry models. Each rate has decimal strings for
+`input`, `cached_input`, `cache_write` and `output` in USD per million
+tokens. The schedule charges the full allowance for each call and probe.
+The payload check counts the escaped UTF-8 text bytes plus allowances
+for one frozen-size PNG and message framing. Probe validation checks
+echoed controls and reconciles usage, including reasoning within the
+output cap.

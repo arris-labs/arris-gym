@@ -7,13 +7,14 @@ import http.client
 import json
 import os
 from collections.abc import Callable
+from dataclasses import dataclass
 from decimal import Decimal
 from hashlib import sha256
 from http import HTTPStatus
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, JsonValue, ValidationError
 
 _IMAGE_DETAIL = "high"
 _REASONING_EFFORT = "low"
@@ -149,6 +150,54 @@ def _validate_api_key(api_key: str) -> None:
         raise ValueError("a valid OPENAI_API_KEY is required")
 
 
+@dataclass(frozen=True)
+class _PreparedRequest:
+    body: bytes
+    metadata: _RequestMetadata
+
+
+def _prepare_response_request(
+    model: str,
+    system: str,
+    user: str,
+    render: bytes,
+    *,
+    effort: str = _REASONING_EFFORT,
+    feedback: str | None = None,
+) -> _PreparedRequest:
+    image_url = "data:image/png;base64," + base64.b64encode(render).decode("ascii")
+    content: list[JsonValue] = [
+        {"type": "input_image", "image_url": image_url, "detail": _IMAGE_DETAIL},
+        {"type": "input_text", "text": user},
+    ]
+    if feedback is not None:
+        content.append({"type": "input_text", "text": feedback})
+    body = json.dumps(
+        {
+            "model": model,
+            "input": [
+                {"role": "system", "content": [{"type": "input_text", "text": system}]},
+                {"role": "user", "content": content},
+            ],
+            "reasoning": {"effort": effort},
+            "max_output_tokens": _MAX_OUTPUT_TOKENS,
+            "tool_choice": "none",
+            "store": False,
+            "service_tier": _SERVICE_TIER,
+        },
+        ensure_ascii=False,
+    ).encode("utf-8")
+    return _PreparedRequest(
+        body=body,
+        metadata=_RequestMetadata(
+            model=model,
+            reasoning_effort=effort,
+            request_sha256=sha256(body).hexdigest(),
+            render_sha256=sha256(render).hexdigest(),
+        ),
+    )
+
+
 def _respond(
     model: str,
     system: str,
@@ -159,34 +208,20 @@ def _respond(
     connect: Callable[[], http.client.HTTPConnection] = _connect,
 ) -> _Attempt:
     """Submit one request and retain its response without replaying a failure."""
-    _validate_api_key(api_key)
-    image_url = "data:image/png;base64," + base64.b64encode(render).decode("ascii")
-    body = json.dumps(
-        {
-            "model": model,
-            "input": [
-                {"role": "system", "content": [{"type": "input_text", "text": system}]},
-                {
-                    "role": "user",
-                    "content": [
-                        {"type": "input_image", "image_url": image_url, "detail": _IMAGE_DETAIL},
-                        {"type": "input_text", "text": user},
-                    ],
-                },
-            ],
-            "reasoning": {"effort": _REASONING_EFFORT},
-            "max_output_tokens": _MAX_OUTPUT_TOKENS,
-            "tool_choice": "none",
-            "store": False,
-            "service_tier": _SERVICE_TIER,
-        },
-        ensure_ascii=False,
-    ).encode("utf-8")
-    request = _RequestMetadata(
-        model=model,
-        request_sha256=sha256(body).hexdigest(),
-        render_sha256=sha256(render).hexdigest(),
+    return _send_response(
+        _prepare_response_request(model, system, user, render), api_key=api_key, connect=connect
     )
+
+
+def _send_response(
+    prepared: _PreparedRequest,
+    *,
+    api_key: str,
+    connect: Callable[[], http.client.HTTPConnection] = _connect,
+) -> _Attempt:
+    """Send exactly the prepared body once and retain the response or transport outcome."""
+    _validate_api_key(api_key)
+    request = prepared.metadata
     http_status = None
     request_id = None
     try:
@@ -195,7 +230,7 @@ def _respond(
             connection.request(
                 "POST",
                 "/v1/responses",
-                body=body,
+                body=prepared.body,
                 headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
             )
             with connection.getresponse() as incoming:

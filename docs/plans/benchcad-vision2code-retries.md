@@ -89,7 +89,7 @@ Use `W=.scratch/vision2code-retries` for durable local evidence.
   freshly replays matched and expansion API records from F. Verify pinned
   hashes, source, licence, counts above, exact eligible IDs and full diagnostics from workers.
   Freeze eligibility in R. Test stale input, wrong stage and upstream-only failure.
-- [ ] Step 3 **[2]** — Build stateless requests and validate dated rates,
+- [x] Step 3 **[2]** — Build stateless requests and validate dated rates,
   probes, payload bounds and telemetry. Assert exact bodies per model,
   $1.810432 reservation, wrong effort rejection and no Sol call. Hypothesis
   round-trips arbitrary program and diagnostic text without context leakage.
