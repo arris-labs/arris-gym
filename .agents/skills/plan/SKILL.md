@@ -62,7 +62,10 @@ and the human can read in two minutes: under ~150 lines and ~10 steps.
      dispatch is [3]. A step that adds or changes a paid dispatch stop uses
      a recording transport to check that an overage during the next
      reservation write or while a reserved request is queued prevents
-     that request from reaching the transport. Put these tests before
+     that request from reaching the transport. Through the wired command,
+     inject a response reporting numeric usage above the reservation with
+     an unrelated schema error. Assert that no further request reaches the
+     transport, including after journal recovery. Put these tests before
      the live run. A step that adds a public operation or a path program
      text reaches brings its `hypothesis` property. A step whose only test is a CI run
      (another runner, a workflow) carries **[CI]** after its grade: it needs

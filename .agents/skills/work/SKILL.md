@@ -31,7 +31,9 @@ question, a second miss). Reporting after one step and waiting for another
    Before the first paid call, verify that the step adding or changing
    the paid dispatch stop has committed with a green gate, including
    offline tests for an overage during reservation and while a reserved
-   request is queued.
+   request is queued. Verify that the command also stops all further sends
+   when a response reports numeric usage above the reservation but fails
+   schema validation elsewhere, both immediately and after journal recovery.
 2. Implement the step with its test or fixture (each guarantee a docstring
    or ADR states, such as a round-trip, an order or "independent of X", gets
    a test that tries to break it, a `hypothesis` property for a round-trip), the docs it changes and a
