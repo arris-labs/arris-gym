@@ -51,6 +51,9 @@ types, API forms, statuses and reward version unchanged.
 - `cadrille mesh [--stem STEM] [--timeout SECONDS]` uses the isolated
   oracle worker for the extracted programs and freezes attributed
   outcomes under `--frozen/meshes`.
+- `cadrille replay --workers 1 --out DIR [--stem STEM]` verifies all frozen
+  inputs before grading. It writes canonical `rows.jsonl`, `summary.json`
+  and per-checkpoint, per-stem `diagnostics.json`.
 
 ### Baseline and commands
 
@@ -97,7 +100,7 @@ numeric or semantic work, **[3]** unproven algorithm, isolation or rule.
   Bind each outcome to checkpoint, stem and program hash. Test full inputs
   with `--stem`, swapped records, hostile text under Hypothesis, worker
   death followed by success, missing predictions and outer command cleanup.
-- [ ] Step 5 **[3]** — Wire `cadrille replay --workers 1 --out DIR`. Verify
+- [x] Step 5 **[3]** — Wire `cadrille replay --workers 1 --out DIR`. Verify
   both manifests and regenerate clouds before grading, join by stem and
   checkpoint, reject mismatched hashes and duplicate or missing rows.
   Test full inputs with `--stem`, byte identity across workers, arbitrary

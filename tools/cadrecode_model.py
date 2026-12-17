@@ -239,6 +239,15 @@ class _ReplayRow(BaseModel):
     mesh: MeshGrade
     gym: _GymGrade
 
+    @property
+    def input_status(self) -> str:
+        return self.gym.reference.capture.cloud.status
+
+    @property
+    def gym_iou(self) -> float | None:
+        score = self.gym.score
+        return score.iou if score is not None and score.status is Status.OK else None
+
 
 class _ReplaySettings(BaseModel):
     model_config = _CONFIG
@@ -843,7 +852,7 @@ def _summarize(rows: Sequence[_ReplayRow]) -> dict[str, JsonValue]:
         reference = gym.reference
         stem = gym.input.stem
         states = {
-            "input": reference.capture.cloud.status,
+            "input": row.input_status,
             "capture": row.capture_status,
             "target_admission": "ok" if reference.admitted else "failed",
             "target_read": _stage_status(reference.target),
@@ -876,7 +885,7 @@ def _summarize(rows: Sequence[_ReplayRow]) -> dict[str, JsonValue]:
                 disputed_failures.append(stem)
 
         mesh_iou = row.mesh.iou.payload
-        gym_iou = gym.score.iou if gym.score is not None and gym.score.status is Status.OK else None
+        gym_iou = row.gym_iou
         if mesh_iou is not None:
             mesh_ious.append(mesh_iou)
         if gym_iou is not None:
@@ -968,7 +977,7 @@ def _canonical_row(row: _ReplayRow) -> bytes:
         references._canonical_json(
             {
                 **body,
-                "input_usable": gym.reference.input_usable,
+                "input_usable": row.input_status == "ok",
                 "target_admitted": gym.reference.admitted,
             }
         )

@@ -112,6 +112,40 @@ and reuses saved mesh records on resume. SIGINT and SIGTERM stop further
 dispatch after the active bounded job finishes and the worker channel
 closes. [Mesh tests](../../test_cadrille_mesh.py)
 
+## Offline replay
+
+Replay the complete frozen capture in the locked root environment.
+
+```sh
+uv run --locked --offline python tools/cadrille.py replay \
+  --bundle tests/fixtures/cadrecode-references --c2 tests/fixtures/c2/cadrecode \
+  --frozen tests/fixtures/cadrille --workers 1 --out .scratch/cadrille-replay
+```
+
+Repeat `--stem STEM` to grade a subset from the full capture. Both
+checkpoints and every stem's evidence are checked before grading. The
+defaults are 10 s for target admission, 5 s for program execution, 5 s for
+alignment and 30 s for scoring. The corresponding options are
+`--target-timeout`, `--program-timeout`, `--alignment-timeout` and
+`--score-timeout`. Replay uses the frozen oracle outcomes and runs the
+Gym stages locally.
+
+`rows.jsonl` is ordered by checkpoint then stem. Each row gives the
+Cadrille cloud and captured prediction hash, oracle outcome, mesh
+grade and Gym grade. `summary.json` pins the inputs and row file and
+contains the canonical digest, the counts under `checkpoints` and the
+shared IoU success transitions under `paired_iou`. Successful zero IoU
+counts toward a transition. The summary counts missing and failed
+Chamfer separately from observed distances.
+
+`diagnostics.json` records the run settings, dependency versions, machine,
+wall time and native Gym messages. Read per-stage times at
+`jobs[checkpoint][stem]["stage_seconds"]`. The stage keys are `target`,
+`program`, `alignment`, `score` and `mesh_grade`. Each timed stage has
+a value in seconds. Timings and worker count stay outside the canonical
+files.
+[Replay controls](replay/)
+
 ## Synthetic cloud probe
 
 The program-independent probe uses 256 positions on four 8 by 8 XY

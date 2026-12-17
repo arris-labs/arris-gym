@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Freeze Cadrille predictions and oracle meshes for the pinned validation clouds."""
+"""Freeze and replay Cadrille predictions for the pinned validation clouds."""
 
 from __future__ import annotations
 
@@ -8,16 +8,19 @@ import base64
 import gzip
 import json
 import os
+import platform
 import signal
 import subprocess
 import sys
+import time
 from collections.abc import Iterator, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, contextmanager, suppress
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import Base64Bytes, BaseModel, ConfigDict, Field
+from pydantic import Base64Bytes, BaseModel, ConfigDict, Field, JsonValue
 
 import cadrecode_model as model
 import cadrecode_references as references
@@ -26,8 +29,8 @@ from _cadrecode_capture import PredictionMeshCapture, Sha256, prediction_mesh_sp
 from _cadrecode_metrics import _CADRILLE_RECIPE_ID, MeshRecipe
 from _cadrecode_sampling import CadrilleCloudRecipe, cloud_seed, sample_cloud
 from arris_gym.census import cadrecode
-from arris_gym.sandbox import SandboxUnavailable
-from arris_gym.sandbox._run import check_timeout
+from arris_gym.sandbox import Sandbox, SandboxUnavailable
+from arris_gym.sandbox._run import check_timeout, current_versions
 from arris_gym.sandbox._zygote import Zygote
 
 _INFERENCE = Path(__file__).resolve().with_name("cadrille_inference")
@@ -86,6 +89,7 @@ class _Inputs:
     clouds: dict[str, _Cloud]
     payloads: dict[str, bytes]
     captures: dict[str, references.CaptureRecord]
+    c2: dict[str, references.C2Reference]
 
 
 class _Source(BaseModel):
@@ -151,6 +155,22 @@ class _MeshManifest(BaseModel):
     oracle_timeout: Annotated[float, Field(gt=0, allow_inf_nan=False)]
     recipe: MeshRecipe
     rows: tuple[_MeshRow, ...] = ()
+
+
+class _ReplayRow(model._ReplayRow):
+    checkpoint: _Checkpoint
+    licence: Literal["CC-BY-NC-4.0"] = cadrecode.LICENCE
+    attribution: str = _ATTRIBUTION
+    cloud: _Cloud
+    prediction_sha256: Sha256
+
+    @property
+    def input_status(self) -> str:
+        return "ok" if self.cloud.sample is not None else "unavailable"
+
+
+class _ReplaySettings(model._ReplaySettings):
+    target_timeout: float = 10.0  # ADR-0052 and ADR-0055 reference deadline
 
 
 class _Decoded(BaseModel):
@@ -220,6 +240,7 @@ def _reference_inputs(bundle: Path, c2: Path) -> _Inputs:
         clouds,
         payloads,
         captures,
+        index,
     )
 
 
@@ -713,23 +734,210 @@ def _capture_meshes(
         return result_manifest
 
 
-def _main() -> int:
+def _summarize(rows: Sequence[_ReplayRow], stems: Sequence[str]) -> dict[str, JsonValue]:
+    by_checkpoint: dict[_Checkpoint, list[_ReplayRow]] = {
+        checkpoint: [] for checkpoint in _CHECKPOINTS
+    }
+    joint: dict[_Checkpoint, dict[str, bool]] = {checkpoint: {} for checkpoint in _CHECKPOINTS}
+    for row in rows:
+        by_checkpoint[row.checkpoint].append(row)
+        joint[row.checkpoint][row.cloud.stem] = (
+            row.mesh.iou.payload is not None and row.gym_iou is not None
+        )
+    transitions: dict[tuple[bool, bool], list[JsonValue]] = {
+        (True, True): [],
+        (False, True): [],
+        (True, False): [],
+        (False, False): [],
+    }
+    for stem in stems:
+        transitions[joint["cadrille"][stem], joint["cadrille-rl"][stem]].append(stem)
+    return {
+        "records": len(rows),
+        "checkpoints": {
+            checkpoint: model._summarize(by_checkpoint[checkpoint]) for checkpoint in _CHECKPOINTS
+        },
+        "paired_iou": {
+            "denominator": len(stems),
+            "retained": len(transitions[True, True]),
+            "retained_stems": transitions[True, True],
+            "gained": len(transitions[False, True]),
+            "gained_stems": transitions[False, True],
+            "lost": len(transitions[True, False]),
+            "lost_stems": transitions[True, False],
+            "neither": len(transitions[False, False]),
+        },
+    }
+
+
+def _replay(
+    bundle: Path,
+    c2: Path,
+    frozen: Path,
+    out: Path,
+    stems: Sequence[str],
+    settings: _ReplaySettings,
+) -> dict[str, JsonValue]:
+    started = time.monotonic()
+    for timeout in (
+        settings.target_timeout,
+        settings.program_timeout,
+        settings.alignment_timeout,
+        settings.score_timeout,
+    ):
+        check_timeout(timeout)
+    bundle = bundle.resolve()
+    inputs, pins, predictions = _verified_predictions(bundle, c2, frozen, complete=True)
+    directory = frozen / "meshes"
+    manifest, meshes = _read_meshes(directory, inputs, pins, predictions, complete=True)
+    selected = model._selected_stems(stems, inputs.clouds)
+    keys = [(checkpoint, stem) for checkpoint in _CHECKPOINTS for stem in selected]
+
+    rows = []
+    diagnostics: dict[_Checkpoint, dict[str, JsonValue]] = {
+        checkpoint: {} for checkpoint in _CHECKPOINTS
+    }
+    with model._locked(out), Sandbox() as sandbox:
+
+        def replay_one(key: _Key) -> tuple[_ReplayRow, dict[str, JsonValue]]:
+            checkpoint, stem = key
+            prediction = predictions[key]
+            cloud = inputs.clouds[stem]
+            capture = inputs.captures[stem]
+            saved_mesh = meshes[key]
+            recipe = inputs.manifest.recipe
+            job_started = time.monotonic()
+            mesh = model.grade_mesh_row(
+                bundle, directory / checkpoint, capture, saved_mesh.mesh, cloud_recipe=recipe
+            )
+            mesh_seconds = time.monotonic() - job_started
+            gym = model.grade_verified_gym_prediction(
+                sandbox,
+                bundle,
+                inputs.c2[stem],
+                capture,
+                _model_prediction(prediction, cloud),
+                cloud_recipe=recipe,
+                target_timeout=settings.target_timeout,
+                program_timeout=settings.program_timeout,
+                alignment_timeout=settings.alignment_timeout,
+                score_timeout=settings.score_timeout,
+            )
+            return _ReplayRow(
+                checkpoint=checkpoint,
+                cloud=cloud,
+                prediction_sha256=saved_mesh.prediction_sha256,
+                capture_status=prediction.status,
+                capture_attempts=prediction.attempts,
+                capture_message=prediction.message,
+                raw_sha256=prediction.raw_sha256,
+                oracle=saved_mesh.mesh.oracle,
+                mesh=mesh,
+                gym=gym,
+            ), {
+                "seconds": time.monotonic() - job_started,
+                "stage_seconds": {"mesh_grade": mesh_seconds, **gym.timings},
+                "target_message": gym.target_message,
+                "program_message": gym.execution.message if gym.execution else None,
+                "alignment_message": gym.alignment.message if gym.alignment else None,
+                "score_message": gym.score.message if gym.score else None,
+            }
+
+        with ThreadPoolExecutor(max_workers=settings.workers) as pool:
+            for row, profile in pool.map(replay_one, keys):
+                rows.append(row)
+                diagnostics[row.checkpoint][row.cloud.stem] = profile
+                if len(rows) % _PROGRESS_INTERVAL == 0:
+                    print(f"replayed {len(rows)}/{len(keys)} rows", file=sys.stderr, flush=True)
+
+        row_bytes = b"".join(map(model._canonical_row, rows))
+        provenance = {
+            "source": cadrecode.REPO,
+            "config": cadrecode.CONFIG,
+            "revision": cadrecode.REVISION,
+            "licence": cadrecode.LICENCE,
+            "licence_url": references._LICENCE_URL,
+            "attribution": _ATTRIBUTION,
+        }
+        summary: dict[str, JsonValue] = {
+            **provenance,
+            **_summarize(rows, selected),
+            "version": 1,
+            "corpus_programs": inputs.manifest.corpus_programs,
+            "reference_manifest_sha256": manifest.reference_manifest_sha256,
+            "cloud_manifest_sha256": pins.cloud_manifest_sha256,
+            "prediction_manifest_sha256": manifest.prediction_manifest_sha256,
+            "mesh_manifest_sha256": references._sha(_canonical(manifest)),
+            "checkpoint_sources": {
+                name: source.model_dump(mode="json") for name, source in pins.checkpoints.items()
+            },
+            "cloud_recipe": inputs.manifest.recipe.model_dump(mode="json"),
+            "mesh_recipe": manifest.recipe.model_dump(mode="json"),
+            "versions": current_versions().model_dump(mode="json", exclude={"arris_gym"}),
+            "rows_sha256": references._sha(row_bytes),
+        }
+        summary["digest"] = references._sha(references._canonical_json(summary))
+        references._write_atomic(out / "rows.jsonl", row_bytes)
+        references._write_atomic(out / "summary.json", references._canonical_json(summary) + b"\n")
+        references._write_atomic(
+            out / "diagnostics.json",
+            references._canonical_json(
+                {
+                    **provenance,
+                    **settings.model_dump(mode="json"),
+                    "machine": platform.machine(),
+                    "versions": current_versions().model_dump(mode="json"),
+                    "seconds": time.monotonic() - started,
+                    "jobs": {checkpoint: dict(jobs) for checkpoint, jobs in diagnostics.items()},
+                }
+            )
+            + b"\n",
+        )
+    return summary
+
+
+def _main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     capture = actions.add_parser("capture", help="freeze local Cadrille predictions")
     capture.add_argument("--assets", type=Path, required=True)
     mesh = actions.add_parser("mesh", help="freeze oracle meshes of captured Cadrille predictions")
     mesh.add_argument("--timeout", type=float, default=oracle_run.DEFAULT_TIMEOUT)
-    for action in (capture, mesh):
+    replay = actions.add_parser("replay", help="verify and grade the frozen predictions offline")
+    replay.add_argument("--out", type=Path, required=True)
+    defaults = _ReplaySettings()
+    for stage in ("target", "program", "alignment", "score"):
+        replay.add_argument(
+            f"--{stage}-timeout", type=float, default=getattr(defaults, f"{stage}_timeout")
+        )
+    replay.add_argument("--workers", type=int, default=defaults.workers)
+    for action in (capture, mesh, replay):
         action.add_argument("--bundle", type=Path, required=True)
         action.add_argument("--c2", type=Path, required=True)
         action.add_argument("--frozen", type=Path, required=True)
         action.add_argument("--stem", action="append", default=[])
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     interrupts = _Interrupts()
     for signum in (signal.SIGINT, signal.SIGTERM):
         signal.signal(signum, interrupts.receive)
     try:
+        if args.action == "replay":
+            summary = _replay(
+                args.bundle,
+                args.c2,
+                args.frozen,
+                args.out,
+                args.stem,
+                _ReplaySettings(
+                    target_timeout=args.target_timeout,
+                    program_timeout=args.program_timeout,
+                    alignment_timeout=args.alignment_timeout,
+                    score_timeout=args.score_timeout,
+                    workers=args.workers,
+                ),
+            )
+            print(f"{summary['records']} replayed rows, {summary['digest']}")
+            return 0
         if args.action == "mesh":
             manifest = _capture_meshes(
                 args.bundle, args.c2, args.frozen, args.stem, args.timeout, interrupts
