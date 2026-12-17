@@ -44,6 +44,10 @@ types, API forms, statuses and reward version unchanged.
   reduction. Replay frozen oracle evidence and rerun Gym even on rejected
   targets. Keep timings outside digests and CC-BY-NC-4.0 attribution on
   every derived row and artefact. Use the existing glossary entries.
+- `cadrille capture --assets DIR [--stem STEM]` verifies the reference
+  inputs and freezes the shared clouds under `--frozen`. A prediction
+  manifest binds their digest and the three decoder files. One record
+  per checkpoint and stem carries its reservation and terminal evidence.
 
 ### Baseline and commands
 
@@ -81,7 +85,7 @@ numeric or semantic work, **[3]** unproven algorithm, isolation or rule.
   `712489b5890a0ce81b18cf441e14b2ed2eadc02a`, processor, prompt and decoder.
   Prove both load on one GPU with a synthetic cloud. Record fetch command,
   environment and token evidence in `$P/README.md`. Reject altered assets.
-- [ ] Step 3 **[3]** — Wire `cadrille capture --stem 0` for both checkpoints.
+- [x] Step 3 **[3]** — Wire `cadrille capture --stem 0` for both checkpoints.
   Verify full inputs before selection. Test corrupt unselected evidence,
   Hypothesis arbitrary replies, truncation, empty output, durable attempt
   reservation and resume without redispatch. Interrupt the outer command

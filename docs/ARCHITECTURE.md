@@ -26,6 +26,7 @@ tools/cadrecode_model.py  CAD-Recode prediction capture, oracle mesh capture and
 tools/cadrecode_model_report.py  reproducible report from verified CAD-Recode replay rows
 tools/cadrecode_inference/  locked CAD-Recode CUDA decoder environment, invoked as a subprocess
 tools/cadrille_inference/  locked Cadrille point-cloud CUDA decoder, invoked as a subprocess
+tools/cadrille.py          freeze shared validation clouds and checkpoint predictions
 ```
 
 Later cycles add `describe/`, `synth/`, `train/` (behind the `[train]` extra)

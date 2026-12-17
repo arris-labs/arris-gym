@@ -13,7 +13,7 @@ import subprocess
 import sys
 import time
 from collections import Counter
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Collection, Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import AbstractContextManager, ExitStack, contextmanager
 from pathlib import Path
@@ -378,11 +378,11 @@ def _read_predictions(path: Path, pins: _Pins, inputs: dict[str, _Input]) -> dic
     return rows
 
 
-def _selected_stems(stems: Sequence[str], inputs: dict[str, _Input]) -> list[str]:
+def _selected_stems(stems: Sequence[str], inputs: Collection[str]) -> list[str]:
     requested = set(stems)
-    if len(stems) != len(requested) or requested - inputs.keys():
+    if len(stems) != len(requested) or requested.difference(inputs):
         raise ValueError("each --stem must identify a distinct C2 validation stem")
-    return sorted(requested or inputs.keys())
+    return sorted(requested or inputs)
 
 
 @contextmanager

@@ -54,6 +54,36 @@ is one base64 line encoding 256 little-endian float32 XYZ positions
 message. Token counts exclude the prompt and include a generated EOS.
 The worker returns program text for downstream sandbox execution.
 
+## Validation capture
+
+Run the local capture from the repository root with the verified assets.
+Start with stem 0, then omit `--stem 0` to capture the remaining stems.
+
+```sh
+uv run --locked --offline python tools/cadrille.py capture --stem 0 \
+  --bundle tests/fixtures/cadrecode-references --c2 tests/fixtures/c2/cadrecode \
+  --frozen tests/fixtures/cadrille --assets "$ASSETS"
+```
+
+Capture verifies the C2 and reference evidence and regenerates the
+shared clouds before dispatch. The cloud manifest binds every stem's
+reference mesh, seed, transform and cloud payload hash to the recipe.
+The prediction manifest binds the cloud manifest, checkpoint and
+processor revisions, and the exact bytes of `settings.json`,
+`worker.py` and `uv.lock` by SHA-256. A complete capture has one
+prediction record per checkpoint and stem.
+
+The worker's original reply and decoded UTF-8 bytes stay in the
+prediction record. A reply finished at the token ceiling is
+`truncated`. A completed reply containing only whitespace is
+`empty`. A completed nonempty reply supplies the exact program bytes.
+Capture syncs the reservation to disk before giving the worker the
+cloud, then replaces it atomically with the outcome. A reservation
+left during an interruption becomes `interrupted` on resume and
+still consumes its one attempt. Repeating a completed capture leaves
+its evidence byte-identical.
+[Recording fake decoder](capture/)
+
 ## Synthetic cloud probe
 
 The program-independent probe uses 256 positions on four 8 by 8 XY

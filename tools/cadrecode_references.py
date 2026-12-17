@@ -15,6 +15,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import os
 import platform
 import sys
 import time
@@ -382,12 +383,25 @@ def _artifact(out: Path, folder: str, stem: str, extension: str, payload: bytes)
     return Artifact(path=path.as_posix(), sha256=sha)
 
 
-def _write_atomic(dest: Path, payload: bytes) -> None:
+def _sync_directory(path: Path) -> None:
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _write_atomic(dest: Path, payload: bytes, *, sync: bool = False) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(dir=dest.parent, delete_on_close=False) as pending:
         pending.write(payload)
+        if sync:
+            pending.flush()
+            os.fsync(pending.fileno())
         pending.close()
         Path(pending.name).replace(dest)
+        if sync:
+            _sync_directory(dest.parent)
 
 
 def _mesh_artifact(out: Path, stem: str, mesh: Stage[ReferenceMesh]) -> Stage[Artifact]:
@@ -612,8 +626,10 @@ def _verify_step(bundle: Path, row: CaptureRecord) -> str | None:
     return step if row.export.payload else None
 
 
-def _verify_cloud(bundle: Path, row: CaptureRecord, expected_solids: int) -> bytes | None:
-    stem, artifact, cloud = row.stem, row.mesh.payload, row.cloud.payload
+def _read_reference_mesh(
+    bundle: Path, row: CaptureRecord, expected_solids: int
+) -> ReferenceMesh | None:
+    stem, artifact = row.stem, row.mesh.payload
     if artifact is None:
         return None
     mesh = ReferenceMesh.model_validate_json(
@@ -621,6 +637,18 @@ def _verify_cloud(bundle: Path, row: CaptureRecord, expected_solids: int) -> byt
     )
     if len(mesh.solids) != row.solids or len(mesh.solids) != expected_solids:
         raise ValueError(f"{stem}: mesh material piece count differs from the capture or C2")
+    return mesh
+
+
+def _verify_cloud(bundle: Path, row: CaptureRecord, expected_solids: int) -> bytes | None:
+    mesh = _read_reference_mesh(bundle, row, expected_solids)
+    if mesh is None:
+        return None
+    return _verify_sample(bundle, row, mesh)
+
+
+def _verify_sample(bundle: Path, row: CaptureRecord, mesh: ReferenceMesh) -> bytes | None:
+    stem, cloud = row.stem, row.cloud.payload
     seed = cloud_seed(stem)
     try:
         transform, expected = sample_cloud(mesh, seed)
