@@ -24,11 +24,14 @@ stage arris-api uv run --locked tools/gen_arris_api.py --check
 stage ruff-format uv run --locked ruff format --check --quiet
 stage ruff-lint uv run --locked ruff check --quiet
 decoder=tools/cadrecode_inference/worker.py
-stage mypy-coverage uv run --locked python tools/check_gate_coverage.py "$decoder"
+cadrille=tools/cadrille_inference/worker.py
+stage mypy-coverage uv run --locked python tools/check_gate_coverage.py "$decoder" "$cadrille"
 stage mypy uv run --locked mypy
 # Check the CUDA worker with its pinned API stubs in the root environment.
 stage mypy-cadrecode-inference env MYPYPATH=typings/cadrecode_inference \
   uv run --locked mypy "$decoder" typings/cadrecode_inference
+stage mypy-cadrille-inference env MYPYPATH=typings/cadrecode_inference \
+  uv run --locked mypy "$cadrille" typings/cadrecode_inference
 recorded_pytest() {
   local name=$1; shift
   local evidence=${ARRIS_GATE_EVIDENCE:-}

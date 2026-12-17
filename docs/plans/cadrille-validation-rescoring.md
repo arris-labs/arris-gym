@@ -76,7 +76,7 @@ numeric or semantic work, **[3]** unproven algorithm, isolation or rule.
   sampling and recipe-specific transforms in both graders. Check hand-ranked
   ties, duplicates, multi-solid area draws, the displaced box below and v1
   metric controls. Pin source hashes and deviations in `PROVENANCE.md`.
-- [ ] Step 2 **[3]** **[conductor-run]** — Lock and verify `maksimko123/cadrille`
+- [x] Step 2 **[3]** **[conductor-run]** — Lock and verify `maksimko123/cadrille`
   at `2f422d1169e4362e2288b0e0f54bb3a2b504e0f9` and `cadrille-rl` at
   `712489b5890a0ce81b18cf441e14b2ed2eadc02a`, processor, prompt and decoder.
   Prove both load on one GPU with a synthetic cloud. Record fetch command,
@@ -145,5 +145,10 @@ numeric or semantic work, **[3]** unproven algorithm, isolation or rule.
   as the start and the lowest unused index on ties. Convert XYZ to
   little-endian float32 after selection to keep selection independent of
   output rounding.
-- ⚠ OPEN: Agent verifies processor and decoding pins on hardware in step 2.
+- **Settled in step 2.** Both pinned checkpoints use the pinned Qwen2-VL
+  processor and single-item eager CUDA decoding. Transformers 4.50.3
+  imports checkpoint-specific generation defaults unless disabled.
+  The decoder disables them to enforce greedy generation. The
+  [synthetic probe](../../tests/fixtures/cadrille/README.md#synthetic-cloud-probe)
+  reached EOS and repeated the same tokens in both arms.
 - ⚠ OPEN: Agent settles replay deadlines from both architectures in step 8.

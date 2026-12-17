@@ -488,3 +488,19 @@ those independent measures with the published wheel and the committed
 oracle reports.
 [Published pull-handle integrals](https://github.com/arris-labs/arris/blob/v0.14.0/tests/fixtures/boolean/fuse-pull-handle-cylinder-tangency/analytic_handle.py) ·
 [Published wing-nut evidence](https://github.com/arris-labs/arris/blob/v0.14.0/tests/fixtures/blend/benchcad-wing-fillet-corner/wing-verdicts.json)
+
+- **Cadrille checkpoint decoding**. The Cadrille inference worker
+  implements the point-cloud path from the pinned Cadrille model and
+  inference code using the stock Qwen2-VL model and the separate Fourier
+  projection tensors. The worker uses single-item, eager, greedy CUDA
+  generation. Upstream selects FlashAttention 2 and its checkpoint
+  generation config. The prompt, decoder settings, probe evidence and
+  asset digests are recorded with the fixture. The checkpoints carry
+  CC-BY-NC-4.0 and the Qwen2-VL processor carries Apache-2.0.
+  [Cadrille model source](https://github.com/col14m/cadrille/blob/07f396735f8a225f3a0ecae27caab0791f5244c0/cadrille.py) ·
+  [Fixture](tests/fixtures/cadrille/README.md) ·
+  [Asset pins](tools/cadrille_inference/settings.json)
+
+  | File | SHA-256 |
+  | --- | --- |
+  | Cadrille `cadrille.py` | `0338162cfb9f78981e63b48638935419e3d92c639bf2f97a9a191de96fca50b8` |

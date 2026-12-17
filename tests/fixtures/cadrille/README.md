@@ -1,0 +1,84 @@
+# Cadrille validation rescoring
+
+The Cadrille SFT and RL checkpoint evidence in this directory is derived
+from weights by Maksim Kolodiazhnyi et al., licensed CC-BY-NC-4.0.
+The validation cloud and scoring frames are defined by ADR-0058.
+[SFT checkpoint](https://huggingface.co/maksimko123/cadrille/tree/2f422d1169e4362e2288b0e0f54bb3a2b504e0f9) ·
+[RL checkpoint](https://huggingface.co/maksimko123/cadrille-rl/tree/712489b5890a0ce81b18cf441e14b2ed2eadc02a) ·
+[ADR-0058](../../../docs/adr/0058-freeze-cadrille-clouds-and-grade-in-the-reference-frame.md)
+
+## Local CUDA decoder
+
+The locked inference environment runs on Linux x86-64 with CPython 3.12.3.
+The probe ran on one NVIDIA GeForce RTX 5090 (32,607 MiB, driver 595.99.02)
+with Torch 2.7.1+cu128, torchvision 0.22.1+cu128, Transformers 4.50.3,
+safetensors 0.4.5, tokenizers 0.21.0, Hugging Face Hub 0.27.0, and Pillow
+11.3.0. The worker uses one sequence at a time, eager attention, a
+float32 Fourier point projection, a bfloat16 Qwen2-VL decoder and
+deterministic Torch algorithms. It replaces the 256 leading point
+placeholders with projected XYZ embeddings. The generation config
+uses greedy decoding with one beam, the KV cache, EOS IDs 151645 and
+151643, and a 768-token ceiling. It disables generation defaults from
+the checkpoints, which set top-k-one sampling. The remaining reply
+text comes from the generated IDs after the prompt prefix, with special
+tokens skipped and tokenization-space cleanup disabled.
+[Lock](../../../tools/cadrille_inference/uv.lock) ·
+[Decoder](../../../tools/cadrille_inference/worker.py) ·
+[Pinned Cadrille inference](https://github.com/col14m/cadrille/blob/07f396735f8a225f3a0ecae27caab0791f5244c0/test.py)
+
+From the repository root, choose an asset directory outside the clone.
+The fetch reads the exact model and processor revisions and checks every
+file against the committed SHA-256 pins. `--verify` checks the same pins
+locally without CUDA. A decoder process rechecks its checkpoint and
+processor before loading them. [Asset pins](../../../tools/cadrille_inference/settings.json)
+
+```sh
+ASSETS="$HOME/.cache/arris-cadrille"
+uv sync --locked --project tools/cadrille_inference --python /usr/bin/python3.12
+uv run --locked --offline --project tools/cadrille_inference \
+  python tools/cadrille_inference/worker.py --assets "$ASSETS" --fetch
+uv run --locked --offline --project tools/cadrille_inference \
+  python tools/cadrille_inference/worker.py --assets "$ASSETS" --verify
+for checkpoint in cadrille cadrille-rl; do
+  uv run --locked --offline --project tools/cadrille_inference \
+    python tools/cadrille_inference/worker.py --assets "$ASSETS" \
+    --checkpoint "$checkpoint" --probe
+done
+```
+
+With a checkpoint selected and no mode flag, the worker prints `ready`
+after loading and stays resident for a stream of clouds. Each cloud
+is one base64 line encoding 256 little-endian float32 XYZ positions
+(3,072 bytes). Each reply is one JSON line with base64 UTF-8 `raw`,
+`token_count` and `finish_reason` (`stop` or `length`), or an `error`
+message. Token counts exclude the prompt and include a generated EOS.
+The worker returns program text for downstream sandbox execution.
+
+## Synthetic cloud probe
+
+The program-independent probe uses 256 positions on four 8 by 8 XY
+grids at four Z offsets. The float32 cloud SHA-256 is
+`589291d157893b8b75c39a8e5fc091d0a205970cb50c1a3945cfcf672ddc6def`.
+Both arms receive 279 prompt IDs with an all-ones attention mask. The
+first 256 IDs are 151643, followed by the processor's Qwen chat
+template for the user message `Generate cadquery code` and the
+assistant generation marker. The processor revision is
+`1860c46f12b7449d0f5b426a7474ab715342bc65`.
+The prompt ID SHA-256 is
+`8b7adc808ea6c1595bff223b4b583cefdd54888dc1e8ba216c17954e56c0af44`.
+Token ID digests encode each ID as a little-endian unsigned
+32-bit integer in sequence order.
+[Processor source](https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct/tree/1860c46f12b7449d0f5b426a7474ab715342bc65)
+
+| Checkpoint | Generated IDs | Final ID | Generated ID SHA-256 | Reply UTF-8 SHA-256 |
+| --- | ---: | ---: | --- | --- |
+| SFT | 508 | 151645 | `a308b8f97447b456f604db13c1fcfb0d338dcc890b782f32ee0c599909e54b79` | `98ede57d9fb07638795a2340039f66e1651863b68e46d3d10b93063040cfcff1` |
+| RL | 269 | 151645 | `abe5295fb083529ceb02ee7c6f45dfeff2a2f37fc2422116bb510982f1739746` | `d9ed6710d1b8e5d94afe9a6e73f9067f6ae5726942730c6816ce424612231a1c` |
+
+Both arms reached EOS. The two decodes in each process gave identical
+generated IDs and reply bytes. A new process for each arm reproduced
+the same reply through the stream. SFT loaded in 3.325 s
+after asset verification and took 8.876 s and 8.554 s to decode.
+RL loaded in 3.292 s and took 4.807 s and 4.507 s to decode. These
+timings describe the local probe. The evidence supports the local
+single-item configuration on the stated GPU.

@@ -1,0 +1,45 @@
+{
+  "sources": {
+    "cadrille": {
+      "repository": "maksimko123/cadrille",
+      "revision": "2f422d1169e4362e2288b0e0f54bb3a2b504e0f9",
+      "files": {
+        "config.json": "8fc0c548edd439e652e5745cc9de01a089d545c4e63624f03004f939b10259df",
+        "generation_config.json": "7ca2edc53b4360b41d32e0280d0b3bd1b0025bbf2bc124f261e91008c17bf902",
+        "model.safetensors": "234480bde9b756ad6282b23fd5aed822205da98bcecb3db8c800a189471f16a4"
+      }
+    },
+    "cadrille-rl": {
+      "repository": "maksimko123/cadrille-rl",
+      "revision": "712489b5890a0ce81b18cf441e14b2ed2eadc02a",
+      "files": {
+        "config.json": "88b65d52ec653085657305d2b64637add70bcdb78dfb48e667e5df3ce50b96ce",
+        "generation_config.json": "7ca2edc53b4360b41d32e0280d0b3bd1b0025bbf2bc124f261e91008c17bf902",
+        "model.safetensors": "f4e9e8873cfde47084b8d2f26e95822b64664537147ee3188a85cfdd5d17553f"
+      }
+    },
+    "processor": {
+      "repository": "Qwen/Qwen2-VL-2B-Instruct",
+      "revision": "1860c46f12b7449d0f5b426a7474ab715342bc65",
+      "files": {
+        "chat_template.json": "ad60d90252ed0b0705ba14e2d0ad0fec0beac1ea955642b54059b36052d8bc96",
+        "config.json": "422adefa19e62dd175961cec85bc0400344fe5bf9b22bd1182e05aaae78556e0",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "preprocessor_config.json": "b5eaad0c2815f07631535dcc58f3c462b0d73693638ad21d19f3c50820eae1cc",
+        "tokenizer.json": "cb63a0a23eef3d5b01063a9880a1925a65aaf4d1591d519910ee3527852950a0",
+        "tokenizer_config.json": "ff5c4fd898fe8c39591eb70e5d39d2782802d4204d6ae9ba1223252f354842a0",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    }
+  },
+  "description": "Generate cadquery code",
+  "cloud_points": 256,
+  "fourier_frequencies": 8,
+  "pad_id": 151643,
+  "eos_ids": [
+    151645,
+    151643
+  ],
+  "max_new_tokens": 768,
+  "prompt_ids_sha256": "8b7adc808ea6c1595bff223b4b583cefdd54888dc1e8ba216c17954e56c0af44"
+}
