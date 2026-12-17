@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import json
 from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,7 +16,8 @@ from hypothesis import strategies as st
 import cadrecode_model as model
 import cadrecode_references as references
 from _cadrecode_capture import Stage
-from _cadrecode_sampling import CloudTransform
+from _cadrecode_sampling import CadrilleCloudRecipe, CloudTransform
+from arris_gym.fidelity._agreement import BOUNDS_ABS
 from arris_gym.reward import IouRoute
 from arris_gym.sandbox import Sandbox, Status
 from arris_gym.sandbox._target import step_sha256
@@ -23,6 +25,7 @@ from arris_gym.sandbox._target import step_sha256
 _FIXTURES = Path(__file__).parent / "fixtures"
 _BUNDLE = _FIXTURES / "cadrecode-references"
 _C2 = _FIXTURES / "c2" / "cadrecode"
+_CADRILLE_BOX = _FIXTURES / "cadrille" / "frames" / "displaced-box"
 _BOX = "import cadquery as cq\nr = cq.Solid.makeBox(100, 48, 32, cq.Vector(-50, -24, -16))"
 _CENTER = (17.0, -19.0, 23.0)
 _LO = (10.75, -22.0, 21.0)
@@ -36,7 +39,9 @@ class _Case:
     c2: references.C2Reference
     capture: references.CaptureRecord
 
-    def run(self, sandbox: Sandbox, program: str | None) -> model._GymGrade:
+    def run(
+        self, sandbox: Sandbox, program: str | None, *, recipe: CadrilleCloudRecipe | None = None
+    ) -> model._GymGrade:
         cloud = self.capture.cloud.payload
         assert cloud is not None
         data = program.encode() if program is not None else None
@@ -51,9 +56,10 @@ class _Case:
             program=base64.b64encode(data) if data is not None else None,
             program_sha256=references._sha(data) if data is not None else None,
         )
-        return model._grade_gym_row(
-            sandbox, self.bundle.resolve(), self.c2, self.capture, prediction
-        )
+        inputs = (sandbox, self.bundle.resolve(), self.c2, self.capture, prediction)
+        if recipe is not None:
+            return model.grade_verified_gym_prediction(*inputs, cloud_recipe=recipe)
+        return model._grade_gym_row(*inputs)
 
 
 @pytest.fixture(scope="module")
@@ -73,10 +79,21 @@ def validation_cases() -> dict[str, _Case]:
 def world_box(
     tmp_path_factory: pytest.TempPathFactory, validation_cases: dict[str, _Case]
 ) -> _Case:
-    base = validation_cases["10"]  # one material piece with no disputed admission
-    bundle = tmp_path_factory.mktemp("cadrecode-world-box")
+    transform = CloudTransform(center_mm=_CENTER, cloud_units_per_mm=_SCALE)
+    return _box_case(
+        validation_cases["10"], tmp_path_factory.mktemp("cadrecode-world-box"), _LO, _HI, transform
+    )
+
+
+def _box_case(
+    base: _Case,
+    bundle: Path,
+    lo: tuple[float, float, float],
+    hi: tuple[float, float, float],
+    transform: CloudTransform,
+) -> _Case:
     native = arris.Model()
-    body, _ = native.primitive_box(_LO, _HI)
+    body, _ = native.primitive_box(lo, hi)
     step = native.write_step([body])
     digest = step_sha256(step)
     assert digest is not None
@@ -95,13 +112,7 @@ def world_box(
                 "export": Stage(status="ok", payload=step_artifact),
                 "cloud": Stage(
                     status="ok",
-                    payload=cloud.model_copy(
-                        update={
-                            "transform": CloudTransform(
-                                center_mm=_CENTER, cloud_units_per_mm=_SCALE
-                            )
-                        }
-                    ),
+                    payload=cloud.model_copy(update={"transform": transform}),
                 ),
             }
         ),
@@ -133,6 +144,37 @@ def test_gym_scores_asymmetric_box_after_mapping_to_world(
     assert "field" not in grade.score.model_dump()
     assert "timings" not in grade.model_dump()
     assert world_box.run(sandbox, _BOX).model_dump() == grade.model_dump()
+
+
+def test_gym_scores_cadrille_displaced_box_after_mapping_to_world(
+    tmp_path: Path, validation_cases: dict[str, _Case], sandbox: Sandbox
+) -> None:
+    expected = json.loads((_CADRILLE_BOX / "expected.json").read_bytes())
+    program = (_CADRILLE_BOX / "program.py").read_text()
+    lo, hi = expected["world_bounds_mm"]
+    transform = CloudTransform(
+        center_mm=expected["center_mm"], cloud_units_per_mm=expected["cloud_units_per_mm"]
+    )
+    case = _box_case(validation_cases["10"], tmp_path, lo, hi, transform)
+    grade = case.run(sandbox, program, recipe=CadrilleCloudRecipe())
+    assert grade.reference.admitted
+    assert grade.execution is not None
+    assert grade.execution.status is Status(expected["status"])
+    assert grade.execution.measures is not None
+    assert grade.execution.measures.bounds[0] == pytest.approx(expected["generated_bounds"][0])
+    assert grade.execution.measures.bounds[1] == pytest.approx(expected["generated_bounds"][1])
+    assert grade.alignment is not None
+    assert grade.alignment.status is Status.OK
+    assert grade.alignment.measures is not None
+    assert grade.alignment.measures.volume == pytest.approx(expected["world_volume_mm3"])
+    assert grade.alignment.measures.centroid == pytest.approx(expected["center_mm"])
+    assert grade.alignment.measures.bounds[0] == pytest.approx(lo, abs=BOUNDS_ABS, rel=0)
+    assert grade.alignment.measures.bounds[1] == pytest.approx(hi, abs=BOUNDS_ABS, rel=0)
+    assert grade.score is not None
+    assert grade.score.status is Status.OK
+    assert grade.score.iou == expected["gym_iou"]
+    assert grade.score.iou_route is IouRoute.EXACT
+    assert grade.score.reward == pytest.approx(1.0)
 
 
 @pytest.mark.parametrize("cloud_units_per_mm", [1e16, 5e-324])

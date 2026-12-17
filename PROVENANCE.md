@@ -396,6 +396,26 @@ the benchmark scorers used for comparison. No source code is copied.
   | [Trimesh 4.5.3 `grouping.py`](https://github.com/mikedh/trimesh/blob/4.5.3/trimesh/grouping.py) | `f6eaf461f9a20f14833cc4ffd61b5d8e471a4238c63d4d390a28ed3c443d90a3` |
   | [Trimesh 4.5.3 `constants.py`](https://github.com/mikedh/trimesh/blob/4.5.3/trimesh/constants.py) | `c49d659f6035a2eb59c318a7884818ede68a85e642b091af9fa4beae8dfacb78` |
 
+- **Cadrille validation clouds and frame**. The Cadrille point-cloud
+  loader takes 8,192 surface draws and selects 256 XYZ points by farthest
+  distance. The inference script configures a divisor of 100 for the
+  position input on training and validation splits. The CAD-Recode
+  version 1.5 notes document the corresponding generated coordinate
+  range. Our validation input uses the full original CAD-Recode meshes,
+  a separate seed per stem and a float64 CPU selection with explicit start
+  and tie rules. Both checkpoints receive the same float32 bytes per stem.
+  The two grades use the shared original reference frame and ADR-0053's
+  seeded metric draws. Cadrille's evaluator normalizes predictions
+  individually and offers trimmed Chamfer statistics. Original validation
+  inputs and derived artefacts inherit CC-BY-NC-4.0.
+  [ADR-0058](docs/adr/0058-freeze-cadrille-clouds-and-grade-in-the-reference-frame.md)
+
+  | Source bytes | SHA-256 |
+  | --- | --- |
+  | [Cadrille `dataset.py`](https://github.com/col14m/cadrille/blob/07f396735f8a225f3a0ecae27caab0791f5244c0/dataset.py) | `d4ab5f9d0f6e6fc84ec1d9b63ad6807150ffd6e844fccea37936913a18183e23` |
+  | [Cadrille `test.py`](https://github.com/col14m/cadrille/blob/07f396735f8a225f3a0ecae27caab0791f5244c0/test.py) | `cbc3c96bcadb68ff632ce04e168340112640636d69dd860e9039b07b31ebb409` |
+  | [CAD-Recode `CHANGELOG.md`](https://github.com/filaPro/cad-recode/blob/03e3262119b38939feaa44b8368ad8db99243d47/CHANGELOG.md) | `7742e3f581994f9f9d9b4c8cf59364d8c5a4e79ce9aea93016f1c315943cc0ee` |
+
 - **BenchCAD** (MIT), `BenchCAD/BenchCAD-main` at commit
   `77fd16a80a4e5fc39964ee23b6cc3225beefac8f`:
   `benchcad_core/scoring/iou.py` (`_load_normalized_mesh`, `_vox_dense`,

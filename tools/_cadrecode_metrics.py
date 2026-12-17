@@ -15,17 +15,24 @@ import numpy.typing as npt
 from pydantic import BaseModel, ConfigDict, FiniteFloat
 
 from _cadrecode_capture import ReferenceMesh, Sha256, Stage
-from _cadrecode_sampling import CloudRecipe, CloudTransform, _draw_surface, _surface_areas
+from _cadrecode_sampling import (
+    CADRECODE_CLOUD_RECIPE,
+    CadrilleCloudRecipe,
+    CloudSamplingRecipe,
+    CloudTransform,
+    _draw_surface,
+    _surface_areas,
+)
 from arris_gym.reward._surface import nearest_squared
 
 _CONFIG = ConfigDict(frozen=True, extra="forbid")
 _V1_RECIPE_ID: Final = "cadrecode-v1-demo-mesh-v1"
 _RECIPE_ID: Final = "cadrecode-v1-demo-mesh-v2"
+_CADRILLE_RECIPE_ID: Final = "cadrille-shared-frame-mesh-v1"
 _SAMPLES: Final = 8192
 _SEED_BYTES = 8  # unsigned 64-bit prefix of SHA-256
 _CLOUD_DIVISOR = 2.0  # cloud [-1, 1] maps to the metric unit cube
 _OFFSET = 0.5
-_GENERATED_DIVISOR = _CLOUD_DIVISOR * CloudRecipe().prediction_units_per_cloud_unit
 _CD_MULTIPLIER = 1000.0  # ADR-0053 reports squared metric units scaled by 1000
 _WELD_DECIMALS: Final = 8
 _WELD_MULTIPLIER = 10**_WELD_DECIMALS
@@ -41,9 +48,11 @@ class MeshRecipe(BaseModel):
 
     model_config = _CONFIG
 
-    id: Literal["cadrecode-v1-demo-mesh-v1", "cadrecode-v1-demo-mesh-v2"] = _RECIPE_ID
-    demo_revision: str = CloudRecipe().demo_revision
-    demo_sha256: Sha256 = CloudRecipe().demo_sha256
+    id: Literal[
+        "cadrecode-v1-demo-mesh-v1", "cadrecode-v1-demo-mesh-v2", "cadrille-shared-frame-mesh-v1"
+    ] = _RECIPE_ID
+    demo_revision: str = CADRECODE_CLOUD_RECIPE.demo_revision
+    demo_sha256: Sha256 = CADRECODE_CLOUD_RECIPE.demo_sha256
     numpy_version: str = np.__version__
     manifold_version: str = version("manifold3d")
     points_per_mesh: Literal[8192] = _SAMPLES
@@ -76,8 +85,10 @@ def _reference_coordinates(points: _Points, transform: CloudTransform) -> _Point
     return transform.to_cloud(points) / _CLOUD_DIVISOR + _OFFSET
 
 
-def _prediction_coordinates(points: _Points) -> _Points:
-    return points / _GENERATED_DIVISOR + _OFFSET
+def _prediction_coordinates(
+    points: _Points, recipe: CloudSamplingRecipe = CADRECODE_CLOUD_RECIPE
+) -> _Points:
+    return points / (_CLOUD_DIVISOR * recipe.prediction_units_per_cloud_unit) + _OFFSET
 
 
 def _seed(revision: str, stem: str, side: _Side) -> int:
@@ -224,12 +235,19 @@ def grade_meshes(
     transform: CloudTransform | None,
     revision: str,
     stem: str,
+    cloud_recipe: CloudSamplingRecipe = CADRECODE_CLOUD_RECIPE,
 ) -> MeshGrade:
-    """Grade both complete meshes in the shared frame, retaining independent metric outcomes."""
+    """Grade complete meshes in the verified cloud recipe's frame with independent outcomes."""
+
+    recipe = (
+        MeshRecipe(id=_CADRILLE_RECIPE_ID)
+        if isinstance(cloud_recipe, CadrilleCloudRecipe)
+        else MeshRecipe()
+    )
 
     def result(iou: Stage[FiniteFloat], chamfer: Stage[FiniteFloat]) -> MeshGrade:
         return MeshGrade(
-            recipe=MeshRecipe(),
+            recipe=recipe,
             reference_mesh_sha256=reference_sha256,
             prediction_mesh_sha256=prediction_sha256,
             iou=iou,
@@ -252,7 +270,9 @@ def grade_meshes(
             a = _coordinates(
                 reference.payload, lambda points: _reference_coordinates(points, transform)
             )
-            b = _coordinates(prediction.payload, _prediction_coordinates)
+            b = _coordinates(
+                prediction.payload, lambda points: _prediction_coordinates(points, cloud_recipe)
+            )
     except FloatingPointError as exc:
         failed = Stage[FiniteFloat](status="failed", message=str(exc))
         return result(failed, failed)

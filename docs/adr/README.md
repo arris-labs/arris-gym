@@ -74,3 +74,4 @@ training cycle starts from.
 | [0055](0055-calibrate-the-cad-recode-model-replay-deadlines.md) | Calibrate the CAD-Recode model replay deadlines | accepted |
 | [0056](0056-split-the-offline-gate-into-fixed-pytest-groups.md) | Split the offline gate into fixed pytest groups | accepted |
 | [0057](0057-bound-and-replay-benchcad-vision2code-retries.md) | Bound and replay BenchCAD Vision2Code retries | accepted |
+| [0058](0058-freeze-cadrille-clouds-and-grade-in-the-reference-frame.md) | Freeze Cadrille clouds and grade in the reference frame | accepted |

@@ -33,7 +33,7 @@ from _cadrecode_capture import (
     prediction_mesh_spec,
 )
 from _cadrecode_metrics import _V1_RECIPE_ID, MeshGrade, MeshRecipe, grade_meshes
-from _cadrecode_sampling import CloudRecipe, CloudTransform
+from _cadrecode_sampling import CADRECODE_CLOUD_RECIPE, CloudSamplingRecipe, CloudTransform
 from arris_gym.census import cadrecode
 from arris_gym.reward import IouRoute, score
 from arris_gym.reward._scoring import DEFAULT_SCORE_TIMEOUT
@@ -294,7 +294,7 @@ def _raw_prediction(raw: bytes, identity: _Input, settings: _Settings) -> Predic
 
 def _pins(bundle: Path) -> _Pins:
     settings = _Settings.model_validate_json((_INFERENCE / "settings.json").read_bytes())
-    cloud = CloudRecipe()
+    cloud = CADRECODE_CLOUD_RECIPE
     if (settings.cloud_points, settings.demo.revision, settings.demo.sha256) != (
         cloud.shape[0],
         cloud.demo_revision,
@@ -606,7 +606,12 @@ def _read_meshes(
 
 
 def grade_mesh_row(
-    bundle: Path, directory: Path, reference: references.CaptureRecord, row: MeshRow
+    bundle: Path,
+    directory: Path,
+    reference: references.CaptureRecord,
+    row: MeshRow,
+    *,
+    cloud_recipe: CloudSamplingRecipe = CADRECODE_CLOUD_RECIPE,
 ) -> MeshGrade:
     """Compute an offline mesh grade for a verified prediction and complete reference."""
     stem = row.input.stem
@@ -632,13 +637,19 @@ def grade_mesh_row(
         transform=row.input.transform,
         revision=row.input.revision,
         stem=stem,
+        cloud_recipe=cloud_recipe,
     )
 
 
 def _align_gym_result(
-    sandbox: Sandbox, body: BodyRef, transform: CloudTransform, *, timeout: float
+    sandbox: Sandbox,
+    body: BodyRef,
+    transform: CloudTransform,
+    *,
+    cloud_recipe: CloudSamplingRecipe,
+    timeout: float,
 ) -> Verdict:
-    units = CloudRecipe().prediction_units_per_cloud_unit
+    units = cloud_recipe.prediction_units_per_cloud_unit
     job = TransformJob(
         body=body.data,
         scale=(1.0 / units) / transform.cloud_units_per_mm,
@@ -670,14 +681,46 @@ def _grade_gym_row(
     alignment_timeout: float = DEFAULT_TIMEOUT,
     score_timeout: float = DEFAULT_SCORE_TIMEOUT,
 ) -> _GymGrade:
-    """Replay the verified prediction and target, then score their checked world bodies."""
+    """Verify the CAD-Recode v1 cloud binding and replay the prediction."""
     identity = prediction.input
-    if not identity.stem == reference.stem == capture.stem:
-        raise ValueError(f"{identity.stem}: Gym inputs refer to different validation stems")
     cloud = capture.cloud.payload
     expected_cloud = (cloud.artifact.sha256, cloud.transform) if cloud is not None else (None, None)
     if (identity.cloud_sha256, identity.transform) != expected_cloud:
         raise ValueError(f"{identity.stem}: Gym input differs from the frozen cloud")
+    return grade_verified_gym_prediction(
+        sandbox,
+        bundle,
+        reference,
+        capture,
+        prediction,
+        cloud_recipe=CADRECODE_CLOUD_RECIPE,
+        target_timeout=target_timeout,
+        program_timeout=program_timeout,
+        alignment_timeout=alignment_timeout,
+        score_timeout=score_timeout,
+    )
+
+
+def grade_verified_gym_prediction(
+    sandbox: Sandbox,
+    bundle: Path,
+    reference: references.C2Reference,
+    capture: references.CaptureRecord,
+    prediction: Prediction,
+    *,
+    cloud_recipe: CloudSamplingRecipe,
+    target_timeout: float = DEFAULT_TIMEOUT,
+    program_timeout: float = DEFAULT_TIMEOUT,
+    alignment_timeout: float = DEFAULT_TIMEOUT,
+    score_timeout: float = DEFAULT_SCORE_TIMEOUT,
+) -> _GymGrade:
+    """Score a prediction whose caller has verified its frozen cloud and recipe binding.
+
+    The sandbox executes the prediction even when the reference target is rejected.
+    """
+    identity = prediction.input
+    if not identity.stem == reference.stem == capture.stem:
+        raise ValueError(f"{identity.stem}: Gym inputs refer to different validation stems")
     step = references._verify_step(bundle.resolve(), capture)
     target = None
     timings = {}
@@ -702,7 +745,11 @@ def _grade_gym_row(
             assert identity.transform is not None
             started = time.monotonic()
             aligned = _align_gym_result(
-                sandbox, result.body, identity.transform, timeout=alignment_timeout
+                sandbox,
+                result.body,
+                identity.transform,
+                cloud_recipe=cloud_recipe,
+                timeout=alignment_timeout,
             )
             timings["alignment"] = time.monotonic() - started
             body = BodyRef.of(aligned.body) if aligned.body is not None else None

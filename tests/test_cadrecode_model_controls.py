@@ -25,7 +25,7 @@ from _cadrecode_metrics import (
     _surface_points,
     grade_meshes,
 )
-from _cadrecode_sampling import CloudTransform
+from _cadrecode_sampling import CadrilleCloudRecipe, CloudTransform
 from arris_gym.reward._surface import nearest_squared
 
 type _Box = tuple[Point, Point]
@@ -72,6 +72,7 @@ class _Controls(TypedDict):
 
 _PATH = Path(__file__).parent / "fixtures" / "cadrecode-model" / "metric-controls.json"
 _CONTROLS = cast(_Controls, json.loads(_PATH.read_bytes()))
+_CADRILLE_BOX = _PATH.parent.parent / "cadrille" / "frames" / "displaced-box"
 
 
 def _triangulated_box(bounds: _Box) -> SolidMesh:
@@ -119,6 +120,36 @@ def test_reference_scale_and_translation_agree_in_both_frames() -> None:
     np.testing.assert_array_equal(world, transform.to_world(generated / 50))
     np.testing.assert_array_equal(metric, _reference_coordinates(world, transform))
     np.testing.assert_array_equal(metric, _prediction_coordinates(generated))
+
+
+def test_cadrille_displaced_box_scores_exact_mesh_iou_in_shared_metric_coordinates() -> None:
+    expected = json.loads((_CADRILLE_BOX / "expected.json").read_bytes())
+    recipe = CadrilleCloudRecipe()
+    transform = CloudTransform(
+        center_mm=expected["center_mm"], cloud_units_per_mm=expected["cloud_units_per_mm"]
+    )
+    world = np.array(expected["world_bounds_mm"])
+    generated = np.array(expected["generated_bounds"])
+    np.testing.assert_array_equal(
+        world, transform.to_world(generated / recipe.prediction_units_per_cloud_unit)
+    )
+    metric = np.array(expected["metric_bounds"])
+    np.testing.assert_array_equal(metric, _reference_coordinates(world, transform))
+    np.testing.assert_array_equal(metric, _prediction_coordinates(generated, recipe))
+    grade = grade_meshes(
+        Stage(status="ok", payload=_box_mesh([expected["world_bounds_mm"]])),
+        Stage(status="ok", payload=_box_mesh([expected["generated_bounds"]])),
+        reference_sha256="1" * 64,
+        prediction_sha256="2" * 64,
+        transform=transform,
+        revision="controls",
+        stem="0",
+        cloud_recipe=recipe,
+    )
+    assert grade.recipe.id == "cadrille-shared-frame-mesh-v1"
+    assert grade.chamfer.status == "ok", grade.chamfer.message
+    assert grade.iou.status == "ok", grade.iou.message
+    assert grade.iou.payload == expected["mesh_iou"]
 
 
 def test_chamfer_controls_sum_means_of_squared_distances() -> None:

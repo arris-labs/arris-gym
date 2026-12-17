@@ -32,7 +32,7 @@ types, API forms, statuses and reward version unchanged.
 - §Determinism and §The re-scored table. New ADR alongside 0051 and 0053
   pins the [loader](https://github.com/col14m/cadrille/blob/07f396735f8a225f3a0ecae27caab0791f5244c0/dataset.py),
   [inference](https://github.com/col14m/cadrille/blob/07f396735f8a225f3a0ecae27caab0791f5244c0/test.py)
-  and [v1.5 coordinate convention](https://github.com/filaPro/cad-recode/blob/main/CHANGELOG.md).
+  and [v1.5 coordinate convention](https://github.com/filaPro/cad-recode/blob/03e3262119b38939feaa44b8368ad8db99243d47/CHANGELOG.md).
   Draw 8,192 area-weighted candidates from all ADR-0051 triangles using
   a distinct per-stem PCG64 stream. Select 256 XYZ points by farthest
   distance in selection order. Freeze little-endian float32 in the shared
@@ -72,7 +72,7 @@ Grades are execution tiers. **[1]** routine and mechanical, **[2]** careful
 numeric or semantic work, **[3]** unproven algorithm, isolation or rule.
 **[conductor-run]** marks background measurements. **[CI]** needs native CI.
 
-- [ ] Step 1 **[3]** — Write the cloud and frame ADR. Implement deterministic
+- [x] Step 1 **[3]** — Write the cloud and frame ADR. Implement deterministic
   sampling and recipe-specific transforms in both graders. Check hand-ranked
   ties, duplicates, multi-solid area draws, the displaced box below and v1
   metric controls. Pin source hashes and deviations in `PROVENANCE.md`.
@@ -141,6 +141,9 @@ numeric or semantic work, **[3]** unproven algorithm, isolation or rule.
 
 ## Open questions
 
-- ⚠ OPEN: Agent settles sampling precision, start and ties in step 1.
+- **Settled in step 1.** ADR-0058 uses float64 distances, candidate zero
+  as the start and the lowest unused index on ties. Convert XYZ to
+  little-endian float32 after selection to keep selection independent of
+  output rounding.
 - ⚠ OPEN: Agent verifies processor and decoding pins on hardware in step 2.
 - ⚠ OPEN: Agent settles replay deadlines from both architectures in step 8.

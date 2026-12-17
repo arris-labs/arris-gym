@@ -1,0 +1,12 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "center_mm": [10, 20, 30],
+  "cloud_units_per_mm": 0.1,
+  "generated_bounds": [[-100, -50, -20], [100, 50, 20]],
+  "world_bounds_mm": [[0, 15, 28], [20, 25, 32]],
+  "world_volume_mm3": 800,
+  "metric_bounds": [[0, 0.25, 0.4], [1, 0.75, 0.6]],
+  "mesh_iou": 1,
+  "gym_iou": 1
+}

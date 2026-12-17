@@ -981,6 +981,11 @@ measurements below give the tested scope.
   reduction follows a fixed order (ADR-0053). Mesh IoU reduces the returned
   Boolean triangles to exact signed volumes, then rounds the ratio once
   (ADR-0054).
+- A Cadrille validation cloud uses a separate per-stem PCG64 seed and
+  fixed float64 distances to select 256 XYZ rows from 8,192 area-weighted
+  candidates. Candidate zero starts the selection and the lowest unused
+  index wins ties. The recipe encodes the resulting selection order as
+  little-endian float32. [ADR-0058](adr/0058-freeze-cadrille-clouds-and-grade-in-the-reference-frame.md)
 - **Body bytes depend on the model's history** (ADR-0001), and a fresh model
   reproduces them exactly: across processes, under different `PYTHONHASHSEED`,
   with `write_step` likewise. So the body's digest is the SHA-256 of the
@@ -1513,6 +1518,12 @@ target can reach `score`. The CAD-Recode Gym grade keeps execution, alignment an
 scoring outcomes, with the IoU route and reward returned by the scorer.
 Per-stage timings sit outside the canonical record.
 [ADR-0053](adr/0053-grade-cad-recode-predictions-in-the-reference-frame.md)
+
+The Cadrille graders use the same reference frame with 100 generated
+units per cloud unit. They map `g` to `g / 100 / s + c` in world mm and
+`g / 200 + 0.5` in mesh metric coordinates. The mesh grade records its
+recipe and uses the same per-side metric draws as the original.
+[ADR-0058](adr/0058-freeze-cadrille-clouds-and-grade-in-the-reference-frame.md)
 
 Offline `tools/cadrecode_references.py replay --bundle DIR --c2 C2 --out DIR`
 joins every capture and C2 identity before reading any selected payloads.
