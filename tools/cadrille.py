@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture Cadrille predictions from the pinned validation clouds."""
+"""Freeze Cadrille predictions and oracle meshes for the pinned validation clouds."""
 
 from __future__ import annotations
 
@@ -12,18 +12,23 @@ import signal
 import subprocess
 import sys
 from collections.abc import Iterator, Sequence
-from contextlib import contextmanager, suppress
+from contextlib import ExitStack, contextmanager, suppress
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated, Literal
 
 from pydantic import Base64Bytes, BaseModel, ConfigDict, Field
 
+import cadrecode_model as model
 import cadrecode_references as references
-from _cadrecode_capture import Sha256
+import oracle_run
+from _cadrecode_capture import PredictionMeshCapture, Sha256, prediction_mesh_spec
+from _cadrecode_metrics import _CADRILLE_RECIPE_ID, MeshRecipe
 from _cadrecode_sampling import CadrilleCloudRecipe, cloud_seed, sample_cloud
 from arris_gym.census import cadrecode
-from cadrecode_model import _locked, _selected_stems
+from arris_gym.sandbox import SandboxUnavailable
+from arris_gym.sandbox._run import check_timeout
+from arris_gym.sandbox._zygote import Zygote
 
 _INFERENCE = Path(__file__).resolve().with_name("cadrille_inference")
 _DECODER_FILES = ("settings.json", "worker.py", "uv.lock")
@@ -80,6 +85,7 @@ class _Inputs:
     manifest: _CloudManifest
     clouds: dict[str, _Cloud]
     payloads: dict[str, bytes]
+    captures: dict[str, references.CaptureRecord]
 
 
 class _Source(BaseModel):
@@ -120,6 +126,31 @@ class _Prediction(BaseModel):
     program: Base64Bytes | None = None
     program_sha256: Sha256 | None = None
     message: str = ""
+
+
+class _MeshRow(BaseModel):
+    model_config = _CONFIG
+
+    checkpoint: _Checkpoint
+    prediction_sha256: Sha256
+    mesh: model.MeshRow
+
+
+class _MeshManifest(BaseModel):
+    model_config = _CONFIG
+
+    version: Literal[1] = 1
+    corpus_programs: int
+    licence: Literal["CC-BY-NC-4.0"] = cadrecode.LICENCE
+    licence_url: str = references._LICENCE_URL
+    attribution: str = _ATTRIBUTION
+    reference_manifest_sha256: Sha256
+    prediction_manifest_sha256: Sha256
+    oracle_lock_sha256: Sha256
+    oracle_worker_sha256: Sha256
+    oracle_timeout: Annotated[float, Field(gt=0, allow_inf_nan=False)]
+    recipe: MeshRecipe
+    rows: tuple[_MeshRow, ...] = ()
 
 
 class _Decoded(BaseModel):
@@ -188,6 +219,7 @@ def _reference_inputs(bundle: Path, c2: Path) -> _Inputs:
         ),
         clouds,
         payloads,
+        captures,
     )
 
 
@@ -468,16 +500,16 @@ def _capture(
     inputs = _reference_inputs(bundle, c2)
     pins = _prediction_pins(inputs)
     clouds, out = frozen / "clouds", frozen / "predictions"
-    with _locked(frozen):
+    with model._locked(frozen):
         manifest = out / "manifest.json"
         if manifest.exists():
             _cloud_manifest(clouds, inputs)
             rows = _read_predictions(out, pins, inputs, complete=False)
-            selected = _selected_stems(stems, inputs.clouds)
+            selected = model._selected_stems(stems, inputs.clouds)
         else:
             if any(next((out / name).glob("*.json"), None) for name in _CHECKPOINTS):
                 raise ValueError("prediction records are missing their manifest")
-            selected = _selected_stems(stems, inputs.clouds)
+            selected = model._selected_stems(stems, inputs.clouds)
             # Sync directory entries before any reservation can refer to them.
             for directory in (clouds / "points", *(out / name for name in _CHECKPOINTS)):
                 directory.mkdir(parents=True, exist_ok=True)
@@ -516,26 +548,204 @@ def _capture(
         return _read_predictions(out, pins, inputs, complete=not stems)
 
 
+def _verified_predictions(
+    bundle: Path, c2: Path, frozen: Path, *, complete: bool
+) -> tuple[_Inputs, _PredictionPins, dict[_Key, _Prediction]]:
+    inputs = _reference_inputs(bundle, c2)
+    pins = _prediction_pins(inputs)
+    _cloud_manifest(frozen / "clouds", inputs)
+    rows = _read_predictions(frozen / "predictions", pins, inputs, complete=complete)
+    return inputs, pins, rows
+
+
+def _model_prediction(prediction: _Prediction, cloud: _Cloud) -> model.Prediction:
+    return model.Prediction(
+        input=model._Input(
+            stem=prediction.stem,
+            attribution=_ATTRIBUTION,
+            cloud_sha256=prediction.cloud_sha256,
+            transform=cloud.sample.transform if cloud.sample else None,
+            cloud_failure=cloud.message or None,
+        ),
+        status=prediction.status,
+        attempts=prediction.attempts,
+        raw=base64.b64encode(prediction.raw) if prediction.raw is not None else None,
+        raw_sha256=prediction.raw_sha256,
+        program=base64.b64encode(prediction.program) if prediction.program is not None else None,
+        program_sha256=prediction.program_sha256,
+        message=prediction.message,
+    )
+
+
+def _mesh_row(
+    inputs: _Inputs,
+    prediction: _Prediction,
+    oracle: PredictionMeshCapture[references.Artifact] | None,
+) -> _MeshRow:
+    stem = prediction.stem
+    return _MeshRow(
+        checkpoint=prediction.checkpoint,
+        prediction_sha256=references._sha(_canonical(prediction)),
+        mesh=model._mesh_row(
+            _model_prediction(prediction, inputs.clouds[stem]), inputs.captures[stem], oracle
+        ),
+    )
+
+
+def _mesh_manifest(
+    pins: _PredictionPins, inputs: _Inputs, timeout: float, rows: tuple[_MeshRow, ...] = ()
+) -> _MeshManifest:
+    return _MeshManifest(
+        corpus_programs=pins.corpus_programs,
+        reference_manifest_sha256=inputs.manifest.reference_manifest_sha256,
+        prediction_manifest_sha256=references._sha(_canonical(pins)),
+        oracle_lock_sha256=references._sha((oracle_run.ORACLE / "uv.lock").read_bytes()),
+        oracle_worker_sha256=references._sha(oracle_run.WORKER.read_bytes()),
+        oracle_timeout=timeout,
+        recipe=MeshRecipe(id=_CADRILLE_RECIPE_ID),
+        rows=rows,
+    )
+
+
+def _read_meshes(
+    directory: Path,
+    inputs: _Inputs,
+    pins: _PredictionPins,
+    predictions: dict[_Key, _Prediction],
+    *,
+    complete: bool,
+) -> tuple[_MeshManifest, dict[_Key, _MeshRow]]:
+    data = (directory / "manifest.json").read_bytes()
+    manifest = _MeshManifest.model_validate_json(data)
+    if data != _canonical(_mesh_manifest(pins, inputs, manifest.oracle_timeout, manifest.rows)):
+        raise ValueError("the mesh manifest differs from the reference, prediction or oracle pins")
+    rows: dict[_Key, _MeshRow] = {}
+    for row in manifest.rows:
+        stem = row.mesh.input.stem
+        key = row.checkpoint, stem
+        prediction = predictions.get(key)
+        if key in rows:
+            raise ValueError(f"{row.checkpoint}/{stem}: duplicate mesh record")
+        if prediction is None or prediction.status == "reserved":
+            raise ValueError(f"{row.checkpoint}/{stem}: missing terminal prediction evidence")
+        if row != _mesh_row(inputs, prediction, row.mesh.oracle):
+            raise ValueError(f"{row.checkpoint}/{stem}: mesh record differs from its prediction")
+        oracle = row.mesh.oracle
+        if oracle is not None:
+            model._read_mesh_stage(
+                (directory / row.checkpoint).resolve(), stem, oracle.mesh, oracle.solids
+            )
+        rows[key] = row
+    if list(rows) != sorted(rows):
+        raise ValueError("the mesh manifest must use canonical checkpoint and stem order")
+    if complete and len(rows) != len(_CHECKPOINTS) * len(inputs.clouds):
+        raise ValueError("mesh evidence is incomplete")
+    return manifest, rows
+
+
+def _capture_meshes(
+    bundle: Path,
+    c2: Path,
+    frozen: Path,
+    stems: Sequence[str],
+    timeout: float,
+    interrupts: _Interrupts,
+) -> _MeshManifest:
+    check_timeout(timeout)
+    directory = frozen / "meshes"
+    with model._locked(frozen):
+        inputs, pins, predictions = _verified_predictions(bundle, c2, frozen, complete=not stems)
+        selected_stems = model._selected_stems(stems, inputs.clouds)
+        selected = [(checkpoint, stem) for checkpoint in _CHECKPOINTS for stem in selected_stems]
+        for key in selected:
+            if key not in predictions or predictions[key].status == "reserved":
+                raise ValueError(f"{key[0]}/{key[1]}: missing terminal prediction evidence")
+        path = directory / "manifest.json"
+        manifest = _mesh_manifest(pins, inputs, timeout)
+        rows: dict[_Key, _MeshRow] = {}
+        if path.exists():
+            saved, rows = _read_meshes(directory, inputs, pins, predictions, complete=False)
+            if saved.oracle_timeout != timeout:
+                raise ValueError("the oracle timeout differs from the existing mesh manifest")
+        pending = [key for key in selected if key not in rows]
+        # A warden owns the in-flight job's deadline. Let the job finish before
+        # closing its oracle channel and returning the interrupt status.
+        interrupts.defer = True
+        try:
+            with ExitStack() as stack:
+                oracle = None
+                if any(predictions[key].program is not None for key in pending):
+                    interrupts.check()
+                    spec = prediction_mesh_spec()
+                    zygote = stack.enter_context(Zygote())
+                    oracle = stack.enter_context(oracle_run.OracleZygote(zygote, spec))
+                for count, key in enumerate(pending, start=1):
+                    interrupts.check()
+                    checkpoint, stem = key
+                    prediction = predictions[key]
+                    result = None
+                    if prediction.program is not None:
+                        assert oracle is not None
+                        result = model._capture_prediction_mesh(
+                            oracle,
+                            directory / checkpoint,
+                            stem,
+                            prediction.program,
+                            timeout=timeout,
+                        )
+                    rows[key] = _mesh_row(inputs, prediction, result)
+                    if count % _PROGRESS_INTERVAL == 0:
+                        print(
+                            f"captured {count}/{len(pending)} new mesh records",
+                            file=sys.stderr,
+                            flush=True,
+                        )
+            interrupts.check()
+            ordered = tuple(rows[key] for key in sorted(rows))
+            result_manifest = manifest.model_copy(update={"rows": ordered})
+            if result_manifest != _mesh_manifest(pins, inputs, timeout, ordered):
+                raise ValueError("the oracle pins changed during mesh capture")
+            if pending or not path.exists():
+                references._write_atomic(path, _canonical(result_manifest), sync=True)
+        finally:
+            interrupts.defer = False
+        interrupts.check()
+        return result_manifest
+
+
 def _main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     capture = actions.add_parser("capture", help="freeze local Cadrille predictions")
     capture.add_argument("--assets", type=Path, required=True)
-    capture.add_argument("--bundle", type=Path, required=True)
-    capture.add_argument("--c2", type=Path, required=True)
-    capture.add_argument("--frozen", type=Path, required=True)
-    capture.add_argument("--stem", action="append", default=[])
+    mesh = actions.add_parser("mesh", help="freeze oracle meshes of captured Cadrille predictions")
+    mesh.add_argument("--timeout", type=float, default=oracle_run.DEFAULT_TIMEOUT)
+    for action in (capture, mesh):
+        action.add_argument("--bundle", type=Path, required=True)
+        action.add_argument("--c2", type=Path, required=True)
+        action.add_argument("--frozen", type=Path, required=True)
+        action.add_argument("--stem", action="append", default=[])
     args = parser.parse_args()
     interrupts = _Interrupts()
     for signum in (signal.SIGINT, signal.SIGTERM):
         signal.signal(signum, interrupts.receive)
     try:
+        if args.action == "mesh":
+            manifest = _capture_meshes(
+                args.bundle, args.c2, args.frozen, args.stem, args.timeout, interrupts
+            )
+            meshed = sum(
+                row.mesh.oracle is not None and row.mesh.oracle.mesh.status == "ok"
+                for row in manifest.rows
+            )
+            print(f"{len(manifest.rows)} mesh records, {meshed} complete meshes")
+            return 0
         rows = _capture(
             args.bundle, args.c2, args.frozen, args.assets.resolve(), args.stem, interrupts
         )
     except _Interrupted as exc:
         return 128 + exc.signum
-    except (OSError, EOFError, ValueError) as exc:
+    except (OSError, EOFError, ValueError, SandboxUnavailable, oracle_run.ZygoteUnavailable) as exc:
         print(str(exc), file=sys.stderr)
         return 1
     extracted = sum(row.status == "ok" for row in rows.values())

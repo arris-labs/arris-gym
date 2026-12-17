@@ -521,6 +521,27 @@ def _verified_predictions(
     return pins, inputs, captures, predictions
 
 
+def _capture_prediction_mesh(
+    oracle: oracle_run.OracleZygote,
+    out: Path,
+    stem: str,
+    program: bytes,
+    *,
+    timeout: float,
+) -> PredictionMeshCapture[references.Artifact]:
+    text = program.decode("utf-8")
+    outcome = oracle.run(text, timeout=timeout)
+    result = parse_prediction_mesh(outcome, text, timeout=timeout)
+    return PredictionMeshCapture[references.Artifact](
+        status=result.status,
+        message=result.message,
+        program_sha256=result.program_sha256,
+        versions=result.versions,
+        solids=result.solids,
+        mesh=references._mesh_artifact(out, stem, result.mesh),
+    )
+
+
 def capture_meshes(
     bundle: Path,
     c2: Path,
@@ -545,17 +566,7 @@ def capture_meshes(
             program = programs[stem].program
             frozen = None
             if program is not None:
-                text = program.decode("utf-8")
-                outcome = oracle.run(text, timeout=timeout)
-                result = parse_prediction_mesh(outcome, text, timeout=timeout)
-                frozen = PredictionMeshCapture[references.Artifact](
-                    status=result.status,
-                    message=result.message,
-                    program_sha256=result.program_sha256,
-                    versions=result.versions,
-                    solids=result.solids,
-                    mesh=references._mesh_artifact(out, stem, result.mesh),
-                )
+                frozen = _capture_prediction_mesh(oracle, out, stem, program, timeout=timeout)
             rows.append(_mesh_row(programs[stem], captures[stem], frozen))
             if len(rows) % _CAPTURE_PROGRESS == 0:
                 print(

@@ -1159,6 +1159,14 @@ program outcome. The caller verifies the frame's program hash and solid,
 face and triangle counts before freezing the mesh.
 [Prediction mesh commands](../tests/fixtures/cadrecode-model/README.md#prediction-mesh-capture)
 
+Cadrille uses the same worker for both checkpoints. Its mesh manifest
+binds each outcome to a checkpoint, validation stem and the hash of the
+verified prediction record. It keeps oracle execution and tessellation
+outcomes for extracted programs and capture statuses for records without
+programs. A command interruption allows the active bounded job to finish
+before the oracle channel closes.
+[Cadrille mesh command](../tests/fixtures/cadrille/README.md#prediction-mesh-capture)
+
 Two measurements **agree** when volume, area, centroid and bounds are each
 inside the **agreement tolerance** (`fidelity/_agreement.py`, ADR-0005), set
 from the calibration set `tests/fixtures/fidelity/agree-*`; face counts are

@@ -84,6 +84,34 @@ still consumes its one attempt. Repeating a completed capture leaves
 its evidence byte-identical.
 [Recording fake decoder](capture/)
 
+## Prediction mesh capture
+
+Sync the isolated oracle environment and freeze the mesh evidence from
+the repository root. Add `--stem 0` for the two checkpoint records after
+the initial stem 0 capture.
+
+```sh
+uv sync --locked --project tools/oracle --python /usr/bin/python3.12
+uv run --locked --offline python tools/cadrille.py mesh \
+  --bundle tests/fixtures/cadrecode-references --c2 tests/fixtures/c2/cadrecode \
+  --frozen tests/fixtures/cadrille
+```
+
+The command regenerates and checks the shared clouds, verifies every
+stored prediction and requires both terminal prediction records for each
+requested stem before starting an oracle worker. The default 30 s
+program deadline can be set with `--timeout`. The mesh manifest pins
+that deadline, the oracle worker and lock, and the reference and prediction
+manifests. Each mesh record binds the checkpoint, stem, prediction record
+hash and program hash when a program exists. Payload paths are relative to
+`meshes/<checkpoint>/` and their hashes cover the uncompressed mesh.
+
+Each extracted program goes to a fresh oracle worker. A terminal capture
+failure carries its status and has no oracle outcome. The command verifies
+and reuses saved mesh records on resume. SIGINT and SIGTERM stop further
+dispatch after the active bounded job finishes and the worker channel
+closes. [Mesh tests](../../test_cadrille_mesh.py)
+
 ## Synthetic cloud probe
 
 The program-independent probe uses 256 positions on four 8 by 8 XY

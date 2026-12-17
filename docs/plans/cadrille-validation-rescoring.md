@@ -48,6 +48,9 @@ types, API forms, statuses and reward version unchanged.
   inputs and freezes the shared clouds under `--frozen`. A prediction
   manifest binds their digest and the three decoder files. One record
   per checkpoint and stem carries its reservation and terminal evidence.
+- `cadrille mesh [--stem STEM] [--timeout SECONDS]` uses the isolated
+  oracle worker for the extracted programs and freezes attributed
+  outcomes under `--frozen/meshes`.
 
 ### Baseline and commands
 
@@ -90,7 +93,7 @@ numeric or semantic work, **[3]** unproven algorithm, isolation or rule.
   Hypothesis arbitrary replies, truncation, empty output, durable attempt
   reservation and resume without redispatch. Interrupt the outer command
   with live descendants and verify cleanup using a recording fake decoder.
-- [ ] Step 4 **[3]** — Wire `cadrille mesh` to isolated oracle capture.
+- [x] Step 4 **[3]** — Wire `cadrille mesh` to isolated oracle capture.
   Bind each outcome to checkpoint, stem and program hash. Test full inputs
   with `--stem`, swapped records, hostile text under Hypothesis, worker
   death followed by success, missing predictions and outer command cleanup.
