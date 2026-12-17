@@ -525,6 +525,11 @@ The model pin, prompt, render hash, decoding settings and raw response for
 one official record ID, with its extracted program or capture failure. Both
 graders use the same captured program.
 
+**Cadrille validation cloud**:
+The frozen sequence of 256 XYZ positions supplied to Cadrille for one
+validation stem, identified by reference mesh hash, sampling recipe,
+seed, transform and payload hash.
+
 **CAD-Recode prediction**:
 The model and tokenizer revisions, frozen point cloud hash, decoding
 settings and raw response for one validation stem and sampling, with

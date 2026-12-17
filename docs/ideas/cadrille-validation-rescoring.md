@@ -1,6 +1,6 @@
 # Idea: cadrille-validation-rescoring
 
-- Status: Open
+- Status: Accepted (Q1 A, Q2 A)
 - Raised: 2026-12-17
 - Prompt (verbatim from the human): "cadrille-validation-rescoring"
 
@@ -45,9 +45,7 @@ version or `cq` expansion is needed.
 
 **Words.** [GLOSSARY.md](../../GLOSSARY.md) defines *CAD-Recode prediction*
 by stem, sampling and model identity. It already covers either checkpoint.
-Proposed entry for *Cadrille validation cloud* — The frozen ordered 256 XYZ
-positions supplied to Cadrille for one validation stem, identified by
-reference mesh hash, sampling recipe, seed, transform and payload hash.
+*Cadrille validation cloud* names the frozen input shared by both checkpoints.
 
 ## Options
 
@@ -114,3 +112,11 @@ For either source, capture A, both checkpoints, B, RL only, or C, SFT only?<br>
 *Later* — None.
 
 ## Decision
+
+Round 1 accepted on 2026-12-17 (“yes”).
+
+- **Q1 — A.** Reuse Gym's 968 original CAD-Recode validation references
+  and their target outcomes. Derive Cadrille validation clouds from the
+  frozen meshes.
+- **Q2 — A.** Capture one prediction per stem from each of the SFT and RL
+  checkpoints using identical cloud bytes for each pair.
