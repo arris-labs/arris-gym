@@ -110,7 +110,7 @@ numeric or semantic work, **[3]** unproven algorithm, isolation or rule.
   `$P/predictions` and `$P/meshes` with hashes, raw outputs, typed failures,
   licence and attribution. Verify 968 matching cloud pairs, one reservation
   per checkpoint and stem, and byte-stable resume with no new attempts.
-- [ ] Step 7 **[2]** **[conductor-run]** — Run step 5 twice locally to fresh
+- [x] Step 7 **[2]** **[conductor-run]** — Run step 5 twice locally to fresh
   directories. Compare and pin `$P/replay/{rows.jsonl,summary.json}` and
   `$P/local-profile.json` with the four slowest stems per stage, run and
   checkpoint plus 262. Start at ADR-0052/0055 deadlines of 10/5/5/30 s

@@ -1,0 +1,29 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "measures": {
+    "volume": 15949.745473277442,
+    "area": 17032.918427542885,
+    "centroid": [
+      -59.76640494347935,
+      -36.99999999999999,
+      -0.5318619051840042
+    ],
+    "bounds": [
+      [
+        -98.87438634081394,
+        -38.0,
+        -68.00000000000001
+      ],
+      [
+        -22.0,
+        -36.0,
+        67.08767845827917
+      ]
+    ],
+    "solids": 1,
+    "shells": 1,
+    "genus": 1
+  },
+  "xfail": "arris 0.14.0 refuses the extrusion with an internal arrangement error"
+}

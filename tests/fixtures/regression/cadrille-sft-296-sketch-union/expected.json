@@ -1,0 +1,29 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "measures": {
+    "volume": 39795.90041033575,
+    "area": 10251.924018691296,
+    "centroid": [
+      42.55797190065617,
+      62.52164025938065,
+      18.064417178123787
+    ],
+    "bounds": [
+      [
+        -49.0,
+        -5.0,
+        -4.0
+      ],
+      [
+        62.0,
+        80.0,
+        64.0
+      ]
+    ],
+    "solids": 2,
+    "shells": 2,
+    "genus": 0
+  },
+  "xfail": "arris 0.14.0 reports intersecting loops after the curved sketch union"
+}

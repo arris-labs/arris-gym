@@ -98,6 +98,28 @@ A defect a run measured, one block each:
 - State: raw | measured | regression/<slug> | fixed
 ```
 
+### cadrille-sft-296-sketch-union
+
+- Gym rejects the union of an extruded curved sketch and a disjoint
+  cylinder with self-intersecting loops and face intersections. The
+  CadQuery oracle accepts two solids on the reduced program.
+- Observed in the Cadrille SFT replay at `abf1a284`, CAD-Recode validation
+  revision `17d554bbc50a23de6cf6a742a3e0ed867f000153`, stem 296.
+- Reproduce with `uv run --locked --offline pytest -rx tests/test_regression.py -k cadrille-sft-296`.
+  The strict xfail requires the program to pass the checker and agree with
+  the oracle's solid count and measures.
+  [Reduction and oracle report](../tests/fixtures/regression/cadrille-sft-296-sketch-union/)
+
+### cadrille-sft-779-curved-cutout
+
+- Gym refuses an extruded curve and circular cutout with an internal
+  arrangement error. The CadQuery oracle accepts one solid on the reduced
+  program.
+- Observed in the Cadrille SFT replay at `abf1a284`, CAD-Recode validation
+  revision `17d554bbc50a23de6cf6a742a3e0ed867f000153`, stem 779.
+- Reproduce with `uv run --locked --offline pytest -rx tests/test_regression.py -k cadrille-sft-779`.
+  [Reduction and oracle report](../tests/fixtures/regression/cadrille-sft-779-curved-cutout/)
+
 ### workplane-clean-body-deadline
 
 - One x86-64 [CI gate](https://github.com/arris-labs/arris-gym/actions/runs/49518135426)

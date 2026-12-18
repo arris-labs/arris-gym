@@ -185,6 +185,46 @@ a value in seconds. Timings and worker count stay outside the canonical
 files.
 [Replay controls](replay/)
 
+Two local x86-64 replays in fresh directories produced byte-identical
+canonical files with one worker and zero timeouts. They took 2,003.524 s
+and 1,983.717 s. The step 6 gate overlapped the first run. Across both
+runs the slowest target admission, program execution, alignment and
+score took 2.267 s, 2.458 s, 0.721 s and 3.277 s, respectively.
+
+The local profile records each checkpoint's four slowest stems per
+timed stage in each run, ranked by descending duration and ascending
+numeric stem for ties. It includes the available stage times for stem
+262 in both runs. The 32 selected stems form the union of the ranked
+stems and 262.
+
+| Replay evidence | SHA-256 |
+| --- | --- |
+| [Canonical rows](replay/rows.jsonl) | `26951ee2332babd73c0112ecefb72f177d06ca5b9ec1807c2045a31c70a128aa` |
+| [Canonical summary](replay/summary.json) | `4f20db2c13a11b67c040c5a1397d0ec3118d75d4e49cd4321df9c8362ca7177c` |
+| [Local profile](local-profile.json) | `f2bbcf55f64ffc67f826d441e02e2262629d04673b124a4988ada3789f61dbc7` |
+| Replay digest | `45dc31096275b4d80f86766d7721c777bce9af5884508c58ba849b98ab6cbb16` |
+
+The local replay preserved all 968 stems per checkpoint, including 228
+failed target admissions. Each checkpoint admitted 740 targets, including
+19 disputed admissions. Gym scoring returned 41 SFT and 45 RL
+`arris.MeshFaceError` outcomes for crossing polygon segments. The
+canonical rows retain the native diagnostics and rewards.
+[Existing reduced scoring fixtures](../regression/cadrecode-prediction-score/)
+
+The oracle accepted SFT stem 296, while Gym's checker reported
+self-intersecting loops. SFT stem 779 also passed the oracle, while Gym
+reported an internal face arrangement error. Both reduced cases require
+agreement with the oracle in strict xfails.
+[Stem 296 reduction](../regression/cadrille-sft-296-sketch-union/) ·
+[Stem 779 reduction](../regression/cadrille-sft-779-curved-cutout/)
+
+SFT stems 5 and 887 and RL stem 627 reproduce known kernel refusal classes
+on otherwise valid oracle outcomes. Their frozen rows carry the original
+messages.
+[Dangling section edge](../regression/cq-keyway-tangent-to-bore-chamfer-rim/) ·
+[Missing arrangement region](../regression/cq-chamfers-overlap-on-a-face/) ·
+[Plane and line intersection](../regression/cq-polygon-on-slab-fuse/)
+
 ## Synthetic cloud probe
 
 The program-independent probe uses 256 positions on four 8 by 8 XY
