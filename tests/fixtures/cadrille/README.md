@@ -182,6 +182,11 @@ shared IoU success transitions under `paired_iou`. Successful zero IoU
 counts toward a transition. The summary counts missing and failed
 Chamfer separately from observed distances.
 
+Generate the validation report with `tools/cadrille.py report --out FILE`.
+Pass `--replay DIR` to check newly generated rows and summary against the
+native-verified pins before rendering.
+[Report and regeneration commands](../../../docs/reports/cadrille-validation-rescoring.md#reproduce)
+
 `diagnostics.json` records the run settings, dependency versions, machine,
 wall time and native Gym messages. Read per-stage times at
 `jobs[checkpoint][stem]["stage_seconds"]`. The stage keys are `target`,

@@ -54,6 +54,8 @@ types, API forms, statuses and reward version unchanged.
 - `cadrille replay --workers 1 --out DIR [--stem STEM]` verifies all frozen
   inputs before grading. It writes canonical `rows.jsonl`, `summary.json`
   and per-checkpoint, per-stem `diagnostics.json`.
+- `cadrille report --out FILE [--replay DIR]` accepts the native-verified
+  canonical replay files and writes the validation comparison.
 
 ### Baseline and commands
 
@@ -124,7 +126,7 @@ numeric or semantic work, **[3]** unproven algorithm, isolation or rule.
   Block on timeout, inadequate margin or drift. Use deadlines measured by this
   step, record calibration in an ADR and regenerate affected pins and
   rerun probes after changes. Verify full artefacts and original digests.
-- [ ] Step 9 **[2]** — Generate `docs/reports/cadrille-validation-rescoring.md`
+- [x] Step 9 **[2]** — Generate `docs/reports/cadrille-validation-rescoring.md`
   with `cadrille report --out FILE` from verified pins. Test byte regeneration
   and rejection of altered summaries. Include source limits, reproduction
   commands, CI links, hashes, stage losses and checkpoint transitions.

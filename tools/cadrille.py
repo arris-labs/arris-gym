@@ -28,6 +28,7 @@ import oracle_run
 from _cadrecode_capture import PredictionMeshCapture, Sha256, prediction_mesh_spec
 from _cadrecode_metrics import _CADRILLE_RECIPE_ID, MeshRecipe
 from _cadrecode_sampling import CadrilleCloudRecipe, cloud_seed, sample_cloud
+from _cadrille_report import PINNED_REPLAY, write_report
 from arris_gym.census import cadrecode
 from arris_gym.sandbox import Sandbox, SandboxUnavailable
 from arris_gym.sandbox._run import check_timeout, current_versions
@@ -912,6 +913,9 @@ def _main(argv: Sequence[str] | None = None) -> int:
             f"--{stage}-timeout", type=float, default=getattr(defaults, f"{stage}_timeout")
         )
     replay.add_argument("--workers", type=int, default=defaults.workers)
+    report = actions.add_parser("report", help="render the report from the verified replay pins")
+    report.add_argument("--replay", type=Path, default=PINNED_REPLAY)
+    report.add_argument("--out", type=Path, required=True)
     for action in (capture, mesh, replay):
         action.add_argument("--bundle", type=Path, required=True)
         action.add_argument("--c2", type=Path, required=True)
@@ -922,6 +926,9 @@ def _main(argv: Sequence[str] | None = None) -> int:
     for signum in (signal.SIGINT, signal.SIGTERM):
         signal.signal(signum, interrupts.receive)
     try:
+        if args.action == "report":
+            write_report(args.replay, args.out)
+            return 0
         if args.action == "replay":
             summary = _replay(
                 args.bundle,
