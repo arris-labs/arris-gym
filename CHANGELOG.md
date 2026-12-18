@@ -5,6 +5,15 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+## 0.5.0 — 2026-12-18
+
+- Compare Gym scores with the published benchmark metrics in the
+  [C3 replay reports](https://github.com/arris-labs/arris-gym/blob/v0.5.0/docs/ROADMAP.md#c3--re-scored-benchmarks).
+  The reports cover BenchCAD Vision2Code with up to three retries using
+  Gym error feedback, plus CAD-Recode and Cadrille validation. The
+  offline replays count every frozen input and reproduce on x86-64 and
+  aarch64.
+
 ## 0.4.1 — 2026-12-13
 
 - Read separated pieces from one STEP part as a single checked target
