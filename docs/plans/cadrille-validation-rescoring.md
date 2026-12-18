@@ -105,7 +105,7 @@ numeric or semantic work, **[3]** unproven algorithm, isolation or rule.
   checkpoint, reject mismatched hashes and duplicate or missing rows.
   Test full inputs with `--stem`, byte identity across workers, arbitrary
   program text and the paired accounting fixture below.
-- [ ] Step 6 **[2]** **[conductor-run]** — Run `cadrille capture --stem 0`,
+- [x] Step 6 **[2]** **[conductor-run]** — Run `cadrille capture --stem 0`,
   resume with `cadrille capture`, then `cadrille mesh`. Freeze `$P/clouds`,
   `$P/predictions` and `$P/meshes` with hashes, raw outputs, typed failures,
   licence and attribution. Verify 968 matching cloud pairs, one reservation

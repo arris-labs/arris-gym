@@ -84,6 +84,18 @@ still consumes its one attempt. Repeating a completed capture leaves
 its evidence byte-identical.
 [Recording fake decoder](capture/)
 
+The frozen capture contains 968 cloud pairs. For each stem, both prediction
+records name the same cloud SHA-256 from the cloud manifest and each has one
+attempt. The initial stem 0 capture was followed by the full capture. A server
+restart interrupted the run between dispatches. Resuming added the final 167
+RL records and preserved the SHA-256 of every previously written file.
+A second resume preserved all 2,906 cloud and prediction files byte for byte.
+
+| Checkpoint | Attempts | Completed with program | Truncated stems |
+| --- | ---: | ---: | --- |
+| SFT | 968 | 966 | [504](predictions/cadrille/504.json), [958](predictions/cadrille/958.json) |
+| RL | 968 | 967 | [139](predictions/cadrille-rl/139.json) |
+
 ## Prediction mesh capture
 
 Sync the isolated oracle environment and freeze the mesh evidence from
@@ -111,6 +123,33 @@ failure carries its status and has no oracle outcome. The command verifies
 and reuses saved mesh records on resume. SIGINT and SIGTERM stop further
 dispatch after the active bounded job finishes and the worker channel
 closes. [Mesh tests](../../test_cadrille_mesh.py)
+
+All 1,936 prediction records have a mesh outcome. CadQuery 2.3.0 with
+OCP 7.9.3.0 saved 1,715 mesh payloads, including 19 from invalid shapes.
+The mesh-grade rules handle validity separately. The oracle returned zero
+timeouts and zero crashes.
+
+| Checkpoint | Oracle OK | Invalid | Runtime | Syntax | No result | Truncated before oracle |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| SFT | 753 | 98 | 113 | 1 | 1 | 2 |
+| RL | 948 | 10 | 7 | 2 | 0 | 1 |
+
+Five valid SFT outcomes report a face without triangulation, at stems
+[253](predictions/cadrille/253.json), [296](predictions/cadrille/296.json),
+[482](predictions/cadrille/482.json), [564](predictions/cadrille/564.json)
+and [941](predictions/cadrille/941.json). Another 89 tessellation failures
+occurred on invalid shapes. The frozen mesh manifest stores the original
+messages alongside each outcome. The original prediction mesh fixture has
+the same missing-triangulation outcome on six valid shapes. The oracle
+test covers independent validity and tessellation results.
+[Original mesh manifest](../cadrecode-model/meshes/manifest.json) ·
+[Oracle test](../../test_cadrecode_model_mesh.py)
+
+| Manifest | SHA-256 |
+| --- | --- |
+| [Clouds](clouds/manifest.json) | `244ce4904c54c643cccffb34a67e8a68ee46d60bc975b64110d86a546f8fa986` |
+| [Predictions](predictions/manifest.json) | `192844879a246dec98c4ea8ee27ad71746457c163199a00b2139089bf1b233e3` |
+| [Meshes](meshes/manifest.json) | `35216e2e8e73bc96d0879bb0d115d00fbba64b843ef43c1e40a3d2bd680b0e48` |
 
 ## Offline replay
 
