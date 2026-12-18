@@ -60,6 +60,10 @@ question, a second miss). Reporting after one step and waiting for another
    without a shell timeout and collect its exit status. A subagent that
    cannot receive completion hands the staged commit to the conductor.
    A whole-corpus re-run belongs to the conductor and runs in the background.
+   Before committing corpus pins, review failure counts by stage, status
+   and exact diagnostic, including singletons. For CAD-Recode and Cadrille
+   run `python3 tools/replay_failures.py DIR/rows.jsonl`. Inspect examples
+   of new failures and commit any required regression fixtures with the pins.
    For a change to what a program builds or scores, look at the result
    (`inspect` skill) before trusting a green test.
 4. Read your own `git diff --cached` against `.agents/review.md` and
