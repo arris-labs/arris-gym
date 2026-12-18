@@ -1,0 +1,209 @@
+name: Cadrille validation model replay
+
+on:
+  push:
+    branches: [plan/cadrille-validation-rescoring]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  BUNDLE: tests/fixtures/cadrecode-references
+  C2: tests/fixtures/c2/cadrecode
+  FROZEN: tests/fixtures/cadrille
+  TARGET_TIMEOUT: '10'
+  PROGRAM_TIMEOUT: '5'
+  ALIGNMENT_TIMEOUT: '5'
+  SCORE_TIMEOUT: '30'
+  # ADR-0055 retained at least 2 s of headroom under every bounded stage.
+  MIN_HEADROOM_SECONDS: '2'
+
+jobs:
+  timing:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Record machine data
+        run: |
+          out="$RUNNER_TEMP/cadrille-timing"
+          mkdir "$out"
+          {
+            printf 'commit=%s\nrunner_os=%s\nrunner_arch=%s\n' "$GITHUB_SHA" "$RUNNER_OS" "$RUNNER_ARCH"
+            uname -a
+            lscpu
+            getconf GNU_LIBC_VERSION
+          } | tee "$out/machine.txt"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Select the profiled stems and their pinned rows
+        run: |
+          uv run --locked --offline python - "$FROZEN" "$RUNNER_TEMP/cadrille-timing" <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          frozen, out = map(Path, sys.argv[1:])
+          profile = json.loads((frozen / "local-profile.json").read_bytes())
+          deadlines = {stage: float(os.environ[f"{stage.upper()}_TIMEOUT"])
+                       for stage in ("target", "program", "alignment", "score")}
+          if profile["deadlines_seconds"] != deadlines:
+              raise SystemExit("The local profile must use the workflow deadlines")
+          stems = profile["selected_stems"]
+          selected = set(stems)
+          if len(selected) != len(stems) or "262" not in selected:
+              raise SystemExit("The local profile must contain unique selected stems including 262")
+
+          # Keep canonical JSONL bytes, including 64-bit cloud seeds.
+          matched = []
+          with (
+              (frozen / "replay/rows.jsonl").open("rb") as pinned,
+              (out / "pinned-rows.jsonl").open("wb") as expected,
+          ):
+              for line in pinned:
+                  row = json.loads(line)
+                  stem = row["cloud"]["stem"]
+                  if stem in selected:
+                      expected.write(line)
+                      matched.append((row["checkpoint"], stem))
+          expected_pairs = {(checkpoint, stem) for checkpoint in ("cadrille", "cadrille-rl")
+                            for stem in selected}
+          if len(matched) != len(expected_pairs) or set(matched) != expected_pairs:
+              raise SystemExit("Every selected stem must have one pinned row per checkpoint")
+          (out / "stems.txt").write_text("\n".join(stems) + "\n", encoding="utf-8")
+          PY
+      - name: Replay the profiled stems offline
+        id: probe
+        run: |
+          out="$RUNNER_TEMP/cadrille-timing"
+          mapfile -t stems < "$out/stems.txt"
+          selection=()
+          for stem in "${stems[@]}"; do
+            selection+=(--stem "$stem")
+          done
+          /usr/bin/time --output="$out/wall.txt" --format='wall_seconds=%e' \
+            uv run --locked --offline python tools/cadrille.py replay \
+              --bundle "$BUNDLE" --c2 "$C2" --frozen "$FROZEN" --out "$out/replay" \
+              --workers 1 --target-timeout "$TARGET_TIMEOUT" --program-timeout "$PROGRAM_TIMEOUT" \
+              --alignment-timeout "$ALIGNMENT_TIMEOUT" --score-timeout "$SCORE_TIMEOUT" \
+              "${selection[@]}" 2>&1 | tee "$out/replay.log"
+      - name: Measure headroom under each deadline
+        run: |
+          out="$RUNNER_TEMP/cadrille-timing"
+          jq --argjson minimum "$MIN_HEADROOM_SECONDS" '
+            . as $diagnostics |
+            [
+              ["target", .target_timeout],
+              ["program", .program_timeout],
+              ["alignment", .alignment_timeout],
+              ["score", .score_timeout],
+              ["mesh_grade", null]
+            ] | map(
+              . as [$stage, $deadline] |
+              [
+                $diagnostics.jobs | to_entries[] |
+                .key as $checkpoint | .value | to_entries[] |
+                select(.value.stage_seconds | has($stage)) |
+                {checkpoint: $checkpoint, stem: .key, seconds: .value.stage_seconds[$stage]}
+              ] | max_by(.seconds) // error("missing " + $stage + " timings") |
+              . + {
+                stage: $stage,
+                deadline_seconds: $deadline,
+                headroom_seconds: (if $deadline == null then null else $deadline - .seconds end)
+              }
+            ) |
+            {
+              licence: $diagnostics.licence,
+              attribution: $diagnostics.attribution,
+              stages: .,
+              min_headroom_seconds: $minimum,
+              passed: all(.[]; .deadline_seconds == null or .headroom_seconds >= $minimum)
+            }
+          ' "$out/replay/diagnostics.json" | tee "$out/headroom.json"
+          jq -e '.passed' "$out/headroom.json"
+      - name: Require matching pinned slice rows with zero timeouts
+        if: ${{ !cancelled() && steps.probe.outcome == 'success' }}
+        run: |
+          out="$RUNNER_TEMP/cadrille-timing"
+          mapfile -t stems < "$out/stems.txt"
+          jq -e --argjson stems "${#stems[@]}" '
+            .records == 2 * $stems and .corpus_programs == 968 and
+            (.checkpoints | keys == ["cadrille", "cadrille-rl"] and
+              all(.[]; .records == $stems and .timeouts == {}))
+          ' "$out/replay/summary.json"
+          sha256sum "$out/pinned-rows.jsonl" "$out/replay/rows.jsonl" | tee "$out/checksums.txt"
+          cmp "$out/pinned-rows.jsonl" "$out/replay/rows.jsonl"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: cadrille-timing-${{ matrix.os }}
+          path: ${{ runner.temp }}/cadrille-timing/
+          if-no-files-found: error
+
+  replay:
+    needs: timing
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Record machine data
+        run: |
+          out="$RUNNER_TEMP/cadrille-replay"
+          mkdir "$out"
+          {
+            printf 'commit=%s\nrunner_os=%s\nrunner_arch=%s\n' "$GITHUB_SHA" "$RUNNER_OS" "$RUNNER_ARCH"
+            uname -a
+            lscpu
+            getconf GNU_LIBC_VERSION
+          } | tee "$out/machine.txt"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Replay both checkpoints offline
+        run: |
+          out="$RUNNER_TEMP/cadrille-replay"
+          /usr/bin/time --output="$out/wall.txt" --format='wall_seconds=%e' \
+            uv run --locked --offline python tools/cadrille.py replay \
+              --bundle "$BUNDLE" --c2 "$C2" --frozen "$FROZEN" --out "$out/replay" \
+              --workers 1 --target-timeout "$TARGET_TIMEOUT" --program-timeout "$PROGRAM_TIMEOUT" \
+              --alignment-timeout "$ALIGNMENT_TIMEOUT" --score-timeout "$SCORE_TIMEOUT" \
+              2>&1 | tee "$out/replay.log"
+      - name: Require matching pinned rows and summary and verify checkpoint accounting
+        run: |
+          out="$RUNNER_TEMP/cadrille-replay"
+          jq -e '
+            .records == 1936 and .corpus_programs == 968 and .paired_iou.denominator == 968 and
+            (.checkpoints | keys == ["cadrille", "cadrille-rl"] and all(.[];
+              .records == 968 and .admitted_targets == 740 and .target_failures == 228 and
+              .disputed_admitted_targets == 19 and .timeouts == {}))
+          ' "$out/replay/summary.json"
+          jq -es '
+            group_by(.checkpoint) | map(map(.cloud.stem) | sort) |
+            length == 2 and .[0] == .[1] and (.[0] | length == 968 and (unique | length == 968))
+          ' "$out/replay/rows.jsonl"
+          sha256sum "$FROZEN/replay/"{rows.jsonl,summary.json} "$out/replay/"{rows.jsonl,summary.json} \
+            | tee "$out/checksums.txt"
+          cmp "$FROZEN/replay/rows.jsonl" "$out/replay/rows.jsonl"
+          cmp "$FROZEN/replay/summary.json" "$out/replay/summary.json"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: cadrille-replay-${{ matrix.os }}
+          path: ${{ runner.temp }}/cadrille-replay/
+          if-no-files-found: error
