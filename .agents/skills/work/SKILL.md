@@ -106,9 +106,12 @@ question, a second miss). Reporting after one step and waiting for another
 - One step per commit, its box ticked only when its test ran.
 - Start one background wait per gate, test run or CI run and use its
   completion notification. If the harness has no notification, use a
-  blocking wait on the existing job. In Codex, when waiting only for a
-  hand-back, call `wait_agent` with `timeout_ms: 600000`. A message wakes it
-  early. Use a shorter wait only when another scheduled action is due.
+  blocking wait on the existing job. In Codex, use
+  `tools.write_stdin({session_id, chars: "", yield_time_ms: 300000})`
+  inside `functions.exec`. If the cell yields, resume it with
+  `functions.wait({cell_id, yield_time_ms: 300000})`. For a hand-back,
+  call `wait_agent` with `timeout_ms: 600000`. A message wakes it early.
+  Shorten a wait only when another scheduled action is due.
 - A failing hook is fixed, or the step stops and says why; `--no-verify`
   is never the way past it.
 - A case that will not pass with the design as written is an open question
