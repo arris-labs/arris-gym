@@ -325,6 +325,12 @@ all rows and the summary byte for byte on x86-64 and aarch64 with zero
 timeouts. Mesh IoU succeeds on 139 stems and Gym IoU succeeds on 25,
 all shared with the mesh grader.
 
+The [Cadrille validation replay](reports/cadrille-validation-rescoring.md)
+reproduces all 1,936 frozen records on x86-64 and aarch64 with zero
+timeouts. Mesh and Gym IoU both succeed on 486 SFT stems and 673 RL stems.
+Across the 968 paired inputs, RL retains 451 joint successes, gains 222
+and loses 35.
+
 **In.** Re-score BenchCAD first, then CAD-Recode validation. Include
 Text2CAD-Bench if its data is released and the licence permits use. Run one-shot
 frontier baselines and up to three retries with error feedback, plus open

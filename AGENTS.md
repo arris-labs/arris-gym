@@ -52,6 +52,8 @@ matches on both architectures across 968 inputs, with 740 admitted targets,
 139 mesh IoUs and 25 Gym IoUs.
 The [Vision2Code retry replay](docs/reports/benchcad-vision2code-retries.md)
 matches on both architectures, with nine repairs across eleven eligible IDs.
+The [Cadrille replay](docs/reports/cadrille-validation-rescoring.md) matches all
+1,936 rows on both architectures, with 486 SFT and 673 RL joint IoUs.
 
 ## Rules that are not derivable from the code
 

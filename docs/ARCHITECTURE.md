@@ -26,7 +26,7 @@ tools/cadrecode_model.py  CAD-Recode prediction capture, oracle mesh capture and
 tools/cadrecode_model_report.py  reproducible report from verified CAD-Recode replay rows
 tools/cadrecode_inference/  locked CAD-Recode CUDA decoder environment, invoked as a subprocess
 tools/cadrille_inference/  locked Cadrille point-cloud CUDA decoder, invoked as a subprocess
-tools/cadrille.py          freeze shared validation clouds and replay checkpoint predictions
+tools/cadrille.py          capture shared validation clouds, replay two checkpoints and generate their report
 ```
 
 Later cycles add `describe/`, `synth/`, `train/` (behind the `[train]` extra)
@@ -1594,8 +1594,15 @@ accounting rules, and the stems that retain, gain or lose an IoU from both
 graders across SFT and RL. The summary binds the row file and the four
 input manifests by hash. Native Gym process termination messages and stage
 timings stay in `diagnostics.json`.
+The replay environment builds the pinned Manifold source with floating-point
+contraction disabled. Native timing jobs check all profiled stems and the
+six stems that exposed drift in the stock wheel before either full replay.
+`tools/cadrille.py report --out FILE` verifies the canonical replay files
+and regenerates the comparison.
 [ADR-0058](adr/0058-freeze-cadrille-clouds-and-grade-in-the-reference-frame.md) ·
-[Cadrille replay command](../tests/fixtures/cadrille/README.md#offline-replay)
+[ADR-0059](adr/0059-calibrate-the-cadrille-replay-deadlines.md) ·
+[Cadrille replay command](../tests/fixtures/cadrille/README.md#offline-replay) ·
+[Cadrille comparison](reports/cadrille-validation-rescoring.md)
 
 `arris-gym rescore benchcad [--slice F] [--targets F] [--out DIR] [--workers N] [--program-timeout SECONDS] [--score-timeout SECONDS]`
 (the `[corpus]` extra) runs the 300 slice programs under `cq`, scores each

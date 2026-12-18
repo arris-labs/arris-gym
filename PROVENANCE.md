@@ -408,7 +408,11 @@ the benchmark scorers used for comparison. No source code is copied.
   seeded metric draws. Cadrille's evaluator normalizes predictions
   individually and offers trimmed Chamfer statistics. Original validation
   inputs and derived artefacts inherit CC-BY-NC-4.0.
-  [ADR-0058](docs/adr/0058-freeze-cadrille-clouds-and-grade-in-the-reference-frame.md)
+  Cadrille replay builds the Manifold 3.1.1 source from the archive pinned
+  in the root lock and uses the separately hashed Clipper2 1.5.2 archive.
+  [ADR-0058](docs/adr/0058-freeze-cadrille-clouds-and-grade-in-the-reference-frame.md) ·
+  [ADR-0059](docs/adr/0059-calibrate-the-cadrille-replay-deadlines.md) ·
+  [Setup and source pins](tools/setup_cadrille_replay.sh)
 
   | Source bytes | SHA-256 |
   | --- | --- |

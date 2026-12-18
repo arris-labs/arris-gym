@@ -1,5 +1,8 @@
 # Cadrille validation rescoring
 
+[Generated report](../../../docs/reports/cadrille-validation-rescoring.md) ·
+[Native x86-64 and aarch64 replay](https://github.com/arris-labs/arris-gym/actions/runs/50216913440)
+
 The Cadrille SFT and RL checkpoint evidence in this directory is derived
 from weights by Maksim Kolodiazhnyi et al., licensed CC-BY-NC-4.0.
 The validation cloud and scoring frames are defined by ADR-0058.
