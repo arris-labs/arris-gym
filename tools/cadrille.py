@@ -171,6 +171,7 @@ class _ReplayRow(model._ReplayRow):
 
 class _ReplaySettings(model._ReplaySettings):
     target_timeout: float = 10.0  # ADR-0052 and ADR-0055 reference deadline
+    program_timeout: float = 10.0  # ADR-0059 native replay calibration
 
 
 class _Decoded(BaseModel):

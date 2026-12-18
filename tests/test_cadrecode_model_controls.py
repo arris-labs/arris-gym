@@ -5,8 +5,10 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import platform
 from collections import Counter
 from fractions import Fraction
+from importlib.metadata import distribution
 from itertools import pairwise
 from pathlib import Path
 from typing import TypedDict, cast
@@ -215,6 +217,25 @@ def test_nested_cube_mesh_grade_is_exact() -> None:
     assert iou == (Fraction(inner) / Fraction(outer)) ** 3
     assert measure.iou.status == "ok", measure.iou.message
     assert measure.iou.payload == float(iou)
+
+
+@pytest.mark.xfail(
+    platform.machine() == "aarch64"
+    and distribution("manifold3d").read_text("direct_url.json") is None,
+    reason="the aarch64 Manifold wheel moves the Cadrille prism intersection by one ULP",
+)
+def test_cadrille_prism_intersection_has_exact_section_iou() -> None:
+    """Two prisms over the same x interval have the IoU of their yz sections."""
+    path = _PATH.parent.parent / "regression" / "cadrille-mesh-intersection" / "expected.json"
+    expected = json.loads(path.read_bytes())
+    meshes = []
+    for side in ("reference", "prediction"):
+        vertices = np.asarray(expected[side]["vertices"], dtype=np.float64)
+        triangles = np.asarray(expected[side]["triangles"], dtype=np.intp)
+        solid = ((vertices, triangles),)
+        meshes.append((solid,))
+    reference, prediction = meshes
+    assert _mesh_iou(reference, prediction) == float(Fraction(expected["exact_iou"]))
 
 
 def test_invalidity_controls_preserve_surface_and_volume_evidence() -> None:

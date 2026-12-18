@@ -64,8 +64,8 @@ on Ubuntu 24.04 x86-64 and aarch64 (arris 0.14.0, NumPy 2.3.4, Manifold
 Run the linked `tools/cadrecode_model.py replay` command afresh in step 8.
 These counts impose no minimum on either Cadrille checkpoint.
 
-Proposed commands from the repository root. Each stage reads its predecessors
-under `$P`. Only capture needs local verified GPU assets.
+Use these commands for capture and mesh from the repository root. Each stage
+reads its predecessors under `$P`. Only capture needs local verified GPU assets.
 
 ```sh
 F=tests/fixtures
@@ -75,6 +75,9 @@ cadrille() {
     --bundle "$F/cadrecode-references" --c2 "$F/c2/cadrecode" --frozen "$P"
 }
 ```
+
+For replay, use the separate source-build environment in the
+[fixture instructions](../../tests/fixtures/cadrille/README.md#offline-replay).
 
 ## Steps
 
@@ -115,7 +118,7 @@ numeric or semantic work, **[3]** unproven algorithm, isolation or rule.
   `$P/local-profile.json` with the four slowest stems per stage, run and
   checkpoint plus 262. Start at ADR-0052/0055 deadlines of 10/5/5/30 s
   for target/program/alignment/score. Record timings and any failures.
-- [ ] Step 8 **[3]** **[CI]** **[conductor-run]** — Extend existing replay
+- [x] Step 8 **[3]** **[CI]** **[conductor-run]** — Extend existing replay
   triggers and add Cadrille CI on both Ubuntu architectures. Compare step 7's
   selected rows at one worker on both before either full Cadrille job.
   Block on timeout, inadequate margin or drift. Use deadlines measured by this
@@ -161,4 +164,9 @@ numeric or semantic work, **[3]** unproven algorithm, isolation or rule.
   The decoder disables them to enforce greedy generation. The
   [synthetic probe](../../tests/fixtures/cadrille/README.md#synthetic-cloud-probe)
   reached EOS and repeated the same tokens in both arms.
-- ⚠ OPEN: Agent settles replay deadlines from both architectures in step 8.
+- **Settled in step 8.** [ADR-0059](../adr/0059-calibrate-the-cadrille-replay-deadlines.md)
+  sets deadlines of 10/10/5/30 s and a 2 s timing margin. It pins a
+  Manifold source build for Cadrille after detecting six one-ULP
+  volumetric IoU differences in the aarch64 wheel. The timing gate adds
+  those six stems to the 32 profiled stems. Both final full replays
+  reproduced the local canonical files byte for byte with zero timeouts.
