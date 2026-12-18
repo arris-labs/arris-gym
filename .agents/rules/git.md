@@ -23,6 +23,9 @@
   `exec_command` and `yield_time_ms: 1000`. Keep the returned session ID
   and use `write_stdin` to wait for its exit status. Query individual jobs
   when a result can change the next action. Verify artifacts after the watch exits.
+  If collecting artifacts before a workflow finishes, select them with
+  `gh run download <run-id> -n NAME` or `-p 'PATTERN'`. Give each batch
+  a fresh `--dir` so later downloads cannot collide with earlier files.
   In Codex, when only waiting for a running command, use `write_stdin` with
   `yield_time_ms: 300000` and an outer wait at least as long. Shorten the
   wait only when another scheduled action is due.
