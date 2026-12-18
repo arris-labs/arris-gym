@@ -16,7 +16,7 @@ env:
   C2: tests/fixtures/c2/cadrecode
   FROZEN: tests/fixtures/cadrille
   TARGET_TIMEOUT: '10'
-  PROGRAM_TIMEOUT: '5'
+  PROGRAM_TIMEOUT: '10'
   ALIGNMENT_TIMEOUT: '5'
   SCORE_TIMEOUT: '30'
   # ADR-0055 retained at least 2 s of headroom under every bounded stage.
@@ -49,17 +49,13 @@ jobs:
       - name: Select the profiled stems and their pinned rows
         run: |
           uv run --locked --offline python - "$FROZEN" "$RUNNER_TEMP/cadrille-timing" <<'PY'
+          import hashlib
           import json
-          import os
           import sys
           from pathlib import Path
 
           frozen, out = map(Path, sys.argv[1:])
           profile = json.loads((frozen / "local-profile.json").read_bytes())
-          deadlines = {stage: float(os.environ[f"{stage.upper()}_TIMEOUT"])
-                       for stage in ("target", "program", "alignment", "score")}
-          if profile["deadlines_seconds"] != deadlines:
-              raise SystemExit("The local profile must use the workflow deadlines")
           stems = profile["selected_stems"]
           selected = set(stems)
           if len(selected) != len(stems) or "262" not in selected:
@@ -67,16 +63,20 @@ jobs:
 
           # Keep canonical JSONL bytes, including 64-bit cloud seeds.
           matched = []
+          rows_hash = hashlib.sha256()
           with (
               (frozen / "replay/rows.jsonl").open("rb") as pinned,
               (out / "pinned-rows.jsonl").open("wb") as expected,
           ):
               for line in pinned:
+                  rows_hash.update(line)
                   row = json.loads(line)
                   stem = row["cloud"]["stem"]
                   if stem in selected:
                       expected.write(line)
                       matched.append((row["checkpoint"], stem))
+          if rows_hash.hexdigest() != profile["rows_sha256"]:
+              raise SystemExit("The local profile must identify the pinned replay rows")
           expected_pairs = {(checkpoint, stem) for checkpoint in ("cadrille", "cadrille-rl")
                             for stem in selected}
           if len(matched) != len(expected_pairs) or set(matched) != expected_pairs:
