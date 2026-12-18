@@ -15,6 +15,7 @@ env:
   BUNDLE: tests/fixtures/cadrecode-references
   C2: tests/fixtures/c2/cadrecode
   FROZEN: tests/fixtures/cadrille
+  UV_PROJECT_ENVIRONMENT: .scratch/cadrille-replay-venv
   TARGET_TIMEOUT: '10'
   PROGRAM_TIMEOUT: '10'
   ALIGNMENT_TIMEOUT: '5'
@@ -45,10 +46,15 @@ jobs:
           persist-credentials: false
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --locked
-      - name: Select the profiled stems and their pinned rows
+      - name: Set up the Cadrille replay environment
+        run: tools/setup_cadrille_replay.sh 2>&1 | tee "$RUNNER_TEMP/cadrille-timing/build.log"
+      - name: Check the exact prism intersection
         run: |
-          uv run --locked --offline python - "$FROZEN" "$RUNNER_TEMP/cadrille-timing" <<'PY'
+          uv run --offline --no-sync pytest --runxfail \
+            tests/test_cadrecode_model_controls.py::test_cadrille_prism_intersection_has_exact_section_iou
+      - name: Select the profiled and regression stems and their pinned rows
+        run: |
+          uv run --offline --no-sync python - "$FROZEN" "$RUNNER_TEMP/cadrille-timing" <<'PY'
           import hashlib
           import json
           import sys
@@ -56,10 +62,11 @@ jobs:
 
           frozen, out = map(Path, sys.argv[1:])
           profile = json.loads((frozen / "local-profile.json").read_bytes())
-          stems = profile["selected_stems"]
-          selected = set(stems)
-          if len(selected) != len(stems) or "262" not in selected:
+          profiled = profile["selected_stems"]
+          if len(set(profiled)) != len(profiled) or "262" not in profiled:
               raise SystemExit("The local profile must contain unique selected stems including 262")
+          # Include the six stems where the first native full replay differed.
+          selected = set(profiled) | {"230", "310", "625", "723", "759", "813"}
 
           # Keep canonical JSONL bytes, including 64-bit cloud seeds.
           matched = []
@@ -81,9 +88,9 @@ jobs:
                             for stem in selected}
           if len(matched) != len(expected_pairs) or set(matched) != expected_pairs:
               raise SystemExit("Every selected stem must have one pinned row per checkpoint")
-          (out / "stems.txt").write_text("\n".join(stems) + "\n", encoding="utf-8")
+          (out / "stems.txt").write_text("\n".join(sorted(selected, key=int)) + "\n", encoding="utf-8")
           PY
-      - name: Replay the profiled stems offline
+      - name: Replay the timing selection offline
         id: probe
         run: |
           out="$RUNNER_TEMP/cadrille-timing"
@@ -93,7 +100,7 @@ jobs:
             selection+=(--stem "$stem")
           done
           /usr/bin/time --output="$out/wall.txt" --format='wall_seconds=%e' \
-            uv run --locked --offline python tools/cadrille.py replay \
+            uv run --offline --no-sync python tools/cadrille.py replay \
               --bundle "$BUNDLE" --c2 "$C2" --frozen "$FROZEN" --out "$out/replay" \
               --workers 1 --target-timeout "$TARGET_TIMEOUT" --program-timeout "$PROGRAM_TIMEOUT" \
               --alignment-timeout "$ALIGNMENT_TIMEOUT" --score-timeout "$SCORE_TIMEOUT" \
@@ -174,12 +181,13 @@ jobs:
           persist-credentials: false
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --locked
+      - name: Set up the Cadrille replay environment
+        run: tools/setup_cadrille_replay.sh 2>&1 | tee "$RUNNER_TEMP/cadrille-replay/build.log"
       - name: Replay both checkpoints offline
         run: |
           out="$RUNNER_TEMP/cadrille-replay"
           /usr/bin/time --output="$out/wall.txt" --format='wall_seconds=%e' \
-            uv run --locked --offline python tools/cadrille.py replay \
+            uv run --offline --no-sync python tools/cadrille.py replay \
               --bundle "$BUNDLE" --c2 "$C2" --frozen "$FROZEN" --out "$out/replay" \
               --workers 1 --target-timeout "$TARGET_TIMEOUT" --program-timeout "$PROGRAM_TIMEOUT" \
               --alignment-timeout "$ALIGNMENT_TIMEOUT" --score-timeout "$SCORE_TIMEOUT" \

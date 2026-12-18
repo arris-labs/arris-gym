@@ -153,21 +153,26 @@ test covers independent validity and tessellation results.
 
 ## Offline replay
 
-Replay the complete frozen capture in the locked root environment.
+Prepare the Cadrille replay environment on Linux with a C++ compiler,
+CMake and Ninja. Setup uses the root lock and builds Manifold 3.1.1 from
+its pinned source with floating-point contraction disabled. The replay
+uses the prepared environment offline.
 
 ```sh
-uv run --locked --offline python tools/cadrille.py replay \
+export UV_PROJECT_ENVIRONMENT=.scratch/cadrille-replay-venv
+tools/setup_cadrille_replay.sh
+uv run --offline --no-sync python tools/cadrille.py replay \
   --bundle tests/fixtures/cadrecode-references --c2 tests/fixtures/c2/cadrecode \
   --frozen tests/fixtures/cadrille --workers 1 --out .scratch/cadrille-replay
 ```
 
 Repeat `--stem STEM` to grade a subset from the full capture. Both
 checkpoints and every stem's evidence are checked before grading. The
-defaults are 10 s for target admission, 5 s for program execution, 5 s for
+defaults are 10 s for target admission, 10 s for program execution, 5 s for
 alignment and 30 s for scoring. The corresponding options are
 `--target-timeout`, `--program-timeout`, `--alignment-timeout` and
 `--score-timeout`. Replay uses the frozen oracle outcomes and runs the
-Gym stages locally.
+Gym stages locally. [Deadline calibration](../../../docs/adr/0059-calibrate-the-cadrille-replay-deadlines.md)
 
 `rows.jsonl` is ordered by checkpoint then stem. Each row gives the
 Cadrille cloud and captured prediction hash, oracle outcome, mesh
@@ -185,17 +190,19 @@ a value in seconds. Timings and worker count stay outside the canonical
 files.
 [Replay controls](replay/)
 
-Two local x86-64 replays in fresh directories produced byte-identical
-canonical files with one worker and zero timeouts. They took 2,003.524 s
-and 1,983.717 s. The step 6 gate overlapped the first run. Across both
-runs the slowest target admission, program execution, alignment and
-score took 2.267 s, 2.458 s, 0.721 s and 3.277 s, respectively.
+Two local x86-64 replays in fresh directories used a 5 s program deadline
+and produced byte-identical canonical files with one worker and zero
+timeouts. They took 2,003.524 s and 1,983.717 s. The step 6 gate
+overlapped the first run. Across both runs the slowest target admission,
+program execution, alignment and score took 2.267 s, 2.458 s, 0.721 s
+and 3.277 s, respectively.
 
 The local profile records each checkpoint's four slowest stems per
 timed stage in each run, ranked by descending duration and ascending
 numeric stem for ties. It includes the available stage times for stem
 262 in both runs. The 32 selected stems form the union of the ranked
-stems and 262.
+stems and 262. The native timing jobs also check stems 230, 310, 625,
+723, 759 and 813 from the first full replay.
 
 | Replay evidence | SHA-256 |
 | --- | --- |

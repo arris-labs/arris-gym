@@ -168,6 +168,7 @@ def test_replay_is_byte_identical_across_workers(evidence: _Replay, tmp_path: Pa
     assert summary["paired_iou"]["lost_stems"] == ["2"]
     diagnostics = _json(second / "diagnostics.json")
     assert diagnostics["workers"] == 2
+    assert diagnostics["program_timeout"] == 10.0
     for stage in ("target", "program", "alignment", "score", "mesh_grade"):
         assert diagnostics["jobs"]["cadrille"]["2"]["stage_seconds"][stage] > 0
 
