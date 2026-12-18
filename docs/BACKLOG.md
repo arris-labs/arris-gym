@@ -16,7 +16,8 @@ re-brainstormed. A *measured* defect is not a raw idea: it goes under
 - `tools/cq_closed_forms.py`'s hook is an untyped `dict[str, object]` read back through `# type: ignore[assignment]` casts, and `_check_prisms` builds `_segments` only to raise while `hook_measures` builds it again; give the hook a frozen type and compute each once (found by the `lift-extrude-both` review)
 - Possible: an oracle zygote killed by its warden or a timeout may leave itself orphaned (its child or the exec'd interpreter outliving the kill); reproduce on a killed zygote and check `/proc` for survivors (ADR-0013)
 - `readable_roots` includes `sys.prefix`: for a system interpreter that is all of `/usr`, wider than the interpreter's own files; narrow it when a consumer runs a system Python
-- BenchCAD 2.0 (`BenchCAD/benchcad-2.0-public` and `-core`, drawing → STEP, gated, licence "other") is not in the survey: read its terms before C3 and decide if it belongs among the re-scored benchmarks
+- Consider a separate, access-controlled BenchCAD 2.0 drawing → STEP evaluation. The [Public terms](https://huggingface.co/datasets/BenchCAD/benchcad-2.0-public) and [Core agreement](https://huggingface.co/datasets/BenchCAD/benchcad-2.0-core) allow evaluation and aggregate reporting and restrict sharing case artefacts.
+- Revisit Text2CAD-Bench rescoring when licensed reference STEP geometry is available. The [public preview](https://huggingface.co/datasets/AICAD/Text2CAD-Bench/blob/main/README.md) contains prompts and withholds the reference STEP files.
 - Census: a chain on a receiver it cannot place (`x = a.b().b()…`) keys each `?` call by its whole source prefix, so a hostile program can make `unknown` quadratic in size (4,000 calls: 32 M characters); decide a truncation of the key
 - `rescore`'s `SLICE` and `TARGETS` defaults are paths relative to the repository root: an installed `arris-gym rescore benchcad` fails without `--slice` and `--targets`; resolve them from the package or require the flags
 - `_cli.py`'s docstring names only `census`; `.github/workflows/ci.yml` comments cite deleted plans (`m0-sandbox`, `m5-rescore` step 9); `tools/check_layers.py` does not hold `rescore` against importing `train` (harmless until `train` exists)
@@ -106,7 +107,7 @@ A defect a run measured, one block each:
 - Observed in the Cadrille SFT replay at `abf1a284`, CAD-Recode validation
   revision `17d554bbc50a23de6cf6a742a3e0ed867f000153`, stem 296.
 - Reproduce with `uv run --locked --offline pytest -rx tests/test_regression.py -k cadrille-sft-296`.
-  The strict xfail requires the program to pass the checker and agree with
+- State — The strict xfail requires the program to pass the checker and agree with
   the oracle's solid count and measures.
   [Reduction and oracle report](../tests/fixtures/regression/cadrille-sft-296-sketch-union/)
 
@@ -121,7 +122,7 @@ A defect a run measured, one block each:
   `failed` with `the mesh pair has an IoU outside [0, 1]`.
   [Replay row](../tests/fixtures/cadrille/replay/rows.jsonl#L634)
 - Reproduce with `uv run --locked --offline pytest -rx tests/test_cadrecode_model_controls.py -k coincident_prism`.
-  The strict xfail requires mesh IoU 1 for two triangulations of the same prism.
+- State — The strict xfail requires mesh IoU 1 for two triangulations of the same prism.
 
 ### cadrille-sft-779-curved-cutout
 
@@ -131,7 +132,7 @@ A defect a run measured, one block each:
 - Observed in the Cadrille SFT replay at `abf1a284`, CAD-Recode validation
   revision `17d554bbc50a23de6cf6a742a3e0ed867f000153`, stem 779.
 - Reproduce with `uv run --locked --offline pytest -rx tests/test_regression.py -k cadrille-sft-779`.
-  [Reduction and oracle report](../tests/fixtures/regression/cadrille-sft-779-curved-cutout/)
+- State — Strict xfail. [Reduction and oracle report](../tests/fixtures/regression/cadrille-sft-779-curved-cutout/)
 
 ### workplane-clean-body-deadline
 
@@ -157,33 +158,6 @@ A defect a run measured, one block each:
 - State — strict regressions `arris-cone-revolve-short-radius`,
   `arris-cone-revolve-short-height` and `arris-cone-revolve-thin-profile`.
   Evaluate the profile length and area tests on these closed forms in arris.
-
-### arris-rotated-cylinder-cap-bounds
-
-- What — a rotation about a circular cylinder's own axis can make the reported bounds too wide.
-- Where — arris 0.13.0, bounds of planar circular caps after rigid motion.
-- Seen — [ADR-0043](adr/0043-cq-workplane-rotate-turns-the-current-solid-about-a-world-line.md) world-axis rotation controls.
-- Reproduce — `uv run --locked pytest tests/test_regression.py -k arris-rotated-cylinder-cap-bounds`.
-- Measured — a radius-2 cylinder turned 45° about its own axis reports radial limits of approximately ±2.828427. The closed-form limits are ±2.
-- State — arris 0.14.0 passes [regression/arris-rotated-cylinder-cap-bounds](../tests/fixtures/regression/arris-rotated-cylinder-cap-bounds/) with radial limits of ±2.
-
-### arris-rotate-axis-norm-range
-
-- What — the native rotation axis normalization can overflow or underflow on finite nonzero directions.
-- Where — arris 0.13.0, `Solid.moved` with an extreme finite direction.
-- Seen — [ADR-0043](adr/0043-cq-workplane-rotate-turns-the-current-solid-about-a-world-line.md) world-axis rotation controls and retirement review.
-- Reproduce — `uv run --locked pytest tests/test_regression.py -k arris-rotate-axis-norm`.
-- Measured — a direction of length `1e300` yields identity. Lengths `1e-160` and `1e-162` give an invalid body and a zero-axis refusal respectively. The CadQuery adapter rescales these directions.
-- State — all three native rotation controls pass on arris 0.14.0. [Overflow](../tests/fixtures/regression/arris-rotate-axis-norm-overflow/), [subnormal square](../tests/fixtures/regression/arris-rotate-axis-norm-subnormal/) and [square rounded to zero](../tests/fixtures/regression/arris-rotate-axis-norm-underflow/), draft in the arris repository at `docs/ideas/rigid-motion-axis-norm-overflow.md`.
-
-### arris-scale-provenance-lookup
-
-- What — `Provenance.modified_from` can miss a bulk mapping when called with an equal edge or vertex handle enumerated from the source body.
-- Where — arris 0.13.0, after native uniform scale or rigid translation.
-- Seen — [ADR-0042](adr/0042-cq-solid-scale-copies-about-the-world-origin.md) placed box control, 2026-12-03.
-- Reproduce — `uv run --locked pytest tests/test_regression.py -k arris-scale-provenance-lookup`.
-- Measured — 9 of 12 edges and 8 of 8 vertices miss in the placed box. The bulk map and face tags are intact.
-- State — arris 0.14.0 passes the reduced edge and vertex lookup assertions. [Regression](../tests/fixtures/regression/arris-scale-provenance-lookup/).
 
 ### cq-split-cylinder-cap-chamfer
 
@@ -251,7 +225,8 @@ merging and usable joined boundaries.
   that cube and a separated unit cube rounds to `0.49999999999999994`
   with arris 0.14.0. The closed form is 0.5 for either omission.
 - Seen — Step 7 of the compound STEP targets plan.
-- State — The strict regression asserts 0.5 for both candidates.
+- Reproduce with `uv run --locked --offline pytest -rx tests/test_benchcad_compound_replay.py -k compound_omission_iou`.
+- State — The strict xfail requires 0.5 for both candidates.
   [Omission regression](../tests/fixtures/regression/compound-omission-iou/)
 
 ### compound-impeller-check-deadline
@@ -260,7 +235,8 @@ merging and usable joined boundaries.
   deadline on a timing replay after succeeding in the full replay.
 - Seen — Step 8 of the compound STEP targets plan, BenchCAD code_gen
   revision `5919f578ab09ec283603a082fab07c7639ab56eb`, at `fe6a5ea`.
-- State — The strict regression compares the saved replays. ADR-0049 sets
+- Reproduce with `uv run --locked --offline pytest -rx tests/test_benchcad_compound_replay.py -k borderline_impeller`.
+- State — The strict xfail compares the saved replays. ADR-0049 sets
   a separate deadline for benchmark replay.
   [Timing regression](../tests/fixtures/regression/compound-impeller-check-deadline/)
 
@@ -396,15 +372,6 @@ merging and usable joined boundaries.
 - Measured: `cotter_pin` 159 of 159 (tangent cylinders, the first union; their oracle report is `invalid`), `hinge` 61 of 61, `pull_handle` 176 of 176 (`OpInternalError`), `bucket` 3 at +x (`OpDegenerateError`, "shells would touch along an edge or at a vertex") and 3 at -x (`OpInternalError`, "a hole of f9 lies inside no region"); the oracle's volume and area equal each shrunk fixture's closed form to 1e-9 or better
 - State: on arris 0.12.0, `cq-tangent-cylinders`, `cq-tangent-cylinder-and-box` and `cq-cone-box-rim-point` pass. On arris 0.13.0, `cq-cone-box-rim-point-far-side` passes and `cq-tangent-end-disc` remains a strict `xfail`. On arris 0.14.0 the tangent end-disc fixture and the pull-handle cohort build. The six bucket rows agree with the frozen oracle. The 159 `cotter_pin` rows refuse at the head union and cite `cq-cotter-pin-self-contact` or `cq-cotter-pin-tangent-faces`. [Pin report](reports/arris-0.14.0.md#benchcad)
 
-### fuse-cylinder-bridge-over-tangent-pair
-
-- What — arris 0.13.0 fuses two tangent cylinders into a compound, then refuses to fuse a third cylinder that overlaps both pieces.
-- Where — `arris.build.Solid.fuse`, also reached through `Workplane.union`.
-- Seen — Matched GPT-6 Luna `lobed_knob_008476_s20260505`, BenchCAD revision `5919f578ab09ec283603a082fab07c7639ab56eb`, explicit-plane control at `6830438`, probed 2026-12-04. [Frozen prediction](../tests/fixtures/benchcad-vision2code/matched/gpt-6-luna/predictions.jsonl).
-- Reproduce — run `a.fuse(b).fuse(c)` in the arris dialect. Each operand is an `arris.build.Solid.cylinder` of radius 0.25 and height 0.74 along +Z. Their base centers are `(0.25, 0, 0)`, `(-0.25, 0, 0)` and `(0, 0.25, 0)` respectively.
-- Measured — `a.fuse(b)` returns two solids. The second fuse raises `OpInternalError` with “kernel bug: one curve entered twice on a face was not found”. The locked CadQuery oracle returns one solid of volume 0.3830973204570559, in agreement with the closed form 0.74 × 0.25² × (2π + 2).
-- State — arris 0.14.0 builds one solid with the closed-form measures. [Fixture and oracle report](../tests/fixtures/regression/cq-fuse-cylinder-bridge/).
-
 ### sketch-contact-394-picture
 
 - Where — the default picture tessellation chord after the CAD-Recode
@@ -448,25 +415,11 @@ merging and usable joined boundaries.
 - Measured: 64 `t_pipe_fitting`, 136 `u_bolt`, 125 `j_hook` rows and CAD-Recode `550` (two crossing cylinders, volume 2.6e-9) are `occt_wrong` by their closed forms (`tools/cq_closed_forms.py`); arris agrees with each to the ADR-0005 constants
 - State: measured; classed `occt_wrong` by verdicts (`tests/fixtures/c2/*/verdicts.json`); no regression fixture, since the oracle is not under test here
 
-### union-tangent-inside
-- What: arris fails a `fuse` where one operand lies on the material side of the other's face and touches it along a line: a cylinder inside a larger one's circle, a plate whose arc lies inside a cylinder's circle, a bar's end face tangent to an end boss. It returns a body its checker refuses (L5, "loops 0 and 1 intersect", "loop 0 intersects itself") or raises `OpInternalError` ("a section edge of f0 ends at a node nothing else reaches"); Open CASCADE builds each, matching a closed form
-- Where: arris 0.10.0 and 0.11.1 `Solid.fuse`, reached by `cq`'s `Workplane.union`; not `cq`'s `hole`, which each program ends with: they fail the same without it
-- Seen: plans/lift-face-selectors step 7b, BenchCAD `5919f578ab09ec283603a082fab07c7639ab56eb`, `bearing_retainer_cap` (e.g. `_000183_s20260505`, `_000434_s20260507`, `_000542_s20260505`), 2026-11-14
-- Reproduce: `uv run --locked pytest --runxfail tests/test_regression.py
-  -k retainer-plate-arc-loop-intersection`.
-- Measured: 65 of 160 `bearing_retainer_cap` rows, all in the subset: 22 `checker_fail` slotted plates whose middle arc's rounded ends fall outside the cylinder, 25 `OpInternalError` whose ends fall inside it, 15 `checker_fail` and 3 `OpInternalError` bars with tangent end bosses (2 more of those `OpUnsupportedError`, 21 `ok`); the oracle's volume, area and centroid equal each fixture's closed form
-- State: the three original tangent-union fixtures pass on arris 0.12.0. On arris 0.13.0, all 24 former checker failures agree with the frozen oracle and the retainer plate regression passes. [Pin report](reports/arris-0.13.0.md#fidelity-replay). The kernel repository records the [retainer plate replay](../../arris/docs/ROADMAP.md#retainer-plate-arc-union-replay).
-
-### box-upright-planar-fuse
-- arris 0.12.0 refuses a planar `fuse` when a box and upright prism overlap on a triangle whose diagonal joins the stock's top face and bottom rear edge. Two newly reached Vision2Code predictions hit `OpDegenerateError` here in the local replay at `6843ec1`.
-- The pinned oracle builds both exact prefixes and the constructed reduction as a solid. The shared reduction passes on arris 0.14.0 in [`regression/cq-box-upright-planar-fuse`](../tests/fixtures/regression/cq-box-upright-planar-fuse/README.md).
-- Kernel consumer note [fuse box and upright with coincident section endpoints](../../arris/docs/ideas/fuse-box-and-upright-with-coincident-section-endpoints.md).
-
 ### cross-hole-bounds
 - What: arris's body box reaches past the part where a NURBS edge is its extent: a cylinder of radius 2 drilled across by a hole of radius 0.5 is boxed to y = +-2.0012, the hole's two side-wall edges boxed by their control hulls; volume, area and centroid are the closed form's. Open CASCADE gives the tight box but a volume 3e-5 off the closed form on the same part
 - Where: arris 0.10.0 and 0.11.1 `Model.bounds(body)` (an outer bound over a NURBS curve, arris `DATA-MODEL.md` `Curve::bounds`), read by the sandbox's `Measures.bounds`; ADR-0005 holds a box to the part's extent plus 2e-7
 - Seen: plans/lift-face-selectors step 7c, BenchCAD `5919f578ab09ec283603a082fab07c7639ab56eb`, `shaft_collar` `_004211`, `_004399`, `_007583`, `_017335`, `_017997` (`_s20260505`), 2026-11-14
-- Reproduce: `uv run --locked pytest --runxfail tests/test_regression.py -k "cross-hole-bounds or chamfer-slot-bounds"`.
+- Reproduce: `uv run --locked pytest --runxfail tests/test_regression.py -k "cross-hole-through-filleted-rims or chamfer-slot-bounds"`.
 - Measured: those 5 rows, all in the subset, bounds 5e-4 to 1e-3 past the closed form along the set screw's axis; the oracle's volume 3e-6 to 1e-5 off it where computed (`_004211`, quadrature at 30 digits: arris 1.3e-10, the oracle 7.0e-6)
 - Seen again: plans/lift-edges-and-blends step 7c: 81 `clevis_pin` programs (a cylinder chamfered at both rims, one or two cross holes; bounds 1e-3 to 5e-3 wide, the oracle's volume to 2.2e-5 off) and `spacer_ring_008375` (a chamfered ring slotted to a floor inside its thickness: the slot's walls cut the chamfer's cone in two NURBS hyperbolas, x max 0.037 past the part)
 - State: arris 0.14.0 passes the reduced transverse bore. Two end-drilled
@@ -541,37 +494,6 @@ merging and usable joined boundaries.
   The 13 wing nuts with invalid oracle bodies give typed trim-fit refusals.
   [Full-program verdicts](../tests/fixtures/c2/benchcad/loft-replay/README.md#arris-0140-verdicts).
 
-### filleted-beam-bore-arrangement
-
-- What. A through bore in a filleted I-beam fails the kernel's face arrangement.
-- Where. arris 0.12.0 via `Workplane.hole` after the flange fillet.
-- Seen. `i_beam_008928_s20260505` and `i_beam_010860_s20260505` in BenchCAD
-  at revision `5919f578ab09ec283603a082fab07c7639ab56eb`.
-- Reproduce: `uv run --locked pytest --runxfail tests/test_regression.py
-  -k filleted-beam-through-bore`.
-- State. On arris 0.13.0, `regression/cq-filleted-beam-through-bore` and
-  both source programs build one solid. The independent section integral
-  supports an `occt_wrong` verdict for `i_beam_010860_s20260505`.
-  [Pin report](reports/arris-0.13.0.md#fidelity-replay).
-
-### loft-bounds-too-wide
-- What: the bounds are wider than the extreme points of the lofted solid
-- Where: arris 0.12.0, bounds on a `Sketch.loft` body
-- Seen: ADR-0026's two-section lift on 2026-11-26
-- Reproduce: `uv run --locked pytest --runxfail tests/test_regression.py
-  -k "loft-triangle-bounds or loft-tilted-cone-bounds or loft-twisted-polygon-bounds"`.
-- Measured: X min is near −1.25 for the triangle against −1, Y max is near 1.99969549 for the cone against 1.98224298, and the twisted polygon's largest bound gap is 0.27602
-- On arris 0.14.0 all three lofts meet their closed-form bounds.
-
-### mirrored-arc-bounds
-
-- What. Extruding a profile of arcs rotated in its plane leaves bounds wider than the circular extrema.
-- Where. arris 0.12.0 on a `Loop.path` of two arcs followed by extrusion.
-- Seen. ADR-0028, 2026-11-26.
-- Reproduce. `uv run pytest --runxfail tests/test_regression.py -k arris-mirror-y`.
-- Measured. The maximum excess is 0.47914 for the two major arcs and 0.73205 for the two semicircles.
-- On arris 0.14.0 both rotated profiles meet their exact bounds.
-
 ### mirror-y-touch-and-near-joins
 
 - What. A path touching the axis between its ends creates a loop that the kernel refuses. Near-axis sloped lines and arcs need a join that preserves the supporting curves and their measures.
@@ -580,23 +502,6 @@ merging and usable joined boundaries.
   -k cq-mirror-y-pinch` and `uv run --locked pytest tests/test_cq_mirror.py
   -k "arc-gap or sloped-gap"`.
 - State. The touch case is a strict regression. The near-axis cases remain typed refusals with recorded oracle reports.
-
-### mirrored-benchcad-follow-on-measures
-
-- What. One sampled gusset and one sampled I-beam agree through extrusion and have measure gaps after their later blends and bores.
-- Seen. ADR-0028, 2026-11-26, BenchCAD `5919f578ab09ec283603a082fab07c7639ab56eb`.
-- Reproduce: run `tests/test_regression.py -k mirrored-gusset-chamfer-bounds`
-  and `tests/test_loft_replay_regressions.py -k "filleted-gusset-bore or
-  filleted-beam-bore"` with `uv run --locked pytest --runxfail`. The
-  original stems are `gusseted_bracket_000041_s20260507` and
-  `i_beam_000007_s20260505`.
-- Measured. The gusset has a bounds excess of 0.26641 after drilling. The I-beam has a relative volume gap of 1.29e-9.
-- On arris 0.14.0 the mirrored gusset chamfer bounds pass. The reductions are
-  `regression/cq-mirrored-gusset-chamfer-bounds`,
-  `regression/oracle-filleted-gusset-bore` and
-  `regression/oracle-filleted-beam-bore`. The
-  [replay evidence](../tests/fixtures/c2/benchcad/loft-replay/README.md)
-  records the checked full-program verdicts.
 
 ## Rejected
 

@@ -6,8 +6,8 @@ its "in" list. One section per cycle; a finished cycle compresses to its
 status line (`/close-cycle`), and the next is appended below.
 
 Spine: **C1** M0 → M5 (the vertical slice), then **C2** (the fidelity gate),
-**C3** (re-scored benchmarks), then the later cycles one at a time. Ordering
-against arris and laman is `../order-of-work.md`.
+**C3** (re-scored benchmarks), then **C4** (editability and B-Rep
+reconstruction). Ordering against arris and laman is `../order-of-work.md`.
 
 ---
 
@@ -153,200 +153,59 @@ The fixture READMEs record the tables and replay commands.
 **Goal.** Compare arris-gym scores for model outputs with published
 benchmark results, counting every failure.
 
-**Status: open since 2026-11-28.** On arris 0.14.0, x86-64 and aarch64
-reproduce all 300 BenchCAD self-comparisons with status `ok` and exact
-IoU 1 using four workers and a 60 s score deadline (ADR-0031). Across
-720 frozen Vision2Code arm records, the graders produce 300 paired
-scores and 278 useful pairs. Gym has zero timeouts. [Pin replay](reports/arris-0.14.0.md)
+**Status: done 2026-12-18.** BenchCAD Vision2Code, CAD-Recode and Cadrille
+replays account for every frozen input and reproduce on x86-64 and
+aarch64. The arris 0.14.0 fidelity digests match with zero unclassified
+rows. ADR-0031 through ADR-0059 record the scoring, compatibility and
+replay decisions.
 
-The [offline gate](reports/split-gate.md#final-verification) runs fixed
-pytest groups under ADR-0056. Both native CI architectures reproduced
-the serial test outcomes in both orders and matched the C1 rescore digest.
+**In.** BenchCAD one-shot baselines, up to three retries with error
+feedback, and CAD-Recode validation with the CAD-Recode and Cadrille
+checkpoints. The graders report benchmark metrics beside Gym scores.
+The [Text2CAD-Bench preview](https://huggingface.co/datasets/AICAD/Text2CAD-Bench/blob/main/README.md)
+withholds reference STEP files. Rescoring is deferred to the backlog.
 
-**Original comparisons.** In the 300-record Vision2Code pilot, BenchCAD
-scores two programs and Gym scores zero on both architectures. The
-original run has no paired geometry scores.
-The initial matched Vision2Code comparison covers 180 rows
-(six configurations, 30 shared tasks). The four API arms yield 39 paired
-scores, with positive normalized voxel IoU from both graders on 31. Terra
-has 13 of those pairs across all three families.
-[Vision2Code pilot report](reports/benchcad-vision2code-baseline.md) ·
-[Matched comparison report](reports/benchcad-vision2code-model-comparison.md)
-
-The expansion reproduces 180 further rows on both architectures from 90
-held-out tasks shared by Terra and Astra. Terra has 49 paired scores and
-44 useful pairs, and Astra has 38 and 37. The paired mean absolute voxel
-IoU gap is 0.071668 for Terra and 0.031391 for Astra.
-[Expansion report](reports/benchcad-vision2code-expansion.md)
-
-The [Vision2Code retry replay](reports/benchcad-vision2code-retries.md)
-matches byte for byte on x86-64 and aarch64 across 300 originals and 17
-retries. Nine of eleven eligible failures reach a successful Gym
-execution. Across all 300 tasks, mean Gym reward rises from 0.1861 to
-0.2106 and mean upstream voxel IoU from 0.4683 to 0.4712. The Astra retry
-changes both model and effort, from 6.2 low to 6.3 medium.
-
-The Qwen prompt probe reproduces 60 rows on both architectures. The compact
-prompt parses on 26 of 30 tasks, up from 2 of 30 with the default, and
-reaches the token ceiling on 9 of 30, down from 26 of 30. Both graders
-score zero programs in both arms. The compact arm gains zero upstream
-voxel IoU, so the 270-task confirmation is skipped (ADR-0036).
-[Qwen prompt report](reports/benchcad-vision2code-qwen-prompt.md)
-
-With `Workplane.translate` (ADR-0037), replays of all 720 frozen
-Vision2Code arm records match on x86-64 and aarch64. Paired scores rise
-from 126 to 196 and useful pairs from 112 to 180. C2 reach and fidelity
-reproduce against the committed oracle reports.
-[Translation report](reports/benchcad-vision2code-translate.md)
-
-With `Workplane.box(centered=…)` (ADR-0038), the same 720 frozen arm records
-reproduce on x86-64 and aarch64 with 221 paired scores, 205 useful pairs
-and zero Gym timeouts. Of the 32 former tuple blockers, 25 reach useful
-paired scores, five reach another unsupported call and two reach the same
-planar fuse refusal. C2 reach and fidelity reproduce against the committed
-oracle reports.
-[Box-centering report](reports/benchcad-vision2code-box-centered.md)
-
-With `cq.Solid.makeCylinder` (ADR-0039), the 720 Vision2Code arm records
-reproduce on x86-64 and aarch64 with 242 paired scores, 225 useful pairs
-and zero Gym timeouts. All 21 former cylinder-tool blockers reach paired
-scoring, and the other seven records reach another unsupported call.
-C2 reach and fidelity reproduce against the committed oracle reports.
-`Workplane.clean` and `Workplane.val` each block 11 upstream-scored records.
-[Cylinder replay report](reports/benchcad-vision2code-cq-solid.md)
-
-With `Workplane.clean` (ADR-0040), the 720 Vision2Code arm records
-reproduce on both CI architectures with 248 paired scores, 230 useful
-pairs and zero Gym timeouts. Six of the 11 former cleanup blockers reach
-paired scoring and five reach `Workplane.val`. The C1 rescore and C2
-fidelity tables reproduce on both architectures.
-[Cleanup replay report](reports/benchcad-vision2code-workplane-clean.md)
-
-With `Workplane.val` and `Solid.BoundingBox` (ADR-0041), the same 720
-Vision2Code arm records reproduce on both CI architectures with 250
-paired scores, 232 useful pairs and zero Gym timeouts. Two former
-`val` blockers reach paired scoring, ten reach `Solid.scale` and four
-reach `Solid.translate`. The C1 rescore and C2 fidelity tables also
-reproduce on both architectures.
-[Val replay report](reports/benchcad-vision2code-workplane-val.md)
-
-On arris 0.13.0, C1 reproduces 300 fidelity agreements and 300 `ok`
-scores. C2 keeps its reach with 12,824 BenchCAD and 916 CAD-Recode
-agreements. The 720 Vision2Code arm records retain 250 paired scores and
-232 useful pairs. Both CI architectures reproduce the new digests with
-zero timeouts.
-[Pin report](reports/arris-0.13.0.md)
-
-With `Solid.scale`, `Solid.translate` and `Workplane(obj=solid)` (ADR-0042),
-all 14 affected records reach useful paired scoring. The 720 Vision2Code
-arm records reproduce with 264 paired scores, 246 useful pairs and zero
-Gym timeouts on both CI architectures. C1 and C2 also reproduce.
-[Scale replay report](reports/benchcad-vision2code-solid-scale.md)
-
-With `Workplane.rotate(start, end, angle)` (ADR-0043), all ten affected
-records reach useful paired scoring. The 720 arm records reproduce with
-274 paired scores, 256 useful pairs and zero Gym timeouts on both CI
-architectures. C1 and C2 reproduce, including all 156 `twisted_drill` rows.
-[Rotation replay report](reports/benchcad-vision2code-workplane-rotate.md)
-
-With `Workplane.translate(list)` (ADR-0037), two Matched Bonsai programs
-reach useful paired scoring. The 720 arm records reproduce across both
-CI architectures with 276 paired scores, 258 useful pairs and zero Gym
-timeouts. C1 and C2 also reproduce.
-[List translation replay report](reports/benchcad-vision2code-workplane-translate-list.md)
-
-Translation of pending rectangle wires (ADR-0037) brings seven more
-Matched Bonsai programs to useful paired scoring. The 720 arm records
-reproduce across both CI architectures with 283 paired scores, 265 useful
-pairs and zero Gym timeouts. C1 and C2 also reproduce.
-[Pending rectangle replay report](reports/benchcad-vision2code-workplane-translate-pending-rectangles.md)
-
-Explicit `cq.Plane` construction (ADR-0044) brings six phone-stand
-predictions to useful paired scoring. The 720 arm records reproduce
-on both CI architectures with 289 paired scores, 271 useful pairs and
-zero Gym timeouts. C1 and C2 reproduce.
-[Explicit plane replay report](reports/benchcad-vision2code-cq-plane.md)
-
-Placed cones and measured standalone Boolean forms (ADR-0045) bring three
-venturis to useful paired scoring. The 720 arm records reproduce on
-both CI architectures with 292 paired scores, 274 useful pairs and zero
-Gym timeouts. C1 and C2 reproduce.
-[Solid cone and Boolean replay](reports/benchcad-vision2code-solid-fuse.md)
-
-One-tool `Solid.cut` and standalone `Solid.clean()` bring two frozen
-Matched Luna knobs to paired scoring. Both upstream voxel IoUs are zero.
-The 720 records reproduce on both CI architectures with 294 paired scores,
-274 useful pairs and zero Gym timeouts. C1 and C2 reproduce.
-[Standalone cut and cleanup replay](reports/benchcad-vision2code-solid-cut.md)
-
-Positional vectors in `Workplane.translate` (ADR-0037) bring one frozen
-Matched Bonsai phone stand to useful paired scoring. The 720 records
-reproduce on both CI architectures with 295 paired scores, 275 useful
-pairs and zero Gym timeouts. C1 and C2 reproduce.
-[Positional Vector replay](reports/benchcad-vision2code-workplane-translate-vector.md)
-
-Standalone polygon wires, signed extrusion and placed boxes (ADR-0047)
-bring a frozen Matched Astra phone stand to useful paired scoring. The
-Matched Luna phone stand advances to `Solid.rotate`. The 720 arm
-records reproduce on both CI architectures with 296 paired scores, 276
-useful pairs and zero Gym timeouts. C1 and C2 reproduce.
-[Standalone wire and placed box replay](reports/benchcad-vision2code-cq-wire.md)
-
-Standalone `Solid.rotate` (ADR-0043) brings the Matched Luna phone stand
-to paired scoring with zero normalized voxel IoU from both graders.
-The 720 arm records reproduce on both CI architectures with 297 paired
-scores, 276 useful pairs and zero Gym timeouts. C1 and C2 reproduce.
-[Standalone rotation replay](reports/benchcad-vision2code-solid-rotate.md)
-
-On x86-64 and aarch64, arris 0.14.0 has 13,106 BenchCAD and 918 CAD-Recode
-agreements. Three formerly refused fuses now yield paired scores,
-two of them useful. The reduced Matched Luna
-venturi still exceeds the agreement thresholds with explicit loft section
-parameters, so `Solid.makeLoft` remains deferred.
-[Pin replay](reports/arris-0.14.0.md) ·
-[Luna loft evidence](ideas/solid-makeloft-luna-venturi.md) ·
-[Backlog](BACKLOG.md)
-
-The [compound STEP replay](reports/benchcad-compound-step-targets.md)
-reproduces all 827 rows on x86-64 and aarch64 with zero timeouts.
-Gym admits 86 checked targets, of which 83 pass upstream preflight.
-The 51 torsion spring worker crashes remain in the denominator.
-
-**CAD-Recode validation milestone 1 complete.** The
-[reference replay](reports/cadrecode-validation-references.md) reproduces
-968 usable inputs and 740 checked targets on x86-64 and aarch64 with zero
-timeouts. Of the 22 disputed stems, 19 pass the independent checks and
-three fail target admission before the checks can run.
-
-**CAD-Recode validation milestone 2 complete.** The
-[model rescoring replay](reports/cadrecode-validation-model-rescoring.md)
-compares both graders on 968 frozen one-attempt records. It reproduces
-all rows and the summary byte for byte on x86-64 and aarch64 with zero
-timeouts. Mesh IoU succeeds on 139 stems and Gym IoU succeeds on 25,
-all shared with the mesh grader.
-
-The [Cadrille validation replay](reports/cadrille-validation-rescoring.md)
-reproduces all 1,936 frozen records on x86-64 and aarch64 with zero
-timeouts. Mesh and Gym IoU both succeed on 486 SFT stems and 673 RL stems.
-Across the 968 paired inputs, RL retains 451 joint successes, gains 222
-and loses 35.
-
-**In.** Re-score BenchCAD first, then CAD-Recode validation. Include
-Text2CAD-Bench if its data is released and the licence permits use. Run one-shot
-frontier baselines and up to three retries with error feedback, plus open
-specialists where their licences allow. Report the benchmark's metrics
-beside arris-gym's results.
-
-**Out.** Training and an arris-gym-authored benchmark. Spending on model APIs
-and contacting the BenchCAD authors are the human's decisions.
+**Out.** Training and an arris-gym-authored benchmark. Spending on model
+APIs and contacting the BenchCAD authors are the human's decisions.
 
 **Accept.** Every task has a result row, including failed programs and
-targets. The report tables regenerate bit-identically on two machines, and
-every benchmark number cited from the literature is verified against its
-paper.
+targets. The report tables regenerate bit-identically on both native
+architectures. Literature figures cited in reports are checked against
+their papers. The pinned evidence covers the
+[Vision2Code pilot](reports/benchcad-vision2code-baseline.md),
+[one-shot comparison](reports/benchcad-vision2code-model-comparison.md),
+[held-out expansion](reports/benchcad-vision2code-expansion.md),
+[arris 0.14.0 replay](reports/arris-0.14.0.md#cross-architecture-verification),
+[retry replay](reports/benchcad-vision2code-retries.md),
+[compound targets](reports/benchcad-compound-step-targets.md#calibrated-replay-verification),
+[CAD-Recode references](reports/cadrecode-validation-references.md),
+[CAD-Recode model replay](reports/cadrecode-validation-model-rescoring.md),
+and [Cadrille replay](reports/cadrille-validation-rescoring.md).
+
+## C4 — editability and B-Rep reconstruction
+
+**Goal.** Measure whether a CAD program preserves design intent when edited
+and whether it reconstructs the exact boundary of a target.
+
+**Status: open since 2026-12-18.**
+
+**In.** Build a narrow benchmark with two tracks. In editability, perturb
+parameters and use provenance to check that tagged features survive and
+specified dimensions hold after rebuilding. In reconstruction, describe
+the target with arris face surface kinds and parameters, adjacency and
+measures, then check the resulting B-Rep. Decide by ADR whether the
+descriptions expose exact or quantised parameters (SEED.md §10).
+
+**Out.** Model training, a broad text-to-CAD benchmark, and publication of
+held-out programs.
+
+**Accept.** Each held-out task records an outcome, including failed builds.
+The editability grader verifies rebuilds, surviving tags and dimensions.
+The reconstruction grader verifies exact B-Rep agreement. Both tracks
+reproduce their result tables on x86-64 and aarch64. No baseline scores
+above 0.9 at release.
 
 ## Later cycles, roughly in order
 
-- **Own benchmark, narrow:** editability through provenance, exact B-Rep reconstruction.
 - **Training on one RTX 5090:** CadQuery-on-arris track, then `arris.build`; base model by ADR.
 - **Design intent with laman:** constrained sketch → laman → `arris.build` profile; diagnostics as reward terms.

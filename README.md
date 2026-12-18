@@ -44,12 +44,13 @@ print(s.reward, s.iou, s.iou_route, s.field)
   the `cq` subset in an isolated worker and return a frozen `ExecResult` with
   one of eight statuses. The sandbox caches results and `digest` hashes
   them in order.
-- `score` gives every result a reward. Valid bodies receive IoU, surface,
-  measures and topology terms alongside BenchCAD's voxel IoU and Chamfer
-  metrics. The IoU uses B-Rep interference where the kernel answers and
-  seeded mesh sampling otherwise. `read_target` can combine separated pieces
-  from one STEP part into a single target after checking their placement
-  and geometry. Touching or overlapping pieces return `runtime`.
+- `score` gives every result a reward. A successful score includes IoU,
+  surface, measures and topology terms alongside BenchCAD's voxel IoU and
+  Chamfer metrics. The reward's IoU uses B-Rep interference where the kernel
+  answers and seeded mesh sampling otherwise.
+- `read_target` can combine separated pieces from one STEP part into a
+  single target after checking their placement and geometry. Touching or
+  overlapping pieces return `runtime`.
 - `arris-gym census --corpus benchcad` and `--corpus cadrecode` count the API
   forms and compute static reach without running the programs. From a
   repository checkout, `arris-gym rescore benchcad` scores a 300-program
@@ -62,6 +63,8 @@ print(s.reward, s.iou, s.iou_route, s.field)
 
 The CadQuery subset covers workplane and sketch operations, booleans,
 axis selectors, drilling, blends and supported loft, draft and shell forms.
+It also supports explicit drawing planes and selected standalone solid and
+polygon-wire operations.
 `arris_gym.cq.subset()` lists the declared forms and selectors. Calls outside
 the subset, including CadQuery STEP export, return `unsupported_api`.
 The library provides execution and scoring for external training loops.
@@ -71,11 +74,13 @@ The library provides execution and scoring for external training loops.
 
 ### How often does Gym agree with CadQuery?
 
-**Reach** counts programs that use supported API forms. **Agreement**
+**Reach** counts programs whose API forms, selectors and result conventions
+the census identifies as supported. **Agreement**
 compares execution outcomes against frozen CadQuery reports. When both
 runs succeed, solid counts must match and volume, area, centroid and
 bounds must fall within the [agreement tolerances][tolerances].
-All percentages use every program in the corpus.
+Two ordinary failures can also agree. All percentages use every program
+in the corpus.
 
 | Corpus | Programs | Reach | Agreement on arris 0.13.0 | Agreement on arris 0.14.0 |
 |---|---:|---:|---:|---:|
@@ -88,7 +93,7 @@ scorer, all 300 BenchCAD self-comparisons returned exact IoU 1.
 
 ### How many model predictions can both graders score?
 
-Across 720 frozen BenchCAD Vision2Code predictions, BenchCAD scored 310.
+Across 720 frozen BenchCAD Vision2Code records, BenchCAD scored 310.
 Gym also scored **300 of those 310 (96.8%)**. Both graders reported
 positive normalized voxel IoU for 278 predictions. Gym had zero timeouts.
 [Full replay][vision]
@@ -114,6 +119,15 @@ In the [compound STEP replay][compound], Gym verified 86 of 827 targets.
 Of those, 83 also passed BenchCAD's preflight checks. The replay used a
 1,800-second deadline per target and counted all 51 worker crashes.
 
+### How often do both graders score point-cloud reconstructions?
+
+On the 968-input CAD-Recode validation split, both graders returned IoU
+for 25 original CAD-Recode predictions, 486 Cadrille SFT predictions and
+673 Cadrille RL predictions. The Cadrille checkpoints share the same
+input clouds. The original model uses its own cloud recipe. Both CI
+architectures reproduced every row with zero timeouts.
+[CAD-Recode replay][cadrecode-model] · [Cadrille replay][cadrille]
+
 ## Contributing
 
 See [CONTRIBUTING.md][contributing].
@@ -133,6 +147,8 @@ Dual-licensed under [MIT][mit] or [Apache-2.0][apache], at your option.
 [vision]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/arris-0.14.0.md#vision2code-replay
 [matched]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/benchcad-vision2code-model-comparison.md
 [compound]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/benchcad-compound-step-targets.md
+[cadrecode-model]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/cadrecode-validation-model-rescoring.md
+[cadrille]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/cadrille-validation-rescoring.md
 [tolerances]: https://github.com/arris-labs/arris-gym/blob/main/docs/adr/0005-the-agreement-tolerance-is-set-from-a-calibration-set.md
 [reward]: https://github.com/arris-labs/arris-gym/blob/main/docs/ARCHITECTURE.md#the-reward
 [data]: https://github.com/arris-labs/arris-gym/blob/main/tests/fixtures/benchcad-vision2code/arris-0.14.0/replay.json

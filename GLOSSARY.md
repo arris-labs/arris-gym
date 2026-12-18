@@ -37,8 +37,8 @@ _Avoid_: panic
 
 **Measures**:
 What the kernel measures of a body (volume, area, centroid, bounds, face,
-shell and solid counts, genus), read by the body worker and carried on the
-result beside the body.
+shell and solid counts, genus and counts by face kind), read by the body
+worker and carried on the result beside the body.
 
 **Failure**:
 Any status but `ok`. Failures are counted in every aggregate. An error is
@@ -72,9 +72,10 @@ warden per job, which forks its worker (ADR-0001, ADR-0002).
 _Avoid_: master
 
 **Job**:
-One worker's run, as the caller hands it to the zygote: its kind (a
-program, a body to read back, a STEP to read, a mesh, a pair to score, an exec on another interpreter), its deadline and memory limit, its payload,
-and the pipes its status and result come back on.
+One worker's run as the caller hands it to the zygote. It specifies the
+kind, deadline, memory limit, payload and pipes for status and result.
+Job kinds include program execution, body readback or transformation,
+STEP reading, tessellation, scoring and exec on another interpreter.
 _Avoid_: request (a kernel task is a thread or process)
 
 **Frame**:
@@ -178,7 +179,7 @@ _Avoid_: boolean IoU, analytic IoU
 The IoU estimated from seeded points classed by a winding number on each
 body's mesh: what answers when the exact route refuses or spends its budget
 (ADR-0008).
-_Avoid_: mesh IoU, Monte Carlo IoU
+_Avoid_: Monte Carlo IoU
 
 **Surface sample**:
 A point drawn uniformly by area on a body's mesh from a seed, for the
@@ -228,8 +229,9 @@ returns to its root receiver after `finalize()` (ADR-0003). A call on
 the value from `Workplane.val()`, `cq.Solid.makeCylinder()` or
 `cq.Solid.makeCone()` has receiver `Solid`. Standalone `fuse` and `cut`
 continue with that receiver (ADR-0045), as does `Solid.clean` (ADR-0046).
-A call on the value from `Solid.BoundingBox()` has receiver `BoundBox`
-(ADR-0041). `cq.Wire.makePolygon()` produces receiver `Wire`.
+A call on the value from `Solid.BoundingBox()` has receiver `BoundBox`,
+and its `center` property has receiver `Vector` (ADR-0041, ADR-0042).
+`cq.Wire.makePolygon()` produces receiver `Wire`.
 `cq.Solid.extrudeLinear()` and `cq.Solid.makeBox()` produce receiver `Solid`
 (ADR-0047).
 
@@ -535,15 +537,31 @@ The model and tokenizer revisions, frozen point cloud hash, decoding
 settings and raw response for one validation stem and sampling, with
 its extracted program or capture failure.
 
+**Reference frame**:
+The shared coordinates for grading a validation prediction against its
+reference. Each stem's frozen cloud transform records the scale and midpoint
+that place the prediction in world millimetres for Gym and in the reference
+mesh's normalized coordinates for mesh grading. CAD-Recode and Cadrille use
+different conversions from generated units (ADR-0053, ADR-0058).
+
 **CAD-Recode mesh grade**:
 The volumetric mesh IoU and scaled squared Chamfer distance outcomes
 for one CAD-Recode prediction and its complete reference mesh, in the
 shared frame defined by ADR-0053.
 
+**Mesh IoU**:
+Volumetric intersection over union of the frozen reference and prediction
+meshes in the reference frame. The CAD-Recode and Cadrille replays use
+Manifold Boolean operations and exact signed-volume reduction (ADR-0054).
+
 **CAD-Recode Gym grade**:
 The reference admission and the execution, world alignment and score
 outcomes for one CAD-Recode prediction. A checked aligned body and an
 admitted target are required to score it (ADR-0053).
+
+**Joint IoU**:
+A validation stem and checkpoint for which both the mesh and Gym grades
+return an IoU. A returned zero counts as a success in this tally (ADR-0058).
 
 **One-shot generation**:
 One model generation per official record ID within a configuration. The

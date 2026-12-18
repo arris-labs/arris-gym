@@ -40,20 +40,12 @@ and aarch64 (ADR-0001 to ADR-0011). **0.1.0 published** (2026-11-10).
 BenchCAD and 968/968 on CAD-Recode, with zero in-subset `cq_bug` rows,
 unclassified rows and timeouts, and matching fidelity digests on both
 architectures (ADR-0030). **0.4.1 published** (2026-12-13).
-**C3 open.** The [offline gate](docs/reports/split-gate.md) runs three fixed pytest groups (ADR-0056).
-On x86-64 and aarch64 the [arris 0.14.0 replay](docs/reports/arris-0.14.0.md)
-reproduces 300 exact C1 self-comparisons, 13,106 BenchCAD and 918 CAD-Recode
-agreements, and 300 paired scores (278 useful) with zero Gym timeouts
-across 720 Vision2Code arm records. `Solid.makeLoft` remains deferred.
-The [compound replay](docs/reports/benchcad-compound-step-targets.md) matches with
-86 checked targets and 83 eligible IDs out of 827 on both architectures.
-The [CAD-Recode model replay](docs/reports/cadrecode-validation-model-rescoring.md)
-matches on both architectures across 968 inputs, with 740 admitted targets,
-139 mesh IoUs and 25 Gym IoUs.
-The [Vision2Code retry replay](docs/reports/benchcad-vision2code-retries.md)
-matches on both architectures, with nine repairs across eleven eligible IDs.
-The [Cadrille replay](docs/reports/cadrille-validation-rescoring.md) matches all
-1,936 rows on both architectures, with 486 SFT and 673 RL joint IoUs.
+**C3 closed** (2026-12-18). The BenchCAD, CAD-Recode and Cadrille
+[replays](docs/ROADMAP.md#c3--re-scored-benchmarks) reproduce on both
+architectures and count every frozen input, with zero unclassified fidelity
+rows on arris 0.14.0 (ADR-0031 to ADR-0059).
+**Next:** [C4](docs/ROADMAP.md#c4--editability-and-b-rep-reconstruction)
+measures editability through provenance and exact B-Rep reconstruction.
 
 ## Rules that are not derivable from the code
 

@@ -27,6 +27,7 @@ tools/cadrecode_model_report.py  reproducible report from verified CAD-Recode re
 tools/cadrecode_inference/  locked CAD-Recode CUDA decoder environment, invoked as a subprocess
 tools/cadrille_inference/  locked Cadrille point-cloud CUDA decoder, invoked as a subprocess
 tools/cadrille.py          capture shared validation clouds, replay two checkpoints and generate their report
+tools/gate_groups.py  run the offline gate's fixed pytest groups
 ```
 
 Later cycles add `describe/`, `synth/`, `train/` (behind the `[train]` extra)
@@ -76,6 +77,9 @@ class ExecResult(BaseModel):
 checks on construction. `Measures` is the volume, area, centroid, bounds,
 face, shell and solid counts, genus and a face-kind histogram (kind and
 count pairs, sorted by kind), so a fixture or a digest needs no worker.
+The body worker uses tight bounds for selected `cq.Solid` factory and
+Boolean results and for their transformed or cleaned copies. Other
+program results use the kernel's padded bounds.
 `Measures.solids` counts the body's outer shells. For a body with several
 shells, the body worker gets the count from arris's STEP writer, which
 groups shells by orientation and nesting (ADR-0016). A refused export
@@ -147,9 +151,9 @@ none of them (ADR-0003).
   calls on `builtin` and other modules (`foreign`, counted, not ranked), and
   the program's end form. A chain carries its root constructor's receiver,
   switches to `Sketch` after `sketch()`, and returns to the root receiver
-  after `finalize()`. The cylinder and cone factories return the `Solid`
-  receiver, which continues through standalone `fuse`, `cut` and zero-argument
-  `clean` chains.
+  after `finalize()`. Standalone solid factories and `Workplane.val()`
+  give subsequent calls the `Solid` receiver. Standalone `fuse`, `cut`,
+  `clean`, `scale`, `translate` and `rotate` preserve that receiver.
   The declared standalone cut forms take one or two positional tools.
   An assigned name carries its receiver when all its bindings agree.
 - **The ranking.** Per family: distinct calls, then distinct selector
@@ -264,13 +268,12 @@ caller ─ socket ─▶ zygote ──fork──▶ warden ──fork──▶ p
   job up and replaces the zygote. A warden outlives its zygote and keeps its
   deadline, so a zygote's death costs only the jobs it held unforked.
 - The **program worker** reads the text, compiles and runs it, decides the
-  status by type (the table above) and writes one **frame**, a JSON document
-  of status, message, refusal and the result's `write_body` bytes (base64),
-  to the result pipe; only the worker writes it, never a process the program
-  forked, which returns through the same code holding the same pipe, so a
-  forking program's status does not turn on scheduling. It neither checks
-  nor measures: the program reaches
-  everything in its process, the `Solid`'s model included. A frame with a
+  status by type (the table above) and writes one JSON **frame** to the
+  result pipe. The frame carries status, message, refusal and, when there
+  is a result body, its base64 `write_body` bytes and bounds policy. Frame
+  writing is restricted to the worker's PID so its own child processes
+  cannot return through the worker's frame writer. The program reaches the
+  `Solid`'s model in its own process. A frame with a
   body goes to a **body worker**, a second job under the same limits and the
   same deadline, which reads the bytes into a fresh model, runs the checker
   and the measures, and writes a frame of its own (status, message,
@@ -356,12 +359,11 @@ dropped, and the read-only mounts are locked against a nested namespace. A
 program can reach its own result pipe, so nothing it delivers is trusted:
 a **body worker**, forked under a warden with the same limits, reads the body
 back with `read_body` and runs the checker, and the caller only reads what
-the body worker reports. A successful `cq` frame can select the tight
-bounds query for a standalone cylinder. The isolated body worker computes
-them from the checked body (ADR-0039). What stays visible outside the
-readable directories is metadata (that a path exists, its size and times),
-never content. Syscall
-filtering beyond ADR-0002's list waits until a hostile program shows the need.
+the body worker reports. A successful `cq` frame can request tight bounds.
+The isolated body worker computes them from the checked body (ADR-0039).
+Outside the readable directories, a program can see path metadata such as
+existence, size and timestamps. Syscall filtering beyond ADR-0002's list
+waits until a hostile program shows the need.
 
 **The cache** maps `hash(program, dialect, memory, nproc limit, arris, numpy,
 arris-gym versions)` to the result. SEED.md §6 keys it on the program, dialect
@@ -499,8 +501,8 @@ on the returned value as calls on `Solid` through chains and assignments.
 Arguments and other stack contents end `unsupported_api`, including
 when the parent chain holds stock.
 
-`Solid.BoundingBox()` reads tight world-space bounds for values from
-`val()` and `makeCylinder()`. The read-only `cq.BoundBox` provides the six
+`Solid.BoundingBox()` reads the tight world-space bounds of a standalone
+solid or compound. The read-only `cq.BoundBox` provides the six
 coordinates `xmin`, `ymin`, `zmin`, `xmax`, `ymax` and `zmax`, the interval
 lengths `xlen`, `ylen` and `zlen`, and the interval midpoint as a
 `center` vector. Arguments, direct construction and other public
@@ -873,7 +875,8 @@ or `invalid` counts as `cq_bug`, including for in-subset programs.
 ADR-0025 permits `by_design` for differences confined to vertex-blend
 corner patches. These
 metadata exports belong to the caller's `arris_gym.cq`; the program-facing
-module exposes `UnsupportedApi`, `Vector`, `BoundBox`, `Solid` and `Workplane`.
+module exposes `UnsupportedApi`, `Vector`, `BoundBox`, `Plane`, `Wire`,
+`Solid` and `Workplane`.
 The metadata uses
 frozen standard-library dataclasses to keep `cq`'s import boundary.
 
@@ -1046,13 +1049,20 @@ The [BenchCAD](../tests/fixtures/c2/benchcad/README.md) and
 [CAD-Recode](../tests/fixtures/c2/cadrecode/README.md) READMEs record the
 tested commit, replay commands and full digests.
 
-The Vision2Code replay on x86-64 and aarch64 matches the local Gym and
-comparison digests, canonical comparison JSON and both rendered tables.
-Each replay counts all 300 frozen predictions. Every Gym row ends at the
-program stage, and there are zero timeouts. The four-record timing smoke
-exercises the Gym scoring stage on both architectures.
+The original Vision2Code pilot replay on x86-64 and aarch64 matched the
+local Gym and comparison digests, comparison JSON and both rendered tables.
+Each replay counted all 300 frozen predictions. Every Gym row ended at the
+program stage, with zero timeouts. The four-record timing smoke exercised
+the Gym scoring stage on both architectures.
 [Baseline evidence](../tests/fixtures/benchcad-vision2code/baseline/README.md#ci-replay-evidence)
 · [Timing evidence](../tests/fixtures/benchcad-vision2code/timing/README.md#ci-evidence)
+
+The offline gate runs three fixed pytest groups. Each group writes its own
+report, and the gate waits for all group outcomes. Oracle tests run in a
+separate stage when the oracle environment is present. Both native CI
+architectures reproduced the serial test outcomes in both orders and the
+300-program rescore digest under the grouped gate (ADR-0056).
+[Gate report](reports/split-gate.md#final-verification)
 
 ## The oracle
 
@@ -1226,7 +1236,7 @@ and all 300 agree on arris 0.12.0. The chained cylinder fuses now build the
 100 `lobed_knob` parts that needed `arris_bug` verdicts on arris 0.11.1
 (`tests/fixtures/c1/README.md`).
 
-**The C2 tables** (`tests/fixtures/c2/<corpus>/`, today's subset on arris
+**The C2 closing tables** (`tests/fixtures/c2/<corpus>/`, the subset on arris
 0.12.0, each figure over all programs) sit beside the baseline ADR-0014
 set the target from (the C1 subset without verdicts). Both corpora reuse
 the pinned oracle reports from the 0.11.1 replay.
