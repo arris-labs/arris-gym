@@ -332,3 +332,39 @@ def test_seeded_reference_and_prediction_samples_repeat_and_are_independent() ->
     np.testing.assert_array_equal(reference, _surface_points(mesh, seed))
     prediction = _surface_points(mesh, _seed("controls", "0", "prediction"))
     assert not np.array_equal(reference, prediction)
+
+
+@pytest.mark.xfail(
+    strict=True, reason="Manifold 3.1.1 makes the intersection larger than the coincident inputs"
+)
+def test_cadrille_coincident_prism_mesh_iou_is_one() -> None:
+    """A split side and different triangle diagonals preserve the prism's volume."""
+    path = _PATH.parent.parent / "regression" / "cadrille-mesh-coincident-prism" / "expected.json"
+    expected = json.loads(path.read_bytes())
+    recipe = CadrilleCloudRecipe()
+    meshes: list[Stage[ReferenceMesh]] = []
+    for side, scale in (
+        ("reference", 2),
+        ("prediction", 2 * recipe.prediction_units_per_cloud_unit),
+    ):
+        vertices = tuple(
+            ((x - 0.5) * scale, (y - 0.5) * scale, (z - 0.5) * scale)
+            for x, y, z in expected[side]["vertices"]
+        )
+        triangles = tuple(tuple(face) for face in expected[side]["triangles"])
+        face = FaceMesh(vertices=vertices, triangles=triangles, triangle_count=len(triangles))
+        mesh = ReferenceMesh(solids=(SolidMesh(faces=(face,), face_count=1),))
+        meshes.append(Stage[ReferenceMesh](status="ok", payload=mesh))
+    reference, prediction = meshes
+    grade = grade_meshes(
+        reference,
+        prediction,
+        reference_sha256=None,
+        prediction_sha256=None,
+        transform=CloudTransform(center_mm=(0, 0, 0), cloud_units_per_mm=1),
+        revision="controls",
+        stem="685",
+        cloud_recipe=recipe,
+    )
+    assert grade.iou.status == "ok", grade.iou.message
+    assert grade.iou.payload == expected["iou"]

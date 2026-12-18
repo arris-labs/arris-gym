@@ -110,6 +110,19 @@ A defect a run measured, one block each:
   the oracle's solid count and measures.
   [Reduction and oracle report](../tests/fixtures/regression/cadrille-sft-296-sketch-union/)
 
+### cadrille-mesh-coincident-prism
+
+- Fix the mesh IoU calculation for coincident solids with differently
+  triangulated surfaces. Manifold 3.1.1 gives an intersection larger than
+  the two input volumes in the [reduction](../tests/fixtures/regression/cadrille-mesh-coincident-prism/).
+- Observed in the Cadrille SFT replay pinned at `0cfb90d3`, CAD-Recode
+  validation revision `17d554bbc50a23de6cf6a742a3e0ed867f000153`, stem 685.
+  Oracle mesh capture succeeds and exact Gym IoU is 1. Mesh IoU records
+  `failed` with `the mesh pair has an IoU outside [0, 1]`.
+  [Replay row](../tests/fixtures/cadrille/replay/rows.jsonl#L634)
+- Reproduce with `uv run --locked --offline pytest -rx tests/test_cadrecode_model_controls.py -k coincident_prism`.
+  The strict xfail requires mesh IoU 1 for two triangulations of the same prism.
+
 ### cadrille-sft-779-curved-cutout
 
 - Gym refuses an extruded curve and circular cutout with an internal
