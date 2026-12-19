@@ -55,6 +55,11 @@ position. A sealed cavity adds an inner shell and no material piece
 the component measures and counts through readback (ADR-0048).
 _Avoid_: gold
 
+**Reconstruction description**:
+The surface kinds and parameters, face adjacency and measures of a checked
+target shown to the model in C4. Exact parameters and measures preserve
+each finite arris binary64 value through serialisation and readback.
+
 **Candidate**:
 The body a program made, scored against its target; the other side of a
 score worker's pair.

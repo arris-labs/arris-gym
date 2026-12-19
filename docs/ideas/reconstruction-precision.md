@@ -1,6 +1,6 @@
 # Idea: reconstruction-precision
 
-- Status: Open
+- Status: Accepted (A)
 - Raised: 2026-12-19
 - Prompt (verbatim from the human): "Decide whether C4 reconstruction tasks expose exact or quantised surface parameters"
 
@@ -33,7 +33,7 @@ already collects kinds and whole-body measures. Neither these nor the
 Keep the checked target private for independent grading. No change to
 `run`, `score`, the reward version or the layer rule follows from input precision.
 
-**Words.** Proposed [glossary](../../GLOSSARY.md) entry for **reconstruction
+**Words.** Agreed [glossary](../../GLOSSARY.md) entry for **reconstruction
 description** — the model-visible surface kinds and parameters, face
 adjacency and measures derived from a checked target. *Exact* here means
 each exposed finite number round-trips to the same arris binary64 value.
@@ -100,3 +100,8 @@ An ADR is required by SEED.md §10.8. *Later* — no further precision
 questions for A. The grader's definition of boundary agreement is separate.
 
 ## Decision
+
+**Q1 — A** (2026-12-19, “yes”). Expose exact surface parameters and
+measures in the reconstruction description. Preserve each finite arris
+binary64 value through serialisation and readback. The plan will record
+this choice in the ADR required by SEED.md §10.8.
