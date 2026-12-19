@@ -104,6 +104,7 @@ class JobKind(enum.IntEnum):
     STEP = 6  # read a STEP target and deliver one body for independent readback
     CYLINDER_BODY = 7  # check and measure a selected cq.Solid (`sandbox/_body.py`)
     TRANSFORM_BODY = 8  # scale, translate and check the resulting body (`sandbox/_body.py`)
+    DESCRIBE_BODY = 9  # check and describe body bytes (`sandbox/_body.py`)
 
 
 # The job message: kind, deadline (a `time.monotonic()` instant: the clock is
@@ -119,6 +120,7 @@ _HANDLERS: dict[int, Callable[[int, int], None]] = {
     JobKind.BODY: _body.execute,
     JobKind.CYLINDER_BODY: partial(_body.execute, tight_bounds=True),
     JobKind.TRANSFORM_BODY: _body.execute_transform,
+    JobKind.DESCRIBE_BODY: _body.execute_description,
     JobKind.MESH: _mesh.execute,
     JobKind.STEP: _step.execute,
 }

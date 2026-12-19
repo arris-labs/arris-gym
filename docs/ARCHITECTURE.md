@@ -14,6 +14,7 @@ milestone must build until that milestone lands.
 src/arris_gym/
   sandbox/   zygote, program worker, ExecResult and Status, result cache
   cq/        the CadQuery-compatible subset over arris.build
+  describe/  private reconstruction description records and caller-side readback
   reward/    iou, surface, measures, topology, field metrics, the reward
   census/    parses a corpus and counts the API forms it writes (`arris-gym census`)
   fidelity/  oracle comparison and the disagreement classes
@@ -30,7 +31,7 @@ tools/cadrille.py          capture shared validation clouds, replay two checkpoi
 tools/gate_groups.py  run the offline gate's fixed pytest groups
 ```
 
-Later cycles add `describe/`, `synth/`, `train/` (behind the `[train]` extra)
+Later cycles add `synth/`, `train/` (behind the `[train]` extra)
 and `sketch/` (SEED.md §7, Layout). None exists until its cycle opens.
 
 **The layer rule**, held by `tools/check_layers.py` in the gate:
@@ -316,6 +317,12 @@ caller ─ socket ─▶ zygote ──fork──▶ warden ──fork──▶ p
   reads the serialized result into a fresh model for the same full check
   and measures as a body worker. It preserves native refusals and checker
   reports, and runs under its own deadline and memory limit.
+- A **body worker** on a reconstruction job (`sandbox/_body.py`) reads a
+  target's body bytes into a fresh model, runs the same full check, and
+  collects whole-body measures, surface fields and face adjacency. The
+  opt-in job uses the usual worker limits. It sends frozen, validated
+  records to `describe/` with geometry present only on success. A rejected
+  body keeps the kernel's diagnostic text in the job outcome.
 - The **warden** is one fork per program. It enters new user, network, PID,
   mount and IPC namespaces, makes every mount read-only, forks the program
   worker and reports how it ended on a status pipe the worker never holds,
@@ -376,6 +383,22 @@ a directory, one JSON (the result without its body) and one body file by key,
 each written by rename with the JSON last. A torn entry or an older entry
 whose measures lack the `solids` field is a miss. `executions` counts programs
 actually run. Nothing the cache holds is reachable by a worker.
+
+## Reconstruction description
+
+The reconstruction description presents a checked target's surfaces,
+face adjacency and whole-body measures. The target stays private for the
+grader. Surface records contain every available geometric field from
+[`SurfaceInfo`](ARRIS_API.md#surfaceinfo), including the frame origin and
+basis vectors. [ADR-0060](adr/0060-preserve-binary64-reconstruction-parameters.md)
+specifies the fields present by kind. Coordinates and lengths are in
+world-space mm, areas in mm², volumes in mm³, angles in radians and
+directions are dimensionless.
+
+The body worker builds adjacency from `edges_of` and `faces_of`. Each
+unordered pair of distinct faces sharing an edge appears once. A seam
+on one face contributes no pair. Faces use local indices and pairs are
+sorted. The model-visible fields hold surfaces, adjacency and measures.
 
 ## Dialects
 
@@ -969,6 +992,14 @@ With the same dependency pins and limits, successful runs are intended
 to reproduce the same body bytes, IDs and score. The cross-architecture
 measurements below give the tested scope.
 
+- Reconstruction descriptions use versioned compact UTF-8 JSON with fixed
+  key and array order. Finite binary64 fields use shortest round-tripping
+  decimals that preserve signed zero. Face records sort by kind and
+  parameter bits and keep the fresh readback's traversal order on exact
+  ties. Nonfinite data is refused. Repeating the same frozen input in
+  fresh workers must preserve description bytes. The encoding makes no
+  equivalence claim for different build histories
+  ([ADR-0060](adr/0060-preserve-binary64-reconstruction-parameters.md)).
 - The [CAD-Recode reference replay](reports/cadrecode-validation-references.md)
   regenerates each cloud from its frozen mesh and per-stem PCG64 seed.
   At a 10 s target deadline, the local run and both CI architectures

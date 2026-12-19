@@ -67,7 +67,7 @@ them and that both native architectures receive the same bytes.
 work within the design. **[3]** unproven, establish the rule or algorithm.
 Grade sets tier. **[CI]** requires both native architectures.
 
-- [ ] Step 1 **[3]** — Prove extraction on the plate pair below in the
+- [x] Step 1 **[3]** — Prove extraction on the plate pair below in the
   isolated body job. Settle field availability and face ordering, including
   ties, in ADR-0060. Test incidence, exact axis offsets, repeated reads,
   invalid bytes and a rejected body. Verify failures expose no description.
@@ -116,6 +116,7 @@ authored inputs with licence and source under `tests/fixtures/reconstruction/`.
 
 ## Open questions
 
-- ⚠ OPEN: Which ordering handles repeated surface records deterministically
-  without leaking kernel IDs? Agent decides in step 1 using a tied fixture
-  and fresh-worker repeats. Precision is settled.
+- **Settled in step 1 (ADR-0060).** Order by surface kind and the packed
+  parameter bits. Keep the fresh readback's face traversal order within an
+  exact tie. The disjoint extrusions have bit-identical caps with distinct
+  neighborhoods, and repeated workers preserve each cap's local incidence.

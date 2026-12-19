@@ -13,10 +13,12 @@ from __future__ import annotations
 import math
 import os
 import re
+from itertools import combinations
 
 import arris
 from pydantic import BaseModel, ConfigDict, FiniteFloat
 
+from arris_gym.describe._records import DescriptionFrame, FaceGraph, SurfaceFrame, SurfaceRecord
 from arris_gym.sandbox._frame import BodyFrame, TransformFrame
 from arris_gym.sandbox._program import exception_line, read_all, refusal_of, write_frame
 from arris_gym.sandbox.outcome import Measures, Status
@@ -91,7 +93,7 @@ def _measures(
     )
 
 
-def _verdict(data: bytes, *, tight_bounds: bool) -> BodyFrame:
+def _read_checked(data: bytes) -> tuple[arris.Model, arris.Body, arris.Report] | BodyFrame:
     model = arris.Model()
     try:
         body = model.read_body(data).body
@@ -110,6 +112,14 @@ def _verdict(data: bytes, *, tight_bounds: bool) -> BodyFrame:
             measures=None,
             violations=_violations(report),
         )
+    return model, body, report
+
+
+def _verdict(data: bytes, *, tight_bounds: bool) -> BodyFrame:
+    checked = _read_checked(data)
+    if isinstance(checked, BodyFrame):
+        return checked
+    model, body, report = checked
     return BodyFrame(
         status=Status.OK,
         message="",
@@ -139,6 +149,63 @@ def _runtime(error: BaseException) -> BodyFrame:
         measures=None,
         violations=(),
         out_of_memory=isinstance(error, MemoryError),
+    )
+
+
+def _surface_record(surface: arris.SurfaceInfo) -> SurfaceRecord:
+    frame = surface.frame
+    return SurfaceRecord(
+        kind=surface.kind,
+        frame=None
+        if frame is None
+        else SurfaceFrame(origin=frame.origin, x=frame.x, y=frame.y, z=frame.z),
+        origin=surface.origin,
+        normal=surface.normal,
+        axis=surface.axis,
+        radius=surface.radius,
+        major_radius=surface.major_radius,
+        minor_radius=surface.minor_radius,
+        half_angle=surface.half_angle,
+    )
+
+
+def _face_graph(model: arris.Model, body: arris.Body) -> FaceGraph:
+    by_surface = [(face, _surface_record(model.surface(face))) for face in model.faces(body)]
+    # Stable sort keeps the readback's face traversal order for bit-identical records.
+    by_surface.sort(key=lambda item: item[1].order_key())
+    local_indices = {face.index: index for index, (face, _) in enumerate(by_surface)}
+    edges = {edge.index: edge for face, _ in by_surface for edge in model.edges_of(face)}
+    pairs: set[tuple[int, int]] = set()
+    for edge_index in sorted(edges):
+        faces = {local_indices[face.index] for face in model.faces_of(body, edges[edge_index])}
+        pairs.update(combinations(sorted(faces), 2))
+    return FaceGraph(
+        faces=tuple(surface for _, surface in by_surface),
+        adjacency=tuple(sorted(pairs)),
+    )
+
+
+def _description(data: bytes) -> DescriptionFrame:
+    try:
+        checked = _read_checked(data)
+        if not isinstance(checked, BodyFrame):
+            model, body, report = checked
+            return DescriptionFrame(
+                status=Status.OK,
+                message="",
+                measures=_measures(model, body, report, tight_bounds=False),
+                violations=(),
+                geometry=_face_graph(model, body),
+            )
+    except BaseException as error:  # noqa: BLE001 - MemoryError and the kernel's other refusals
+        checked = _runtime(error)
+    return DescriptionFrame(
+        status=checked.status,
+        message=checked.message,
+        measures=None,
+        violations=checked.violations,
+        out_of_memory=checked.out_of_memory,
+        geometry=None,
     )
 
 
@@ -172,3 +239,9 @@ def execute_transform(payload_fd: int, result_fd: int) -> None:
     """Read a transform job and deliver one native refusal or a checked readback."""
     worker = os.getpid()
     write_frame(result_fd, _transform(read_all(payload_fd)), worker)
+
+
+def execute_description(payload_fd: int, result_fd: int) -> None:
+    """Deliver checked description records from body bytes or the checker's diagnostics."""
+    worker = os.getpid()
+    write_frame(result_fd, _description(read_all(payload_fd)), worker)

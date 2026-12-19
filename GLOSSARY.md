@@ -108,6 +108,8 @@ The worker that reads a program worker's body bytes back, checks and measures
 them, under the same limits: nothing a program delivers is trusted (ADR-0002).
 A body transform job scales and translates the body, then checks and measures
 the serialized result under its own deadline (ADR-0053).
+A reconstruction job collects the checked target's surface records, adjacency
+and measures under the body worker's limits (ADR-0060).
 _Avoid_: verifier
 
 **Mesh worker**:
