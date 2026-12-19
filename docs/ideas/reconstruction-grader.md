@@ -1,6 +1,6 @@
 # Idea: reconstruction-grader
 
-- Status: Open
+- Status: Accepted (A, D, F)
 - Raised: 2026-12-20
 - Prompt (verbatim from the human): "reconstruction-grader"
 
@@ -138,3 +138,10 @@ parameterisations and face subdivisions preserve credit.
 **Q2 — D** (2026-12-20, “yes”). Publish proven matches over all frozen
 attempts as a lower bound. Undecided comparisons earn zero and have
 their own count.
+
+**Q3 — F** (2026-12-20, “yes”). Start on the pinned arris wheel with
+vertical cylinders and axis-aligned rectangular plates with two disjoint
+vertical through bores. Admit each family only when all its constructed
+controls are decided correctly, including equivalent split faces. If
+readback lacks the evidence needed for a proof, defer that family and
+document the missing capability for arris.
