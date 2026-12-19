@@ -20,7 +20,10 @@ class ReconstructionDescription(FaceGraph):
     measures: Measures
 
     @model_validator(mode="after")
-    def _consistent_measures(self) -> Self:
+    def _consistent_fields_and_measures(self) -> Self:
+        for face in self.faces:
+            if any(getattr(face, field) is None for field in face.model_fields_set):
+                raise ValueError(f"unavailable surface fields must be omitted for {face.kind}")
         _check_measures(self, self.measures)
         return self
 
@@ -41,6 +44,23 @@ def encode(frame: DescriptionFrame) -> bytes:
     ).encode("utf-8")
 
 
+def _array_as_tuple(value: object) -> object:
+    if isinstance(value, list):
+        return tuple(_array_as_tuple(item) for item in value)
+    return value
+
+
+def _unique_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    record: dict[str, object] = {}
+    for key, value in pairs:
+        if key in record:
+            raise ValueError(f"duplicate description key: {key}")
+        # Strict validation expects tuples for the schema's JSON arrays.
+        record[key] = _array_as_tuple(value)
+    return record
+
+
 def decode(data: bytes) -> ReconstructionDescription:
     """Read the UTF-8 description, validating the version, fields and references."""
-    return ReconstructionDescription.model_validate(json.loads(data.decode("utf-8")))
+    document = json.loads(data.decode("utf-8"), object_pairs_hook=_unique_object)
+    return ReconstructionDescription.model_validate(document, strict=True)

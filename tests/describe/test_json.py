@@ -76,6 +76,9 @@ def test_hand_authored_description() -> None:
         (b'"version":1', b'"provenance":{},"version":1'),
         (b'"kind":"nurbs"', b'"kind":"nurbs","id":43'),
         (b'"kind":"nurbs"', b'"kind":"nurbs","radius":1.0'),
+        (b'"kind":"nurbs"', b'"kind":"nurbs","radius":null'),
+        (b'"radius":1.0', b'"radius":true'),
+        (b'"radius":1.0', b'"radius":"1.0"'),
         (b'"radius":1.0', b'"radius":null'),
         (b'"radius":1.0', b'"radius":NaN'),
         (b'"radius":1.0', b'"radius":Infinity'),
@@ -96,6 +99,21 @@ def test_reader_rejects_bad_fields_and_references(expected_field: bytes, bad_fie
     data = _FIXTURE.read_bytes()
     assert data.count(expected_field) == 1
     with pytest.raises(ValidationError):
+        decode(data.replace(expected_field, bad_field))
+
+
+@pytest.mark.parametrize(
+    ("expected_field", "bad_field"),
+    [
+        (b'"version":1', b'"version":2,"version":1'),
+        (b'"radius":1.0', b'"radius":NaN,"radius":1.0'),
+        (b'"x":[1.0,0.0,0.0]', b'"x":[1.0,0.0,0.0],"x":[1.0,0.0,0.0]'),
+    ],
+)
+def test_reader_rejects_duplicate_keys(expected_field: bytes, bad_field: bytes) -> None:
+    data = _FIXTURE.read_bytes()
+    assert data.count(expected_field) == 1
+    with pytest.raises(ValueError, match="duplicate description key"):
         decode(data.replace(expected_field, bad_field))
 
 
