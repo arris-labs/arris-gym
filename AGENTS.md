@@ -45,8 +45,9 @@ architectures (ADR-0030). **0.4.1 published** (2026-12-13).
 architectures and count every frozen input, with zero unclassified fidelity
 rows on arris 0.14.0 (ADR-0031 to ADR-0059).
 **0.5.0 published** (2026-12-18).
-**Next:** [C4](docs/ROADMAP.md#c4--editability-and-b-rep-reconstruction)
-measures editability through provenance and exact B-Rep reconstruction.
+**C4 open.** Exact reconstruction descriptions reproduce on x86-64 and
+aarch64 (ADR-0060). Next are the [exact B-Rep grader and editability
+track](docs/ROADMAP.md#c4--editability-and-b-rep-reconstruction).
 
 ## Rules that are not derivable from the code
 

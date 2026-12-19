@@ -189,12 +189,21 @@ and whether it reconstructs the exact boundary of a target.
 
 **Status: open since 2026-12-18.**
 
+Reconstruction descriptions preserve exact binary64 parameters and measures
+under [ADR-0060](adr/0060-preserve-binary64-reconstruction-parameters.md).
+The [constructed fixtures](../tests/fixtures/reconstruction/README.md)
+rebuild from description bytes and reproduce both digests on x86-64 and
+aarch64. The reader validation repair at `3d4055d6` passes all 42
+reconstruction tests and both digest pins in the native gates
+([x86-64](https://github.com/arris-labs/arris-gym/actions/runs/50546812229/job/155966725761),
+[aarch64](https://github.com/arris-labs/arris-gym/actions/runs/50546812229/job/155966725813)).
+The exact grader and editability track remain open.
+
 **In.** Build a narrow benchmark with two tracks. In editability, perturb
 parameters and use provenance to check that tagged features survive and
 specified dimensions hold after rebuilding. In reconstruction, describe
 the target with arris face surface kinds and parameters, adjacency and
-measures, then check the resulting B-Rep. Decide by ADR whether the
-descriptions expose exact or quantised parameters (SEED.md §10).
+measures, then check the resulting B-Rep.
 
 **Out.** Model training, a broad text-to-CAD benchmark, and publication of
 held-out programs.
