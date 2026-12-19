@@ -60,6 +60,11 @@ The surface kinds and parameters, face adjacency and measures of a checked
 target shown to the model in C4. Exact parameters and measures preserve
 each finite arris binary64 value through serialisation and readback.
 
+**Boundary agreement**:
+Two checked bodies have the same oriented boundary in world coordinates,
+including every trimmed region, regardless of how faces are subdivided or
+parameterised.
+
 **Candidate**:
 The body a program made, scored against its target; the other side of a
 score worker's pair.

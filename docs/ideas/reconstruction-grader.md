@@ -97,10 +97,6 @@ rebuilds, one swapped plate and one syntax failure the expected rate is
 3/5. Compare complete graded table digests on x86-64 and aarch64. The
 0.9 release ceiling applies to baselines, independent of these controls.
 
-**Proposed glossary entry — Boundary agreement.** Two checked bodies have
-the same oriented boundary in world coordinates, including every trimmed
-region, regardless of how faces are subdivided or parameterised.
-
 ## Decision for the human
 
 ### Round 1
@@ -117,10 +113,28 @@ every successful build to be decidable before publishing a rate (E)?
 ➡️ **D** keeps every attempt in the denominator and reports uncertainty
 separately. E lets one unsupported candidate block the entire table.
 
-Record the grading contract in a new ADR if adopted.
+### Round 2
 
-*Later* — If A or B wins, decide whether to start with the constructed
-families or wait for broader kernel support, using the chosen equality
-rule to identify the required evidence.
+❓ **Q3 — Initial scope** Start with vertical cylinders and axis-aligned
+rectangular plates with two disjoint vertical through bores on the pinned
+wheel (F), or wait for general oriented trim readback from arris (G)?
+
+➡️ **F** gives us [constructed rebuilds](../../tests/describe/test_rebuild.py)
+with known dimensions. Those tests assume fixed face counts, so they
+cannot establish agreement across subdivisions. Require the controls
+above for each family before admission. If a split wall cannot be proved
+complete, hold that family back and use the case to document the missing
+kernel evidence. G delays both families and still requires a proof that
+the trimmed regions cover the same boundary.
+
+Record the grading contract in a new ADR. *Later* — none.
 
 ## Decision
+
+**Q1 — A** (2026-12-20, “yes”). Use boundary agreement as defined in
+[GLOSSARY.md](../../GLOSSARY.md#programs-and-outcomes). Equivalent seams,
+parameterisations and face subdivisions preserve credit.
+
+**Q2 — D** (2026-12-20, “yes”). Publish proven matches over all frozen
+attempts as a lower bound. Undecided comparisons earn zero and have
+their own count.
