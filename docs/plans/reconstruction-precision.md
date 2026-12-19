@@ -82,7 +82,7 @@ Grade sets tier. **[CI]** requires both native architectures.
   Check recovered construction parameters independently. Pin SHA-256 for
   ordered description bytes and separately for ordered fixture outcomes
   after the analytic assertions pass. Include the invalid program `if` in the latter.
-- [ ] Step 4 **[2]** **[CI]** — Verify both pinned digests through the
+- [x] Step 4 **[2]** **[CI]** — Verify both pinned digests through the
   existing CI gate on x86-64 and aarch64. Record revision, locked versions,
   commands, job links, counts and both digests in
   `tests/fixtures/reconstruction/README.md`. Investigate any divergence

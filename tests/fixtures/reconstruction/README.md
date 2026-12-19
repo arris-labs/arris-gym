@@ -43,3 +43,23 @@ fixture source and licence, program digest, dialect, status, message,
 dependency versions, whole-body measures and rebuilt adjacency. Syntax
 has null measures and adjacency. Each document and row ends in one LF
 for the digest.
+
+## Native verification
+
+Both native CI jobs passed at revision
+`7590a0b83f542849b354cce92a21511124e772d6`. Each ran `uv sync --locked`
+and `tools/gate.sh`, whose grouped pytest run includes the reconstruction
+suite and checks both pins. To run the suite by itself, use
+`uv run --locked pytest -q tests/describe` (36 tests).
+
+- [x86-64 on Ubuntu 24.04](https://github.com/arris-labs/arris-gym/actions/runs/50543064354/job/155955059329)
+- [aarch64 on Ubuntu 24.04](https://github.com/arris-labs/arris-gym/actions/runs/50543064354/job/155955059384)
+
+The locked environment uses CPython 3.12.3, arris 0.14.0, NumPy 2.3.4,
+Pydantic 2.14.3, pydantic-core 2.50.4, Hypothesis 6.170.15 and pytest 9.2.0.
+Both jobs matched these SHA-256 pins.
+
+| Payload | Count | SHA-256 |
+| --- | ---: | --- |
+| Descriptions | 3 | `1bf4a0b2d87f417ec3218306f45ec59738d7632e15f531f909605d9beae5b15e` |
+| Outcomes | 4 (3 `ok`, 1 `syntax`) | `cfbd29785f63fe65d3c49857768bf930b889c2e8a62399936ac67db534a39057` |
