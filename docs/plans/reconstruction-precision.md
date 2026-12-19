@@ -71,7 +71,7 @@ Grade sets tier. **[CI]** requires both native architectures.
   isolated body job. Settle field availability and face ordering, including
   ties, in ADR-0060. Test incidence, exact axis offsets, repeated reads,
   invalid bytes and a rejected body. Verify failures expose no description.
-- [ ] Step 2 **[2]** — Implement the private encoder and reader. Check a
+- [x] Step 2 **[2]** — Implement the private encoder and reader. Check a
   hand-authored JSON fixture, field allowlist and reference integrity.
   Use Hypothesis over finite binary64 values comparing packed bits through
   the actual transport and JSON path. Include ±0, subnormals, adjacent

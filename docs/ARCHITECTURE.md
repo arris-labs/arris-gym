@@ -14,7 +14,7 @@ milestone must build until that milestone lands.
 src/arris_gym/
   sandbox/   zygote, program worker, ExecResult and Status, result cache
   cq/        the CadQuery-compatible subset over arris.build
-  describe/  private reconstruction description records and caller-side readback
+  describe/  private reconstruction description records, readback and JSON
   reward/    iou, surface, measures, topology, field metrics, the reward
   census/    parses a corpus and counts the API forms it writes (`arris-gym census`)
   fidelity/  oracle comparison and the disagreement classes
@@ -398,7 +398,11 @@ directions are dimensionless.
 The body worker builds adjacency from `edges_of` and `faces_of`. Each
 unordered pair of distinct faces sharing an edge appears once. A seam
 on one face contributes no pair. Faces use local indices and pairs are
-sorted. The model-visible fields hold surfaces, adjacency and measures.
+sorted. Version 1 has four keys in order: `version`, `faces`,
+`adjacency` and `measures`. Each face starts with its `kind` and omits the
+unavailable fields listed by kind in ADR-0060. The private reader checks
+the version, surface fields, measure finiteness, face count and adjacency
+references.
 
 ## Dialects
 

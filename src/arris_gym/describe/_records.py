@@ -9,7 +9,7 @@ from typing import Annotated, Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, model_validator
 
 from arris_gym.sandbox._frame import BodyFrame
-from arris_gym.sandbox.outcome import Status
+from arris_gym.sandbox.outcome import Measures, Status
 
 _Point = tuple[FiniteFloat, FiniteFloat, FiniteFloat]
 _Index = Annotated[int, Field(strict=True, ge=0)]
@@ -106,6 +106,20 @@ class FaceGraph(BaseModel):
         return self
 
 
+def _check_measures(graph: FaceGraph, measures: Measures) -> None:
+    if len(graph.faces) != measures.faces:
+        raise ValueError("face count disagrees with the measures")
+    values = (
+        measures.volume,
+        measures.area,
+        *measures.centroid,
+        *measures.bounds[0],
+        *measures.bounds[1],
+    )
+    if not all(math.isfinite(value) for value in values):
+        raise ValueError("description measures must be finite")
+
+
 class DescriptionFrame(BodyFrame):
     """Private body job frame, with finite measures and a face graph only on success."""
 
@@ -116,16 +130,5 @@ class DescriptionFrame(BodyFrame):
         if (self.geometry is not None) != (self.status is Status.OK):
             raise ValueError("face geometry is set exactly when status is OK")
         if self.geometry is not None and self.measures is not None:
-            measures = self.measures
-            if len(self.geometry.faces) != measures.faces:
-                raise ValueError("face count disagrees with the measures")
-            values = (
-                measures.volume,
-                measures.area,
-                *measures.centroid,
-                *measures.bounds[0],
-                *measures.bounds[1],
-            )
-            if not all(math.isfinite(value) for value in values):
-                raise ValueError("description measures must be finite")
+            _check_measures(self.geometry, self.measures)
         return self

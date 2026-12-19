@@ -14,3 +14,9 @@ the constructions below.
   on the same workplane. The lower caps have identical surface records,
   as do the upper caps. The incidence of each cap is with the four sides
   in its own component.
+
+[description-v1.json](description-v1.json) is a hand-authored schema fixture
+under the same MIT licence. It pairs a cylinder and a NURBS record to
+exercise optional surface fields, signed zero, a local adjacency pair and
+whole-body measures. Its measures are synthetic and it represents no
+checked target.
