@@ -76,7 +76,7 @@ Grade sets tier. **[CI]** requires both native architectures.
   Use Hypothesis over finite binary64 values comparing packed bits through
   the actual transport and JSON path. Include ±0, subnormals, adjacent
   floats, extremes, absent fields and rejection of NaN and infinities.
-- [ ] Step 3 **[2]** — Add a fixture-only reader that takes only description
+- [x] Step 3 **[2]** — Add a fixture-only reader that takes only description
   bytes and generates rebuild programs for the plates and cylinder. Run
   through `run`, with a Hypothesis property varying valid hole offsets.
   Check recovered construction parameters independently. Pin SHA-256 for
