@@ -419,9 +419,11 @@ face count and adjacency references.
 requires proof of [boundary agreement](../GLOSSARY.md#programs-and-outcomes)
 in world coordinates. The comparison worker returns an undecided grade
 when proof runs out, including for identical body bytes without a proof.
-Readback failures carry the kernel's diagnostic text and checker violations
-for the candidate and target independently. A worker crash or timeout
-carries its own job outcome. These failures have no grade.
+Readback failures carry native exception class, message and entities when
+available, and any checker violations, for each side independently. A
+worker crash or timeout carries its own job outcome. These failures have
+no grade. A refusal to write native body JSON after successful readback
+leaves the grade undecided and carries the same native diagnostics by side.
 
 The frozen table keeps one row per attempt in input order, including
 failed builds. Comparison requires a successful build on both sides. Rows keep
@@ -430,8 +432,10 @@ available measures and verbatim diagnostics. They contain no body bytes
 or timings. The grading version tracks the proof and credit rule. Each
 proven match earns one credit. The lower bound divides the total credit
 by all attempts. Counts keep each execution status, readback failure,
-worker failure and grade at its own stage and side. An invalid target
-blocks publication whether it fails during execution or comparison readback.
+worker failure and grade at its own stage and side, and count native body
+JSON write refusals by side and exception class. An invalid target blocks
+publication whether it fails during execution or comparison readback.
+Rows include the native refusal fields only when an exception occurred.
 
 For vertical cylinders the worker uses the pinned native body JSON to
 verify exact support and trim images. Closed planar disks bound the

@@ -126,7 +126,8 @@ _Avoid_: verifier
 The worker that reads the candidate and private target for reconstruction
 grading into separate fresh models and runs the full check on each under
 the usual limits. Its frame carries a boundary grade or readback failures
-by side (ADR-0061).
+by side. An undecided grade can carry the native body JSON write refusal
+for either side (ADR-0061).
 
 **Mesh worker**:
 The worker that tessellates a body's bytes for a picture (`dump_png`), under the

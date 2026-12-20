@@ -164,6 +164,14 @@ def test_full_checks_use_two_fresh_models_and_keep_the_checker_words(
         None,
         {"grade": "guessed"},
         {"grade": None},
+        {
+            "grade": "match",
+            "candidate_serialization_refusal": {
+                "kind": "NativeEncodeError",
+                "message": "native JSON write refused",
+                "entities": [],
+            },
+        },
         {"target_failure": {"status": "timeout"}},
         {
             "target_failure": {

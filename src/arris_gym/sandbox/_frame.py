@@ -132,7 +132,8 @@ class BodyFrame(BaseModel):
     Guarantees, enforced on parsing: `status` is one a body worker decides
     (`BODY_STATUSES`); `measures` is set exactly when it is `OK`;
     `violations`, the checker's in its own words, are non-empty exactly when
-    it is `CHECKER_FAIL`. `out_of_memory` is as in `ProgramFrame`.
+    it is `CHECKER_FAIL`. `refusal` preserves an Arris exception if one
+    caused the failure. `out_of_memory` is as in `ProgramFrame`.
     """
 
     model_config = _CONFIG
@@ -141,6 +142,7 @@ class BodyFrame(BaseModel):
     message: str
     measures: Measures | None
     violations: tuple[str, ...]
+    refusal: ArrisRefusal | None = Field(default=None, exclude_if=lambda value: value is None)
     out_of_memory: bool = False
 
     @model_validator(mode="after")
@@ -151,6 +153,8 @@ class BodyFrame(BaseModel):
             raise ValueError("measures are set exactly when status is OK")
         if bool(self.violations) != (self.status is Status.CHECKER_FAIL):
             raise ValueError("violations are set exactly when status is CHECKER_FAIL")
+        if self.refusal is not None and (self.status is Status.OK or self.out_of_memory):
+            raise ValueError("a native refusal requires a body failure")
         return self
 
 

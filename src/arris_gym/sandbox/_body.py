@@ -106,6 +106,7 @@ def _read_checked(data: bytes) -> CheckedBody | BodyFrame:
             message=str(error),
             measures=None,
             violations=_violations(error.report),
+            refusal=refusal_of(error),
         )
     report = model.check(body, CHECK_LEVEL)
     if not report.ok:
@@ -151,6 +152,7 @@ def _runtime(error: BaseException) -> BodyFrame:
         message=exception_line(error),
         measures=None,
         violations=(),
+        refusal=refusal_of(error) if isinstance(error, arris.ArrisError) else None,
         out_of_memory=isinstance(error, MemoryError),
     )
 

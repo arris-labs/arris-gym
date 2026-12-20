@@ -7,7 +7,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from fractions import Fraction
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from arris_gym.describe._compare import compare
 from arris_gym.describe._records import BoundaryGrade
@@ -82,14 +82,19 @@ class _GradeRow(BaseModel):
     target: _Execution
     candidate_readback_failure: BodyFrame | None = None
     target_readback_failure: BodyFrame | None = None
+    candidate_serialization_refusal: ArrisRefusal | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    target_serialization_refusal: ArrisRefusal | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     worker_failure: _WorkerFailure | None = None
     grade: BoundaryGrade | None = None
     credit: int
 
 
-def _counts(outcomes: Iterable[Status | BoundaryGrade | None]) -> dict[str, int]:
-    counts = Counter(outcome.value for outcome in outcomes if outcome is not None)
-    return dict(sorted(counts.items()))
+def _counts(outcomes: Iterable[str]) -> dict[str, int]:
+    return dict(sorted(Counter(outcomes).items()))
 
 
 class _GradeTable(BaseModel):
@@ -101,24 +106,36 @@ class _GradeTable(BaseModel):
 
     @property
     def counts(self) -> dict[str, dict[str, int]]:
-        """Count each observed status and grade at its own stage and side."""
+        """Count statuses, grades and native JSON write refusals by stage and side."""
         return {
-            "candidate": _counts(row.candidate.status for row in self.rows),
-            "target": _counts(row.target.status for row in self.rows),
+            "candidate": _counts(row.candidate.status.value for row in self.rows),
+            "target": _counts(row.target.status.value for row in self.rows),
             "candidate_readback_failure": _counts(
-                row.candidate_readback_failure.status
+                row.candidate_readback_failure.status.value
                 for row in self.rows
                 if row.candidate_readback_failure is not None
             ),
             "target_readback_failure": _counts(
-                row.target_readback_failure.status
+                row.target_readback_failure.status.value
                 for row in self.rows
                 if row.target_readback_failure is not None
             ),
-            "worker_failure": _counts(
-                row.worker_failure.status for row in self.rows if row.worker_failure is not None
+            "candidate_serialization_refusal": _counts(
+                row.candidate_serialization_refusal.kind
+                for row in self.rows
+                if row.candidate_serialization_refusal is not None
             ),
-            "grade": _counts(row.grade for row in self.rows),
+            "target_serialization_refusal": _counts(
+                row.target_serialization_refusal.kind
+                for row in self.rows
+                if row.target_serialization_refusal is not None
+            ),
+            "worker_failure": _counts(
+                row.worker_failure.status.value
+                for row in self.rows
+                if row.worker_failure is not None
+            ),
+            "grade": _counts(row.grade.value for row in self.rows if row.grade is not None),
         }
 
     @property
@@ -157,6 +174,10 @@ def _grade_attempt(zygote: Zygote, attempt: Attempt) -> _GradeRow:
         credit=int(grade is BoundaryGrade.MATCH),
         candidate_readback_failure=None if frame is None else frame.candidate_failure,
         target_readback_failure=None if frame is None else frame.target_failure,
+        candidate_serialization_refusal=(
+            None if frame is None else frame.candidate_serialization_refusal
+        ),
+        target_serialization_refusal=None if frame is None else frame.target_serialization_refusal,
         worker_failure=failure,
     )
 

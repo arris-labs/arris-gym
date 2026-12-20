@@ -9,7 +9,15 @@ from pathlib import Path
 
 import arris
 import pytest
-from comparison_faults import EXIT_CODE, EXIT_MARKER
+from comparison_faults import (
+    EXIT_CODE,
+    EXIT_MARKER,
+    READBACK_ENTITY,
+    READBACK_MARKER,
+    READBACK_MESSAGE,
+    WRITE_MARKER,
+    WRITE_MESSAGE,
+)
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
 from test_rebuild import _FIXTURES, _frame, _rebuild_program
@@ -21,7 +29,7 @@ from arris_gym.describe._json import encode
 from arris_gym.describe._records import BoundaryGrade
 from arris_gym.sandbox import _program, _zygote
 from arris_gym.sandbox._zygote import Zygote
-from arris_gym.sandbox.outcome import BodyRef, ExecResult, Status
+from arris_gym.sandbox.outcome import ArrisRefusal, BodyRef, ExecResult, Status
 
 
 def _program_text(slug: str) -> str:
@@ -79,6 +87,8 @@ def _frozen_grades_digest() -> str:
         "target": {"ok": 5},
         "candidate_readback_failure": {},
         "target_readback_failure": {},
+        "candidate_serialization_refusal": {},
+        "target_serialization_refusal": {},
         "worker_failure": {},
         "grade": {"match": 1, "undecided": 3},
     }
@@ -197,6 +207,9 @@ def test_invalid_target_readback_blocks_publication(checked_cylinder: ExecResult
     assert candidate_failure == target_failure
     assert target_failure.status is Status.RUNTIME
     assert target_failure.message == _program.exception_line(refused.value)
+    assert target_failure.refusal == ArrisRefusal(
+        kind=type(refused.value).__name__, message=str(refused.value), entities=()
+    )
     assert target_row.candidate_readback_failure is None
     assert candidate_row.target_readback_failure is None
     assert target_row.target.status is Status.OK
@@ -206,6 +219,72 @@ def test_invalid_target_readback_blocks_publication(checked_cylinder: ExecResult
     assert table.counts["candidate_readback_failure"] == {"runtime": 1}
     assert table.counts["worker_failure"] == {}
     assert table.publication_blocked
+
+
+def test_readback_refusal_keeps_native_entity_text(
+    monkeypatch: pytest.MonkeyPatch, checked_cylinder: ExecResult
+) -> None:
+    monkeypatch.setattr(_zygote, "_ENTRY", "comparison_faults")
+    monkeypatch.setitem(_zygote.ENVIRONMENT, "PYTHONPATH", str(Path(__file__).parent))
+    marked = checked_cylinder.model_copy(update={"body": BodyRef.of(READBACK_MARKER)})
+    with Zygote() as worker:
+        table = grade_attempts(
+            worker, (Attempt("readback refusal", "MIT", checked_cylinder, marked),)
+        )
+    (row,) = table.rows
+    assert row.grade is None
+    assert row.credit == 0
+    assert row.target_readback_failure is not None
+    assert row.target_readback_failure.status is Status.RUNTIME
+    assert row.target_readback_failure.refusal == ArrisRefusal(
+        kind="BodyPrecisionError", message=READBACK_MESSAGE, entities=(READBACK_ENTITY,)
+    )
+    assert row.candidate_readback_failure is None
+    assert table.publication_blocked
+
+
+@pytest.mark.parametrize("side", ["candidate", "target", "both"])
+def test_json_write_refusal_is_undecided_and_retains_native_diagnostic_by_side(
+    monkeypatch: pytest.MonkeyPatch, checked_cylinder: ExecResult, side: str
+) -> None:
+    monkeypatch.setattr(_zygote, "_ENTRY", "comparison_faults")
+    monkeypatch.setitem(_zygote.ENVIRONMENT, "PYTHONPATH", str(Path(__file__).parent))
+    assert checked_cylinder.body is not None
+    marked = checked_cylinder.model_copy(
+        update={"body": BodyRef.of(WRITE_MARKER + checked_cylinder.body.data)}
+    )
+    candidate = marked if side in ("candidate", "both") else checked_cylinder
+    target = marked if side in ("target", "both") else checked_cylinder
+    with Zygote() as worker:
+        table = grade_attempts(
+            worker,
+            (
+                Attempt("native JSON write refusal", "MIT", candidate, target),
+                Attempt("cylinder/program.py", "MIT", checked_cylinder, checked_cylinder),
+            ),
+        )
+    row, matched = table.rows
+    assert row.grade is BoundaryGrade.UNDECIDED
+    assert row.credit == 0
+    assert row.candidate_readback_failure is row.target_readback_failure is None
+    assert row.worker_failure is None
+    # Face 0 of the constructed cylinder is its downward-facing cap.
+    refusal = ArrisRefusal(kind="StaleHandleError", message=WRITE_MESSAGE, entities=("-f0",))
+    data = json.loads(row.model_dump_json())
+    for name in ("candidate", "target"):
+        key = f"{name}_serialization_refusal"
+        if side in (name, "both"):
+            assert getattr(row, key) == refusal
+            assert data[key] == refusal.model_dump(mode="json")
+            assert table.counts[key] == {"StaleHandleError": 1}
+        else:
+            assert getattr(row, key) is None
+            assert key not in data
+            assert table.counts[key] == {}
+    assert matched.grade is BoundaryGrade.MATCH
+    assert table.counts["grade"] == {"match": 1, "undecided": 1}
+    assert table.lower_bound == Fraction(1, 2)
+    assert not table.publication_blocked
 
 
 def test_comparison_worker_failure_keeps_the_row_and_the_next_match(

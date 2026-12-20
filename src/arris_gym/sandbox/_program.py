@@ -97,8 +97,11 @@ def entity_name(entity: object) -> str:
     """An entity as the kernel's messages write it: sign, kind letter, index.
 
     `+e0` is edge 0 in its natural sense, `-f2` face 2 reversed. A handle of
-    a kind the messages have no letter for keeps its `repr`.
+    a kind the messages have no letter for keeps its `repr`. An entity
+    supplied as text keeps that text.
     """
+    if isinstance(entity, str):
+        return entity
     letter = {
         arris.Edge: "e",
         arris.Face: "f",

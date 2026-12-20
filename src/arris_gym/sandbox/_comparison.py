@@ -12,8 +12,8 @@ from arris_gym.describe._cylinder import grade_cylinders
 from arris_gym.describe._records import BoundaryGrade
 from arris_gym.sandbox import _body
 from arris_gym.sandbox._frame import BodyFrame
-from arris_gym.sandbox._program import read_all, write_frame
-from arris_gym.sandbox.outcome import Status
+from arris_gym.sandbox._program import read_all, refusal_of, write_frame
+from arris_gym.sandbox.outcome import ArrisRefusal, Status
 
 
 class ComparisonJob(BaseModel):
@@ -28,13 +28,15 @@ class ComparisonJob(BaseModel):
 
 
 class ComparisonFrame(BaseModel):
-    """A boundary grade or independent readback failures for either body."""
+    """A grade or readback failures, with native JSON write refusals on undecided pairs."""
 
     model_config = ConfigDict(frozen=True, extra="forbid", strict=True)
 
     grade: BoundaryGrade | None
     candidate_failure: BodyFrame | None
     target_failure: BodyFrame | None
+    candidate_serialization_refusal: ArrisRefusal | None = None
+    target_serialization_refusal: ArrisRefusal | None = None
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
@@ -43,6 +45,11 @@ class ComparisonFrame(BaseModel):
             raise ValueError("a grade requires two successful readbacks")
         if any(failure is not None and failure.status is Status.OK for failure in failures):
             raise ValueError("a readback failure requires a failure status")
+        refusals = self.candidate_serialization_refusal, self.target_serialization_refusal
+        if any(refusal is not None for refusal in refusals) and (
+            self.grade is not BoundaryGrade.UNDECIDED
+        ):
+            raise ValueError("a native JSON write refusal requires an undecided grade")
         return self
 
 
@@ -53,17 +60,33 @@ def _read_checked(data: bytes) -> _body.CheckedBody | BodyFrame:
         return _body._runtime(error)
 
 
-def _grade(candidate: _body.CheckedBody, target: _body.CheckedBody) -> BoundaryGrade:
-    candidate_model, candidate_body, candidate_report = candidate
-    target_model, target_body, target_report = target
-    if candidate_report.unchecked or target_report.unchecked:
-        return BoundaryGrade.UNDECIDED
+def _write_json(checked: _body.CheckedBody) -> str | ArrisRefusal:
+    model, body, _ = checked
     try:
-        candidate_json = candidate_model.write_body_json(candidate_body)
-        target_json = target_model.write_body_json(target_body)
-    except arris.ArrisError:
-        return BoundaryGrade.UNDECIDED
-    return grade_cylinders(candidate_json, target_json)
+        return model.write_body_json(body)
+    except arris.ArrisError as error:
+        return refusal_of(error)
+
+
+def _grade(candidate: _body.CheckedBody, target: _body.CheckedBody) -> ComparisonFrame:
+    _, _, candidate_report = candidate
+    _, _, target_report = target
+    grade = BoundaryGrade.UNDECIDED
+    candidate_refusal = target_refusal = None
+    if not (candidate_report.unchecked or target_report.unchecked):
+        candidate_json = _write_json(candidate)
+        target_json = _write_json(target)
+        if isinstance(candidate_json, str) and isinstance(target_json, str):
+            grade = grade_cylinders(candidate_json, target_json)
+        candidate_refusal = candidate_json if isinstance(candidate_json, ArrisRefusal) else None
+        target_refusal = target_json if isinstance(target_json, ArrisRefusal) else None
+    return ComparisonFrame(
+        grade=grade,
+        candidate_failure=None,
+        target_failure=None,
+        candidate_serialization_refusal=candidate_refusal,
+        target_serialization_refusal=target_refusal,
+    )
 
 
 def execute(payload_fd: int, result_fd: int) -> None:
@@ -72,15 +95,12 @@ def execute(payload_fd: int, result_fd: int) -> None:
     job = ComparisonJob.model_validate_json(read_all(payload_fd))
     candidate = _read_checked(job.candidate)
     target = _read_checked(job.target)
-    candidate_failure = candidate if isinstance(candidate, BodyFrame) else None
-    target_failure = target if isinstance(target, BodyFrame) else None
-    grade = None
-    if not isinstance(candidate, BodyFrame) and not isinstance(target, BodyFrame):
-        grade = _grade(candidate, target)
-    write_frame(
-        result_fd,
-        ComparisonFrame(
-            grade=grade, candidate_failure=candidate_failure, target_failure=target_failure
-        ),
-        worker,
-    )
+    if isinstance(candidate, BodyFrame) or isinstance(target, BodyFrame):
+        frame = ComparisonFrame(
+            grade=None,
+            candidate_failure=candidate if isinstance(candidate, BodyFrame) else None,
+            target_failure=target if isinstance(target, BodyFrame) else None,
+        )
+    else:
+        frame = _grade(candidate, target)
+    write_frame(result_fd, frame, worker)
