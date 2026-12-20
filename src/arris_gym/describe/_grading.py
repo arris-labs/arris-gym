@@ -1,0 +1,166 @@
+"""Private frozen reconstruction attempt records (ADR-0061)."""
+
+from __future__ import annotations
+
+from collections import Counter
+from collections.abc import Iterable
+from dataclasses import dataclass
+from fractions import Fraction
+
+from pydantic import BaseModel, ConfigDict
+
+from arris_gym.describe._compare import compare
+from arris_gym.describe._records import BoundaryGrade
+from arris_gym.sandbox._frame import BodyFrame
+from arris_gym.sandbox._run import Verdict
+from arris_gym.sandbox._zygote import Zygote
+from arris_gym.sandbox.outcome import ArrisRefusal, Dialect, ExecResult, Measures, Status, Versions
+
+# The proof and credit rule have their own version, independent of the reward.
+_GRADING_VERSION = 1
+_CONFIG = ConfigDict(frozen=True, extra="forbid")
+
+
+@dataclass(frozen=True)
+class Attempt:
+    """One frozen candidate and its private target, with their source and licence."""
+
+    source: str
+    licence: str
+    candidate: ExecResult
+    target: ExecResult
+
+
+class _Execution(BaseModel):
+    """Execution fields retained in each row, including digests and diagnostics."""
+
+    model_config = _CONFIG
+
+    program_sha256: str
+    body_sha256: str | None
+    dialect: Dialect
+    versions: Versions
+    status: Status
+    message: str
+    refusal: ArrisRefusal | None
+    violations: tuple[str, ...]
+    measures: Measures | None
+
+    @classmethod
+    def from_result(cls, result: ExecResult) -> _Execution:
+        return cls(
+            program_sha256=result.program_sha256,
+            body_sha256=None if result.body is None else result.body.sha256,
+            dialect=result.dialect,
+            versions=result.versions,
+            status=result.status,
+            message=result.message,
+            refusal=result.refusal,
+            violations=result.violations,
+            measures=result.measures,
+        )
+
+
+class _WorkerFailure(BaseModel):
+    """How a comparison worker ended without a usable reply."""
+
+    model_config = _CONFIG
+
+    status: Status
+    message: str
+
+
+class _GradeRow(BaseModel):
+    """One attempt's execution outcomes and any comparison outcome, with no timing."""
+
+    model_config = _CONFIG
+
+    source: str
+    licence: str
+    grading_version: int = _GRADING_VERSION
+    candidate: _Execution
+    target: _Execution
+    candidate_readback_failure: BodyFrame | None = None
+    target_readback_failure: BodyFrame | None = None
+    worker_failure: _WorkerFailure | None = None
+    grade: BoundaryGrade | None = None
+    credit: int
+
+
+def _counts(outcomes: Iterable[Status | BoundaryGrade | None]) -> dict[str, int]:
+    counts = Counter(outcome.value for outcome in outcomes if outcome is not None)
+    return dict(sorted(counts.items()))
+
+
+class _GradeTable(BaseModel):
+    """Frozen rows in attempt order, including all execution and comparison failures."""
+
+    model_config = _CONFIG
+
+    rows: tuple[_GradeRow, ...]
+
+    @property
+    def counts(self) -> dict[str, dict[str, int]]:
+        """Count each observed status and grade at its own stage and side."""
+        return {
+            "candidate": _counts(row.candidate.status for row in self.rows),
+            "target": _counts(row.target.status for row in self.rows),
+            "candidate_readback_failure": _counts(
+                row.candidate_readback_failure.status
+                for row in self.rows
+                if row.candidate_readback_failure is not None
+            ),
+            "target_readback_failure": _counts(
+                row.target_readback_failure.status
+                for row in self.rows
+                if row.target_readback_failure is not None
+            ),
+            "worker_failure": _counts(
+                row.worker_failure.status for row in self.rows if row.worker_failure is not None
+            ),
+            "grade": _counts(row.grade for row in self.rows),
+        }
+
+    @property
+    def lower_bound(self) -> Fraction | None:
+        """Proven matches over all attempts, undefined for an empty table."""
+        return Fraction(sum(row.credit for row in self.rows), len(self.rows)) if self.rows else None
+
+    @property
+    def publication_blocked(self) -> bool:
+        """Block publication if any target failed to build or failed comparison readback."""
+        return any(
+            row.target.status is not Status.OK or row.target_readback_failure is not None
+            for row in self.rows
+        )
+
+
+def _grade_attempt(zygote: Zygote, attempt: Attempt) -> _GradeRow:
+    candidate, target = attempt.candidate, attempt.target
+    frame = None
+    failure = None
+    if candidate.status is Status.OK and target.status is Status.OK:
+        assert candidate.body is not None
+        assert target.body is not None
+        comparison = compare(zygote, candidate.body.data, target.body.data)
+        if isinstance(comparison, Verdict):
+            failure = _WorkerFailure(status=comparison.status, message=comparison.message)
+        else:
+            frame = comparison
+    grade = None if frame is None else frame.grade
+    return _GradeRow(
+        source=attempt.source,
+        licence=attempt.licence,
+        candidate=_Execution.from_result(candidate),
+        target=_Execution.from_result(target),
+        grade=grade,
+        credit=int(grade is BoundaryGrade.MATCH),
+        candidate_readback_failure=None if frame is None else frame.candidate_failure,
+        target_readback_failure=None if frame is None else frame.target_failure,
+        worker_failure=failure,
+    )
+
+
+def grade_attempts(zygote: Zygote, attempts: Iterable[Attempt]) -> _GradeTable:
+    """Grade every attempt in order, sending only checked pairs to the comparison worker."""
+    return _GradeTable(rows=tuple(_grade_attempt(zygote, attempt) for attempt in attempts))

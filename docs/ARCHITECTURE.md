@@ -423,6 +423,16 @@ Readback failures carry the kernel's diagnostic text and checker violations
 for the candidate and target independently. A worker crash or timeout
 carries its own job outcome. These failures have no grade.
 
+The frozen table keeps one row per attempt in input order, including
+failed builds. Comparison requires a successful build on both sides. Rows keep
+the source, licence, program and body digests, dialects, versions,
+available measures and verbatim diagnostics. They contain no body bytes
+or timings. The grading version tracks the proof and credit rule. Each
+proven match earns one credit. The lower bound divides the total credit
+by all attempts. Counts keep each execution status, readback failure,
+worker failure and grade at its own stage and side. An invalid target
+blocks publication whether it fails during execution or comparison readback.
+
 For vertical cylinders the worker uses the pinned native body JSON to
 verify exact support and trim images. Closed planar disks bound the
 cylinder. Rectangular wall charts span the distance between the caps

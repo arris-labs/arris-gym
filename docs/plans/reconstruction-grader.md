@@ -73,7 +73,7 @@ an algorithm or isolation guarantee. **[CI]** requires native CI.
   and test its undecided grade, along with same-plate, shifted-bore and
   split-bore comparisons. [ADR-0061](../adr/0061-grade-proven-reconstruction-boundary-agreement.md#plate-proof-deferred)
   records the proof blocker and the arris capability needed for admission.
-- [ ] Step 5 **[3]** — Grade frozen attempts from execution outcomes.
+- [x] Step 5 **[3]** — Grade frozen attempts from execution outcomes.
   Test the five rows below plus separate undecided, invalid target and
   worker failure cases. Check counts, publication block, verbatim errors
   and absence of comparison on failed builds. Use Hypothesis over arbitrary

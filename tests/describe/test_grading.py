@@ -1,0 +1,235 @@
+"""Grade the frozen reconstruction attempts and account for every outcome."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from fractions import Fraction
+from pathlib import Path
+
+import arris
+import pytest
+from comparison_faults import EXIT_CODE, EXIT_MARKER
+from hypothesis import example, given, settings
+from hypothesis import strategies as st
+from test_rebuild import _FIXTURES, _frame, _rebuild_program
+
+from arris_gym import run
+from arris_gym.describe import _grading
+from arris_gym.describe._grading import Attempt, grade_attempts
+from arris_gym.describe._json import encode
+from arris_gym.describe._records import BoundaryGrade
+from arris_gym.sandbox import _program, _zygote
+from arris_gym.sandbox._zygote import Zygote
+from arris_gym.sandbox.outcome import BodyRef, ExecResult, Status
+
+
+def _program_text(slug: str) -> str:
+    return (_FIXTURES / slug / "program.py").read_text(encoding="utf-8")
+
+
+def _attempt(source: str, text: str, target: ExecResult) -> Attempt:
+    return Attempt(source, "MIT", run(text), target)
+
+
+def _frozen_attempts(worker: Zygote) -> tuple[Attempt, ...]:
+    slugs = ("plate-4001", "plate-4002", "cylinder")
+    targets = {slug: run(_program_text(slug)) for slug in slugs}
+    rebuilds = {slug: _rebuild_program(encode(_frame(worker, targets[slug]))) for slug in slugs}
+    return (
+        *(_attempt(f"{slug}/program.py", rebuilds[slug], targets[slug]) for slug in slugs),
+        _attempt("plate-4002/program.py", rebuilds["plate-4002"], targets["plate-4001"]),
+        _attempt("syntax/program.py", _program_text("syntax"), targets["cylinder"]),
+    )
+
+
+@pytest.fixture(scope="module")
+def checked_cylinder() -> ExecResult:
+    """The checked radius-two cylinder used in the grading controls."""
+    outcome = run(_program_text("cylinder"))
+    assert outcome.status is Status.OK, outcome.message
+    return outcome
+
+
+def test_five_frozen_attempts_count_the_deferred_plates() -> None:
+    with Zygote() as worker:
+        attempts = _frozen_attempts(worker)
+        table = grade_attempts(worker, attempts)
+    assert [row.source for row in table.rows] == [
+        "plate-4001/program.py",
+        "plate-4002/program.py",
+        "cylinder/program.py",
+        "plate-4002/program.py",
+        "syntax/program.py",
+    ]
+    assert [row.grade for row in table.rows] == [
+        BoundaryGrade.UNDECIDED,
+        BoundaryGrade.UNDECIDED,
+        BoundaryGrade.MATCH,
+        BoundaryGrade.UNDECIDED,
+        None,
+    ]
+    assert [row.credit for row in table.rows] == [0, 0, 1, 0, 0]
+    assert table.counts == {
+        "candidate": {"ok": 4, "syntax": 1},
+        "target": {"ok": 5},
+        "candidate_readback_failure": {},
+        "target_readback_failure": {},
+        "worker_failure": {},
+        "grade": {"match": 1, "undecided": 3},
+    }
+    assert table.lower_bound == Fraction(1, 5)
+    assert not table.publication_blocked
+
+    for row, attempt in zip(table.rows, attempts, strict=True):
+        data = json.loads(row.model_dump_json())
+        assert data["grading_version"] == 1
+        assert data["licence"] == "MIT"
+        for side, outcome in (("candidate", attempt.candidate), ("target", attempt.target)):
+            assert data[side] == {
+                **outcome.model_dump(mode="json", exclude={"body", "seconds"}),
+                "body_sha256": outcome.body.sha256 if outcome.body is not None else None,
+            }
+    assert table.rows[4].candidate.message == (
+        '  File "<program>", line 1\n    if\n      ^\nSyntaxError: invalid syntax'
+    )
+
+
+def test_difference_and_undecided_are_separate_grades(checked_cylinder: ExecResult) -> None:
+    attempts = (
+        _attempt(
+            "cylinder-shifted/program.py", _program_text("cylinder-shifted"), checked_cylinder
+        ),
+        _attempt("tied-caps/program.py", _program_text("tied-caps"), checked_cylinder),
+    )
+    with Zygote() as worker:
+        table = grade_attempts(worker, attempts)
+    assert [row.grade for row in table.rows] == [BoundaryGrade.DIFFERENT, BoundaryGrade.UNDECIDED]
+    assert table.counts["grade"] == {"different": 1, "undecided": 1}
+    assert table.lower_bound == 0
+    assert not table.publication_blocked
+
+
+def test_failed_builds_skip_comparison_and_keep_diagnostics(
+    monkeypatch: pytest.MonkeyPatch, checked_cylinder: ExecResult
+) -> None:
+    refusal_fixture = _FIXTURES.parent / "sandbox/arris-refusal-fillet"
+    refused = run((refusal_fixture / "program.py").read_text(encoding="utf-8"))
+    expected = json.loads((refusal_fixture / "expected.json").read_bytes())["refusal"]
+    violations = ("first violation\n  face 3", "second violation")
+    diagnostic = checked_cylinder.model_copy(
+        update={"status": Status.CHECKER_FAIL, "measures": None, "violations": violations}
+    )
+
+    def unexpected(*_: object) -> None:
+        pytest.fail("a failed build reached comparison")
+
+    monkeypatch.setattr(_grading, "compare", unexpected)
+    with Zygote() as worker:
+        table = grade_attempts(
+            worker,
+            (
+                Attempt("checker diagnostic", "MIT", diagnostic, checked_cylinder),
+                Attempt(
+                    "sandbox/arris-refusal-fillet/program.py", "MIT", checked_cylinder, refused
+                ),
+            ),
+        )
+    first, second = table.rows
+    assert first.candidate.status is Status.CHECKER_FAIL
+    assert first.candidate.violations == violations
+    assert diagnostic.body is not None
+    assert first.candidate.body_sha256 == diagnostic.body.sha256
+    assert second.target.status is Status.ARRIS_REFUSAL
+    assert second.target.message == expected["message"]
+    assert second.target.refusal is not None
+    assert second.target.refusal.model_dump(mode="json") == expected
+    assert all(row.grade is None and row.credit == 0 for row in table.rows)
+    assert table.counts["candidate"] == {"ok": 1, "checker_fail": 1}
+    assert table.counts["target"] == {"arris_refusal": 1, "ok": 1}
+    assert table.lower_bound == 0
+    assert table.publication_blocked
+
+
+def test_invalid_target_readback_blocks_publication(checked_cylinder: ExecResult) -> None:
+    bad = b"not a body"
+    with pytest.raises(arris.ArrisError) as refused:
+        arris.Model().read_body(bad)
+    invalid = checked_cylinder.model_copy(update={"body": BodyRef.of(bad)})
+    with Zygote() as worker:
+        table = grade_attempts(
+            worker,
+            (
+                Attempt("unreadable target", "MIT", checked_cylinder, invalid),
+                Attempt("unreadable candidate", "MIT", invalid, checked_cylinder),
+            ),
+        )
+    target_row, candidate_row = table.rows
+    target_failure = target_row.target_readback_failure
+    candidate_failure = candidate_row.candidate_readback_failure
+    assert target_failure is not None
+    assert candidate_failure == target_failure
+    assert target_failure.status is Status.RUNTIME
+    assert target_failure.message == _program.exception_line(refused.value)
+    assert target_row.candidate_readback_failure is None
+    assert candidate_row.target_readback_failure is None
+    assert target_row.target.status is Status.OK
+    assert target_row.target.body_sha256 == hashlib.sha256(bad).hexdigest()
+    assert all(row.grade is None and row.credit == 0 for row in table.rows)
+    assert table.counts["target_readback_failure"] == {"runtime": 1}
+    assert table.counts["candidate_readback_failure"] == {"runtime": 1}
+    assert table.counts["worker_failure"] == {}
+    assert table.publication_blocked
+
+
+def test_comparison_worker_failure_keeps_the_row_and_the_next_match(
+    monkeypatch: pytest.MonkeyPatch, checked_cylinder: ExecResult
+) -> None:
+    monkeypatch.setattr(_zygote, "_ENTRY", "comparison_faults")
+    monkeypatch.setitem(_zygote.ENVIRONMENT, "PYTHONPATH", str(Path(__file__).parent))
+    marked = checked_cylinder.model_copy(update={"body": BodyRef.of(EXIT_MARKER)})
+    with Zygote() as worker:
+        table = grade_attempts(
+            worker,
+            (
+                Attempt("comparison worker exit", "MIT", marked, checked_cylinder),
+                Attempt("cylinder/program.py", "MIT", checked_cylinder, checked_cylinder),
+            ),
+        )
+    failed, matched = table.rows
+    assert failed.candidate.status is failed.target.status is Status.OK
+    assert failed.grade is None
+    assert failed.credit == 0
+    assert failed.worker_failure is not None
+    assert failed.worker_failure.status is Status.CRASH
+    assert failed.worker_failure.message == f"the comparison worker exited with code {EXIT_CODE}"
+    assert matched.grade is BoundaryGrade.MATCH
+    assert matched.credit == 1
+    assert table.counts["worker_failure"] == {"crash": 1}
+    assert table.counts["grade"] == {"match": 1}
+    assert table.lower_bound == Fraction(1, 2)
+    assert not table.publication_blocked
+
+
+@settings(max_examples=40, deadline=None)
+@given(
+    texts=st.lists(st.text(alphabet=st.characters(exclude_categories=()), max_size=200), max_size=4)
+)
+@example(texts=["\ud800", "\x00", "if", "if"])
+def test_arbitrary_program_text_keeps_one_row_per_attempt(
+    checked_cylinder: ExecResult, texts: list[str]
+) -> None:
+    attempts = (
+        _attempt(f"attempt {index}", text, checked_cylinder) for index, text in enumerate(texts)
+    )
+    with Zygote() as worker:
+        table = grade_attempts(worker, attempts)
+    assert len(table.rows) == len(texts)
+    for index, (row, text) in enumerate(zip(table.rows, texts, strict=True)):
+        assert row.source == f"attempt {index}"
+        assert (
+            row.candidate.program_sha256
+            == hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()
+        )
+        assert isinstance(row.candidate.status, Status)
+        assert json.loads(row.model_dump_json())["credit"] == row.credit

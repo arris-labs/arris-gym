@@ -56,6 +56,15 @@ isolates the different cap and rim centers. The evidence tests verify an
 undecided grade for the reproducer, same-plate, shifted-bore and split-bore
 comparisons on arris 0.14.0. The two-bore plate family is deferred.
 
+The [grading tests](../../describe/test_grading.py) keep five ordered
+attempts. They compare the rebuilt plate-4001, plate-4002 and cylinder to
+their own targets, then the rebuilt plate-4002 against plate-4001, then
+the syntax fixture against the cylinder. Four builds succeed and one
+returns `syntax`. The cylinder matches, the three plate comparisons are
+undecided and the syntax failure has no grade. The lower bound is 1/5.
+Separate controls exercise proven difference, worker failure, invalid
+targets and one row per attempt for arbitrary program text.
+
 [description-v1.json](description-v1.json) is a hand-authored schema fixture
 under the same MIT licence. It pairs a cylinder and a NURBS record to
 exercise optional surface fields, signed zero, a local adjacency pair and
