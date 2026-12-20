@@ -78,6 +78,11 @@ and the human can read in two minutes: under ~150 lines and ~10 steps.
      the full command's inputs with the selection. For oracle replay, pass
      `--slice` with the pinned oracle reports and a verdict file that also
      names an unselected corpus stem.
+   - When admission or credit depends on a new exactness claim, schedule
+     an independent review of the proof and potential counterexamples before
+     freezing expectations or starting native CI. Check each independent
+     direction of subdivision and every conversion from a rounded value
+     to an exact one.
    - When process isolation or cleanup depends on a wrapper, test the
      outermost command in the step that wires it in. Interrupt it with live
      descendants and verify they exit before expensive acceptance runs.
