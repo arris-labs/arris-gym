@@ -23,6 +23,15 @@ the constructions below.
 - [cylinder-turned-seam](cylinder-turned-seam/program.py) extrudes the
   same disk with the sketch X axis pointing along world +Y. The seam
   moves from (2, 0) mm to (0, 2) mm.
+- [cylinder-reversed-axis](cylinder-reversed-axis/program.py) builds the
+  same cylinder downwards from z = 3 mm and supplies a signed zero for y.
+- [cylinder-shifted](cylinder-shifted/program.py) moves the axis to
+  (1, −2) mm. [cylinder-shorter](cylinder-shorter/program.py) lowers only
+  the top cap to 2 mm. [cylinder-next-radius](cylinder-next-radius/program.py)
+  increases the radius by one representable value.
+- [cylinder-extra-material](cylinder-extra-material/program.py) adds
+  a separate radius 1 mm cylinder centered at (8, 0) mm with the same cap
+  heights. Both full outward boundaries must be accounted for.
 - [plate-split-bore](plate-split-bore/program.py) cuts the plate-4001
   left bore with a two-semicircle tool. Two inward wall patches share
   both generators in the finished plate.
@@ -35,6 +44,12 @@ oriented records, shared edges and chart intervals. They also verify the
 one-representable-value gap between the right bore's cap chart center and
 3D circle in plate-4001 and the split-bore variant. See
 [ADR-0061](../../../docs/adr/0061-grade-proven-reconstruction-boundary-agreement.md).
+The [cylinder grade tests](../../describe/test_cylinder_grade.py)
+compare each control in both argument orders. The changed seams and
+split patches agree. The shifted axis, shorter height, adjacent radius
+and added cylinder differ. Corrupted native records in the evidence tests
+exercise a gap, overlap, a displaced cap chart, a missing seam use,
+an invalid reference and an unvisited shell.
 
 [description-v1.json](description-v1.json) is a hand-authored schema fixture
 under the same MIT licence. It pairs a cylinder and a NURBS record to

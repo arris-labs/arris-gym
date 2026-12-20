@@ -5,8 +5,10 @@ from __future__ import annotations
 import os
 from typing import Self
 
+import arris
 from pydantic import BaseModel, ConfigDict, model_validator
 
+from arris_gym.describe._cylinder import grade_cylinders
 from arris_gym.describe._records import BoundaryGrade
 from arris_gym.sandbox import _body
 from arris_gym.sandbox._frame import BodyFrame
@@ -51,6 +53,19 @@ def _read_checked(data: bytes) -> _body.CheckedBody | BodyFrame:
         return _body._runtime(error)
 
 
+def _grade(candidate: _body.CheckedBody, target: _body.CheckedBody) -> BoundaryGrade:
+    candidate_model, candidate_body, candidate_report = candidate
+    target_model, target_body, target_report = target
+    if candidate_report.unchecked or target_report.unchecked:
+        return BoundaryGrade.UNDECIDED
+    try:
+        candidate_json = candidate_model.write_body_json(candidate_body)
+        target_json = target_model.write_body_json(target_body)
+    except arris.ArrisError:
+        return BoundaryGrade.UNDECIDED
+    return grade_cylinders(candidate_json, target_json)
+
+
 def execute(payload_fd: int, result_fd: int) -> None:
     """Read each body in a fresh model, require full checks and write one comparison frame."""
     worker = os.getpid()
@@ -59,9 +74,9 @@ def execute(payload_fd: int, result_fd: int) -> None:
     target = _read_checked(job.target)
     candidate_failure = candidate if isinstance(candidate, BodyFrame) else None
     target_failure = target if isinstance(target, BodyFrame) else None
-    grade = (
-        BoundaryGrade.UNDECIDED if candidate_failure is None and target_failure is None else None
-    )
+    grade = None
+    if not isinstance(candidate, BodyFrame) and not isinstance(target, BodyFrame):
+        grade = _grade(candidate, target)
     write_frame(
         result_fd,
         ComparisonFrame(

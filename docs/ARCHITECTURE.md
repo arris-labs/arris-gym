@@ -423,6 +423,17 @@ Readback failures carry the kernel's diagnostic text and checker violations
 for the candidate and target independently. A worker crash or timeout
 carries its own job outcome. These failures have no grade.
 
+For vertical cylinders the worker uses the pinned native body JSON to
+verify exact support and trim images. Closed planar disks bound the
+cylinder. Rectangular wall charts span the distance between the caps
+and cover each sector between successive cardinal rays once in world
+coordinates. The proof checks both oriented uses of each generator and
+one opposing cap and wall use of every rim edge. Each shell must prove a
+closed outward cylinder, and multiple cylinders must be strictly apart.
+The comparator uses their sorted axis locations, radii and cap heights.
+The supported charts use cardinal frames and quarter-turn angles. The
+proof uses exact arithmetic for all world coordinates.
+
 ## Dialects
 
 `dialect="arris"` runs `arris.build` as it is. `dialect="cq"` runs the subset.

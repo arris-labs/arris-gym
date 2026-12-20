@@ -63,7 +63,7 @@ an algorithm or isolation guarantee. **[CI]** requires native CI.
   either side, checker failures, malformed frames, crash, timeout and
   successful reuse after failure. Verify only the comparison worker
   receives both bodies and no target reaches a program worker.
-- [ ] Step 3 **[3]** — Prove the cylinder boundary from closed caps and the
+- [x] Step 3 **[3]** — Prove the cylinder boundary from closed caps and the
   complete oriented wall between them. Account for all trims, edges and
   shells, excluding gaps and overlaps. Compare axis location, radius and
   cap heights. Test seam changes, splits, shifted axes, extra material

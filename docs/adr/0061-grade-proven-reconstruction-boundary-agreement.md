@@ -96,6 +96,38 @@ scores cannot certify boundary agreement
 [ADR-0022](0022-a-cq-face-key-is-arriss-centre-of-mass-and-faces-of-one-surface-that-share-an-edge-are-one-face.md)).
 There is no tolerance, alignment or sampled route for this grade.
 
+### Vertical cylinder proof
+
+The native adapter resolves the body, oriented shells and faces, every
+ordered trim use, referenced analytic curve and its endpoints. Free
+entities and unused native topology or geometry leave the proof
+undecided. A proved shell has two single-loop planar caps and outward
+cylindrical walls. Each cap's chart circles map exactly to the shared
+world circles by their centers, radii and both basis vectors. The arcs
+follow the loop orientation and trace one complete ring in each cap.
+The lower cap faces down and the upper cap faces up.
+
+The proof accepts cardinal native frames and angular coordinates that
+are exact multiples of the pinned binary64 quarter turn. These angles
+identify sectors between successive cardinal rays. Each rectangular
+wall chart spans the cap heights. Each generator must agree with the
+world line at both trim endpoints. Each rim interval must agree with the
+world arc by its support, starting azimuth, direction and length. Every
+world sector must be covered once, including across the seam. The two
+uses of a generator have opposing directions. A rim has one cap use and
+one opposing wall use. The gap, overlap and inconsistent chart controls
+exercise the proof in
+[test_grader_evidence.py](../../tests/describe/test_grader_evidence.py).
+
+Complete shells give the axis location, radius and cap heights in exact
+world coordinates. Opposing chart axes, distinct seams and complementary
+patches yield the same coordinates on the cylinder controls. Multiple
+outward cylinder shells require exact strict separation of their height
+intervals or their planar disks. For two proved bodies, the sorted
+collections of cylinders therefore decide the grade. The controls compare
+shifted axes, heights, adjacent representable radii and an extra separate
+cylinder through the [comparison job](../../tests/describe/test_cylinder_grade.py).
+
 ## Admission
 
 Rebuild from the description bytes alone and test for collisions between
