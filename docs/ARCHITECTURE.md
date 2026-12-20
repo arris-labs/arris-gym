@@ -14,7 +14,7 @@ milestone must build until that milestone lands.
 src/arris_gym/
   sandbox/   zygote, program worker, ExecResult and Status, result cache
   cq/        the CadQuery-compatible subset over arris.build
-  describe/  private reconstruction description records, readback and JSON
+  describe/  private reconstruction description and boundary grade records
   reward/    iou, surface, measures, topology, field metrics, the reward
   census/    parses a corpus and counts the API forms it writes (`arris-gym census`)
   fidelity/  oracle comparison and the disagreement classes
@@ -323,6 +323,14 @@ caller ─ socket ─▶ zygote ──fork──▶ warden ──fork──▶ p
   opt-in job uses the usual worker limits. It sends frozen, validated
   records to `describe/` with geometry present only on success. A rejected
   body keeps the kernel's diagnostic text in the job outcome.
+- The **comparison worker** (`sandbox/_comparison.py`) receives the
+  candidate and private target body bytes in one job under the same worker
+  limits. Only this worker receives the pair for reconstruction grading.
+  Program jobs carry the dialect and program text. The comparison worker
+  reads each body into its own fresh model and runs the full check on
+  both. The caller validates one reply containing a grade or the readback
+  failures by side. A worker that exits successfully with a missing or
+  malformed reply still costs the job a `crash`.
 - The **warden** is one fork per program. It enters new user, network, PID,
   mount and IPC namespaces, makes every mount read-only, forks the program
   worker and reports how it ended on a status pipe the worker never holds,
@@ -404,6 +412,16 @@ reader requires the unavailable fields listed in ADR-0060 to be omitted.
 It rejects duplicate object keys, requires JSON numbers in numeric
 fields, and checks the version, surface fields, measure finiteness,
 face count and adjacency references.
+
+## Reconstruction grading
+
+[ADR-0061](adr/0061-grade-proven-reconstruction-boundary-agreement.md)
+requires proof of [boundary agreement](../GLOSSARY.md#programs-and-outcomes)
+in world coordinates. The comparison worker returns an undecided grade
+when proof runs out, including for identical body bytes without a proof.
+Readback failures carry the kernel's diagnostic text and checker violations
+for the candidate and target independently. A worker crash or timeout
+carries its own job outcome. These failures have no grade.
 
 ## Dialects
 

@@ -42,7 +42,7 @@ import arris.build
 import numpy
 
 import arris_gym.cq
-from arris_gym.sandbox import _body, _exec, _isolate, _mesh, _program, _step
+from arris_gym.sandbox import _body, _comparison, _exec, _isolate, _mesh, _program, _step
 
 # Imported for the forks, not used here: every worker starts with them loaded.
 _PRELOADED = (arris, arris.build, numpy, arris_gym.cq)
@@ -105,6 +105,7 @@ class JobKind(enum.IntEnum):
     CYLINDER_BODY = 7  # check and measure a selected cq.Solid (`sandbox/_body.py`)
     TRANSFORM_BODY = 8  # scale, translate and check the resulting body (`sandbox/_body.py`)
     DESCRIBE_BODY = 9  # check and describe body bytes (`sandbox/_body.py`)
+    COMPARE_BODIES = 10  # check and compare body bytes (`sandbox/_comparison.py`)
 
 
 # The job message: kind, deadline (a `time.monotonic()` instant: the clock is
@@ -121,6 +122,7 @@ _HANDLERS: dict[int, Callable[[int, int], None]] = {
     JobKind.CYLINDER_BODY: partial(_body.execute, tight_bounds=True),
     JobKind.TRANSFORM_BODY: _body.execute_transform,
     JobKind.DESCRIBE_BODY: _body.execute_description,
+    JobKind.COMPARE_BODIES: _comparison.execute,
     JobKind.MESH: _mesh.execute,
     JobKind.STEP: _step.execute,
 }

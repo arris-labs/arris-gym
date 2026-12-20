@@ -29,6 +29,9 @@ CHECK_LEVEL = "full"
 # the violations themselves are the checker's words.
 FAILED_FULL_CHECK = f'the body read back fails check(body, "{CHECK_LEVEL}")'
 
+# A readback and the full checker report from the same fresh model.
+type CheckedBody = tuple[arris.Model, arris.Body, arris.Report]
+
 # The AP214 writer emits one of these entities per outer shell, including
 # when that shell contains cavities. Match entity records only.
 _STEP_SOLID = re.compile(r"^#[0-9]+ = (?:MANIFOLD_SOLID_BREP|BREP_WITH_VOIDS)\(", re.MULTILINE)
@@ -93,7 +96,7 @@ def _measures(
     )
 
 
-def _read_checked(data: bytes) -> tuple[arris.Model, arris.Body, arris.Report] | BodyFrame:
+def _read_checked(data: bytes) -> CheckedBody | BodyFrame:
     model = arris.Model()
     try:
         body = model.read_body(data).body

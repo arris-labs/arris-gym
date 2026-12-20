@@ -1,15 +1,25 @@
-"""Validated surface and incidence records for reconstruction descriptions."""
+"""Validated reconstruction description and grade records."""
 
 from __future__ import annotations
 
 import math
 import struct
+from enum import StrEnum
 from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, model_validator
 
 from arris_gym.sandbox._frame import BodyFrame
 from arris_gym.sandbox.outcome import Measures, Status
+
+
+class BoundaryGrade(StrEnum):
+    """Whether the checked bodies' oriented boundaries agree, differ, or remain unproved."""
+
+    MATCH = "match"
+    DIFFERENT = "different"
+    UNDECIDED = "undecided"
+
 
 _Point = tuple[FiniteFloat, FiniteFloat, FiniteFloat]
 _Index = Annotated[int, Field(strict=True, ge=0)]

@@ -58,7 +58,7 @@ an algorithm or isolation guarantee. **[CI]** requires native CI.
   patches survive readback. Record the proof obligations, evidence limits,
   grading rules and family admission criteria in ADR-0061. Endpoints
   alone cannot select an arc. Follow the deferral rule below for gaps.
-- [ ] Step 2 **[3]** — Wire the private job and validated reply through
+- [x] Step 2 **[3]** — Wire the private job and validated reply through
   the zygote. Return undecided for unproved pairs. Test bad bytes on
   either side, checker failures, malformed frames, crash, timeout and
   successful reuse after failure. Verify only the comparison worker
