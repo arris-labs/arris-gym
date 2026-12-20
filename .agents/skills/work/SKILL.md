@@ -183,6 +183,9 @@ question, a second miss). Reporting after one step and waiting for another
    3. A hard finding goes to a fresh subagent on the tier of the step it
    repairs. The conductor commits the retirement and any staged steps
    handed back for the gate.
+   If the plan explicitly permits deferral and its required evidence and
+   follow-ups have landed, retire the completed plan and keep any unmet
+   milestone acceptance criteria open in `docs/ROADMAP.md`.
 5. Reply as *Do*'s step 7 does, one line per step conducted (its commit,
    its tier, its batch, anything surprising), then the retirement's reply.
 
