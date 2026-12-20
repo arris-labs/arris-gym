@@ -145,6 +145,34 @@ def numeric_breaches(tree: ast.AST) -> Iterator[tuple[int, str]]:
                     yield node.lineno, "numpy.linalg takes a BLAS path"
 
 
+def kernel_fallbacks(tree: ast.AST) -> Iterator[tuple[int, str]]:
+    """Catch silent returns. Fault tests verify which diagnostics reach the caller."""
+    for handler in ast.walk(tree):
+        if not isinstance(handler, ast.ExceptHandler) or handler.type is None:
+            continue
+        caught = handler.type.elts if isinstance(handler.type, ast.Tuple) else [handler.type]
+        if not any(attribute_chain(item) == ["arris", "ArrisError"] for item in caught):
+            continue
+        returns = False
+        pending: list[ast.AST] = list(handler.body)
+        while pending:
+            node = pending.pop()
+            if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef | ast.Lambda):
+                continue
+            if (
+                isinstance(node, ast.Name)
+                and isinstance(node.ctx, ast.Load)
+                and node.id == handler.name
+            ):
+                break
+            if isinstance(node, ast.Return):
+                returns = True
+            pending.extend(ast.iter_child_nodes(node))
+        else:
+            if returns:
+                yield handler.lineno, "preserve arris.ArrisError diagnostics before returning"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     default = pathlib.Path(__file__).resolve().parent.parent
@@ -162,6 +190,10 @@ def main() -> int:
         for line, name in imports(tree, module, is_package):
             why = breach(name, layer)
             if why:
+                print(f"{path.relative_to(root)}:{line}: {why}", file=sys.stderr)
+                bad += 1
+        if layer == "sandbox":
+            for line, why in kernel_fallbacks(tree):
                 print(f"{path.relative_to(root)}:{line}: {why}", file=sys.stderr)
                 bad += 1
         if layer == NUMERIC_LAYER:

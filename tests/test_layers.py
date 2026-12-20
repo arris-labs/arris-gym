@@ -121,3 +121,29 @@ def test_the_reward_ban_leaves_the_fixed_order_operations(
 def test_the_reward_ban_is_the_reward_layers_alone(tmp_path: pathlib.Path, module: str) -> None:
     text = "def f(a, b):\n    return a @ b\n"
     assert check(tree(tmp_path, module, text)).returncode == 0
+
+
+@pytest.mark.parametrize(
+    ("module", "handler", "expected"),
+    [
+        ("sandbox", "except arris.ArrisError:\n        return BoundaryGrade.UNDECIDED", 1),
+        ("sandbox", "except arris.ArrisError as error:\n        return None", 1),
+        ("sandbox", "except (ValueError, arris.ArrisError):\n        return fallback()", 1),
+        ("sandbox", "except arris.ArrisError as error:\n        return refusal(error)", 0),
+        (
+            "sandbox",
+            "except arris.ArrisError as error:\n        record(error)\n        return None",
+            0,
+        ),
+        ("sandbox", "except arris.ArrisError:\n        raise", 0),
+        ("sandbox", "except ValueError:\n        return None", 0),
+        ("reward", "except arris.ArrisError:\n        return None", 0),
+    ],
+)
+def test_kernel_fallback(tmp_path: pathlib.Path, module: str, handler: str, expected: int) -> None:
+    source = f"import arris\ndef compare():\n    try:\n        write()\n    {handler}\n"
+    result = check(tree(tmp_path, f"{module}/x.py", source))
+    assert result.returncode == expected
+    if expected:
+        assert "sandbox/x.py:5:" in result.stderr
+        assert "arris.ArrisError" in result.stderr
