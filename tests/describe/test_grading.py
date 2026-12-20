@@ -28,6 +28,7 @@ from arris_gym.describe._grading import Attempt, grade_attempts
 from arris_gym.describe._json import encode
 from arris_gym.describe._records import BoundaryGrade
 from arris_gym.sandbox import _program, _zygote
+from arris_gym.sandbox._comparison import ComparisonFrame
 from arris_gym.sandbox._zygote import Zygote
 from arris_gym.sandbox.outcome import ArrisRefusal, BodyRef, ExecResult, Status
 
@@ -77,11 +78,11 @@ def _frozen_grades_digest() -> str:
     assert [row.grade for row in table.rows] == [
         BoundaryGrade.UNDECIDED,
         BoundaryGrade.UNDECIDED,
-        BoundaryGrade.MATCH,
+        BoundaryGrade.UNDECIDED,
         BoundaryGrade.UNDECIDED,
         None,
     ]
-    assert [row.credit for row in table.rows] == [0, 0, 1, 0, 0]
+    assert [row.credit for row in table.rows] == [0, 0, 0, 0, 0]
     assert table.counts == {
         "candidate": {"ok": 4, "syntax": 1},
         "target": {"ok": 5},
@@ -90,14 +91,14 @@ def _frozen_grades_digest() -> str:
         "candidate_serialization_refusal": {},
         "target_serialization_refusal": {},
         "worker_failure": {},
-        "grade": {"match": 1, "undecided": 3},
+        "grade": {"undecided": 4},
     }
-    assert table.lower_bound == Fraction(1, 5)
+    assert table.lower_bound == 0
     assert not table.publication_blocked
 
     for row, attempt in zip(table.rows, attempts, strict=True):
         data = json.loads(row.model_dump_json())
-        assert data["grading_version"] == 1
+        assert data["grading_version"] == 2
         assert data["licence"] == "MIT"
         for side, outcome in (("candidate", attempt.candidate), ("target", attempt.target)):
             assert data[side] == {
@@ -131,18 +132,28 @@ def test_five_frozen_attempts_reproduce_the_grades_digest() -> None:
     assert digest == json.loads((_FIXTURES / "digests.json").read_bytes())["grades_sha256"]
 
 
-def test_difference_and_undecided_are_separate_grades(checked_cylinder: ExecResult) -> None:
+def test_grade_counts_and_credit_follow_validated_comparison_frames(
+    monkeypatch: pytest.MonkeyPatch, checked_cylinder: ExecResult
+) -> None:
     attempts = (
+        _attempt("cylinder/program.py", _program_text("cylinder"), checked_cylinder),
         _attempt(
             "cylinder-shifted/program.py", _program_text("cylinder-shifted"), checked_cylinder
         ),
         _attempt("tied-caps/program.py", _program_text("tied-caps"), checked_cylinder),
     )
+    grades = (BoundaryGrade.MATCH, BoundaryGrade.DIFFERENT, BoundaryGrade.UNDECIDED)
+    replies = iter(
+        ComparisonFrame(grade=grade, candidate_failure=None, target_failure=None)
+        for grade in grades
+    )
+    monkeypatch.setattr(_grading, "compare", lambda *_: next(replies))
     with Zygote() as worker:
         table = grade_attempts(worker, attempts)
-    assert [row.grade for row in table.rows] == [BoundaryGrade.DIFFERENT, BoundaryGrade.UNDECIDED]
-    assert table.counts["grade"] == {"different": 1, "undecided": 1}
-    assert table.lower_bound == 0
+    assert tuple(row.grade for row in table.rows) == grades
+    assert [row.credit for row in table.rows] == [1, 0, 0]
+    assert table.counts["grade"] == {"match": 1, "different": 1, "undecided": 1}
+    assert table.lower_bound == Fraction(1, 3)
     assert not table.publication_blocked
 
 
@@ -263,7 +274,7 @@ def test_json_write_refusal_is_undecided_and_retains_native_diagnostic_by_side(
                 Attempt("cylinder/program.py", "MIT", checked_cylinder, checked_cylinder),
             ),
         )
-    row, matched = table.rows
+    row, next_row = table.rows
     assert row.grade is BoundaryGrade.UNDECIDED
     assert row.credit == 0
     assert row.candidate_readback_failure is row.target_readback_failure is None
@@ -281,13 +292,14 @@ def test_json_write_refusal_is_undecided_and_retains_native_diagnostic_by_side(
             assert getattr(row, key) is None
             assert key not in data
             assert table.counts[key] == {}
-    assert matched.grade is BoundaryGrade.MATCH
-    assert table.counts["grade"] == {"match": 1, "undecided": 1}
-    assert table.lower_bound == Fraction(1, 2)
+    assert next_row.grade is BoundaryGrade.UNDECIDED
+    assert next_row.candidate_serialization_refusal is next_row.target_serialization_refusal is None
+    assert table.counts["grade"] == {"undecided": 2}
+    assert table.lower_bound == 0
     assert not table.publication_blocked
 
 
-def test_comparison_worker_failure_keeps_the_row_and_the_next_match(
+def test_comparison_worker_failure_keeps_the_row_and_the_next_grade(
     monkeypatch: pytest.MonkeyPatch, checked_cylinder: ExecResult
 ) -> None:
     monkeypatch.setattr(_zygote, "_ENTRY", "comparison_faults")
@@ -301,18 +313,19 @@ def test_comparison_worker_failure_keeps_the_row_and_the_next_match(
                 Attempt("cylinder/program.py", "MIT", checked_cylinder, checked_cylinder),
             ),
         )
-    failed, matched = table.rows
+    failed, next_row = table.rows
     assert failed.candidate.status is failed.target.status is Status.OK
     assert failed.grade is None
     assert failed.credit == 0
     assert failed.worker_failure is not None
     assert failed.worker_failure.status is Status.CRASH
     assert failed.worker_failure.message == f"the comparison worker exited with code {EXIT_CODE}"
-    assert matched.grade is BoundaryGrade.MATCH
-    assert matched.credit == 1
+    assert next_row.grade is BoundaryGrade.UNDECIDED
+    assert next_row.worker_failure is None
+    assert next_row.credit == 0
     assert table.counts["worker_failure"] == {"crash": 1}
-    assert table.counts["grade"] == {"match": 1}
-    assert table.lower_bound == Fraction(1, 2)
+    assert table.counts["grade"] == {"undecided": 1}
+    assert table.lower_bound == 0
     assert not table.publication_blocked
 
 

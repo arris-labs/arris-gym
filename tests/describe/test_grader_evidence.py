@@ -14,7 +14,6 @@ import pytest
 
 from arris_gym import run
 from arris_gym.describe._compare import compare
-from arris_gym.describe._cylinder import grade_cylinders
 from arris_gym.describe._records import BoundaryGrade
 from arris_gym.sandbox import _exec, _run
 from arris_gym.sandbox._comparison import ComparisonFrame
@@ -24,7 +23,10 @@ from arris_gym.sandbox.outcome import Status
 
 _FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 _RECONSTRUCTION = _FIXTURES / "reconstruction"
-_CAP_REGRESSION = _FIXTURES / "regression" / "arris-bore-cap-trim-center" / "program.py"
+_REGRESSIONS = _FIXTURES / "regression"
+_CAP_REGRESSION = _REGRESSIONS / "arris-bore-cap-trim-center/program.py"
+_ANGULAR_REGRESSION = _REGRESSIONS / "arris-cylinder-angular-trim/program.py"
+_AXIAL_REGRESSION = _REGRESSIONS / "arris-cylinder-axial-subdivision/program.py"
 _PROBE = Path(__file__).with_name("readback_probe.py")
 _ChartPoint = tuple[Fraction, Fraction]
 
@@ -190,42 +192,74 @@ def test_changed_seam_moves_the_generator_and_keeps_both_ordered_uses(
         ]
 
 
-@pytest.mark.parametrize("damage", ["gap", "overlap", "cap_chart", "seam", "reference", "entity"])
-def test_incomplete_or_inconsistent_native_evidence_is_undecided(
-    readback_spec: _exec.ExecSpec, damage: str
-) -> None:
-    slug = "cylinder-split" if damage in ("gap", "overlap") else "cylinder"
-    record = _readback(readback_spec, _RECONSTRUCTION / slug / "program.py")
+def _generator_angles(record: dict[str, Any], endpoints: list[list[int]]) -> list[Fraction]:
     native = record["native"]
-    original = json.dumps(native)
-    assert grade_cylinders(original, original) is BoundaryGrade.MATCH
     model = native["model"]
-    wall = model["faces"][record["walls"][0]["index"]]["value"]
-    match damage:
-        case "gap":
-            # Keep both caps and just one of the two half-turn wall patches.
-            shell = model["shells"][0]["value"]
-            missing = record["walls"][1]["index"]
-            shell["faces"] = [ref for ref in shell["faces"] if ref["id"]["index"] != missing]
-        case "overlap":
-            # Both wall patches now describe the same half turn.
-            other_wall = model["faces"][record["walls"][1]["index"]]["value"]
-            other_wall["loops"] = wall["loops"]
-        case "cap_chart":
-            cap = next(face["value"] for face in model["faces"] if face["value"] is not wall)
-            (use,) = cap["loops"][0]["coedges"]
-            chart = model["curve2s"][use["pcurve"]["index"]]["value"]["Circle"]
-            chart["frame"]["origin"][0] = math.nextafter(0.0, math.inf)
-        case "seam":
-            # Removing a use leaves the seam edge itself present.
-            wall["loops"][0]["coedges"].pop()
-        case "reference":
-            wall["loops"][0]["coedges"][0]["pcurve"]["generation"] += 1
-        case "entity":
-            model["shells"].append(model["shells"][0])
-        case _:
-            pytest.fail(f"unexpected control {damage}")
-    assert grade_cylinders(json.dumps(native), original) is BoundaryGrade.UNDECIDED
+    angles = []
+    for wall in record["walls"]:
+        face = model["faces"][wall["index"]]["value"]
+        surface = model["surfaces"][face["surface"]["index"]]["value"]["Cylinder"]
+        frame = surface["frame"]
+        assert frame["origin"] == [0, 0, 0]
+        assert frame["x"] == [1, 0, 0]
+        assert frame["y"] == [0, 1, 0]
+        assert wall["radius"] == 2
+        (generator,) = (edge for edge in wall["edges"] if edge["endpoints"] == endpoints)
+        for edge, _, start, end in _edge_spans(native, wall["index"]):
+            if edge == generator["index"]:
+                assert start[0] == end[0]
+                angles.append(start[0])
+    return sorted(angles)
+
+
+@pytest.mark.parametrize(
+    ("program", "x", "angles", "y_signs"),
+    [
+        (_ANGULAR_REGRESSION, -2, [-math.pi, math.pi], [-1, 1]),
+        (_RECONSTRUCTION / "cylinder/program.py", 2, [0.0, math.tau], [0, -1]),
+    ],
+    ids=["complementary-halves", "full-turn"],
+)
+def test_native_generator_angles_are_rounded_radians(
+    readback_spec: _exec.ExecSpec,
+    program: Path,
+    x: int,
+    angles: list[float],
+    y_signs: list[int],
+) -> None:
+    record = _readback(readback_spec, program)
+    chart_angles = _generator_angles(record, [[x, 0, 0], [x, 0, 3]])
+    assert chart_angles == list(map(Fraction, angles))
+    # Evaluate the written chart formula with raw radians. The shared line has y = 0.
+    raw_y = [2 * math.sin(float(angle)) for angle in chart_angles]
+    assert [int(y > 0) - int(y < 0) for y in raw_y] == y_signs
+
+
+def test_fused_cylinders_keep_two_axial_wall_intervals(readback_spec: _exec.ExecSpec) -> None:
+    record = _readback(readback_spec, _AXIAL_REGRESSION)
+    lower, upper = sorted(record["walls"], key=lambda wall: wall["origin"][2])
+    wall_ids = sorted([lower["index"], upper["index"]])
+    shared_rims = []
+    for wall, bottom, height, orientation in (
+        (lower, 0, 1, "Reversed"),
+        (upper, 1, 2, "Forward"),
+    ):
+        assert wall["origin"] == [0, 0, bottom]
+        assert wall["axis"] == [0, 0, 1]
+        assert wall["frame_x"] == [1, 0, 0]
+        assert wall["radius"] == 2
+        assert wall["reversed"] is False
+        _wall_rect(record["native"], wall["index"], 0, math.tau, 0, height)
+        (rim,) = (edge for edge in wall["edges"] if edge["incident"] == wall_ids)
+        assert rim["kind"] == "circle"
+        assert rim["origin"] == [0, 0, 1]
+        assert rim["radius"] == 2
+        (use,) = (
+            span for span in _edge_spans(record["native"], wall["index"]) if span[0] == rim["index"]
+        )
+        assert use[1] == orientation
+        shared_rims.append(rim["index"])
+    assert shared_rims[0] == shared_rims[1]
 
 
 def _right_bore_cap_centers_x(record: dict[str, Any]) -> list[Fraction]:

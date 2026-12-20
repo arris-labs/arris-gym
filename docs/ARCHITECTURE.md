@@ -437,22 +437,15 @@ JSON write refusals by side and exception class. An invalid target blocks
 publication whether it fails during execution or comparison readback.
 Rows include the native refusal fields only when an exception occurred.
 
-For vertical cylinders the worker uses the pinned native body JSON to
-verify exact support and trim images. Closed planar disks bound the
-cylinder. Rectangular wall charts span the distance between the caps
-and cover each sector between successive cardinal rays once in world
-coordinates. The proof checks both oriented uses of each generator and
-one opposing cap and wall use of every rim edge. Each shell must prove a
-closed outward cylinder, and multiple cylinders must be strictly apart.
-The comparator uses their sorted axis locations, radii and cap heights.
-The supported charts use cardinal frames and quarter-turn angles. The
-proof uses exact arithmetic for all world coordinates.
-
-Two-bore plates remain undecided on arris 0.14.0. The stored planar
-cap pcurve can map to a different world center than its shared bore rim.
-The worker needs exact evidence of a shared trim image to prove plate
-boundaries. The [single-bore reproducer](../tests/fixtures/regression/arris-bore-cap-trim-center/)
-isolates this proof gap.
+Grading version 2 defers vertical cylinders and two-bore plates on arris
+0.14.0. Cylindrical walls' stored angular trim parameters give different
+raw images for uses of the same generator. An exact proof also needs to
+cover axial subdivisions. A planar cap's circular pcurve can map to a
+different world center than its shared bore rim. The comparison worker
+returns undecided after checked readback while neither family has exact
+world trim evidence. [ADR-0062](adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md)
+records the cylinder reproducers and amends
+[ADR-0061](adr/0061-grade-proven-reconstruction-boundary-agreement.md).
 
 ## Dialects
 

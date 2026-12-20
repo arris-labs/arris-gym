@@ -63,11 +63,12 @@ an algorithm or isolation guarantee. **[CI]** requires native CI.
   either side, checker failures, malformed frames, crash, timeout and
   successful reuse after failure. Verify only the comparison worker
   receives both bodies and no target reaches a program worker.
-- [x] Step 3 **[3]** — Prove the cylinder boundary from closed caps and the
-  complete oriented wall between them. Account for all trims, edges and
-  shells, excluding gaps and overlaps. Compare axis location, radius and
-  cap heights. Test seam changes, splits, shifted axes, extra material
-  and adjacent representable radii. Require evidence for each difference.
+- [x] Step 3 **[3]** — Apply the family deferral rule to the vertical cylinder.
+  Keep the [angular](../../tests/fixtures/regression/arris-cylinder-angular-trim/)
+  and [axial](../../tests/fixtures/regression/arris-cylinder-axial-subdivision/)
+  subdivision reproducers and test their undecided grades. Keep the
+  desired matches as strict expected failures. [ADR-0062](../adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md)
+  records the proof blocker and the arris capability needed for admission.
 - [x] Step 4 **[3]** — Apply the family deferral rule to the two-bore plate.
   Keep the [single-bore reproducer](../../tests/fixtures/regression/arris-bore-cap-trim-center/)
   and test its undecided grade, along with same-plate, shifted-bore and
@@ -83,10 +84,11 @@ an algorithm or isolation guarantee. **[CI]** requires native CI.
   authored expectations pin SHA-256 of ordered compact UTF-8 JSON rows
   with one LF each in `tests/fixtures/reconstruction/digests.json` under
   a new key. Repeat in fresh workers and assert the same digest.
-- [x] Step 7 **[2]** **[CI]** — Verify the pins through both native gates.
+- [ ] Step 7 **[2]** **[CI]** — Verify the pins through both native gates.
   Record revision, job links, locked versions, commands, admitted families,
-  counts and digests in `tests/fixtures/reconstruction/README.md`. Resolve
-  divergence before acceptance.
+  counts and digests in `tests/fixtures/reconstruction/README.md`. The
+  version 1 diagnostic grade digest reproduced. Version 2 has local
+  verification pending native gates. Resolve divergence before acceptance.
 
 ## Acceptance
 
@@ -136,3 +138,10 @@ pins. The idea's 3/5 is an expectation. Fresh grading evidence is required.
   mapped trim center and its shared 3D rim on arris 0.14.0. Defer the
   plate family under the deferral rule. Keep its three diagnostic attempts
   with undecided grades and count them in the denominator.
+- *Settled in the step 3 repair:* The native binary64 angular parameters
+  and the declared period do not prove exact shared trim images. The
+  original wall proof also did not cover genuine axial partitions.
+  Defer vertical cylinders under the deferral rule in
+  [ADR-0062](../adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md).
+  Grading version 2 preserves five attempts with four undecided grades
+  and one failed build. Grader acceptance remains open.

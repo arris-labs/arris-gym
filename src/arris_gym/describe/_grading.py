@@ -17,7 +17,7 @@ from arris_gym.sandbox._zygote import Zygote
 from arris_gym.sandbox.outcome import ArrisRefusal, Dialect, ExecResult, Measures, Status, Versions
 
 # The proof and credit rule have their own version, independent of the reward.
-_GRADING_VERSION = 1
+_GRADING_VERSION = 2
 _CONFIG = ConfigDict(frozen=True, extra="forbid")
 
 

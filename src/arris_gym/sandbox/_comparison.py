@@ -8,7 +8,6 @@ from typing import Self
 import arris
 from pydantic import BaseModel, ConfigDict, model_validator
 
-from arris_gym.describe._cylinder import grade_cylinders
 from arris_gym.describe._records import BoundaryGrade
 from arris_gym.sandbox import _body
 from arris_gym.sandbox._frame import BodyFrame
@@ -60,28 +59,25 @@ def _read_checked(data: bytes) -> _body.CheckedBody | BodyFrame:
         return _body._runtime(error)
 
 
-def _write_json(checked: _body.CheckedBody) -> str | ArrisRefusal:
+def _native_write_refusal(checked: _body.CheckedBody) -> ArrisRefusal | None:
     model, body, _ = checked
     try:
-        return model.write_body_json(body)
+        model.write_body_json(body)
     except arris.ArrisError as error:
         return refusal_of(error)
+    return None
 
 
 def _grade(candidate: _body.CheckedBody, target: _body.CheckedBody) -> ComparisonFrame:
     _, _, candidate_report = candidate
     _, _, target_report = target
-    grade = BoundaryGrade.UNDECIDED
     candidate_refusal = target_refusal = None
+    # Neither family has exact world trim evidence on the pinned wheel.
     if not (candidate_report.unchecked or target_report.unchecked):
-        candidate_json = _write_json(candidate)
-        target_json = _write_json(target)
-        if isinstance(candidate_json, str) and isinstance(target_json, str):
-            grade = grade_cylinders(candidate_json, target_json)
-        candidate_refusal = candidate_json if isinstance(candidate_json, ArrisRefusal) else None
-        target_refusal = target_json if isinstance(target_json, ArrisRefusal) else None
+        candidate_refusal = _native_write_refusal(candidate)
+        target_refusal = _native_write_refusal(target)
     return ComparisonFrame(
-        grade=grade,
+        grade=BoundaryGrade.UNDECIDED,
         candidate_failure=None,
         target_failure=None,
         candidate_serialization_refusal=candidate_refusal,

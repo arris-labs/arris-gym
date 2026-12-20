@@ -78,3 +78,4 @@ training cycle starts from.
 | [0059](0059-calibrate-the-cadrille-replay-deadlines.md) | Pin the Cadrille replay deadlines and Manifold build | accepted |
 | [0060](0060-preserve-binary64-reconstruction-parameters.md) | Preserve binary64 reconstruction parameters | accepted |
 | [0061](0061-grade-proven-reconstruction-boundary-agreement.md) | Grade proven reconstruction boundary agreement | accepted |
+| [0062](0062-defer-cylinder-grading-with-rounded-angular-trims.md) | Defer cylinder grading with rounded angular trims | accepted |
