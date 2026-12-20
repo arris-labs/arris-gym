@@ -89,6 +89,15 @@ dependency versions, whole-body measures and rebuilt adjacency. Syntax
 has null measures and adjacency. Each document and row ends in one LF
 for the digest.
 
+The grade digest covers the five ordered attempts above. The test checks
+the grades and counts from construction before hashing compact UTF-8 JSON
+rows with sorted keys and one LF per row. The rows record versions for both
+executions. Per [ADR-0011](../../../docs/adr/0011-a-target-is-the-oracles-step-read-in-a-step-worker-and-committed.md),
+only the arris-gym version is omitted from each side's version fields
+for hashing. A second replay starts fresh program, description and
+comparison workers, checks that the three target descriptions are
+distinct, and must reproduce the grade digest.
+
 ## Native verification
 
 Both native CI jobs passed at revision

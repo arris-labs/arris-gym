@@ -183,7 +183,11 @@ def _fixture_digests() -> dict[str, str]:
 
 def test_frozen_reconstructions_and_outcome_digests() -> None:
     actual = _fixture_digests()
-    assert actual == json.loads((_FIXTURES / "digests.json").read_bytes())
+    pinned = json.loads((_FIXTURES / "digests.json").read_bytes())
+    assert actual == {
+        "descriptions_sha256": pinned["descriptions_sha256"],
+        "outcomes_sha256": pinned["outcomes_sha256"],
+    }
 
 
 # Leave at least a quarter millimetre of material to the other bore and to

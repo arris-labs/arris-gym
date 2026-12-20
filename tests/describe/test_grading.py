@@ -14,7 +14,7 @@ from hypothesis import example, given, settings
 from hypothesis import strategies as st
 from test_rebuild import _FIXTURES, _frame, _rebuild_program
 
-from arris_gym import run
+from arris_gym import Sandbox, run
 from arris_gym.describe import _grading
 from arris_gym.describe._grading import Attempt, grade_attempts
 from arris_gym.describe._json import encode
@@ -32,14 +32,18 @@ def _attempt(source: str, text: str, target: ExecResult) -> Attempt:
     return Attempt(source, "MIT", run(text), target)
 
 
-def _frozen_attempts(worker: Zygote) -> tuple[Attempt, ...]:
+def _frozen_attempts(sandbox: Sandbox, worker: Zygote) -> tuple[Attempt, ...]:
     slugs = ("plate-4001", "plate-4002", "cylinder")
-    targets = {slug: run(_program_text(slug)) for slug in slugs}
-    rebuilds = {slug: _rebuild_program(encode(_frame(worker, targets[slug]))) for slug in slugs}
+    targets = {slug: sandbox.run(_program_text(slug)) for slug in slugs}
+    descriptions = {slug: encode(_frame(worker, target)) for slug, target in targets.items()}
+    assert len(set(descriptions.values())) == len(slugs)
+    rebuilds = {slug: sandbox.run(_rebuild_program(descriptions[slug])) for slug in slugs}
     return (
-        *(_attempt(f"{slug}/program.py", rebuilds[slug], targets[slug]) for slug in slugs),
-        _attempt("plate-4002/program.py", rebuilds["plate-4002"], targets["plate-4001"]),
-        _attempt("syntax/program.py", _program_text("syntax"), targets["cylinder"]),
+        *(Attempt(f"{slug}/program.py", "MIT", rebuilds[slug], targets[slug]) for slug in slugs),
+        Attempt("plate-4002/program.py", "MIT", rebuilds["plate-4002"], targets["plate-4001"]),
+        Attempt(
+            "syntax/program.py", "MIT", sandbox.run(_program_text("syntax")), targets["cylinder"]
+        ),
     )
 
 
@@ -51,9 +55,9 @@ def checked_cylinder() -> ExecResult:
     return outcome
 
 
-def test_five_frozen_attempts_count_the_deferred_plates() -> None:
-    with Zygote() as worker:
-        attempts = _frozen_attempts(worker)
+def _frozen_grades_digest() -> str:
+    with Sandbox() as sandbox, Zygote() as worker:
+        attempts = _frozen_attempts(sandbox, worker)
         table = grade_attempts(worker, attempts)
     assert [row.source for row in table.rows] == [
         "plate-4001/program.py",
@@ -93,6 +97,28 @@ def test_five_frozen_attempts_count_the_deferred_plates() -> None:
     assert table.rows[4].candidate.message == (
         '  File "<program>", line 1\n    if\n      ^\nSyntaxError: invalid syntax'
     )
+
+    hasher = hashlib.sha256()
+    for row in table.rows:
+        # ADR-0011 keeps Gym's own version in the row but outside the digest.
+        data = row.model_dump(
+            mode="json",
+            exclude={
+                "candidate": {"versions": {"arris_gym"}},
+                "target": {"versions": {"arris_gym"}},
+            },
+        )
+        line = json.dumps(
+            data, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+        )
+        hasher.update(line.encode("utf-8") + b"\n")
+    return hasher.hexdigest()
+
+
+def test_five_frozen_attempts_reproduce_the_grades_digest() -> None:
+    digest = _frozen_grades_digest()
+    assert _frozen_grades_digest() == digest
+    assert digest == json.loads((_FIXTURES / "digests.json").read_bytes())["grades_sha256"]
 
 
 def test_difference_and_undecided_are_separate_grades(checked_cylinder: ExecResult) -> None:

@@ -78,7 +78,7 @@ an algorithm or isolation guarantee. **[CI]** requires native CI.
   worker failure cases. Check counts, publication block, verbatim errors
   and absence of comparison on failed builds. Use Hypothesis over arbitrary
   program text through the fixture driver to assert one row per attempt.
-- [ ] Step 6 **[2]** — Replay rebuilds from description bytes alone and
+- [x] Step 6 **[2]** — Replay rebuilds from description bytes alone and
   run the admission controls. Check description collisions. After checking
   authored expectations pin SHA-256 of ordered compact UTF-8 JSON rows
   with one LF each in `tests/fixtures/reconstruction/digests.json` under
