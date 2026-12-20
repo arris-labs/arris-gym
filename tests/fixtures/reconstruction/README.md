@@ -100,6 +100,36 @@ distinct, and must reproduce the grade digest.
 
 ## Native verification
 
+Both Ubuntu 24.04 jobs checked all three pins at revision
+`1fd28c0c8e921575f093da15d60b1d264582f43e`. Each ran `uv sync --locked`
+and `tools/gate.sh`, whose grouped pytest run includes the reconstruction
+suite. The local suite also passed with
+`uv run --locked pytest -q tests/describe` (86 tests).
+
+- [x86-64 on Ubuntu 24.04](https://github.com/arris-labs/arris-gym/actions/runs/50563881507/job/156020355129)
+- [aarch64 on Ubuntu 24.04](https://github.com/arris-labs/arris-gym/actions/runs/50563881507/job/156020354872)
+
+The locked environment uses CPython 3.12.3, arris 0.14.0, NumPy 2.3.4,
+Pydantic 2.14.3, pydantic-core 2.50.4, Hypothesis 6.170.15 and pytest 9.2.0.
+The three distinct targets had zero description collisions. The vertical
+cylinder family was admitted with zero wrong or undecided grades across
+its seven controls in both argument orders. The two-bore plate family was
+deferred because the mapped cap trim and shared 3D rim centers differ by
+one representable value.
+
+The frozen table has four `ok` candidates, one failed build with `syntax`,
+and five `ok` targets. Its comparisons produced one match, zero proven
+differences and three undecided grades, with zero readback or worker
+failures. The lower bound is 1/5 over all five attempts.
+
+| Payload | Count | SHA-256 |
+| --- | ---: | --- |
+| Descriptions | 3 | `1bf4a0b2d87f417ec3218306f45ec59738d7632e15f531f909605d9beae5b15e` |
+| Outcomes | 4 (3 `ok`, 1 `syntax`) | `cfbd29785f63fe65d3c49857768bf930b889c2e8a62399936ac67db534a39057` |
+| Grades | 5 | `10bd7ab058f09f9691ad7997856656bf10784e78f165b8f774341139f7b49980` |
+
+### Description and outcome baseline
+
 Both native CI jobs passed at revision
 `7590a0b83f542849b354cce92a21511124e772d6`. Each ran `uv sync --locked`
 and `tools/gate.sh`, whose grouped pytest run includes the reconstruction

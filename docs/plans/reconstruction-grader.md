@@ -83,7 +83,7 @@ an algorithm or isolation guarantee. **[CI]** requires native CI.
   authored expectations pin SHA-256 of ordered compact UTF-8 JSON rows
   with one LF each in `tests/fixtures/reconstruction/digests.json` under
   a new key. Repeat in fresh workers and assert the same digest.
-- [ ] Step 7 **[2]** **[CI]** — Verify the pins through both native gates.
+- [x] Step 7 **[2]** **[CI]** — Verify the pins through both native gates.
   Record revision, job links, locked versions, commands, admitted families,
   counts and digests in `tests/fixtures/reconstruction/README.md`. Resolve
   divergence before acceptance.
