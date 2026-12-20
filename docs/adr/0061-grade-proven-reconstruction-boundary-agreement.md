@@ -128,6 +128,33 @@ collections of cylinders therefore decide the grade. The controls compare
 shifted axes, heights, adjacent representable radii and an extra separate
 cylinder through the [comparison job](../../tests/describe/test_cylinder_grade.py).
 
+### Plate proof deferred
+
+The [single-bore reproducer](../../tests/fixtures/regression/arris-bore-cap-trim-center/)
+reduces the discrepancy to one box and one through-cut. Both caps retain
+the world trim center x = `0x1.0010624dd2f1cp+2` mm. Both shared rims
+and the cylinder retain x = `0x1.0010624dd2f1bp+2` mm. The full check
+passes after fresh readback with no unchecked rows. The
+[evidence tests](../../tests/describe/test_grader_evidence.py) retain the
+exact equality as a strict expected failure and verify the undecided
+grade on the reproducer, same-plate, shifted-bore and split-bore pairs.
+
+The two-bore plate family is deferred on arris 0.14.0. It needs an
+exact world-space description of the oriented circular trim regions
+with a guarantee that each cap trim and its incident wall use describe
+the same curve, or exact chart data from which to prove that equality.
+The arris capability idea is
+[`exact-planar-bore-trim-images.md`](../../../arris/docs/ideas/exact-planar-bore-trim-images.md).
+The diagnostic plate attempts remain in the table with undecided
+grades and zero credit.
+
+For later plate admission, prove all four exterior sides and the two
+disjoint through bores with their exact extents, centers and radii.
+Check reordered cuts and split walls for agreement, and swapped
+plates, blind bores and a hidden cavity for differences when proved.
+Exercise constructed dimensions and hole placements through `run` with
+Hypothesis, for equivalent builds and single-coordinate changes.
+
 ## Admission
 
 Rebuild from the description bytes alone and test for collisions between

@@ -68,12 +68,11 @@ an algorithm or isolation guarantee. **[CI]** requires native CI.
   shells, excluding gaps and overlaps. Compare axis location, radius and
   cap heights. Test seam changes, splits, shifted axes, extra material
   and adjacent representable radii. Require evidence for each difference.
-- [ ] Step 4 **[3]** — Prove a complete rectangular exterior and two disjoint
-  interior circular openings on both caps joined by complete inward walls.
-  Compare extents and unordered bore centers and radii. Test reordered
-  cuts, split walls, swapped plates, blind bores and a hidden cavity.
-  Exercise Hypothesis over constructed dimensions and hole placements
-  through `run`, including equivalent builds and single-coordinate changes.
+- [x] Step 4 **[3]** — Apply the family deferral rule to the two-bore plate.
+  Keep the [single-bore reproducer](../../tests/fixtures/regression/arris-bore-cap-trim-center/)
+  and test its undecided grade, along with same-plate, shifted-bore and
+  split-bore comparisons. [ADR-0061](../adr/0061-grade-proven-reconstruction-boundary-agreement.md#plate-proof-deferred)
+  records the proof blocker and the arris capability needed for admission.
 - [ ] Step 5 **[3]** — Grade frozen attempts from execution outcomes.
   Test the five rows below plus separate undecided, invalid target and
   worker failure cases. Check counts, publication block, verbatim errors
@@ -132,8 +131,8 @@ pins. The idea's 3/5 is an expectation. Fresh grading evidence is required.
   to verify the narrow wall proof. Complementary arcs have identical
   unordered endpoints. The checked split constructions preserve their
   separate chart intervals.
-- ⚠ OPEN: Step 4 must account for the one-representable-value difference
-  between the plate-4001 right-bore cap pcurve's mapped center and the
-  shared 3D circle center. Shared incidence and the full check cannot
-  establish their exact geometric identity. Confirm admission in steps
-  3–4 and apply the deferral rule where proof runs out.
+- *Settled in step 4:* The [single-bore reproducer](../../tests/fixtures/regression/arris-bore-cap-trim-center/)
+  preserves the one-representable-value difference between each cap's
+  mapped trim center and its shared 3D rim on arris 0.14.0. Defer the
+  plate family under the deferral rule. Keep its three diagnostic attempts
+  with undecided grades and count them in the denominator.

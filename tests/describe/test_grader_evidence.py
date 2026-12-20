@@ -13,14 +13,18 @@ from typing import Any
 import pytest
 
 from arris_gym import run
+from arris_gym.describe._compare import compare
 from arris_gym.describe._cylinder import grade_cylinders
 from arris_gym.describe._records import BoundaryGrade
 from arris_gym.sandbox import _exec, _run
+from arris_gym.sandbox._comparison import ComparisonFrame
 from arris_gym.sandbox._isolate import EndKind
 from arris_gym.sandbox._zygote import ENVIRONMENT, JobKind, Zygote
 from arris_gym.sandbox.outcome import Status
 
-_FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "reconstruction"
+_FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
+_RECONSTRUCTION = _FIXTURES / "reconstruction"
+_CAP_REGRESSION = _FIXTURES / "regression" / "arris-bore-cap-trim-center" / "program.py"
 _PROBE = Path(__file__).with_name("readback_probe.py")
 _ChartPoint = tuple[Fraction, Fraction]
 
@@ -31,14 +35,19 @@ def readback_spec() -> _exec.ExecSpec:
     return _exec.interpreter_spec(sys.executable, str(_PROBE), ENVIRONMENT)
 
 
-def _readback(spec: _exec.ExecSpec, slug: str) -> dict[str, Any]:
-    result = run((_FIXTURES / slug / "program.py").read_text())
+def _checked_body(path: Path) -> bytes:
+    result = run(path.read_text())
     assert result.status is Status.OK, result.message
     assert result.body is not None
+    return result.body.data
+
+
+def _readback(spec: _exec.ExecSpec, program: Path) -> dict[str, Any]:
+    body = _checked_body(program)
     with Zygote() as worker:
         outcome = worker.execute(
             JobKind.EXEC,
-            _exec.payload(spec, result.body.data),
+            _exec.payload(spec, body),
             deadline=time.monotonic() + _run.DEFAULT_TIMEOUT,
             memory=_run.DEFAULT_MEMORY,
         )
@@ -114,7 +123,7 @@ def test_split_walls_keep_two_oriented_complementary_patches(
     chart_heights: tuple[float, float],
     inward: bool,
 ) -> None:
-    record = _readback(readback_spec, slug)
+    record = _readback(readback_spec, _RECONSTRUCTION / slug / "program.py")
     positive, negative = sorted(
         (wall for wall in record["walls"] if wall["origin"] == origin),
         key=lambda wall: wall["centroid"][1],
@@ -158,7 +167,7 @@ def test_changed_seam_moves_the_generator_and_keeps_both_ordered_uses(
     readback_spec: _exec.ExecSpec,
 ) -> None:
     for slug, x_axis in (("cylinder", [1, 0, 0]), ("cylinder-turned-seam", [0, 1, 0])):
-        record = _readback(readback_spec, slug)
+        record = _readback(readback_spec, _RECONSTRUCTION / slug / "program.py")
         (wall,) = record["walls"]
         assert wall["origin"] == [0.0, 0.0, 0.0]
         assert wall["axis"] == [0.0, 0.0, 1.0]
@@ -186,7 +195,7 @@ def test_incomplete_or_inconsistent_native_evidence_is_undecided(
     readback_spec: _exec.ExecSpec, damage: str
 ) -> None:
     slug = "cylinder-split" if damage in ("gap", "overlap") else "cylinder"
-    record = _readback(readback_spec, slug)
+    record = _readback(readback_spec, _RECONSTRUCTION / slug / "program.py")
     native = record["native"]
     original = json.dumps(native)
     assert grade_cylinders(original, original) is BoundaryGrade.MATCH
@@ -219,15 +228,12 @@ def test_incomplete_or_inconsistent_native_evidence_is_undecided(
     assert grade_cylinders(json.dumps(native), original) is BoundaryGrade.UNDECIDED
 
 
-@pytest.mark.parametrize("slug", ["plate-4001", "plate-split-bore"])
-def test_checked_right_bore_cap_chart_center_differs_from_its_shared_edge(
-    readback_spec: _exec.ExecSpec, slug: str
-) -> None:
-    record = _readback(readback_spec, slug)
+def _right_bore_cap_centers_x(record: dict[str, Any]) -> list[Fraction]:
     model = record["native"]["model"]
     (wall,) = (wall for wall in record["walls"] if wall["origin"][0] > 0)
     arcs = [edge for edge in wall["edges"] if edge["kind"] == "circle"]
     assert sorted(edge["origin"][2] for edge in arcs) == [-1.0, 1.0]
+    centers = []
     for arc in arcs:
         (cap_index,) = (index for index in arc["incident"] if index != wall["index"])
         cap = model["faces"][cap_index]["value"]
@@ -245,4 +251,42 @@ def test_checked_right_bore_cap_chart_center_differs_from_its_shared_edge(
         assert circle["radius"] == arc["radius"] == 1.0
         cap_center_x = Fraction(frame["origin"][0]) + Fraction(circle["frame"]["origin"][0])
         assert arc["origin"][0] == wall["origin"][0] == 4.001
-        assert cap_center_x == Fraction(math.nextafter(4.001, math.inf))
+        centers.append(cap_center_x)
+    return centers
+
+
+@pytest.mark.parametrize("slug", ["plate-4001", "plate-split-bore"])
+def test_checked_right_bore_cap_chart_center_differs_from_its_shared_edge(
+    readback_spec: _exec.ExecSpec, slug: str
+) -> None:
+    record = _readback(readback_spec, _RECONSTRUCTION / slug / "program.py")
+    assert _right_bore_cap_centers_x(record) == [Fraction(math.nextafter(4.001, math.inf))] * 2
+
+
+@pytest.mark.xfail(
+    strict=True, raises=AssertionError, reason="arris 0.14.0 offsets both cap chart centers"
+)
+def test_single_bore_caps_have_the_exact_world_rim_center(readback_spec: _exec.ExecSpec) -> None:
+    record = _readback(readback_spec, _CAP_REGRESSION)
+    assert _right_bore_cap_centers_x(record) == [Fraction(4.001)] * 2
+
+
+@pytest.mark.parametrize(
+    ("candidate", "target"),
+    [
+        (_CAP_REGRESSION, _CAP_REGRESSION),
+        (_RECONSTRUCTION / "plate-4001/program.py", _RECONSTRUCTION / "plate-4001/program.py"),
+        (_RECONSTRUCTION / "plate-4002/program.py", _RECONSTRUCTION / "plate-4001/program.py"),
+        (
+            _RECONSTRUCTION / "plate-split-bore/program.py",
+            _RECONSTRUCTION / "plate-4001/program.py",
+        ),
+    ],
+    ids=["reproducer", "same-plate", "shifted-bores", "split-bore"],
+)
+def test_unproved_plate_boundaries_receive_undecided(candidate: Path, target: Path) -> None:
+    candidate_body, target_body = _checked_body(candidate), _checked_body(target)
+    with Zygote() as worker:
+        assert compare(worker, candidate_body, target_body) == ComparisonFrame(
+            grade=BoundaryGrade.UNDECIDED, candidate_failure=None, target_failure=None
+        )

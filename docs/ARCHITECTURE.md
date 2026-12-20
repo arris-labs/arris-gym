@@ -434,6 +434,12 @@ The comparator uses their sorted axis locations, radii and cap heights.
 The supported charts use cardinal frames and quarter-turn angles. The
 proof uses exact arithmetic for all world coordinates.
 
+Two-bore plates remain undecided on arris 0.14.0. The stored planar
+cap pcurve can map to a different world center than its shared bore rim.
+The worker needs exact evidence of a shared trim image to prove plate
+boundaries. The [single-bore reproducer](../tests/fixtures/regression/arris-bore-cap-trim-center/)
+isolates this proof gap.
+
 ## Dialects
 
 `dialect="arris"` runs `arris.build` as it is. `dialect="cq"` runs the subset.

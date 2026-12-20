@@ -51,6 +51,11 @@ and added cylinder differ. Corrupted native records in the evidence tests
 exercise a gap, overlap, a displaced cap chart, a missing seam use,
 an invalid reference and an unvisited shell.
 
+The [single-bore reproducer](../regression/arris-bore-cap-trim-center/)
+isolates the different cap and rim centers. The evidence tests verify an
+undecided grade for the reproducer, same-plate, shifted-bore and split-bore
+comparisons on arris 0.14.0. The two-bore plate family is deferred.
+
 [description-v1.json](description-v1.json) is a hand-authored schema fixture
 under the same MIT licence. It pairs a cylinder and a NURBS record to
 exercise optional surface fields, signed zero, a local adjacency pair and
