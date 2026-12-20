@@ -65,6 +65,11 @@ Two checked bodies have the same oriented boundary in world coordinates,
 including every trimmed region, regardless of how faces are subdivided or
 parameterised.
 
+**Reconstruction grade**:
+The comparison of a checked candidate and its private target. It records
+a match, a proven difference or an undecided comparison. A match earns one
+point (ADR-0061).
+
 **Candidate**:
 The body a program made, scored against its target; the other side of a
 score worker's pair.

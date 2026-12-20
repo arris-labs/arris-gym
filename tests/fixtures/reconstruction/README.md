@@ -17,8 +17,24 @@ the constructions below.
 
 - [cylinder](cylinder/program.py) starts at the origin and runs 3 mm along
   +Z with radius 2 mm. The two planar caps each meet the curved face.
+- [cylinder-split](cylinder-split/program.py) extrudes the same disk from
+  two complementary semicircles. The two outward wall patches share both
+  generators and have different trim intervals.
+- [cylinder-turned-seam](cylinder-turned-seam/program.py) extrudes the
+  same disk with the sketch X axis pointing along world +Y. The seam
+  moves from (2, 0) mm to (0, 2) mm.
+- [plate-split-bore](plate-split-bore/program.py) cuts the plate-4001
+  left bore with a two-semicircle tool. Two inward wall patches share
+  both generators in the finished plate.
 - [syntax](syntax/program.py) is the original one-token input `if`. Its
   `syntax` outcome occupies the fourth row of the frozen outcome table.
+
+The [grader evidence tests](../../describe/test_grader_evidence.py) read
+back the split-wall and changed-seam bodies in isolation and check the
+oriented records, shared edges and chart intervals. They also verify the
+one-representable-value gap between the right bore's cap chart center and
+3D circle in plate-4001 and the split-bore variant. See
+[ADR-0061](../../../docs/adr/0061-grade-proven-reconstruction-boundary-agreement.md).
 
 [description-v1.json](description-v1.json) is a hand-authored schema fixture
 under the same MIT licence. It pairs a cylinder and a NURBS record to

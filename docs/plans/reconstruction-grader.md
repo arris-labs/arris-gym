@@ -3,7 +3,8 @@
 - Started: 2026-12-20
 - Milestone: [C4 exact reconstruction grading](../ROADMAP.md#c4--editability-and-b-rep-reconstruction)
 - Idea: docs/ideas/reconstruction-grader.md (absorbed)
-- Decision: A, D, F accepted 2026-12-20 (`955545fb:docs/ideas/reconstruction-grader.md`). ADR-0061 in step 1.
+- Decision: A, D, F accepted 2026-12-20 (`955545fb:docs/ideas/reconstruction-grader.md`).
+  [ADR-0061](../adr/0061-grade-proven-reconstruction-boundary-agreement.md).
 - Ref: `plan/reconstruction-grader`. Run both native CI jobs together
   on step 6. Retry transient failures on that revision, both jobs after
   fixes. No diagnostic ref anticipated.
@@ -51,7 +52,7 @@ Grade sets tier. **[1]** routine, mechanical checks. **[2]** careful,
 numeric or semantic work within the design. **[3]** unproven, establish
 an algorithm or isolation guarantee. **[CI]** requires native CI.
 
-- [ ] Step 1 **[3]** — Establish what arris 0.14.0 exposes on checked
+- [x] Step 1 **[3]** — Establish what arris 0.14.0 exposes on checked
   split cylinder and bore walls, changed seams and complementary arcs.
   Use constructed fixtures and isolated readback. Assert actual distinct
   patches survive readback. Record the proof obligations, evidence limits,
@@ -125,6 +126,14 @@ pins. The idea's 3/5 is an expectation. Fresh grading evidence is required.
 
 ## Open questions
 
-- ⚠ OPEN: Which readback evidence proves complete oriented split walls?
-  Agent identifies viable proofs and gaps in step 1 and confirms admission
-  per family in steps 3–4. The equality and credit rules are settled.
+- *Settled in step 1:* `write_body_json` on arris 0.14.0 exposes
+  oriented faces and both uses of a seam in ordered coedges, with analytic
+  curve ranges and chart curves. Use a fail-closed adapter to native v1
+  to verify the narrow wall proof. Complementary arcs have identical
+  unordered endpoints. The checked split constructions preserve their
+  separate chart intervals.
+- ⚠ OPEN: Step 4 must account for the one-representable-value difference
+  between the plate-4001 right-bore cap pcurve's mapped center and the
+  shared 3D circle center. Shared incidence and the full check cannot
+  establish their exact geometric identity. Confirm admission in steps
+  3–4 and apply the deferral rule where proof runs out.
