@@ -197,7 +197,16 @@ aarch64. The reader validation repair at `3d4055d6` passes all 42
 reconstruction tests and both digest pins in the native gates
 ([x86-64](https://github.com/arris-labs/arris-gym/actions/runs/50546812229/job/155966725761),
 [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/50546812229/job/155966725813)).
-The exact grader and editability track remain open.
+
+The [grading version 2 diagnostic replay](../tests/fixtures/reconstruction/README.md#grade-verification)
+reproduces on x86-64 and aarch64 at `cb5d9f9e`. Both gates match all three
+pins. The five attempts yield four undecided comparisons and one syntax
+failure for a lower bound of 0/5. Vertical cylinders need exact trim
+images at seams and shared edges and coverage of axial subdivisions.
+Two-bore plates need exact world trim evidence for the cap and bore rim.
+Both families are deferred under [ADR-0061](adr/0061-grade-proven-reconstruction-boundary-agreement.md)
+and [ADR-0062](adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md).
+Grader acceptance and the editability track remain open.
 
 **In.** Build a narrow benchmark with two tracks. In editability, perturb
 parameters and use provenance to check that tagged features survive and

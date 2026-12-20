@@ -84,11 +84,12 @@ an algorithm or isolation guarantee. **[CI]** requires native CI.
   authored expectations pin SHA-256 of ordered compact UTF-8 JSON rows
   with one LF each in `tests/fixtures/reconstruction/digests.json` under
   a new key. Repeat in fresh workers and assert the same digest.
-- [ ] Step 7 **[2]** **[CI]** — Verify the pins through both native gates.
+- [x] Step 7 **[2]** **[CI]** — Verify the pins through both native gates.
   Record revision, job links, locked versions, commands, admitted families,
   counts and digests in `tests/fixtures/reconstruction/README.md`. The
-  version 1 diagnostic grade digest reproduced. Version 2 has local
-  verification pending native gates. Resolve divergence before acceptance.
+  version 2 diagnostic grade digest reproduced on both architectures at
+  `cb5d9f9e` (run `50569052721`). Both families are deferred, so grader
+  acceptance remains open under the deferral rule.
 
 ## Acceptance
 

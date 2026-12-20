@@ -100,6 +100,19 @@ A defect a run measured, one block each:
 - State: raw | measured | regression/<slug> | fixed
 ```
 
+### reconstruction-exact-trim-evidence
+
+- Vertical cylinder trims need exact shared images for angular and axial
+  subdivisions. Two-bore plates need exact agreement between the cap trim
+  and bore rim in world coordinates.
+- The [version 2 diagnostic replay](../tests/fixtures/reconstruction/README.md#grade-verification)
+  reproduced at `cb5d9f9e` on x86-64 and aarch64. Four comparisons were
+  undecided and one candidate failed with `syntax`, for a 0/5 lower bound.
+- Reproduce with `uv run --locked pytest -q tests/describe`.
+- Both families are deferred. Revisit admission when arris can establish the
+  required trim images. [Plate evidence](adr/0061-grade-proven-reconstruction-boundary-agreement.md#plate-proof-deferred) and
+  [cylinder evidence](adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md).
+
 ### cadrille-sft-296-sketch-union
 
 - Gym rejects the union of an extruded curved sketch and a disjoint

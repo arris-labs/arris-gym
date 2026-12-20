@@ -103,18 +103,33 @@ distinct, and must reproduce the grade digest.
 
 ## Grade verification
 
-Grading version 2 reproduces the local grade pin in fresh workers.
+Grading version 2 reproduces the grade pin in fresh workers on x86-64
+and aarch64.
 All five targets build `ok`. The five candidates yield four `ok` builds
 and one `syntax` failure. The comparisons return four undecided grades
 with zero matches, proven differences, readback failures, native write
 refusals or worker failures. The lower bound is 0/5. The three target
-descriptions are distinct. Native verification of the grading version 2
-digest on x86-64 and aarch64 is pending, and grader acceptance remains
-open with both families deferred.
+descriptions are distinct. Grading version 2 admits zero families.
+Grader acceptance remains open with vertical cylinders and two-bore
+plates deferred.
+
+Both Ubuntu 24.04 jobs checked all three pins at revision
+`cb5d9f9e86449e47e391b8d1f45781170127c84c` using `uv sync --locked` and
+`tools/gate.sh`. The grouped gate includes the reconstruction suite,
+which can also run via `uv run --locked pytest -q tests/describe`. Both
+jobs used CPython 3.12.3, arris 0.14.0, NumPy 2.3.4, Pydantic 2.14.3,
+pydantic-core 2.50.4, Hypothesis 6.170.15 and pytest 9.2.0.
+
+- [x86-64 on Ubuntu 24.04](https://github.com/arris-labs/arris-gym/actions/runs/50569052721/job/156036452658)
+- [aarch64 on Ubuntu 24.04](https://github.com/arris-labs/arris-gym/actions/runs/50569052721/job/156036452383)
 
 | Payload | Count | SHA-256 |
 | --- | ---: | --- |
+| Descriptions | 3 | `1bf4a0b2d87f417ec3218306f45ec59738d7632e15f531f909605d9beae5b15e` |
+| Outcomes | 4 (3 `ok`, 1 `syntax`) | `cfbd29785f63fe65d3c49857768bf930b889c2e8a62399936ac67db534a39057` |
 | Grades (version 2) | 5 | `ea53907a8a0ea03f8b363794151812edc02a6c1fe5d6838b996c98ce79b508ae` |
+
+### Grading version 1
 
 Both Ubuntu 24.04 jobs checked the three pins at revision
 `1fd28c0c8e921575f093da15d60b1d264582f43e` using `uv sync --locked` and
