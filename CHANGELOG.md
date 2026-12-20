@@ -5,6 +5,9 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- `run` preserves text entity IDs in `ExecResult.refusal.entities` without
+  adding quotation marks or escaping characters.
+
 ## 0.5.0 — 2026-12-18
 
 - Compare Gym scores with the published benchmark metrics in the

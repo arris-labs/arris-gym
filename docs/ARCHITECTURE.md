@@ -117,6 +117,11 @@ worker ends by `SIGSEGV` on x86-64 and by `SIGTRAP` on arm64: the kernel
 does not deliver the `SIGABRT` to PID 1 of a namespace, and glibc falls back
 to its abort instruction, `hlt` on one and `brk` on the other.
 
+[Reconstruction grading](#reconstruction-grading) keeps the candidate and
+target execution statuses separate from the comparison. A failed build
+skips comparison. A failed comparison job leaves both statuses intact.
+Neither case receives a grade, and both count as zero credit.
+
 **Where a program's result comes from.** In the `cq` dialect, the argument of
 its last `show_object` call, else module-level `result`, else module-level `r`
 (ADR-0015). A present value wins even if invalid: `result = None` does not
@@ -444,8 +449,9 @@ cover axial subdivisions. A planar cap's circular pcurve can map to a
 different world center than its shared bore rim. The comparison worker
 returns undecided after checked readback while neither family has exact
 world trim evidence. [ADR-0062](adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md)
-records the cylinder reproducers and amends
-[ADR-0061](adr/0061-grade-proven-reconstruction-boundary-agreement.md).
+records the cylinder reproducers and supersedes the
+[vertical cylinder proof](adr/0061-grade-proven-reconstruction-boundary-agreement.md#vertical-cylinder-proof)
+in ADR-0061.
 
 ## Dialects
 
@@ -1047,6 +1053,10 @@ measurements below give the tested scope.
   fresh workers must preserve description bytes. The encoding makes no
   equivalence claim for different build histories
   ([ADR-0060](adr/0060-preserve-binary64-reconstruction-parameters.md)).
+- The [reconstruction grade digest](../tests/fixtures/reconstruction/README.md#grade-verification)
+  hashes compact UTF-8 JSON rows in frozen attempt order with sorted keys
+  and one LF per row. Both executions retain their versions in the table.
+  The digest omits only the arris-gym version from each side (ADR-0011).
 - The [CAD-Recode reference replay](reports/cadrecode-validation-references.md)
   regenerates each cloud from its frozen mesh and per-stem PCG64 seed.
   At a 10 s target deadline, the local run and both CI architectures

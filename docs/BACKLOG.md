@@ -7,6 +7,7 @@ ideas keep one line below with the reason, so the same idea is not
 re-brainstormed. A *measured* defect is not a raw idea: it goes under
 [Findings](#findings) below, in the fixed shape.
 
+- Extend the [cap center check](../tests/describe/test_grader_evidence.py) to the [single-bore reproducer](../tests/fixtures/regression/arris-bore-cap-trim-center/) so a readback assertion cannot mask the expected one-ULP offset.
 - Consider revalidating durable Vision2Code retry observations with the pinned extractor and a fresh Gym worker when resuming a capture after an interruption.
 - Consider requiring the private reconstruction reader's surface histogram to agree with the decoded face kinds before adding callers that accept externally authored descriptions.
 - Consider validating echoed reasoning effort on official Vision2Code retry responses in addition to the probe checks.

@@ -187,7 +187,8 @@ and [Cadrille replay](reports/cadrille-validation-rescoring.md).
 **Goal.** Measure whether a CAD program preserves design intent when edited
 and whether it reconstructs the exact boundary of a target.
 
-**Status: open since 2026-12-18.**
+**Status: open since 2026-12-18.** The reconstruction diagnostic replay
+is complete. Neither family qualifies for exact grading.
 
 Reconstruction descriptions preserve exact binary64 parameters and measures
 under [ADR-0060](adr/0060-preserve-binary64-reconstruction-parameters.md).
