@@ -8,11 +8,12 @@ from typing import Any
 
 import pytest
 
-from arris_gym.rescore import RescoreRow, Stage, rescore
+from arris_gym.rescore import RescoreRow, RescoreTable, Stage, rescore
 from arris_gym.reward import failed_score
 from arris_gym.sandbox import Sandbox, Status
+from benchcad import _retry_baseline
 from benchcad._bundle import _by_id, _Grade, _Input, _load, _Manifest, _Prediction, _read_rows
-from benchcad._replay import _entry
+from benchcad._replay import _entry, _report
 from benchcad._retry_baseline import _Eligible, _eligible
 from benchcad_replay_cases import FIXTURES
 from benchcad_replay_cases import pilot as pilot
@@ -113,3 +114,68 @@ def test_eligible_ids_and_verbatim_worker_diagnostics(pilot: dict[str, bytes]) -
             assert row.diagnostic.message == result.message
             assert row.diagnostic.refusal_kind == (result.refusal.kind if result.refusal else None)
             assert row.diagnostic.entities == (result.refusal.entities if result.refusal else ())
+
+
+@pytest.mark.parametrize(("pin", "gym_label"), [("0.14.0", "0.3.1.dev0"), ("0.15.0", "0.6.0.dev0")])
+def test_retry_baseline_binds_both_digests_to_the_kernel_pin(
+    pin: str,
+    gym_label: str,
+    pilot: dict[str, bytes],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    arm = "matched/gpt-6-luna"
+    name = "phone_stand_003541_s20260505"
+    data = _input("matched", "gpt-6-luna", name, pilot)
+    inputs = {name: data}
+    manifest = _Manifest.model_validate_json((FIXTURES / "matched/manifest.json").read_bytes())
+    (row,) = rescore([_entry(data)]).rows
+    assert row.program_status is Status.UNSUPPORTED_API
+    assert row.stage is Stage.PROGRAM
+    versions = row.versions.model_copy(update={"arris": pin})
+    actual = RescoreTable.of(
+        [
+            row.model_copy(
+                update={
+                    "versions": versions,
+                    "score": row.score.model_copy(update={"versions": versions}),
+                }
+            )
+        ]
+    )
+    historical_versions = versions.model_copy(update={"arris_gym": gym_label})
+    historical = RescoreTable.of(
+        [
+            row.model_copy(
+                update={
+                    "versions": historical_versions,
+                    "score": row.score.model_copy(update={"versions": historical_versions}),
+                }
+            )
+        ]
+    )
+    summary = {
+        "comparison_digest": _report(manifest.pins, inputs, historical)["digest"],
+        "gym_digest": actual.digest,
+        "gym_timeouts": [],
+        "mean_reward_all": actual.mean_reward,
+        "paired": 0,
+        "useful": 0,
+    }
+    record = {arm: {"records": 1, "statuses": {"after": {"unsupported_api": 1}}, "after": summary}}
+    monkeypatch.setattr(_retry_baseline, "_FIXTURES", tmp_path)
+    for arris_pin in ("0.14.0", "0.15.0"):
+        directory = tmp_path / f"arris-{arris_pin}"
+        directory.mkdir()
+        (directory / "replay.json").write_text(
+            json.dumps(record if arris_pin == pin else {}), encoding="utf-8"
+        )
+    evidence = tmp_path / f"arris-{pin}" / "replay.json"
+    _retry_baseline._check_replay(arm, manifest.pins, inputs, actual)
+    for key in ("comparison_digest", "gym_digest"):
+        digest = summary[key]
+        summary[key] = "0" * 64
+        evidence.write_text(json.dumps(record), encoding="utf-8")
+        with pytest.raises(ValueError, match="fresh replay differs from arris"):
+            _retry_baseline._check_replay(arm, manifest.pins, inputs, actual)
+        summary[key] = digest

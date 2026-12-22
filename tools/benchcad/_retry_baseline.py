@@ -21,8 +21,7 @@ from benchcad._replay import _entry, _report
 from benchcad._responses import _MODELS
 
 _RETRIES = _FIXTURES / "retries"
-_PIN_REPLAY = _FIXTURES / "arris-0.14.0/replay.json"
-_PIN_REPLAY_GYM_VERSION = "0.3.1.dev0"
+_PIN_REPLAY_GYM_VERSIONS = {"0.14.0": "0.3.1.dev0", "0.15.0": "0.6.0.dev0"}
 _WORKERS = 4
 _SCORE_TIMEOUT = 60.0
 _ARMS: dict[_Cohort, tuple[Path, tuple[str, ...]]] = {
@@ -93,20 +92,25 @@ def _check_inputs(inputs: dict[str, _Input]) -> None:
 
 
 def _check_replay(arm: str, pins: _Pins, inputs: dict[str, _Input], table: RescoreTable) -> None:
-    expected = json.loads(_PIN_REPLAY.read_bytes())[arm]
+    arris_versions = {row.versions.arris for row in table.rows}
+    if len(arris_versions) != 1 or any(row.score.versions != row.versions for row in table.rows):
+        raise ValueError(f"fresh replay has inconsistent software versions for {arm}")
+    (arris_pin,) = arris_versions
+    gym_version = _PIN_REPLAY_GYM_VERSIONS.get(arris_pin)
+    if gym_version is None:
+        raise ValueError(f"no frozen Vision2Code replay for arris {arris_pin}")
+    expected = json.loads((_FIXTURES / f"arris-{arris_pin}/replay.json").read_bytes())[arm]
     # The historical comparison hashes the Gym package label in each row.
     # Check that payload under its original label, retaining all other versions.
     historical = RescoreTable.of(
         [
             row.model_copy(
                 update={
-                    "versions": row.versions.model_copy(
-                        update={"arris_gym": _PIN_REPLAY_GYM_VERSION}
-                    ),
+                    "versions": row.versions.model_copy(update={"arris_gym": gym_version}),
                     "score": row.score.model_copy(
                         update={
                             "versions": row.score.versions.model_copy(
-                                update={"arris_gym": _PIN_REPLAY_GYM_VERSION}
+                                update={"arris_gym": gym_version}
                             )
                         }
                     ),
@@ -130,7 +134,9 @@ def _check_replay(arm: str, pins: _Pins, inputs: dict[str, _Input], table: Resco
         or Counter(row.program_status.value for row in table.rows) != expected["statuses"]["after"]
         or summary != expected["after"]
     ):
-        raise ValueError(f"fresh replay differs from arris 0.14.0 evidence for {arm}: {summary}")
+        raise ValueError(
+            f"fresh replay differs from arris {arris_pin} evidence for {arm}: {summary}"
+        )
 
 
 def _stage_originals(staging: Path) -> dict[tuple[_Cohort, str], tuple[_Pins, dict[str, _Input]]]:
