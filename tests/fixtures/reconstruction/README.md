@@ -57,7 +57,7 @@ defers vertical cylinder admission.
 The [single-bore reproducer](../regression/arris-bore-cap-trim-center/)
 isolates the different cap and rim centers. The evidence tests verify an
 undecided grade for the reproducer, same-plate, shifted-bore and split-bore
-comparisons on arris 0.14.0. The two-bore plate family is deferred.
+comparisons on arris 0.15.0. The two-bore plate family is deferred.
 
 The [grading tests](../../describe/test_grading.py) keep five ordered
 attempts. They compare the rebuilt plate-4001, plate-4002 and cylinder to
@@ -134,7 +134,12 @@ pydantic-core 2.50.4, Hypothesis 6.170.15 and pytest 9.2.0.
 The same fixture programs produce three distinct descriptions, four
 outcomes and five attempts. Four attempts are undecided and one has
 a syntax failure. The digest file records the active wheel's results.
-[Candidate replay report](../../../docs/reports/arris-0.15.0.md#published-wheel-comparison)
+The isolated readback probe also checks directed world trim images for
+the original, turned-seam, angular split and axial split cylinders
+and all three two-bore plates. Tied-caps returns incomplete evidence
+with the boundary reason and face entity. The raw chart counterexamples
+remain in the suite and grading credit stays at 0/5.
+[Candidate replay report](../../../docs/reports/arris-0.15.0.md#c4-reconstruction-readback)
 
 ### Grading version 1
 

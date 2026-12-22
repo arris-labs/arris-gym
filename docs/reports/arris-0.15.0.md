@@ -352,3 +352,43 @@ The canonical digest is
 [Compound replay rows](../../tests/fixtures/benchcad-compound-targets/replay.json) ·
 [Target regressions](../../tests/fixtures/regression/compound-target-kernel-failures/README.md) ·
 [Arris ADR-0144](https://github.com/arris-labs/arris/blob/v0.15.0/docs/adr/0144-measure-volume-and-moments-in-shell-local-frames.md)
+
+## C4 reconstruction readback
+
+The local Linux x86-64 run used CPython 3.12.3, arris 0.15.0 and
+NumPy 2.3.4 with `uv run --locked pytest -q tests/describe`. Each
+control was built via `run` and read into a fresh model inside the
+isolated probe. Full checking returned zero unchecked items. The
+tests compare the directed loops against the constructions and check
+that every reported use has a reciprocal opposite with the same edge
+and reversed world trim image.
+
+| Body | Regions | Directed uses | World trim images |
+| --- | ---: | ---: | --- |
+| Cylinder | 3 | 6 | Full-turn rims and both opposite uses of the seam at (2, 0) |
+| Turned-seam cylinder | 3 | 6 | Both seam uses move to (0, 2) |
+| Angular split cylinder | 4 | 12 | Complementary half turns and two shared generators |
+| Axial split cylinder | 4 | 10 | Wall intervals [0, 1] and [1, 3], paired over the full rim at z = 1 |
+| Plate-4001 | 8 | 36 | Inward walls and cap holes with the exact spatial centers at x = ±4.001 |
+| Plate-4002 | 8 | 36 | Inward walls and cap holes with the exact spatial centers at x = ±4.002 |
+| Plate-split-bore | 9 | 42 | Two inward half walls on the left bore, shared generators and complementary cap arcs at x = −4.001 |
+| Tied-caps | 0 | 0 | Incomplete, reason `boundary`, entity `Face` 0 |
+
+The native chart controls still observe the rounded radian discrepancy and
+the one-representable-value plate cap offset. The decoded world trim images
+supply per-face evidence. A proof across regions remains open under
+[ADR-0061](../adr/0061-grade-proven-reconstruction-boundary-agreement.md)
+and [ADR-0062](../adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md).
+The frozen replay has zero readback, native write or worker failures
+and grading version 2 credits 0/5.
+
+| Payload | Count | SHA-256 |
+| --- | ---: | --- |
+| Descriptions | 3 distinct | `954c16b5623f0305d35f9f376e69d5c1e951faf62a4dfefd9d70dbd5577ce418` |
+| Outcomes | 4 (3 `ok`, 1 `syntax`) | `2cfed339887ebf2c2ec7810c0410645456daf13ccb88ead35f43731df0029e52` |
+| Grades (version 2) | 5 (4 undecided, 1 `syntax`) | `6b57fbe183a936cdd3cc8ffe9fb3545f5afcd557a993eab1b3ae957fb1c8d370` |
+
+[Reconstruction fixtures](../../tests/fixtures/reconstruction/README.md) ·
+[Directed-use tests](../../tests/describe/test_grader_evidence.py) ·
+[Arris ADR-0152](https://github.com/arris-labs/arris/blob/v0.15.0/docs/adr/0152-decode-cardinal-cylinder-trims.md) ·
+[Arris ADR-0153](https://github.com/arris-labs/arris/blob/v0.15.0/docs/adr/0153-certify-cardinal-plate-trims.md)

@@ -77,7 +77,7 @@ Grades are tiers under `.agents/tiers.md`.
   targets against the new C2 rows. Run the locked gate and verify local
   replay outputs against committed pins. Include plan-ref triggers for
   missing replay jobs and retain existing timing prerequisites.
-- [ ] Step 6 **[2]** — Extend `tests/describe/readback_probe.py` and
+- [x] Step 6 **[2]** — Extend `tests/describe/readback_probe.py` and
   `test_grader_evidence.py` with the trim controls below. Run
   `uv run --locked pytest -q tests/describe`. Record the per-body findings
   alongside the three C4 digests. Keep raw chart counterexamples.

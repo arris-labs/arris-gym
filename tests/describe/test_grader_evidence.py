@@ -1,4 +1,4 @@
-"""Check which analytic trim evidence survives isolated readback in arris 0.14.0."""
+"""Check native chart records and world trim images after isolated readback."""
 
 from __future__ import annotations
 
@@ -61,8 +61,11 @@ def _readback(spec: _exec.ExecSpec, program: Path) -> dict[str, Any]:
     ), outcome.stderr
     record: dict[str, Any] = json.loads(outcome.data)
     assert (record["native"]["magic"], record["native"]["version"]) == ("ARRISBDY", 1)
-    (shell,) = record["native"]["model"]["shells"]
-    orientations = {face["id"]["index"]: face["orientation"] for face in shell["value"]["faces"]}
+    orientations = {
+        face["id"]["index"]: face["orientation"]
+        for shell in record["native"]["model"]["shells"]
+        for face in shell["value"]["faces"]
+    }
     for wall in record["walls"]:
         assert orientations[wall["index"]] == ("Reversed" if wall["reversed"] else "Forward")
     return record
@@ -324,3 +327,238 @@ def test_unproved_plate_boundaries_receive_undecided(candidate: Path, target: Pa
         assert compare(worker, candidate_body, target_body) == ComparisonFrame(
             grade=BoundaryGrade.UNDECIDED, candidate_failure=None, target_failure=None
         )
+
+
+def _reverse_image(image: list[Any]) -> list[Any]:
+    if image[0] == "line":
+        _, start, end = image
+        return ["line", end, start]
+    kind, center, radius, start, end, sweep = image
+    assert kind == "arc"
+    return [kind, center, radius, end, start, -sweep]
+
+
+def _complete_regions(record: dict[str, Any]) -> list[dict[str, Any]]:
+    evidence = record["world_trims"]
+    assert (evidence["complete"], evidence["entity"], evidence["reason"]) == (True, None, None)
+    regions: list[dict[str, Any]] = evidence["regions"]
+    native = record["native"]["model"]
+    native_faces = [
+        (shell_index, face_position, face["id"]["index"])
+        for shell_index, shell in enumerate(native["shells"])
+        for face_position, face in enumerate(shell["value"]["faces"])
+    ]
+
+    uses = {}
+    for region, (shell_index, face_position, face_index) in zip(regions, native_faces, strict=True):
+        assert (region["shell"], region["face"]) == (shell_index, face_index)
+        face = native["faces"][face_index]["value"]
+        # A trim position names the face occurrence within the shell.
+        expected_positions = [
+            (shell_index, face_position, loop_index, coedge_index)
+            for loop_index, loop in enumerate(face["loops"])
+            for coedge_index, _ in enumerate(loop["coedges"])
+        ]
+        region_positions = []
+        for loop in region["loops"]:
+            for use in loop["uses"]:
+                position = tuple(use["position"])
+                assert position not in uses
+                uses[position] = use
+                region_positions.append(position)
+                _, _, loop_index, coedge_index = position
+                edge = face["loops"][loop_index]["coedges"][coedge_index]["edge"]
+                assert edge["index"] == use["edge"]
+        assert sorted(region_positions) == expected_positions
+
+    for position, use in uses.items():
+        opposite = tuple(use["opposite"])
+        assert opposite != position
+        paired = uses[opposite]
+        assert tuple(paired["opposite"]) == position
+        assert paired["edge"] == use["edge"]
+        assert paired["image"] == _reverse_image(use["image"])
+    return regions
+
+
+def _directed_loop(loop: dict[str, Any], role: str, expected: list[list[Any]]) -> None:
+    assert loop["role"] == role
+    actual = [use["image"] for use in loop["uses"]]
+    assert len(actual) == len(expected)
+    assert any(actual == expected[i:] + expected[:i] for i in range(len(expected))), (
+        actual,
+        expected,
+    )
+
+
+def _ray_arc(center: list[float], radius: float, start: list[float], sweep: int) -> list[Any]:
+    end = [-value for value in start] if abs(sweep) == 1 else start
+    return ["arc", center, radius, start, end, sweep]
+
+
+def _wall_uses(
+    region: dict[str, Any],
+    axis: list[float],
+    radius: float,
+    heights: tuple[float, float],
+    ray: list[float],
+    sweep: int,
+) -> list[dict[str, Any]]:
+    low, high = heights
+    side = "outward" if sweep > 0 else "inward"
+    assert region["support"] == ["wall", axis, radius, low, high, ray, sweep, side]
+    # For an inward half turn, the negative traversal starts at the end of
+    # the corresponding positive interval.
+    positive_start = [-value for value in ray] if sweep == -1 else ray
+    bottom_arc = _ray_arc([*axis, low], radius, positive_start, abs(sweep))
+    end_ray = bottom_arc[4]
+    # The fixture rays are cardinal and their spatial offsets are exact dyadics.
+    start_xy = [
+        coordinate + radius * direction
+        for coordinate, direction in zip(axis, positive_start, strict=True)
+    ]
+    end_xy = [
+        coordinate + radius * direction for coordinate, direction in zip(axis, end_ray, strict=True)
+    ]
+    top_arc = _ray_arc([*axis, high], radius, end_ray, -abs(sweep))
+    expected = [
+        bottom_arc,
+        ["line", [*end_xy, low], [*end_xy, high]],
+        top_arc,
+        ["line", [*start_xy, high], [*start_xy, low]],
+    ]
+    if sweep < 0:
+        expected = [_reverse_image(image) for image in reversed(expected)]
+    (loop,) = region["loops"]
+    _directed_loop(loop, "outer", expected)
+    uses: list[dict[str, Any]] = loop["uses"]
+    lines = [use for use in uses if use["image"][0] == "line"]
+    assert (lines[0]["edge"] == lines[1]["edge"]) == (abs(sweep) == 2)
+    if abs(sweep) == 2:
+        assert lines[0]["opposite"] == lines[1]["position"]
+    return uses
+
+
+@pytest.mark.parametrize(
+    ("slug", "ray", "angular", "axial"),
+    [
+        ("cylinder", [1, 0], False, False),
+        ("cylinder-turned-seam", [0, 1], False, False),
+        ("cylinder-split", [1, 0], True, False),
+        ("axial", [1, 0], False, True),
+    ],
+    ids=["original", "turned-seam", "angular-split", "axial-split"],
+)
+def test_world_trim_images_match_directed_cylinder_construction(
+    readback_spec: _exec.ExecSpec, slug: str, ray: list[float], angular: bool, axial: bool
+) -> None:
+    program = _AXIAL_REGRESSION if axial else _RECONSTRUCTION / slug / "program.py"
+    regions = _complete_regions(_readback(readback_spec, program))
+    walls = [region for region in regions if region["support"][0] == "wall"]
+    discs = [region for region in regions if region["support"][0] == "disc"]
+    assert len(walls) == (2 if angular or axial else 1)
+    assert len(regions) == len(walls) + len(discs)
+    lower_cap, upper_cap = sorted(discs, key=lambda region: region["support"][1][2])
+    rays = [ray, [-value for value in ray]] if angular else [ray]
+    sweep = 1 if angular else 2
+    for region, z, sign in ((lower_cap, 0, -1), (upper_cap, 3, 1)):
+        center: list[float] = [0, 0, z]
+        assert region["support"] == ["disc", center, 2, sign]
+        (loop,) = region["loops"]
+        _directed_loop(loop, "outer", [_ray_arc(center, 2, start, sign * sweep) for start in rays])
+
+    if axial:
+        lower, upper = sorted(walls, key=lambda region: region["support"][3])
+        lower_uses = _wall_uses(lower, [0, 0], 2, (0, 1), ray, 2)
+        upper_uses = _wall_uses(upper, [0, 0], 2, (1, 3), ray, 2)
+        (outgoing,) = (use for use in lower_uses if use["image"] == _ray_arc([0, 0, 1], 2, ray, -2))
+        (incoming,) = (use for use in upper_uses if use["image"] == _ray_arc([0, 0, 1], 2, ray, 2))
+        assert outgoing["opposite"] == incoming["position"]
+    else:
+        for wall, start in zip(
+            sorted(walls, key=lambda region: region["support"][5], reverse=True), rays, strict=True
+        ):
+            _wall_uses(wall, [0, 0], 2, (0, 3), start, sweep)
+
+
+@pytest.mark.parametrize(
+    ("slug", "offset", "split"),
+    [("plate-4001", 4.001, False), ("plate-4002", 4.002, False), ("plate-split-bore", 4.001, True)],
+)
+def test_world_trim_images_match_directed_plate_construction(
+    readback_spec: _exec.ExecSpec, slug: str, offset: float, split: bool
+) -> None:
+    regions = _complete_regions(_readback(readback_spec, _RECONSTRUCTION / slug / "program.py"))
+    walls = sorted(
+        (region for region in regions if region["support"][0] == "wall"),
+        key=lambda region: (region["support"][1], region["support"][5]),
+    )
+    bore_patches: list[tuple[float, list[float], int]] = (
+        [(-offset, [-1, 0], -1), (-offset, [1, 0], -1)] if split else [(-offset, [1, 0], -2)]
+    )
+    bore_patches.append((offset, [1, 0], -2))
+    for wall, (x, ray, sweep) in zip(walls, bore_patches, strict=True):
+        _wall_uses(wall, [x, 0], 1, (-1, 1), ray, sweep)
+
+    # Traverse the plate perimeter counterclockwise as seen from +Z.
+    corners = [[-10, -10], [10, -10], [10, 10], [-10, 10]]
+    caps = sorted(
+        (region for region in regions if region["support"][0] == "horizontal"),
+        key=lambda region: region["support"][1][2],
+    )
+    for cap, z in zip(caps, (-1, 1), strict=True):
+        assert cap["support"] == ["horizontal", [-10, -10, z], z]
+        (outer,) = (loop for loop in cap["loops"] if loop["role"] == "outer")
+        perimeter = corners if z > 0 else corners[::-1]
+        _directed_loop(
+            outer,
+            "outer",
+            [
+                ["line", [*a, z], [*b, z]]
+                for a, b in zip(perimeter, perimeter[1:] + perimeter[:1], strict=True)
+            ],
+        )
+        holes = sorted(
+            (loop for loop in cap["loops"] if loop["role"] == "inner"),
+            key=lambda loop: loop["uses"][0]["image"][1],
+        )
+        assert len(cap["loops"]) == 3
+        for hole, x in zip(holes, (-offset, offset), strict=True):
+            split_hole = split and x < 0
+            rays: list[list[float]] = [[1, 0], [-1, 0]] if split_hole else [[1, 0]]
+            sweep = -z if split_hole else -2 * z
+            _directed_loop(hole, "inner", [_ray_arc([x, 0, z], 1, ray, sweep) for ray in rays])
+
+    sides = sorted(
+        (region for region in regions if region["support"][0] == "vertical"),
+        key=lambda region: region["support"][2],
+    )
+    assert len(regions) == len(walls) + len(caps) + len(sides)
+    for region, (normal, start, end) in zip(
+        sides,
+        [
+            ([-1, 0], corners[3], corners[0]),
+            ([0, -1], corners[0], corners[1]),
+            ([0, 1], corners[2], corners[3]),
+            ([1, 0], corners[1], corners[2]),
+        ],
+        strict=True,
+    ):
+        assert region["support"] == ["vertical", [*start, -1], normal]
+        vertices = [[*start, -1], [*end, -1], [*end, 1], [*start, 1]]
+        (loop,) = region["loops"]
+        _directed_loop(
+            loop,
+            "outer",
+            [["line", a, b] for a, b in zip(vertices, vertices[1:] + vertices[:1], strict=True)],
+        )
+
+
+def test_world_trim_images_keep_incomplete_boundary_entity(readback_spec: _exec.ExecSpec) -> None:
+    record = _readback(readback_spec, _RECONSTRUCTION / "tied-caps/program.py")
+    assert record["world_trims"] == {
+        "complete": False,
+        "entity": ["Face", 0],
+        "reason": "boundary",
+        "regions": [],
+    }
