@@ -54,7 +54,7 @@ Grades are tiers under `.agents/tiers.md`.
   `tests/describe`. Report the hollow tube volume residual, both unit-cube
   omissions (expected IoU 0.5), retry diagnostic drift and trim query
   feasibility. Use the frozen retry programs via `run` for the drift check.
-- [ ] Step 2 **[2]** **[CI]** **[conductor-run]** — On the plan ref test
+- [x] Step 2 **[2]** **[CI]** **[conductor-run]** — On the plan ref test
   the candidate wheel override with the timing selections below. Record
   margins and compare selected rows on both CPUs before full runs.
   Measure any replacement limits here and amend affected deadline ADRs.
@@ -142,7 +142,8 @@ Grades are tiers under `.agents/tiers.md`.
 
 ## Open questions
 
-- ⚠ OPEN: Are existing deadlines sufficient? Agent decides by step 2 from
-  native margins, retaining library defaults.
+- *Settled* in step 2. Keep the existing deadlines. Both native runners
+  completed the selected probes with positive margins and matching canonical
+  rows. The [report](../reports/arris-0.15.0.md#deadline-probes) records the margins.
 - ⚠ OPEN: Which targets and verdicts change under existing rules? Agent
   resolves by step 5 from independent measures and replay evidence.

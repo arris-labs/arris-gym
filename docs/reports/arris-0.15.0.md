@@ -66,3 +66,50 @@ cross-architecture checks for subsequent steps.
 [Hollow-tube volume fixture](../../tests/fixtures/regression/step-compound-volume/README.md) ·
 [Middle hinge tangency fixture](../../tests/fixtures/regression/step-hinge-tangency/README.md) ·
 [Compound tests](../../tests/test_benchcad_compound_replay.py)
+
+## Deadline probes
+
+Both Ubuntu 24.04 jobs ran the candidate wheel override at
+`bf2363effb8db67f46aaba563217365c6330ffbe`. The current limits held on
+both architectures. The C2 fidelity and oracle archives and the Terra
+rescore and comparison tables match byte for byte across the two
+runners. All 15 C1 scores on each runner share the same digest and
+match the local candidate score. The four C2 rows retain their prior
+verdicts. The C2 table digest is
+`2fa9da844536369209c811598242846fb8b31d68b5329b9a61e5954994de4953`,
+and the Terra Gym table digest is
+`95a86a8fd68e9435d5b74ead66a961fabec5b2dae9554c96d034b1412d8f2b94`.
+
+| Probe | Limit (s) | Minimum x86-64 margin (s) | Minimum aarch64 margin (s) |
+| --- | ---: | ---: | ---: |
+| BenchCAD four-worker selection | 240 | 208.30 | 193.13 |
+| C1 score, one worker | 60 | 56.00 | 54.11 |
+| C1 score, four workers | 60 | 53.82 | 53.97 |
+| Terra program | 5 | 4.22 | 3.97 |
+| Terra target | 5 | 4.92 | 4.90 |
+| Terra score, four concurrent scores | 60 | 54.83 | 54.73 |
+
+[x86-64 timing job](https://github.com/arris-labs/arris-gym/actions/runs/51026360465/job/157538895961) ·
+[aarch64 timing job](https://github.com/arris-labs/arris-gym/actions/runs/51026360465/job/157538896632) ·
+[Timing artifacts](https://github.com/arris-labs/arris-gym/actions/runs/51026360465#artifacts)
+
+### Local preflight
+
+The timing commands were preflighted in the candidate worktree on
+Linux x86-64, CPython 3.12.13, arris 0.15.0 and NumPy 2.3.4.
+All four BenchCAD programs and their frozen oracle rows were `ok`.
+The four fidelity verdicts remained three `occt_wrong` and one
+`agree`. Relative volume deltas moved by at most 8.01e−15 and relative
+centroid deltas by at most 2.12e−17 against the committed 0.14.0 table.
+The unselected sprocket verdict and all current verdict files were
+supplied. The smallest measured 240 s execution margin was 212.38 s.
+
+All 15 lobed-knob scores were `ok`, with exact IoU 1 and reward
+0.9394295282786637. The committed program, candidate, target and STEP
+digests matched. The smallest 60 s margin was 55.93 s at one worker
+and 55.67 s at four workers.
+
+The matched Terra replay returned a score identical to the local timing
+call. All four concurrent scores had the serial digest. The smallest
+margins were 2.81 s for the program, 3.93 s for the target and 56.16 s
+for the concurrent scores.
