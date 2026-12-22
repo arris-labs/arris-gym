@@ -1,0 +1,206 @@
+# arris 0.15.0 replay report
+
+## Published-wheel comparison
+
+Local comparison at `58f0d799` on Linux x86-64, CPython 3.12.3.
+The candidate used a copy of the locked environment with only arris
+replaced via `uv pip install --python <candidate>/bin/python arris==0.15.0`.
+Both environments ran `python -m pytest -q tests/test_target.py
+tests/test_benchcad_compound_replay.py tests/describe`. The control returned 166 passed, one skipped and
+17 expected failures. The candidate returned 161 passed, one skipped,
+11 expected failures and 11 failures, including six strict unexpected passes.
+
+Rendering the installed wheel with `tools/gen_arris_api.py` adds
+`Model.unify_same_domain`, `Model.world_trim_images` and eleven trim evidence
+types. Existing public API forms match the generated control reference.
+The [arris 0.15.0 release notes](https://github.com/arris-labs/arris/blob/v0.15.0/CHANGELOG.md#0150--2026-12-22)
+describe changes to compound mass properties and split-cylinder contact.
+Gym has no callers of the two new methods in the control revision.
+
+| Local probe | arris 0.14.0 | arris 0.15.0 |
+| --- | ---: | ---: |
+| Hollow tube, fused minus sum of imported component volumes | −7.876077143009752e−05 | 0 |
+| Hollow tube, fused minus closed-form volume | −5.004265403840691e−05 | 7.275957614183426e−11 |
+| Two unit cubes, keep the cube at x = 0 | 0.49999999999999994 | 0.5 |
+| Two unit cubes, keep the cube at x = 3 | 0.49999999999999994 | 0.5 |
+
+The volume probe uses the frozen `hollow_tube_013566_s20260505` export,
+`Model.read_step`, `Model.fuse_many` and `Model.mass_properties`. Its
+closed form is the volume of two chamfered plates from
+`test_step_combination_preserves_the_hollow_tube_plate_volume`.
+Both omissions run through `Sandbox.run` and `score` against the
+`two-cubes` control. All four scores returned `ok`.
+
+The 17 frozen retry programs with recorded diagnostics were replayed
+through `Sandbox.run` with dialect `cq`. Both wheels reproduced every
+status, message, refusal kind and entity sequence in the captures. The 11
+original programs in the frozen retry eligibility reproduced the same
+fields on both wheels.
+
+A radius-2, height-3 vertical cylinder built via `Sandbox.run` was read
+into a fresh 0.15.0 model. Full check passed with zero unchecked items.
+`Model.world_trim_images` returned complete evidence with three regions.
+The query is new in 0.15.0. Directed-use and unsupported-body controls
+remain for step 6.
+
+The candidate target tests record two changes against the control
+expectations. The hollow-tube target now passes the existing volume
+preservation check. The middle hinge tangency now yields the existing
+Gym policy message `the STEP solids at indices 0 and 1 are touching;
+they must be apart`, where the control surfaced a kernel refusal.
+The two reconstruction checks against frozen digests also fail on
+the candidate. The observed description digest is
+`954c16b5623f0305d35f9f376e69d5c1e951faf62a4dfefd9d70dbd5577ce418`,
+the outcome digest is
+`2cfed339887ebf2c2ec7810c0410645456daf13ccb88ead35f43731df0029e52` and the grade digest is
+`6b57fbe183a936cdd3cc8ffe9fb3545f5afcd557a993eab1b3ae957fb1c8d370`.
+
+The compound rescore test still expects the old rounded omission value.
+Both omission assertions marked strict xfail pass on the candidate, as
+do the torsion-spring verdict assertion and the checked-target assertions
+for `flat_link_009653_s20260505`, `knob_008648_s20260505` and
+`torus_link_017596_s20260505`. The worm-screw assertion remains an
+expected failure. These local results leave the full replay and
+cross-architecture checks for subsequent steps.
+
+[Hollow-tube volume fixture](../../tests/fixtures/regression/step-compound-volume/README.md) ·
+[Middle hinge tangency fixture](../../tests/fixtures/regression/step-hinge-tangency/README.md) ·
+[Compound tests](../../tests/test_benchcad_compound_replay.py)
+
+## Deadline probes
+
+Both Ubuntu 24.04 jobs ran the candidate wheel override at
+`bf2363effb8db67f46aaba563217365c6330ffbe`. The current limits held on
+both architectures. The C2 fidelity and oracle archives and the Terra
+rescore and comparison tables match byte for byte across the two
+CI jobs. All 15 C1 scores on each runner share the same digest and
+match the local candidate score. The four C2 rows retain their prior
+verdicts. The C2 table digest is
+`2fa9da844536369209c811598242846fb8b31d68b5329b9a61e5954994de4953`,
+and the Terra Gym table digest is
+`95a86a8fd68e9435d5b74ead66a961fabec5b2dae9554c96d034b1412d8f2b94`.
+
+| Probe | Limit (s) | Minimum x86-64 margin (s) | Minimum aarch64 margin (s) |
+| --- | ---: | ---: | ---: |
+| BenchCAD four-worker selection | 240 | 208.30 | 193.13 |
+| C1 score, one worker | 60 | 56.00 | 54.11 |
+| C1 score, four workers | 60 | 53.82 | 53.97 |
+| Terra program | 5 | 4.22 | 3.97 |
+| Terra target | 5 | 4.92 | 4.90 |
+| Terra score, four concurrent scores | 60 | 54.83 | 54.73 |
+
+[x86-64 timing job](https://github.com/arris-labs/arris-gym/actions/runs/51026360465/job/157538895961) ·
+[aarch64 timing job](https://github.com/arris-labs/arris-gym/actions/runs/51026360465/job/157538896632) ·
+[Timing artifacts](https://github.com/arris-labs/arris-gym/actions/runs/51026360465#artifacts)
+
+### Local preflight
+
+The timing commands were preflighted in the candidate worktree on
+Linux x86-64, CPython 3.12.13, arris 0.15.0 and NumPy 2.3.4.
+All four BenchCAD programs and their frozen oracle rows were `ok`.
+The four fidelity verdicts remained three `occt_wrong` and one
+`agree`. Relative volume deltas moved by at most 8.01e−15 and relative
+centroid deltas by at most 2.12e−17 against the committed 0.14.0 table.
+The unselected sprocket verdict and all current verdict files were
+supplied. The smallest measured 240 s execution margin was 212.38 s.
+
+All 15 lobed-knob scores were `ok`, with exact IoU 1 and reward
+0.9394295282786637. The committed program, candidate, target and STEP
+digests matched. The smallest 60 s margin was 55.93 s at one worker
+and 55.67 s at four workers.
+
+The matched Terra replay returned a score identical to the local timing
+call. All four concurrent scores had the serial digest. The smallest
+margins were 2.81 s for the program, 3.93 s for the target and 56.16 s
+for the concurrent scores.
+
+## Local C1 and C2 replays
+
+The candidate worktree at `3f4027eb` ran Linux x86-64, CPython 3.12.13,
+arris 0.15.0, NumPy 2.3.4 and reward version 1. C1 and both C2 corpora
+used four workers and the frozen inputs. The rescore ran with
+`arris-gym rescore benchcad --workers 4 --program-timeout 15 --score-timeout 60`.
+The C2 runs used `tools/cq_corpus.py --replay-oracle-rows` with the full
+verdict files and deadlines of 240 s for BenchCAD and 30 s for CAD-Recode.
+
+### C1 self-rescore
+
+All 300 rows returned `ok` with exact IoU 1. The mean reward is
+`0.9645609971924419`. `tools/rescore_diff.py` found version changes on all
+300 rows. Comparing after removing version fields found 179 changes to
+the measures score and 42 last-bit changes to reward. Program, target,
+candidate and STEP digests match the control on all rows.
+
+Fidelity independently agrees on all 300 programs without verdicts.
+293 fidelity rows change a measure delta and seven change only versions.
+The nine C1 slice and target tests passed against an isolated copy with
+the candidate tables and pin. The fidelity digest is
+`44f70d09951b30b79e2c1531fd28da1e6785afe3beaac6f85865c4f35abbbbfa`.
+
+Candidate rescore digest
+`41c28d5bcd19b43c33d77709eb4b1d66090a6aa7897b344f53c19f70809f6344`.
+
+### CAD-Recode fidelity
+
+Reach is 968/968. The 918 agreements, 28 kernel refusals and 22
+`occt_wrong` disagreements match the control. There are zero Gym
+timeouts, unclassified rows and in-subset `cq_bug` rows. The oracle
+archive matches the frozen bytes. 852 rows change a measure delta and
+116 change only software versions.
+
+Candidate fidelity digest
+`9b1a0ea282128a071ab972fa625f73e2524667b84c3bdd7866bac80da6cfec73`.
+Frozen oracle digest
+`8d28ce1199f0b98f0878bdd63789fcfed2ee2e2648178b9a7289b17f2c1f195f`.
+
+### BenchCAD fidelity
+
+Reach is 15,656/17,900. All 17,900 rows were counted, with zero Gym
+timeouts, unclassified rows and in-subset `cq_bug` rows. The oracle
+archive matches the frozen bytes. The local execution took about 92
+minutes, with a slowest program of 27.54 s. All programs ran before
+the cached canonical pass removed five verdicts that the comparator
+rejected because their rows now agree.
+
+| Class | arris 0.14.0 | arris 0.15.0 |
+| --- | ---: | ---: |
+| `agree` | 13,106 | 13,112 |
+| `arris_bug` | 54 | 49 |
+| `arris_refusal` | 592 | 591 |
+| `cq_bug` | 2,243 | 2,243 |
+| `occt_wrong` | 1,903 | 1,903 |
+| `by_design` | 2 | 2 |
+
+4,496 rows change only software versions. 13,397 more change a measure
+delta. The other seven changes are as follows.
+
+- `bellows_004190_s20260505`, `bellows_004879_s20260505`,
+  `bellows_009976_s20260505` and `bellows_011849_s20260505` move
+  from `arris_bug` to `agree`. Both wheels build the reduced
+  notched frustum. The candidate's X extent is within 2.01e−7 of
+  ±9.8, while the control extends to ±10 with padding. The clipped-rim
+  calculation independently checks both kernels' bounds on each changed
+  corpus row. [Reduced frustum](../../tests/fixtures/regression/cq-revolved-cone-notches-bounds/README.md)
+- `spacer_ring_008375_s20260505` moves from `arris_bug` to
+  `agree`. The reduced slot's positive X maximum is 21.153099263730606
+  with padding, within the acceptance tolerance of the surviving
+  cylinder at the slot wall. Both bounds classes exercise the padded
+  refinement for fitted cone trims.
+  [Reduced slot](../../tests/fixtures/regression/cq-chamfer-slot-bounds/README.md) ·
+  [Arris cone-trim refinement](https://github.com/arris-labs/arris/commit/7e5bfb30)
+- `mounting_plate_016379_s20260505` moves from `OpDegenerateError`
+  to `agree`. The reduction retains a bore, the intersecting slot
+  and the final chamfer. The candidate and pinned oracle agree on
+  volume, area, bounds and face count. The control still refuses the
+  junction.
+  [Reduced bore and slot](../../tests/fixtures/regression/cq-bore-slot-chamfer-junction/README.md)
+- `slotted_plate_010849_s20260505` remains `arris_refusal` with
+  `OpDegenerateError`. The old corner refusal named `+e120`,
+  `+e135` and `+v80`. The candidate reports a blend fit refusal
+  naming `+e22` and `+f60`. The frozen oracle row is invalid.
+  [Reduced slotted plate](../../tests/fixtures/regression/cq-slotted-plate-chamfer-after-fillet/README.md)
+
+Candidate fidelity digest
+`119a581f2248ec192b5bf0fa34f4dbe789f6cd0c8dffd3871d9fb314d01241d6`.
+Frozen oracle digest
+`db298f073af368bc5a73f6856134cd0c8bcafa4bb3a9f6a7911de668fd49136b`.

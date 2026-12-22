@@ -48,17 +48,17 @@ changes, new captures, paid calls or release. Leave grader acceptance open.
 semantic work within a design. **[3]** unproven, correctness to establish.
 Grades are tiers under `.agents/tiers.md`.
 
-- [ ] Step 1 **[2]** **[conductor-run]** — Compare published wheel stubs with `docs/ARRIS_API.md`
+- [x] Step 1 **[2]** **[conductor-run]** — Compare published wheel stubs with `docs/ARRIS_API.md`
   and Gym uses. In an isolated candidate environment run both pins through
   `tests/test_target.py`, `tests/test_benchcad_compound_replay.py` and
   `tests/describe`. Report the hollow tube volume residual, both unit-cube
   omissions (expected IoU 0.5), retry diagnostic drift and trim query
   feasibility. Use the frozen retry programs via `run` for the drift check.
-- [ ] Step 2 **[2]** **[CI]** **[conductor-run]** — On the plan ref test
+- [x] Step 2 **[2]** **[CI]** **[conductor-run]** — On the plan ref test
   the candidate wheel override with the timing selections below. Record
   margins and compare selected rows on both CPUs before full runs.
   Measure any replacement limits here and amend affected deadline ADRs.
-- [ ] Step 3 **[2]** **[conductor-run]** — In a temporary candidate tree
+- [x] Step 3 **[2]** **[conductor-run]** — In a temporary candidate tree
   replay C1 and both C2 corpora. Commit the report's per-class changes,
   independent checks and reduced regressions with assertions valid on the
   current pin. Keep candidate tables for step 5. Verify the canonical
@@ -142,7 +142,8 @@ Grades are tiers under `.agents/tiers.md`.
 
 ## Open questions
 
-- ⚠ OPEN: Are existing deadlines sufficient? Agent decides by step 2 from
-  native margins, retaining library defaults.
+- *Settled* in step 2. Keep the existing deadlines. Both native runners
+  completed the selected probes with positive margins and matching canonical
+  rows. The [report](../reports/arris-0.15.0.md#deadline-probes) records the margins.
 - ⚠ OPEN: Which targets and verdicts change under existing rules? Agent
   resolves by step 5 from independent measures and replay evidence.
