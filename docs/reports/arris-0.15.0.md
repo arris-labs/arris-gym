@@ -73,7 +73,7 @@ Both Ubuntu 24.04 jobs ran the candidate wheel override at
 `bf2363effb8db67f46aaba563217365c6330ffbe`. The current limits held on
 both architectures. The C2 fidelity and oracle archives and the Terra
 rescore and comparison tables match byte for byte across the two
-CI jobs. All 15 C1 scores on each runner share the same digest and
+CI jobs. All 15 C1 scores on each architecture share the same digest and
 match the local candidate score. The four C2 rows retain their prior
 verdicts. The C2 table digest is
 `2fa9da844536369209c811598242846fb8b31d68b5329b9a61e5954994de4953`,
@@ -204,3 +204,55 @@ Candidate fidelity digest
 `119a581f2248ec192b5bf0fa34f4dbe789f6cd0c8dffd3871d9fb314d01241d6`.
 Frozen oracle digest
 `db298f073af368bc5a73f6856134cd0c8bcafa4bb3a9f6a7911de668fd49136b`.
+
+## Vision2Code
+
+All eleven arms ran with four workers and the 60 s scoring deadline
+under the candidate environment used for C1 and C2. The before rows
+are the verified 0.14.0 Ubuntu x86-64 artifacts. Each arm keeps the
+same frozen inputs, upstream outcomes and statuses. Both pins account
+for 720 records, including 310 upstream-scored, 300 paired and 278
+useful pairs. There are zero Gym timeouts.
+
+| Arm | Records | Rows with numerical score changes |
+| --- | ---: | ---: |
+| Pilot | 300 | 1 |
+| Matched Qwen | 30 | 0 |
+| Matched Bonsai | 30 | 5 |
+| Matched Luna | 30 | 8 |
+| Matched Terra | 30 | 13 |
+| Matched Sol | 30 | 5 |
+| Matched Astra | 30 | 8 |
+| Expansion Terra | 90 | 39 |
+| Expansion Astra | 90 | 39 |
+| Qwen default | 30 | 0 |
+| Qwen compact | 30 | 0 |
+
+602 rows differ only in software versions. Across the other 118 rows,
+exact IoU changes on 89 (maximum 3.74e−13), the measures term on 52
+(maximum 2.23e−16), and reward on 24 (maximum 2.02e−13). Program,
+body and STEP digests, stages, refusal details and field terms match.
+The signed-moment changes in arris 0.15.0 account for volume and
+centroid rounding changes in C1, C2 and Vision2Code.
+[Every changed row and the digest pairs](../../tests/fixtures/benchcad-vision2code/arris-0.15.0/replay.json) ·
+[0.14.0 control artifacts](https://github.com/arris-labs/arris-gym/actions/runs/48895086535#artifacts) ·
+[Arris ADR-0144](https://github.com/arris-labs/arris/blob/v0.15.0/docs/adr/0144-measure-volume-and-moments-in-shell-local-frames.md)
+
+### Frozen retries
+
+The offline replay verified the original arms against the corresponding
+pin before reading the captured retry history. All 317 attempts and
+300 tasks at each budget 0–3 are retained. The capture identities,
+upstream grades, costs, timeout provenance, statuses, diagnostics and
+body digests match the 0.14.0 control. The numerical score terms changed
+on 115 attempts. Budgets 0–3 retain paired counts of 288, 295, 297 and
+297, with 266, 271, 273 and 273 useful pairs. The only timeout remains
+the upstream scoring timeout on `lobed_knob_004155_s20260505`.
+
+Candidate retry attempt digest
+`1f33c96f706ed1d24cc600c3658f2d9b84b8eb39325cbee45f434593af584a04`.
+Candidate retry comparison digest
+`d6b873ad2f38a4ea805c94f73afc0bb20f2c63e6cd5c8a494011f69fdc5eaf7d`.
+The baseline tests verify that changing either digest makes the
+corresponding pin fail verification.
+[Frozen retry evidence](../../tests/fixtures/benchcad-vision2code/retries/README.md)

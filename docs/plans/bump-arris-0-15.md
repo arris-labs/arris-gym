@@ -63,7 +63,7 @@ Grades are tiers under `.agents/tiers.md`.
   independent checks and reduced regressions with assertions valid on the
   current pin. Keep candidate tables for step 5. Verify the canonical
   tables with the fidelity and rescore checks below.
-- [ ] Step 4 **[2]** **[conductor-run]** — Replay C3 locally against those
+- [x] Step 4 **[2]** **[conductor-run]** — Replay C3 locally against those
   tables in the candidate tree. Commit the eleven-arm before/after evidence and a pytest check
   modelled on `tests/test_benchcad_arris_0_14_0_replay.py`. Report all
   C3 deltas by ID. Test the retry baseline against the corresponding
