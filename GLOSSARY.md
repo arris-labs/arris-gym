@@ -60,6 +60,10 @@ The surface kinds and parameters, face adjacency and measures of a checked
 target shown to the model in C4. Exact parameters and measures preserve
 each finite arris binary64 value through serialisation and readback.
 
+**World trim image**:
+The exact geometry of a trim in world coordinates under the kernel's
+certified interpretation, including the direction and extent of each use.
+
 **Boundary agreement**:
 Two checked bodies have the same oriented boundary in world coordinates,
 including every trimmed region, regardless of how faces are subdivided or

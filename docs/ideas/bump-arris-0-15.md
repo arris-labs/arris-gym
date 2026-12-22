@@ -1,6 +1,6 @@
 # Idea — bump-arris-0-15
 
-- Status: Open
+- Status: Accepted (A)
 - Raised: 2026-12-22
 - Prompt (verbatim from the human): "bump-arris-0-15"
 
@@ -100,3 +100,11 @@ above, or B, keep the wording local to the evidence report?
 *Later* — None. Family admission depends on measurements in a future plan.
 
 ## Decision
+
+2026-12-22 — “yes” to both recommendations.
+
+- **Q1 — A.** Upgrade to arris 0.15.0 and measure cylinder and two-bore
+  plate evidence. Keep grading version 2 unchanged. Decide admission
+  separately using the replay and evidence results.
+- **Q2 — A.** Add [world trim image](../../GLOSSARY.md#programs-and-outcomes)
+  to the glossary.
