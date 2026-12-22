@@ -358,15 +358,12 @@ result = Workplane('XY').box(1, 1, 1)
     assert message in result.message
 
 
-def test_thinnest_oracle_valid_box_passes_admission_and_reaches_the_checker() -> None:
-    row = _probe("box-above-limit.native-box")
+def test_thinnest_oracle_valid_box_passes_admission_and_the_checker() -> None:
+    report = OracleReport.model_validate(_probe("box-above-limit.make-box")["oracle"])
+    assert report.measures is not None
     result = run(
         "from cadquery import Solid, Vector\nfrom math import inf, nextafter\n"
         "result = Solid.makeBox(nextafter(1e-7, inf), 3, 4, Vector(0, 0, 0))",
         dialect="cq",
     )
-    # The independent desired valid geometry is held in the strict native regression.
-    native = row["gym"]
-    assert isinstance(native, Mapping)
-    assert result.status.value == native["status"]
-    assert result.message == native["message"]
+    _check_measures(result, report.measures)

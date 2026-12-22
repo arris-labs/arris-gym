@@ -164,5 +164,8 @@ def unpaired_blockers(
 
 def active_pin_changes(arm: str) -> dict[str, dict[str, Any]]:
     """Read the re-scored rows with payload changes at the active kernel pin."""
-    record = json.loads((FIXTURES / "arris-0.14.0/replay.json").read_bytes())
-    return {name: change["after"] for name, change in record[arm]["changed"].items()}
+    changes = {}
+    for pin in ("0.14.0", "0.15.0"):
+        record = json.loads((FIXTURES / f"arris-{pin}/replay.json").read_bytes())
+        changes.update({name: change["after"] for name, change in record[arm]["changed"].items()})
+    return changes

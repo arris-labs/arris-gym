@@ -26,6 +26,5 @@
     "shells": 1,
     "genus": 1
   },
-  "note": "The connected bore and rectangular cut leave one through-opening; the far face retains the stock extrema. Volume, area, centroid and face count are from the pinned oracle.",
-  "xfail": "arris 0.14.0 refuses the junction between the bore-rim and slot-edge chamfers"
+  "note": "The connected bore and rectangular cut leave one through-opening; the far face retains the stock extrema. Volume, area, centroid and face count are from the pinned oracle."
 }

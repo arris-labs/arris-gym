@@ -174,7 +174,8 @@ def test_replay_matches_the_artifact_roots(arm: str, pilot: dict[str, bytes]) ->
 @pytest.mark.parametrize("arm", [arm for arm, evidence in _RECORD.items() if evidence["changed"]])
 def test_scores_each_changed_program_offline(arm: str, pilot: dict[str, bytes]) -> None:
     inputs, predictions = frozen_inputs(arm, pilot)
-    changed = active_pin_changes(arm)
+    active = active_pin_changes(arm)
+    changed = {name: active[name] for name in _RECORD[arm]["changed"]}
     table = rescore(
         [
             RescoreEntry(
@@ -191,7 +192,10 @@ def test_scores_each_changed_program_offline(arm: str, pilot: dict[str, bytes]) 
         score_timeout=60,
     )
     for row in table.rows:
-        _verify_versions(row.model_dump(mode="json"), "after")
+        assert row.versions == row.score.versions
+        assert row.versions.arris == "0.15.0"
+        assert row.versions.numpy == "2.3.4"
+        assert row.score.reward_version == 1
     assert {row.name: _gym_payload(row.model_dump(mode="json")) for row in table.rows} == {
         name: _gym_payload(row) for name, row in changed.items()
     }

@@ -256,3 +256,99 @@ Candidate retry comparison digest
 The baseline tests verify that changing either digest makes the
 corresponding pin fail verification.
 [Frozen retry evidence](../../tests/fixtures/benchcad-vision2code/retries/README.md)
+
+## Compound STEP and validation replays
+
+These replays use one worker with the frozen STEP, cloud, prediction
+and oracle inputs. The timing selections also use one worker.
+
+| Local timing selection | Deadline (s) | Slowest observed (s) |
+| --- | ---: | ---: |
+| Compound worm-screw targets | 1800 | 347.14 |
+| CAD-Recode reference targets, stem 262 | 10 | 3.15 |
+| CAD-Recode model target | 10 | 3.17 |
+| CAD-Recode model program | 5 | 2.65 |
+| CAD-Recode model alignment | 5 | 2.07 |
+| CAD-Recode model score | 30 | 2.07 |
+| Cadrille target | 10 | 2.07 |
+| Cadrille program | 10 | 1.02 |
+| Cadrille alignment | 5 | 0.74 |
+| Cadrille score | 30 | 3.01 |
+
+The compound worm screws `011347` and `012486` completed within the
+deadline with typed kernel refusals. The Cadrille selection included
+SFT stem 560. Its target, program, alignment and score took 0.26 s,
+0.73 s, 0.20 s and 0.43 s respectively. The Manifold source build from
+ADR-0059 passed the exact prism intersection control.
+
+### CAD-Recode reference targets
+
+There are 771 admitted targets and 197 target failures among 968 usable
+inputs. The 31 newly admitted targets previously failed the compound
+centroid check (29 stems) or volume check (two stems). All admitted
+targets preserve their oracle material-piece count. Disputed stems
+`380` and `983` now pass the independent measures, bringing disputed
+admissions from 19 to 21 of 22. Stem `986` still fails the placement
+policy. The 16 timing rows match the same rows of the full replay.
+The candidate reference digest is
+`6d0efd88c6254a1aa1090f91bc42528ad838033e754be046c074c0bd661488c6`.
+[CAD-Recode reference rows](../../tests/fixtures/cadrecode-references/replay/rows.jsonl)
+
+### CAD-Recode model and Cadrille
+
+CAD-Recode model rows preserve all 968 original predictions and match
+the reference replay's target rows. Stems `26`, `297` and `954` now
+score, bringing paired IoUs from 25 to 28. No new failure diagnostic
+appears. The model digest is
+`5dbe17e728eccd4eb7b554665cfd9a1cd89c800a9ed05f5090f7472b43bf903e`.
+[Reduced prediction fixtures](../../tests/fixtures/regression/cadrecode-prediction-score/) ·
+[Arris planar trim tessellation change](https://github.com/arris-labs/arris/commit/6642024b)
+
+Cadrille retains 968 rows per checkpoint. Both checkpoints admit 771
+targets, including 21 disputed admissions, with 197 target failures.
+SFT has 545 paired IoUs and RL has 744. The exact diagnostic inventory
+finds no new failures. The 84 crossing-segment scoring failures
+removed by the wheel change were previously recorded on 40 SFT and
+44 RL rows. Both checkpoints still report a polygon point on another
+polygon segment for stem `239`. Neither checkpoint times out. All
+76 timing rows match the corresponding full replay rows. The Cadrille
+digest is
+`880975bfd6067c5d79998c1b00a2ea4d14967a9485c36cbb7129bd0ea72f8184`.
+[Cadrille replay evidence](../../tests/fixtures/cadrille/README.md#offline-replay)
+
+### Remaining bellows bounds
+
+The candidate fixes the old notched-frustum reduction but still
+overbounds four-notch flanges on 36 corpus rows. A two-flange reduction
+reproduces the loose extent. The independently calculated extent is
+15.159747 mm, while the candidate reports about 15.19 mm, including
+padding. The new fixture supplies the evidence for the 36 existing
+verdicts. A repeat of those rows changes only their evidence paths.
+The final BenchCAD fidelity digest is
+`555e8ec415fea99cc1e9d6a3cd8521fe095fd2a153fbf8764aca273bc9ca2ec8`.
+[Reduced flanges](../../tests/fixtures/regression/cq-bellows-clipped-flange-bounds/README.md)
+
+### BenchCAD compound STEP targets
+
+All 827 exports pass the frozen input check. The replay admits 157
+targets, including 145 eligible after upstream preflight, compared
+with 86 and 83 on 0.14.0. All 71 newly admitted targets previously
+returned `runtime`. They comprise 52 buckets, nine knobs, six hollow
+tubes, three flat links and one torus link. Every admitted target
+preserves the frozen oracle material-piece count.
+
+The 51 torsion-spring crashes now return 22 overlap rejections, 21
+`OpUnsupportedError` refusals and eight `OpInternalError` refusals.
+The internal refusals report either a face arrangement cycle that
+does not turn once or a dangling section edge. The overlap policy
+continues to reject the target. Three representative frozen exports
+preserve the exact status and message in the target regression tests.
+The two worm-screw timing rows match the same rows in the full replay.
+There are zero timeouts and crashes. The slowest full replay target
+took 327.09 seconds, below the existing 1,800 s limit.
+
+The canonical digest is
+`904f1104cb8de4df6867bf2e7569d281387566743d99574313aa055cd77e9953`.
+[Compound replay rows](../../tests/fixtures/benchcad-compound-targets/replay.json) ·
+[Target regressions](../../tests/fixtures/regression/compound-target-kernel-failures/README.md) ·
+[Arris ADR-0144](https://github.com/arris-labs/arris/blob/v0.15.0/docs/adr/0144-measure-volume-and-moments-in-shell-local-frames.md)

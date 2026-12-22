@@ -207,7 +207,7 @@ def test_scores_each_changed_program_offline(arm: str, pilot: dict[str, bytes]) 
         expected = active.get(row.name, changed[row.name]["after"])
         actual = row.model_dump(mode="json")
         assert row.versions == row.score.versions
-        assert row.versions.arris == "0.14.0"
+        assert row.versions.arris == "0.15.0"
         assert row.versions.numpy == "2.3.4"
         assert row.score.reward_version == 1
         versions = {

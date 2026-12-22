@@ -54,13 +54,13 @@ VERDICT_FILES = {
 FIGURES = {
     "benchcad": {
         "in_subset": 15_656,
-        "agree": 13_106,
+        "agree": 13_112,
         "in_subset_cq_bug": 0,
         "in_subset_by_design": 2,  # ADR-0025's corner patches
         "timed_out": 0,
         "classes": {
-            "arris_bug": 54,
-            "arris_refusal": 592,
+            "arris_bug": 49,
+            "arris_refusal": 591,
             "by_design": 2,
             "cq_bug": 2_243,
             "occt_wrong": 1_903,
@@ -211,7 +211,7 @@ def test_the_baseline_table_has_a_row_per_program_and_its_digest_is_stated(corpu
     assert sum(table.outcomes.values()) == count
     assert sum(table.statuses.values()) == count
     assert table.digest in (C2 / corpus / "README.md").read_text("utf-8")
-    assert {entry.row.versions.arris for entry in table.entries} == {"0.14.0"}
+    assert {entry.row.versions.arris for entry in table.entries} == {"0.15.0"}
 
 
 @pytest.mark.parametrize("corpus", sorted(CORPORA))
@@ -278,10 +278,9 @@ def test_benchcads_arris_bugs_are_verdict_families() -> None:
     entries = table_of("benchcad").entries
     bugs = [e for e in entries if e.row.disagreement is DisagreementClass.ARRIS_BUG]
     want = {
-        "bellows": 40,
+        "bellows": 36,
         "shaft_collar": 2,
         "propeller": 11,
-        "spacer_ring": 1,
     }
     assert Counter(e.name.rsplit("_", 2)[0] for e in bugs) == want
     assert all(e.row.verdict is not None for e in bugs)

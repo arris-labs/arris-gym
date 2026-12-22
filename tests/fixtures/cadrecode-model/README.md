@@ -157,12 +157,19 @@ fixture.
 
 ### Local replay pins
 
+The arris 0.15.0 replay has 771 admitted targets and 28 paired IoUs.
+Stems 26, 297 and 954 now complete scoring, and no attempt that reaches
+scoring returns a failure. The table below describes the active replay.
+[Pin report](../../../docs/reports/arris-0.15.0.md#compound-step-and-validation-replays)
+
 | Replay evidence | SHA-256 |
 | --- | --- |
 | [Mesh manifest](meshes/manifest.json) | `c889f7d0003b19c8a172742fea93a4d60162b9bba757bbbab1fb4f93ccfea146` |
-| [Canonical rows](replay/rows.jsonl) | `ef29a2f9affc74a534059dbed86cf769eba063fe6a3121ad255e0681c6564966` |
-| [Canonical summary](replay/summary.json) | `eaa5efdf7c0368d7285eadbd17663a599edfd65482f732c0c444ae8f50f730f0` |
-| Replay digest | `b68fcdc91892c08266efa0165294a144a9851769568e002fbef07d7783ebe78b` |
+| [Canonical rows](replay/rows.jsonl) | `4f64a6c71c201780de8e408588b5890754bdbbc21ceff28aec59e4098aea9284` |
+| [Canonical summary](replay/summary.json) | `4e4fb611fe50e8558bd283fce02b8698c550f90f308a7743b0e67a008634050c` |
+| Replay digest | `5dbe17e728eccd4eb7b554665cfd9a1cd89c800a9ed05f5090f7472b43bf903e` |
+
+### arris 0.14.0 control
 
 Two local x86-64 replays on arris 0.14.0 produced identical canonical rows
 and summary bytes with one worker and zero crashes or timeouts. They used

@@ -22,7 +22,8 @@
       ]
     ],
     "faces": 6,
-    "solids": 1
-  },
-  "xfail": "arris 0.13.0 reports zero signed area on four faces of the thinnest oracle-admitted box"
+    "solids": 1,
+    "shells": 1,
+    "genus": 0
+  }
 }

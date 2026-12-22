@@ -172,7 +172,8 @@ class Sketch:
 
         >>> from arris_gym.cq import Workplane
         >>> s = Workplane("XY").sketch().push([(4, 5)]).reset().rect(2, 2)
-        >>> s.finalize().extrude(2)._solids()[0].measure().centroid
+        >>> center = s.finalize().extrude(2)._solids()[0].measure().centroid
+        >>> tuple(round(coordinate, 12) + 0.0 for coordinate in center)
         (0.0, 0.0, 1.0)
         """
         self._selection = ()

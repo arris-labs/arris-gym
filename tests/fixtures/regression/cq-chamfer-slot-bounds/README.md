@@ -12,3 +12,5 @@ So the row's class is `arris_bug` (`check_bounds_cause` holds the row to this: b
 Desired: `ok`, the closed form, bounds included. Marked strict `xfail` until an arris release boxes a body to its extent where a NURBS edge reaches it.
 
 Still failing as above on arris 0.11.1, the same words and numbers (plans/bump-arris-0-11 step 3, 2026-11-16).
+
+On arris 0.15.0 the fixture passes its closed-form bounds check. Its positive X extent is 21.153099263730606 including padding.

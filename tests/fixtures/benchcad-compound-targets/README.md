@@ -159,6 +159,16 @@ reference. Of those, 83 also pass upstream preflight and are eligible.
 Upstream preflight fails for 184 of the 827 verified exports. The full
 probe took 2,544.2 seconds summed over the sequential preflight jobs.
 
+### arris 0.15.0 replay
+
+The active replay counts all 827 exports. It admits 157 checked targets,
+with 145 eligible after upstream preflight. There are 330 policy
+rejections and 340 kernel refusals. The 51 former step-worker crashes
+have typed outcomes. The active digest is
+`904f1104cb8de4df6867bf2e7569d281387566743d99574313aa055cd77e9953`.
+The counts and digest above describe the arris 0.14.0 control.
+[Pin report](../../../docs/reports/arris-0.15.0.md#benchcad-compound-step-targets)
+
 ### Timing cases
 
 The original default-deadline diagnostics used the full 5 s replay at

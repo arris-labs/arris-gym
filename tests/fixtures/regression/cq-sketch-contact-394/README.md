@@ -22,3 +22,5 @@ With the box at `(0, -75, 0)` or `(0, -110, 0)`, the picture succeeds.
 CAD-Recode validation revision `17d554bbc50a23de6cf6a742a3e0ed867f000153`.
 These reductions and their measured data are licensed CC-BY-NC-4.0.
 [Original corpus and authors](../../c2/cadrecode/)
+
+On arris 0.15.0 the checked body also renders a nonempty PNG at the picture chord.

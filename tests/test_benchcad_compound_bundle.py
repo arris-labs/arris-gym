@@ -62,7 +62,8 @@ def test_frozen_c2_compound_join(manifest: _CompoundManifest) -> None:
     table = FidelityTable.from_json(
         gzip.decompress(_C2_ORACLE.with_name("fidelity.json.gz").read_bytes()).decode()
     )
-    assert table.digest == _FIDELITY_DIGEST
+    assert manifest.fidelity_digest == _FIDELITY_DIGEST
+    assert table.digest == "555e8ec415fea99cc1e9d6a3cd8521fe095fd2a153fbf8764aca273bc9ca2ec8"
     fidelity = {entry.name: entry.row for entry in table.entries}
     metadata = _program_index(
         _pinned_payload(_C2_ORACLE.with_name("programs.jsonl.gz"), _PROGRAM_INDEX_SHA256)

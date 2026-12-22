@@ -11,3 +11,5 @@ The measured X bounds on arris 0.12.0 still extend to ±10. The desired
 bounds are x = ±9.8 by the circle intersections in `expected.json`.
 CadQuery 2.3.0 reports those X bounds with 1e-7 of padding in `oracle.json`,
 recorded with `uv run tools/oracle_run.py` on this program.
+
+On arris 0.15.0 the fixture builds with X bounds of ±9.8 within the existing padding tolerance.

@@ -42,8 +42,8 @@ counts as a success. The means fill failed and unavailable IoUs with zero.
 
 | Checkpoint | Oracle invalid / attempted | Gym invalid / attempted | Mesh IoUs | Gym IoUs | Joint IoUs | Mesh only | Gym only | Neither | Mesh zero-filled mean | Gym zero-filled mean |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SFT | 213/966 (22.05%) | 292/966 (30.23%) | 673 | 491 | 486 | 187 | 5 | 290 | 0.634336728 | 0.470315583 |
-| RL | 19/967 (1.96%) | 29/967 (3.00%) | 921 | 673 | 673 | 248 | 0 | 47 | 0.884194242 | 0.648488696 |
+| SFT | 213/966 (22.05%) | 292/966 (30.23%) | 673 | 551 | 545 | 128 | 6 | 289 | 0.634336728 | 0.525976195 |
+| RL | 19/967 (1.96%) | 29/967 (3.00%) | 921 | 744 | 744 | 177 | 0 | 47 | 0.884194242 | 0.715422326 |
 
 The signed and absolute IoU gaps use joint successes. Chamfer uses the
 observed distances in scaled squared metric units. Reward statistics
@@ -51,57 +51,56 @@ use all recorded rewards, including rewards returned by failed scores.
 
 | Checkpoint | Measure | Values | Min | Median | Mean | Max |
 | --- | --- | --- | --- | --- | --- | --- |
-| SFT | Gym IoU minus mesh IoU | 486 | -0.0377028014 | -2.71692334e-07 | -0.000232533437 | 0.0113999425 |
-| SFT | Absolute IoU gap | 486 | 0 | 1.3238449e-05 | 0.000550102003 | 0.0377028014 |
+| SFT | Gym IoU minus mesh IoU | 545 | -0.0377028014 | -3.20710755e-07 | -0.000208594552 | 0.0186971176 |
+| SFT | Absolute IoU gap | 545 | 0 | 1.36634433e-05 | 0.000620524397 | 0.0377028014 |
 | SFT | Mesh Chamfer | 763 | 0.014740567 | 0.246369794 | 3.84061516 | 2267.60707 |
-| SFT | Gym reward | 532 | -1 | 0.926220855 | 0.762967506 | 0.983295791 |
-| RL | Gym IoU minus mesh IoU | 673 | -0.020216559 | -3.98447441e-06 | 2.24549816e-05 | 0.01790782 |
-| RL | Absolute IoU gap | 673 | 0 | 2.41825418e-05 | 0.000498282902 | 0.020216559 |
+| SFT | Gym reward | 552 | -1 | 0.928944766 | 0.904281177 | 0.983295791 |
+| RL | Gym IoU minus mesh IoU | 744 | -0.0583000679 | -5.55497443e-06 | -9.23184168e-05 | 0.01790782 |
+| RL | Absolute IoU gap | 744 | 0 | 2.61330533e-05 | 0.000609173728 | 0.0583000679 |
 | RL | Mesh Chamfer | 952 | 0.0117555581 | 0.233719651 | 0.501560496 | 19.8012902 |
-| RL | Gym reward | 718 | -1 | 0.9301136 | 0.795151062 | 0.987846149 |
+| RL | Gym reward | 745 | -1 | 0.93160469 | 0.911233899 | 0.987846149 |
 
 | Checkpoint | Admitted targets | Failed admissions | Disputed admissions | Chamfer values | Chamfer failed | Chamfer missing | Exact Gym IoUs | Sampled Gym IoUs | Rewards recorded | Rewards missing | Timeouts |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SFT | 740 | 228 | 19 | 763 | 0 | 205 | 424 | 67 | 532 | 436 | 0 |
-| RL | 740 | 228 | 19 | 952 | 0 | 16 | 588 | 85 | 718 | 250 | 0 |
+| SFT | 771 | 197 | 21 | 763 | 0 | 205 | 477 | 74 | 552 | 416 | 0 |
+| RL | 771 | 197 | 21 | 952 | 0 | 16 | 645 | 99 | 745 | 223 | 0 |
 
 ## Joint IoU transitions
 
 The original CAD-Recode checkpoint recorded both IoUs on
-25/968 stems. Cadrille SFT recorded both on
-486/968, a difference of 461 stems, and RL on
-673/968, a difference of 648 stems. These are counts
+28/968 stems. Cadrille SFT recorded both on
+545/968, a difference of 517 stems, and RL on
+744/968, a difference of 716 stems. These are counts
 from different checkpoints and cloud recipes.
 [Original comparison](cadrecode-validation-model-rescoring.md)
 
-Across the same Cadrille input pairs, 451 stems retained both IoUs,
-222 gained both, 35 lost joint success and 260 had
-no joint success in either checkpoint. The net increase was 187.
+Across the same Cadrille input pairs, 529 stems retained both IoUs,
+215 gained both, 16 lost joint success and 208 had
+no joint success in either checkpoint. The net increase was 199.
 
-**Gained (222)**
+**Gained (215)**
 
-10, 100, 101, 125, 127, 129, 131, 134, 136, 138, 149, 154, 164, 166,
-168, 170, 173, 18, 181, 187, 189, 19, 190, 191, 210, 214, 217, 228,
-229, 232, 235, 236, 242, 244, 250, 253, 275, 276, 279, 281, 283, 290,
-291, 295, 296, 3, 305, 309, 312, 315, 324, 330, 331, 343, 354, 360,
-363, 368, 37, 372, 381, 386, 397, 4, 401, 404, 409, 412, 415, 416, 42,
-420, 425, 426, 43, 433, 445, 453, 454, 457, 458, 460, 462, 466, 467,
-469, 471, 472, 475, 483, 485, 487, 491, 492, 5, 500, 503, 504, 51,
-511, 518, 521, 529, 542, 543, 550, 551, 552, 556, 563, 564, 567, 577,
-578, 585, 589, 592, 595, 60, 601, 604, 607, 618, 620, 624, 626, 632,
-639, 643, 646, 648, 652, 658, 660, 662, 669, 67, 673, 674, 675, 680,
-685, 689, 692, 693, 695, 70, 700, 705, 708, 719, 721, 725, 729, 730,
-734, 737, 738, 741, 742, 753, 758, 76, 760, 761, 764, 767, 777, 779,
-783, 793, 798, 80, 800, 803, 809, 812, 818, 819, 820, 825, 826, 828,
-836, 837, 840, 849, 851, 852, 859, 862, 866, 880, 882, 887, 888, 892,
-893, 898, 902, 904, 907, 912, 92, 941, 948, 954, 959, 96, 962, 964,
-972, 973, 976, 979, 98, 99, 990, 991, 992, 993, 998
+10, 100, 101, 125, 127, 129, 131, 136, 138, 149, 154, 164, 166, 168,
+170, 173, 181, 187, 189, 19, 190, 191, 210, 211, 217, 228, 229, 232,
+235, 236, 240, 242, 244, 250, 253, 271, 276, 279, 281, 283, 290, 291,
+295, 296, 3, 309, 312, 313, 315, 324, 330, 331, 342, 343, 354, 360,
+362, 363, 367, 368, 37, 372, 381, 386, 397, 4, 401, 403, 404, 409,
+412, 416, 42, 420, 425, 426, 43, 433, 437, 445, 453, 454, 457, 458,
+460, 462, 466, 467, 469, 471, 472, 475, 482, 483, 485, 487, 491, 5,
+500, 503, 504, 51, 511, 518, 521, 529, 531, 536, 542, 543, 550, 551,
+552, 561, 563, 564, 567, 577, 578, 585, 592, 593, 60, 601, 604, 607,
+618, 620, 624, 626, 632, 639, 643, 646, 648, 652, 658, 660, 661, 662,
+669, 67, 673, 674, 685, 689, 692, 693, 695, 705, 708, 719, 721, 725,
+730, 734, 741, 742, 751, 753, 758, 76, 760, 761, 764, 767, 777, 779,
+783, 788, 80, 800, 803, 809, 812, 818, 819, 820, 826, 836, 837, 839,
+849, 851, 852, 859, 862, 866, 877, 880, 882, 887, 888, 892, 893, 898,
+902, 907, 912, 92, 941, 948, 959, 96, 962, 964, 972, 973, 976, 979,
+98, 990, 991, 993, 998
 
-**Lost (35)**
+**Lost (16)**
 
-123, 146, 147, 203, 238, 298, 320, 323, 325, 329, 351, 406, 434, 441,
-464, 528, 533, 545, 570, 58, 599, 611, 630, 64, 684, 688, 72, 838,
-897, 906, 921, 93, 949, 971, 996
+147, 273, 325, 353, 434, 441, 488, 533, 570, 599, 72, 856, 897, 921,
+949, 996
 
 ## Stage outcomes
 
@@ -119,12 +118,12 @@ admission prevents a Gym IoU.
 | `prediction_mesh` | `failed` 88, `ok` 763, `unavailable` 117 | `failed` 6, `ok` 952, `unavailable` 10 |
 | `mesh_iou` | `failed` 90, `ok` 673, `unavailable` 205 | `failed` 31, `ok` 921, `unavailable` 16 |
 | `mesh_chamfer` | `ok` 763, `unavailable` 205 | `ok` 952, `unavailable` 16 |
-| `target_read` | `arris_refusal` 31, `ok` 740, `runtime` 197 | `arris_refusal` 31, `ok` 740, `runtime` 197 |
-| `dispute` | `not_applicable` 946, `passed` 19, `unavailable` 3 | `not_applicable` 946, `passed` 19, `unavailable` 3 |
-| `target_admission` | `failed` 228, `ok` 740 | `failed` 228, `ok` 740 |
+| `target_read` | `arris_refusal` 31, `ok` 771, `runtime` 166 | `arris_refusal` 31, `ok` 771, `runtime` 166 |
+| `dispute` | `not_applicable` 946, `passed` 21, `unavailable` 1 | `not_applicable` 946, `passed` 21, `unavailable` 1 |
+| `target_admission` | `failed` 197, `ok` 771 | `failed` 197, `ok` 771 |
 | `gym_program` | `arris_refusal` 178, `checker_fail` 3, `ok` 674, `runtime` 97, `syntax` 1, `unavailable` 2, `unsupported_api` 13 | `arris_refusal` 19, `ok` 938, `runtime` 3, `syntax` 2, `unavailable` 1, `unsupported_api` 5 |
 | `gym_alignment` | `ok` 674, `unavailable` 294 | `ok` 938, `unavailable` 30 |
-| `gym_score` | `ok` 491, `runtime` 41, `unavailable` 436 | `ok` 673, `runtime` 45, `unavailable` 250 |
+| `gym_score` | `ok` 551, `runtime` 1, `unavailable` 416 | `ok` 744, `runtime` 1, `unavailable` 223 |
 
 The original kernel diagnostics are preserved in the frozen rows. The
 fixture notes link the reductions for the known refusal, scoring and
@@ -133,16 +132,18 @@ checker failures.
 
 ## Offline replay evidence
 
-Both native Ubuntu 24.04 jobs reproduced all 1,936 rows and
-the canonical summary byte for byte with zero timeouts. Both timing jobs
-matched the 76 selected rows with at least 2 s of headroom under every
-bounded stage before the full jobs ran. Replay uses one worker,
-arris 0.14.0, NumPy 2.3.4 and
+The canonical table counts all 1,936 rows. On arris 0.14.0
+both Ubuntu 24.04 architectures reproduced the canonical files after
+matching the 76 timing rows with at least 2 s of headroom per bounded
+stage. The arris 0.15.0 report records the wheel-specific evidence.
+Replay uses one worker,
+arris 0.15.0, NumPy 2.3.4 and
 Manifold 3.1.1 built from the pinned
 source with floating-point contraction disabled. Deadlines are 10 s for
 target admission, 10 s for program execution, 5 s for alignment and 30 s
 for scoring. Timings stay outside the canonical files.
-[Cadrille CI](https://github.com/arris-labs/arris-gym/actions/runs/50216913440) ·
+[Pin replay report](arris-0.15.0.md) ·
+[Cadrille control CI](https://github.com/arris-labs/arris-gym/actions/runs/50216913440) ·
 [Deadline and build calibration](../adr/0059-calibrate-the-cadrille-replay-deadlines.md) ·
 [Original model CI](https://github.com/arris-labs/arris-gym/actions/runs/50216913365) ·
 [Original reference CI](https://github.com/arris-labs/arris-gym/actions/runs/50216913362)
@@ -153,10 +154,10 @@ for scoring. Timings stay outside the canonical files.
 | Cloud manifest | `244ce4904c54c643cccffb34a67e8a68ee46d60bc975b64110d86a546f8fa986` |
 | Prediction manifest | `192844879a246dec98c4ea8ee27ad71746457c163199a00b2139089bf1b233e3` |
 | Mesh manifest | `35216e2e8e73bc96d0879bb0d115d00fbba64b843ef43c1e40a3d2bd680b0e48` |
-| Canonical `rows.jsonl` | `26951ee2332babd73c0112ecefb72f177d06ca5b9ec1807c2045a31c70a128aa` |
-| Canonical `summary.json` | `4f20db2c13a11b67c040c5a1397d0ec3118d75d4e49cd4321df9c8362ca7177c` |
-| Replay digest | `45dc31096275b4d80f86766d7721c777bce9af5884508c58ba849b98ab6cbb16` |
-| Original model replay digest | `b68fcdc91892c08266efa0165294a144a9851769568e002fbef07d7783ebe78b` |
+| Canonical `rows.jsonl` | `a0ebaa3425da5782c8907249e6005bffde14fb1bc6272247554e3043bd695b7f` |
+| Canonical `summary.json` | `b446f858004569f234f7b0daafe3e3f4c494582046a6ff8eb7b80fdcdaa27e72` |
+| Replay digest | `880975bfd6067c5d79998c1b00a2ea4d14967a9485c36cbb7129bd0ea72f8184` |
+| Original model replay digest | `5dbe17e728eccd4eb7b554665cfd9a1cd89c800a9ed05f5090f7472b43bf903e` |
 
 [Canonical replay files](../../tests/fixtures/cadrille/replay/)
 

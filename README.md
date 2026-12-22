@@ -82,13 +82,13 @@ bounds must fall within the [agreement tolerances][tolerances].
 Two ordinary failures can also agree. All percentages use every program
 in the corpus.
 
-| Corpus | Programs | Reach | Agreement on arris 0.13.0 | Agreement on arris 0.14.0 |
+| Corpus | Programs | Reach | Agreement on arris 0.14.0 | Agreement on arris 0.15.0 |
 |---|---:|---:|---:|---:|
-| [BenchCAD][benchcad] | 17,900 | 15,656 (87.5%) | 12,824 (71.6%) | 13,106 (73.2%) |
-| [CAD-Recode validation][cadrecode] | 968 | 968 (100%) | 916 (94.6%) | 918 (94.8%) |
+| [BenchCAD][benchcad] | 17,900 | 15,656 (87.5%) | 13,106 (73.2%) | 13,112 (73.3%) |
+| [CAD-Recode validation][cadrecode] | 968 | 968 (100%) | 918 (94.8%) | 918 (94.8%) |
 
-The [replay][replay] reproduced the same results on x86-64 and AArch64
-with zero timeouts and zero unclassified rows. As a separate check of the
+The [replay][replay] records the timings and digests, with zero
+timeouts and zero unclassified rows. As a separate check of the
 scorer, all 300 BenchCAD self-comparisons returned exact IoU 1.
 
 ### How many model predictions can both graders score?
@@ -99,7 +99,7 @@ positive normalized voxel IoU for 278 predictions. Gym had zero timeouts.
 [Full replay][vision]
 
 For the [matched experiment][matched], each model got one attempt on the
-same 30 tasks. These results use the [arris 0.14.0 replay][data]. Even a
+same 30 tasks. These results use the [arris 0.15.0 replay][data]. Even a
 small overlap counts as positive IoU. [Mean Gym reward][reward] measures
 shape similarity and includes penalties for failures across all 30 attempts.
 The small sample and different token budgets limit model comparisons.
@@ -143,12 +143,12 @@ Dual-licensed under [MIT][mit] or [Apache-2.0][apache], at your option.
 [contributing]: https://github.com/arris-labs/arris-gym/blob/main/CONTRIBUTING.md
 [mit]: https://github.com/arris-labs/arris-gym/blob/main/LICENSE-MIT
 [apache]: https://github.com/arris-labs/arris-gym/blob/main/LICENSE-APACHE
-[replay]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/arris-0.14.0.md
-[vision]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/arris-0.14.0.md#vision2code-replay
+[replay]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/arris-0.15.0.md
+[vision]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/arris-0.15.0.md#vision2code
 [matched]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/benchcad-vision2code-model-comparison.md
 [compound]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/benchcad-compound-step-targets.md
 [cadrecode-model]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/cadrecode-validation-model-rescoring.md
 [cadrille]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/cadrille-validation-rescoring.md
 [tolerances]: https://github.com/arris-labs/arris-gym/blob/main/docs/adr/0005-the-agreement-tolerance-is-set-from-a-calibration-set.md
 [reward]: https://github.com/arris-labs/arris-gym/blob/main/docs/ARCHITECTURE.md#the-reward
-[data]: https://github.com/arris-labs/arris-gym/blob/main/tests/fixtures/benchcad-vision2code/arris-0.14.0/replay.json
+[data]: https://github.com/arris-labs/arris-gym/blob/main/tests/fixtures/benchcad-vision2code/arris-0.15.0/replay.json

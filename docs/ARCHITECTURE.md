@@ -1581,6 +1581,12 @@ CAD-Recode has 918 agreements at reach 968/968. Both full corpora have zero uncl
 timeouts and in-subset `cq_bug` rows.
 [Pin report](reports/arris-0.14.0.md#fidelity-replay)
 
+Arris 0.15.0 retains all 300 C1 agreements and the C2 reach on both
+corpora. BenchCAD has 13,112 agreements and CAD-Recode has 918.
+Both tables count all frozen programs with zero timeouts, unclassified
+rows and in-subset `cq_bug` rows.
+[Pin report](reports/arris-0.15.0.md#local-c1-and-c2-replays)
+
 The oracle's 240 s corpus deadline covers the slowest measured oracle run.
 The arris corpus run defaults to 30 s. The fidelity workflow gives the
 BenchCAD replay 240 s and CAD-Recode 30 s with four workers (ADR-0030).
@@ -1749,6 +1755,10 @@ and a 60 s score deadline (ADR-0031).
   change the surface term and reward with the same body digests.
   On x86-64 and aarch64 the table digest is `ff59d6cc…154`.
   [Pin report](reports/arris-0.14.0.md#c1-rescore)
+- **Measured on the slice (arris 0.15.0, reward 1).** All 300 rows
+  retain exact IoU 1 and score `ok`. Small changes to the measures
+  term leave mean reward equal to the control.
+  [Pin report](reports/arris-0.15.0.md#c1-self-rescore)
 - `tools/rescore_diff.py A B` names the rows two tables differ at and the first
   stage each differs at.
 
@@ -1970,6 +1980,14 @@ change with identical body digests. Seven of the 310
 upstream-scored records still stop at a refusal and three at an
 unsupported form. Reward version 1 applies to the new results.
 [Pin report](reports/arris-0.14.0.md#vision2code-replay)
+
+The arris 0.15.0 replay accounts for the same 720 records, 300 paired
+and 278 useful scores. All changed payloads retain the same statuses,
+diagnostics and body digests. The 118 changed scores record numerical
+deltas under reward version 1. The frozen retry feedback verifies
+against the corresponding pin, with 317 attempts and 300 tasks at
+each of the four retry budgets.
+[Pin report](reports/arris-0.15.0.md#vision2code)
 
 ## Inspection
 

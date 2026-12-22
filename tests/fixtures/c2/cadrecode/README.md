@@ -1,5 +1,9 @@
 # CAD-Recode validation census and reach curve
 
+The active arris 0.15.0 table records 918 agreements with reach 968/968.
+Fidelity digest `9b1a0ea282128a071ab972fa625f73e2524667b84c3bdd7866bac80da6cfec73`.
+[Pin replay report](../../../../docs/reports/arris-0.15.0.md#local-c1-and-c2-replays)
+
 Generated from the original [CAD-Recode corpus](https://huggingface.co/datasets/filapro/cad-recode/tree/17d554bbc50a23de6cf6a742a3e0ed867f000153/val),
 revision `17d554bbc50a23de6cf6a742a3e0ed867f000153`, validation only. The pin
 contains 968 Python files (the dataset card says approximately 1k). All 968

@@ -484,6 +484,13 @@ the independent measures.
 [Pin report](docs/reports/arris-0.14.0.md) ·
 [CAD-Recode data attribution](tests/fixtures/c2/cadrecode/)
 
+The arris 0.15.0 replay uses the same captures, programs, predictions,
+STEP files, clouds, oracle rows and upstream grades. The regenerated
+tables retain their source attribution and licences. The retry
+baseline selects a verified record for its arris version while the
+captured retry history retains its diagnostic text.
+[Pin report](docs/reports/arris-0.15.0.md)
+
 The BenchCAD construction checks derive the clevis pin, shaft collar and
 piston measures from the frozen source programs. The pull-handle checks
 adapt the upstream released section integrals. The wing-nut

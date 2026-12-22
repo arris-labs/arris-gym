@@ -170,7 +170,7 @@ def test_cleanup_scores_each_changed_program_offline(arm: str, pilot: dict[str, 
     )
     expected = {name: row["after"] for name, row in changed.items()}
     (arris_version,) = {row.versions.arris for row in table.rows}
-    if arm == "matched/gpt-6.1-terra" and arris_version in ("0.13.0", "0.14.0"):
+    if arm == "matched/gpt-6.1-terra" and arris_version in ("0.13.0", "0.14.0", "0.15.0"):
         # The kernel can intersect these same two bodies on the exact route.
         knob = "lobed_knob_008148_s20260505"
         expected[knob] = {

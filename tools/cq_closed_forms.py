@@ -211,9 +211,8 @@ REFUSAL_CAUSES: dict[str, tuple[str, str, int]] = {
     "cq-short-slot-flat-link": ("SketchError", "slot: length ", 0),
     "cq-slotted-plate-chamfer-after-fillet": (
         "OpDegenerateError",
-        "degenerate result: the corner at the edge's end is one the blend's "
-        "closed forms do not cover",
-        3,
+        _BLEND_DOES_NOT_FIT,
+        2,
     ),
     "cq-tangent-cylinders": (
         "OpDegenerateError",
@@ -6250,7 +6249,7 @@ def check_bug_cause(
 
         if result.status is not Status.OK or report.status is not OracleStatus.OK:
             raise ValueError("the bounds evidence requires two measured results")
-        if name == "cq-revolved-cone-notches-bounds":
+        if name in ("cq-revolved-cone-notches-bounds", "cq-bellows-clipped-flange-bounds"):
             _check_clipped_rim(result, report, measure_program)
         elif name == "cq-cross-hole-bounds":
             _check_mid_collar(result, report, measure_program)
@@ -6372,7 +6371,7 @@ def _boundary_coordinates(point: Vec, *, canonical_zero: bool = False) -> Vec:
 
 
 _MEASURE_FIXTURES = {
-    "bellows": "tests/fixtures/regression/cq-revolved-cone-notches-bounds",
+    "bellows": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds",
     "gusseted_bracket": "tests/fixtures/regression/cq-mirrored-gusset-chamfer-bounds",
     "shaft_collar": "tests/fixtures/regression/cq-cross-hole-bounds",
     "propeller": "tests/fixtures/regression/cq-two-pitched-blades-bounds",

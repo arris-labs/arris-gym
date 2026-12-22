@@ -1,5 +1,5 @@
 {
-  "arris": "0.14.0",
+  "arris": "0.15.0",
   "cases": {
     "ball_knob_000027_s20260506": {
       "combined": null,
@@ -2068,10 +2068,10 @@
       },
       "readback_equal": true,
       "residual_ceiling_units": {
-        "area": 2,
+        "area": 1,
         "bounds": 1,
         "centroid": 1,
-        "volume": 64
+        "volume": 1
       },
       "solids": [
         {
@@ -2187,7 +2187,7 @@
         {
           "a_in_b": null,
           "b_in_a": null,
-          "contact": "point",
+          "contact": "curve",
           "distance": null,
           "kind": "touching",
           "operands": [
@@ -2429,15 +2429,16 @@
       "model_tolerance": 1e-07,
       "pairs": [
         {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": "curve",
+          "distance": null,
+          "kind": "touching",
           "operands": [
             0,
             1
           ],
-          "refusal": {
-            "entities": [],
-            "kind": "OpUnsupportedError",
-            "message": "no closed form for +f0 (plane surface) against +e20 (line curve)"
-          }
+          "volume": null
         }
       ],
       "products": [
@@ -2674,7 +2675,7 @@
         {
           "a_in_b": null,
           "b_in_a": null,
-          "contact": "point",
+          "contact": "curve",
           "distance": null,
           "kind": "touching",
           "operands": [
@@ -2708,20 +2709,21 @@
           "volume": null
         },
         {
+          "a_in_b": null,
+          "b_in_a": null,
+          "contact": "curve",
+          "distance": null,
+          "kind": "touching",
           "operands": [
             1,
             2
           ],
-          "refusal": {
-            "entities": [],
-            "kind": "OpUnsupportedError",
-            "message": "no closed form for +f5 (plane surface) against +e29 (line curve)"
-          }
+          "volume": null
         },
         {
           "a_in_b": null,
           "b_in_a": null,
-          "contact": "point",
+          "contact": "curve",
           "distance": null,
           "kind": "touching",
           "operands": [
@@ -3183,7 +3185,7 @@
           "genus": 0,
           "shells": 2,
           "solids": 2,
-          "volume": 114044.320163957
+          "volume": 114044.320214
         },
         "message": "",
         "out_of_memory": false,
@@ -3220,7 +3222,7 @@
           "genus": 0,
           "shells": 2,
           "solids": 2,
-          "volume": 114044.320163957
+          "volume": 114044.320214
         },
         "tight_bounds": [
           [
@@ -3366,10 +3368,10 @@
       },
       "readback_equal": true,
       "residual_ceiling_units": {
-        "area": 4,
+        "area": 1,
         "bounds": 1,
         "centroid": 1,
-        "volume": 78760772
+        "volume": 1
       },
       "solids": [
         {
@@ -3392,7 +3394,7 @@
               "centroid": [
                 0.0,
                 0.0,
-                -19.247499998
+                -19.2475
               ],
               "face_kinds": [
                 [
@@ -3404,7 +3406,7 @@
               "genus": 0,
               "shells": 1,
               "solids": 1,
-              "volume": 57022.160121359
+              "volume": 57022.160107
             },
             "tight_bounds": [
               [
@@ -3443,7 +3445,7 @@
               "centroid": [
                 0.0,
                 0.0,
-                19.247499998
+                19.2475
               ],
               "face_kinds": [
                 [
@@ -3455,7 +3457,7 @@
               "genus": 0,
               "shells": 1,
               "solids": 1,
-              "volume": 57022.160121359
+              "volume": 57022.160107
             },
             "tight_bounds": [
               [

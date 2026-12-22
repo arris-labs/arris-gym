@@ -19,14 +19,15 @@ manifest. All 968 exports, meshes and clouds are present.
 
 ## Verified replay
 
-All 968 stems have usable model inputs, and 740/968 have an admitted
-target and an input. The other 228/968 have only an input. There are
-0/968 target-only stems and 0/968 with neither. All 740 admitted targets
-match the C2 material-piece count. Target failures are 197/968
-`runtime` and 31/968 `arris_refusal`, with 0/968 timeouts. All 19
-admitted disputed stems pass the independent measures (19/22 overall).
-The three remaining disputed stems fail target admission.
-[Measured report and failure counts](../../../docs/reports/cadrecode-validation-references.md)
+All 968 stems have usable model inputs, and 771/968 have an admitted
+target and an input. The other 197/968 have only an input. There are
+0/968 target-only stems and 0/968 with neither. All 771 admitted targets
+match the C2 material-piece count. Target failures are 166/968
+`runtime` and 31/968 `arris_refusal`, with 0/968 timeouts. All 21
+admitted disputed stems pass the independent measures (21/22 overall).
+Stem `986` still fails the placement policy.
+[Active pin report](../../../docs/reports/arris-0.15.0.md#compound-step-and-validation-replays) ·
+[0.14.0 control and failure counts](../../../docs/reports/cadrecode-validation-references.md)
 
 The independent local captures match byte for byte with zero
 quarantines. Both read a local copy of the pinned `val` directory and
@@ -34,17 +35,16 @@ verify every program hash against C2 before execution. The manifest
 SHA-256 is
 `bf75c39d8991d3e3a45cdfe6c93b7cbbc2d05271b9cf4d371b8c556c3c3f0fbf`.
 
-`local-profile.json` records timing for the 16 slowest stems from the
-original two 5 s replays. Both CI timing jobs reproduced those stems at
-the calibrated 10 s deadline. The canonical files include the arris and
-NumPy versions. The local profile and each replay's `diagnostics.json`
-also record Gym's version, alongside the corpus provenance.
+`local-profile.json` records the full replay and subset repeat times on
+the 16 stems selected by the original timing profile. The canonical files
+include the arris and NumPy versions. The local profile and each replay's
+`diagnostics.json` also record Gym's version and corpus provenance.
 
 | Evidence | SHA-256 |
 | --- | --- |
-| `replay/rows.jsonl` file | `5e910a724b7f30e2e7dc0ca19aea0787d60f7d964a50d69f2ea9c03e1fdeda10` |
-| `replay/summary.json` file | `40d893fe63f0e924fcd94ff145b43804e4abd3e041cbf8776fed6bb3f2a4369e` |
-| Canonical digest | `05a7066483536f6b214f88ca2c3f575d7da2d6cfe7a16632e55bfe735b8675a6` |
+| `replay/rows.jsonl` file | `c3e3a15b0c508ed559a306939ee75f6f557894ba59a1008675e7b7bc2b3bfcd8` |
+| `replay/summary.json` file | `4f11ce34f3ad2fed266204d4e86b7fc90f3f498b1500148e17012f484c5dd6e6` |
+| Canonical digest | `6d0efd88c6254a1aa1090f91bc42528ad838033e754be046c074c0bd661488c6` |
 
 [Deadline calibration](../../../docs/adr/0052-calibrate-the-cad-recode-reference-replay-deadline.md) ·
 [30 s timing probe](https://github.com/arris-labs/arris-gym/actions/runs/49136387064) ·

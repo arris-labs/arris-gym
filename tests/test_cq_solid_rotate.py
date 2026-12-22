@@ -18,7 +18,7 @@ from arris_gym.census import CorpusProgram, ProgramCensus, census_program
 from arris_gym.fidelity import FidelityOutcome, OracleMeasures, OracleReport, compare
 from arris_gym.fidelity._agreement import figures_agree
 from arris_gym.rescore import RescoreEntry, rescore
-from benchcad_replay_cases import frozen_inputs
+from benchcad_replay_cases import active_pin_changes, frozen_inputs
 from benchcad_replay_cases import pilot as pilot
 
 _ROOT = Path(__file__).parent / "fixtures" / "solid-rotate"
@@ -371,5 +371,6 @@ def test_frozen_luna_scores_against_the_original_target(pilot: dict[str, bytes])
     assert score.field.voxel_iou_64 == grade["iou"] == 0
     edit = evidence["workplane_substitution"]
     assert row.candidate_sha256 == edit["body_sha256"]
-    assert score.iou == edit["score"]["iou"]
-    assert score.reward == edit["score"]["reward"]
+    expected = active_pin_changes("matched/gpt-6-luna")[name]["score"]
+    assert score.iou == expected["iou"]
+    assert score.reward == expected["reward"]

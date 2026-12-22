@@ -3,7 +3,7 @@
 Over 968 programs: 28 arris refusals, 0 arris bugs.
 
 Licences: ` "CC-BY-NC-4.0" `.
-arris ` "0.14.0" `; numpy ` "2.3.4" `; oracle cadquery ` "2.3.0" `, OCP ` "7.9.3.0" `, Python ` "3.12.3" `.
+arris ` "0.15.0" `; numpy ` "2.3.4" `; oracle cadquery ` "2.3.0" `, OCP ` "7.9.3.0" `, Python ` "3.12.3" `.
 
 ## Refusals
 

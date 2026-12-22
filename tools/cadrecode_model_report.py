@@ -227,6 +227,11 @@ def _exceptions(summary: _ReportData, rows: list[_ReportData]) -> str:
     )
     dispute_table = _table(["Stem", "STEP admission diagnostic", "Mesh IoU status"], disputed)
     failure_table = _table(["Stem", "Gym scoring diagnostic", "Reward"], failed_scores)
+    failures = (
+        "The table gives every failed Gym score and its reward.\n\n" + failure_table
+        if failed_scores
+        else "All attempts that reached Gym scoring returned a score."
+    )
     return f"""## Exceptions and paired gaps
 
 All {summary["disputed_admitted_targets"]} admitted disputed targets
@@ -239,10 +244,7 @@ retain every stem and its outcome.
 
 {dispute_table}
 
-These Gym scoring attempts retained the native crossing-segment
-diagnostic and the failure reward. Each has a successful mesh IoU.
-
-{failure_table}
+{failures}
 
 The oracle also recorded typed allocation errors on stems 268, 579 and
 831. An independent mesh capture reproduced the same outcomes. Gym
@@ -271,15 +273,13 @@ def _evidence(summary: _ReportData, summary_sha: str) -> str:
     )
     return f"""## Offline replay evidence
 
-Two local x86-64 replays and both native CI full replays reproduced
-the canonical files byte for byte. All four native jobs recorded zero
-timeouts. CI uses Ubuntu 24.04, one worker and deadlines of 10 s for
-target admission, 5 s for execution and alignment, and 30 s for Gym
-scoring. At commit `df4b873ba2491b99e22c074485b3f60df4d014a6`, both timing
-jobs matched the 16 profiled rows, including stem 262, before either
-full replay started. Both full jobs then matched all {summary["records"]}
-rows and the summary. The reference replay and standard CI passed at
-the same commit.
+The canonical table counts all {summary["records"]} stems. The replay
+uses one worker and deadlines of 10 s for target admission, 5 s for
+execution and alignment, and 30 s for Gym scoring.
+The arris 0.14.0 control reproduced on both Ubuntu 24.04 architectures
+after the timing jobs matched the 16 profiled rows, including stem 262.
+The arris 0.15.0 report records the wheel-specific evidence.
+[Pin replay report](arris-0.15.0.md) ·
 [Model CI](https://github.com/arris-labs/arris-gym/actions/runs/49395952494) ·
 [Reference CI](https://github.com/arris-labs/arris-gym/actions/runs/49395952768) ·
 [Standard CI](https://github.com/arris-labs/arris-gym/actions/runs/49395952493) ·

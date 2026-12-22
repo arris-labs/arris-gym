@@ -56,15 +56,15 @@ uv run --locked --extra corpus python tools/cq_slice.py --workers 4 --out-dir DI
 ```
 
 The corpus comes from the Hugging Face cache or the network. The sandbox
-uses the defaults of 30 s and 512 MiB. Digests for arris 0.14.0:
+uses the defaults of 30 s and 512 MiB. Digests for arris 0.15.0:
 
-- Fidelity table `c72a4fb7c7ef7132c49d0d4dfaaf24ac687012b7d5671ff01eb375d09c1d5dcd`.
+- Fidelity table `44f70d09951b30b79e2c1531fd28da1e6785afe3beaac6f85865c4f35abbbbfa`.
 - The 300 oracle reports' digests (`OracleReport.digest()`, one per line,
   in stem order) `e8879b59d640b3948f0e69abbd4b228414587466cc2dac2c2e2425edfc5065bc`.
 - `arris-report.json` SHA-256
-  `4af44f48244ce4100c60e64e5c68d59f3653832cdcc5a7c7d95c45ff2b68fd7b`.
+  `cf28e4875191c8ea3043f52d30b2199c62e2fa1a604465b46d9170a902502930`.
 - `arris-report.md` SHA-256
-  `4a9180534f2413a537a871eaa23605ca9632fa01baac1080803c770fc0b1589e`.
+  `1061d371e3232c0ba3153982ac58ae104b11a946023701bb733f41a146c05623`.
 
 All 300 programs build and agree with the oracle under ADR-0005 with
 zero timeouts. On 0.14.0, tighter bounds change the deltas of 54
@@ -119,7 +119,12 @@ timed out in the body worker for `lobed_knob_006083_s20260505` at 5 s.
 The other 299 rows matched. The replay allows 15 s for this stage on both
 architectures and still counts any timeout as a failure.
 
-At arris 0.14.0 the table digest is
+At arris 0.15.0 the table digest is
+`41c28d5bcd19b43c33d77709eb4b1d66090a6aa7897b344f53c19f70809f6344`.
+All 300 rows retain their body digests and exact IoUs.
+[Pin replay report](../../../docs/reports/arris-0.15.0.md#c1-self-rescore)
+
+At arris 0.14.0 the table digest was
 `ff59d6cc2ec6d4b5e240642948376dff2c05b0047d8b432bcab62bd4259cb154`.
 Relative to 0.13.0, the surface term and reward change on 54 rows with
 tighter venturi bounds. The program and STEP hashes, both body digests,

@@ -27,7 +27,7 @@ and shared under its [CC-BY-4.0 licence](https://creativecommons.org/licenses/by
 
 ## The table
 
-`fidelity.json.gz` compares all 17,900 programs under `cq` on arris 0.14.0
+`fidelity.json.gz` compares all 17,900 programs under `cq` on arris 0.15.0
 with the committed oracle rows from CadQuery 2.3.0 and Open CASCADE 7.9.3.0.
 `arris-report.json` and `.md` describe the refusals and arris bugs.
 `reach-report.json` checks the table against the census and `cq.subset()`.
@@ -49,17 +49,17 @@ uv run --locked --extra corpus python tools/cq_corpus.py --corpus benchcad \
 ```
 
 Reach is 15,656/17,900 (87.5%) and has the same stems as the 0.12.0
-control. Of all 17,900 programs, 13,106 agree and 4,794 disagree. The
-disagreement classes are 54 `arris_bug`, 592 `arris_refusal`, 2
+control. Of all 17,900 programs, 13,112 agree and 4,788 disagree. The
+disagreement classes are 49 `arris_bug`, 591 `arris_refusal`, 2
 `by_design`, 2,243 `cq_bug` and 1,903 `occt_wrong`. There are zero
 unclassified rows, timeouts and in-subset `cq_bug` rows.
 
-Candidate statuses are 15,057 `ok`, 2,243 `unsupported_api`, 592
+Candidate statuses are 15,058 `ok`, 2,243 `unsupported_api`, 591
 `arris_refusal` and 8 `checker_fail`. The table digest is
-`7369b1772d253a6c15d9545fd0596eead0050c9418e541f0aca5c42d28274263`.
+`555e8ec415fea99cc1e9d6a3cd8521fe095fd2a153fbf8764aca273bc9ca2ec8`.
 The oracle reports reproduce byte-for-byte, with uncompressed SHA-256
 `db298f073af368bc5a73f6856134cd0c8bcafa4bb3a9f6a7911de668fd49136b`.
-[CI verification](../../../../docs/reports/arris-0.14.0.md#cross-architecture-verification) ·
+[Candidate replay](../../../../docs/reports/arris-0.15.0.md#benchcad-fidelity) ·
 [arris 0.14.0 comparison](../../../../docs/reports/arris-0.14.0.md#benchcad)
 
 ### arris 0.12.0 control

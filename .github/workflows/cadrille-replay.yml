@@ -2,7 +2,7 @@ name: Cadrille validation model replay
 
 on:
   push:
-    branches: [plan/cadrille-validation-rescoring]
+    branches: [plan/cadrille-validation-rescoring, plan/bump-arris-0-15]
 
 permissions:
   contents: read
@@ -82,8 +82,9 @@ jobs:
                   if stem in selected:
                       expected.write(line)
                       matched.append((row["checkpoint"], stem))
-          if rows_hash.hexdigest() != profile["rows_sha256"]:
-              raise SystemExit("The local profile must identify the pinned replay rows")
+          summary = json.loads((frozen / "replay/summary.json").read_bytes())
+          if rows_hash.hexdigest() != summary["rows_sha256"]:
+              raise SystemExit("The summary must identify the pinned replay rows")
           expected_pairs = {(checkpoint, stem) for checkpoint in ("cadrille", "cadrille-rl")
                             for stem in selected}
           if len(matched) != len(expected_pairs) or set(matched) != expected_pairs:
@@ -198,8 +199,8 @@ jobs:
           jq -e '
             .records == 1936 and .corpus_programs == 968 and .paired_iou.denominator == 968 and
             (.checkpoints | keys == ["cadrille", "cadrille-rl"] and all(.[];
-              .records == 968 and .admitted_targets == 740 and .target_failures == 228 and
-              .disputed_admitted_targets == 19 and .timeouts == {}))
+              .records == 968 and .admitted_targets == 771 and .target_failures == 197 and
+              .disputed_admitted_targets == 21 and .timeouts == {}))
           ' "$out/replay/summary.json"
           jq -es '
             group_by(.checkpoint) | map(map(.cloud.stem) | sort) |

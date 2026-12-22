@@ -292,10 +292,6 @@ def test_frozen_gridfinity_preserves_both_pieces_in_both_graders(geometry: dict[
     assert residuals["centroid"] == residuals["bounds"] == 1
 
 
-@pytest.mark.xfail(
-    reason="the wheel changes the integrated volume when combining the exported chamfered plates",
-    raises=AssertionError,
-)
 def test_step_combination_preserves_the_hollow_tube_plate_volume(
     geometry: dict[str, Any],
 ) -> None:
@@ -318,9 +314,6 @@ def test_step_sphere_vertex_loops_preserve_the_sphere(geometry: dict[str, Any]) 
     assert measured["centroid"] == [0, 0, 0]
 
 
-@pytest.mark.xfail(
-    reason="the wheel fails to classify the plate and tube tangent curve", raises=AssertionError
-)
 @pytest.mark.parametrize("position", ["middle", "end"])
 def test_step_hinge_tangency_is_a_curve(geometry: dict[str, Any], position: str) -> None:
     row = geometry["cases"][f"hinge-{position}-tangency"]

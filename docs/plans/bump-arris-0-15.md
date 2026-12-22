@@ -71,7 +71,7 @@ Grades are tiers under `.agents/tiers.md`.
   Preserve captured feedback and strict diagnostic checks (ADR-0057).
   If diagnostics move, report the exact divergence and block adoption
   until the frozen history and new scores can be verified independently.
-- [ ] Step 5 **[2]** **[conductor-run]** — Land the exact pin, lock,
+- [x] Step 5 **[2]** **[conductor-run]** — Land the exact pin, lock,
   generated API, verified active expectations across C1–C4 and consumer
   changelog together. Lift only proved strict failures. Recheck disputed
   targets against the new C2 rows. Run the locked gate and verify local
@@ -145,5 +145,6 @@ Grades are tiers under `.agents/tiers.md`.
 - *Settled* in step 2. Keep the existing deadlines. Both native runners
   completed the selected probes with positive margins and matching canonical
   rows. The [report](../reports/arris-0.15.0.md#deadline-probes) records the margins.
-- ⚠ OPEN: Which targets and verdicts change under existing rules? Agent
-  resolves by step 5 from independent measures and replay evidence.
+- *Settled* in step 5. Use the existing target policy. The replay report
+  records the changed admitted targets, the independent checks on disputed
+  CAD-Recode targets and the typed outcomes of the former torsion-spring crashes.

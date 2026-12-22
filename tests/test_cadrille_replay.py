@@ -148,9 +148,10 @@ def test_replay_is_byte_identical_across_workers(evidence: _Replay, tmp_path: Pa
         assert row["prediction_sha256"] == _sha(evidence.row(row["checkpoint"], stem).read_bytes())
     assert valid["cloud"] == syntax["cloud"]
     assert disjoint["cloud"] == empty["cloud"]
-    assert valid["target_admitted"] is False
+    assert valid["target_admitted"] is True
     assert valid["gym"]["execution"]["status"] == valid["gym"]["alignment"]["status"] == "ok"
-    assert valid["gym"]["score"] is None
+    assert valid["gym"]["score"]["status"] == "ok"
+    assert valid["mesh"]["iou"]["payload"] == valid["gym"]["score"]["iou"] == 0.0
     assert disjoint["mesh"]["iou"]["payload"] == disjoint["gym"]["score"]["iou"] == 0.0
     assert syntax["gym"]["program_sha256"] == _sha(_SYNTAX)
     assert syntax["gym"]["execution"]["status"] == "syntax"
@@ -164,8 +165,8 @@ def test_replay_is_byte_identical_across_workers(evidence: _Replay, tmp_path: Pa
             {key: value for key, value in summary.items() if key != "digest"}
         )
     )
-    assert summary["checkpoints"]["cadrille"]["iou"]["common_successes"] == 1
-    assert summary["paired_iou"]["lost_stems"] == ["2"]
+    assert summary["checkpoints"]["cadrille"]["iou"]["common_successes"] == 2
+    assert summary["paired_iou"]["lost_stems"] == ["0", "2"]
     diagnostics = _json(second / "diagnostics.json")
     assert diagnostics["workers"] == 2
     assert diagnostics["program_timeout"] == 10.0

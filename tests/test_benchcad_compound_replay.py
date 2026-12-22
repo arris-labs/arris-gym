@@ -15,7 +15,13 @@ from arris_gym.rescore import RescoreEntry, rescore
 from arris_gym.reward import IouRoute
 from arris_gym.sandbox import Dialect, Sandbox, Status, TargetResult
 from benchcad._bundle import UpstreamGrade, _json, _sha
-from benchcad._compound_capture import _CompoundManifest, _CompoundRow, _export_hashes, _Render
+from benchcad._compound_capture import (
+    _CompoundManifest,
+    _CompoundRow,
+    _export_hashes,
+    _read_export,
+    _Render,
+)
 from benchcad._compound_geometry import _native_step
 from benchcad._compound_replay import _replay_compounds, _ReplayRecord, _ReplayRow, _summary
 from benchcad._compound_upstream import _GradeFailure, _MeshTrace, _ScoreTrace
@@ -26,7 +32,7 @@ _REGRESSION = _BUNDLE.parent / "regression" / "compound-omission-iou"
 _DEADLINE = _BUNDLE.parent / "regression" / "compound-impeller-check-deadline"
 _GRIDFINITY = "gridfinity_bin_003403_s20260505"
 _BORDERLINE_IMPELLER = "impeller_007795_s20260505"
-_REPLAY_DIGEST = "3df0ce585bd01ac231fbefcdb8e5f287584fdbcae5df42c7fbe81050d487a4ad"
+_REPLAY_DIGEST = "904f1104cb8de4df6867bf2e7569d281387566743d99574313aa055cd77e9953"
 _COMPOUND_REPLAY_TIMEOUT = 1800.0  # ADR-0049's calibrated per-target deadline.
 _CUBES = """import cadquery as cq
 first = cq.Solid.makeBox(1, 1, 1, cq.Vector(0, 0, 0))
@@ -269,7 +275,7 @@ def test_compound_rescore_uses_volume_and_keeps_stage_precedence() -> None:
     assert rows["both"].score.iou == rows["both"].score.reward == 1.0
     for name in ("omit-far", "omit-near"):
         assert rows[name].score.iou_route is IouRoute.EXACT
-        assert rows[name].score.iou == 0.49999999999999994
+        assert rows[name].score.iou == 0.5
     assert rows["target"].score.status is Status.RUNTIME
     assert rows["target"].score.reward == -1.0
     assert rows["target"].program_status is Status.OK
@@ -279,11 +285,6 @@ def test_compound_rescore_uses_volume_and_keeps_stage_precedence() -> None:
 
 
 @pytest.mark.parametrize("program", [_ONE_CUBE, _FAR_CUBE], ids=["near", "far"])
-@pytest.mark.xfail(
-    reason="the exact route rounds the volume ratio of one cube to the compound below one half",
-    raises=AssertionError,
-    strict=True,
-)
 def test_compound_omission_iou_matches_closed_form(program: str) -> None:
     """The intersection is one unit of volume and the union is two."""
     (row,) = rescore([_entry("omission", _native_step("two-cubes"), program)], workers=1).rows
@@ -338,12 +339,12 @@ def test_frozen_replay_pins_every_selected_id(frozen_replay: _ReplayRecord) -> N
         "worm_screw": 6,
     }
     assert summary.export == {"verified": 827}
-    assert summary.target == {"ok": 86, "arris_refusal": 311, "runtime": 379, "crash": 51}
-    assert summary.target_piece_count == {"passed": 86, "unavailable": 741}
+    assert summary.target == {"ok": 157, "arris_refusal": 340, "runtime": 330}
+    assert summary.target_piece_count == {"passed": 157, "unavailable": 670}
     assert summary.render == {"passed": 820, "failed": 7}
     assert summary.mesh == {"complete": 820, "unavailable": 7}
     assert summary.upstream_self_grade == {"passed": 643, "failed": 184}
-    assert summary.eligible_records == len(summary.eligible) == 83
+    assert summary.eligible_records == len(summary.eligible) == 145
     assert summary.paired_scored.records == 0
     assert summary.paired_scored.gym_reward is None
 
@@ -441,21 +442,50 @@ def test_regression_replay_runs_the_frozen_target(
     assert reads == [(row.export.file_sha256, _COMPOUND_REPLAY_TIMEOUT)]
 
 
-@pytest.mark.xfail(
-    reason="the torsion spring exhausts the step worker's address space",
-    raises=AssertionError,
-    strict=True,
+@pytest.mark.parametrize(
+    ("stem", "status", "refusal_kind", "message"),
+    [
+        (
+            "torsion_spring_011508_s20260505",
+            Status.ARRIS_REFUSAL,
+            "OpUnsupportedError",
+            "no closed form for +f0 (NURBS surface) against +e5 (NURBS curve)",
+        ),
+        (
+            "torsion_spring_004028_s20260505",
+            Status.ARRIS_REFUSAL,
+            "OpInternalError",
+            "kernel bug: the face arrangement is not a subdivision: "
+            "a cycle of f0's arrangement does not turn once",
+        ),
+        (
+            "torsion_spring_000679_s20260505",
+            Status.RUNTIME,
+            None,
+            "the STEP solids at indices 0 and 1 are overlapping; they must be apart",
+        ),
+    ],
 )
-def test_compound_target_torsion_spring_returns_a_verdict(tmp_path: Path) -> None:
-    """The pair check should reach a verdict within the worker limits."""
-    row = _replay_regression("torsion_spring_011508_s20260505", tmp_path / "replay")
-    assert row.target is not None
-    assert row.target.status in {
-        Status.OK,
-        Status.RUNTIME,
-        Status.ARRIS_REFUSAL,
-        Status.CHECKER_FAIL,
-    }
+def test_compound_target_torsion_spring_returns_a_verdict(
+    frozen_replay: _ReplayRecord, stem: str, status: Status, refusal_kind: str | None, message: str
+) -> None:
+    """The pair check returns the observed verdict within the worker limits."""
+    row = next(row for row in frozen_replay.rows if row.reference.record_id == stem)
+    assert row.export is not None
+    step = _read_export(_BUNDLE, stem, row.export)
+    with Sandbox() as sandbox:
+        target = sandbox.read_target(step.decode(), timeout=_COMPOUND_REPLAY_TIMEOUT)
+    assert target.status is status
+    assert target.message == message
+    assert target.body is None
+    assert target.measures is None
+    if refusal_kind is None:
+        assert target.refusal is None
+    else:
+        assert target.refusal is not None
+        assert target.refusal.kind == refusal_kind
+        assert target.refusal.entities == ()
+        assert target.refusal.message == message
 
 
 @pytest.mark.xfail(
@@ -479,11 +509,6 @@ def test_compound_target_worm_screw_has_no_internal_refusal(tmp_path: Path) -> N
 @pytest.mark.parametrize(
     "stem",
     ["flat_link_009653_s20260505", "knob_008648_s20260505", "torus_link_017596_s20260505"],
-)
-@pytest.mark.xfail(
-    reason="the combined STEP body changes a measure of the separated pieces",
-    raises=AssertionError,
-    strict=True,
 )
 def test_compound_target_preserves_measures(tmp_path: Path, stem: str) -> None:
     """A checked body should preserve the measured geometry of its separated pieces."""

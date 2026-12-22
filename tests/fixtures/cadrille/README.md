@@ -187,7 +187,7 @@ Chamfer separately from observed distances.
 
 Generate the validation report with `tools/cadrille.py report --out FILE`.
 Pass `--replay DIR` to check newly generated rows and summary against the
-native-verified pins before rendering.
+pinned summary before rendering.
 [Report and regeneration commands](../../../docs/reports/cadrille-validation-rescoring.md#reproduce)
 
 `diagnostics.json` records the run settings, dependency versions, machine,
@@ -205,7 +205,7 @@ overlapped the first run. Across both runs the slowest target admission,
 program execution, alignment and score took 2.267 s, 2.458 s, 0.721 s
 and 3.277 s, respectively.
 
-The local profile records each checkpoint's four slowest stems per
+The historical arris 0.14.0 profile records each checkpoint's four slowest stems per
 timed stage in each run, ranked by descending duration and ascending
 numeric stem for ties. It includes the available stage times for stem
 262 in both runs. The 32 selected stems form the union of the ranked
@@ -214,12 +214,17 @@ stems and 262. The native timing jobs also check stems 230, 310, 625,
 
 | Replay evidence | SHA-256 |
 | --- | --- |
-| [Canonical rows](replay/rows.jsonl) | `26951ee2332babd73c0112ecefb72f177d06ca5b9ec1807c2045a31c70a128aa` |
-| [Canonical summary](replay/summary.json) | `4f20db2c13a11b67c040c5a1397d0ec3118d75d4e49cd4321df9c8362ca7177c` |
+| [Canonical rows](replay/rows.jsonl) | `a0ebaa3425da5782c8907249e6005bffde14fb1bc6272247554e3043bd695b7f` |
+| [Canonical summary](replay/summary.json) | `b446f858004569f234f7b0daafe3e3f4c494582046a6ff8eb7b80fdcdaa27e72` |
 | [Local profile](local-profile.json) | `f2bbcf55f64ffc67f826d441e02e2262629d04673b124a4988ada3789f61dbc7` |
-| Replay digest | `45dc31096275b4d80f86766d7721c777bce9af5884508c58ba849b98ab6cbb16` |
+| Replay digest | `880975bfd6067c5d79998c1b00a2ea4d14967a9485c36cbb7129bd0ea72f8184` |
 
-The local replay preserved all 968 stems per checkpoint, including 228
+The active arris 0.15.0 replay preserves all 968 stems per checkpoint.
+Both checkpoints admit 771 targets, including 21 disputed admissions.
+Each retains one native scoring failure on stem `239`.
+[Pin report](../../../docs/reports/arris-0.15.0.md#compound-step-and-validation-replays)
+
+The arris 0.14.0 control preserved all 968 stems per checkpoint, including 228
 failed target admissions. Each checkpoint admitted 740 targets, including
 19 disputed admissions. Gym scoring returned 41 SFT and 45 RL
 `arris.MeshFaceError` outcomes for crossing polygon segments. The

@@ -2,7 +2,7 @@ name: BenchCAD compound target replay
 
 on:
   push:
-    branches: [plan/benchcad-compound-step-targets]
+    branches: [plan/benchcad-compound-step-targets, plan/bump-arris-0-15]
 
 permissions:
   contents: read

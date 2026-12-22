@@ -228,16 +228,12 @@ def test_a_mixed_step_preserves_its_native_solid_refusal(
     assert target.measures is None
 
 
-def test_a_native_interference_refusal_reaches_the_target(sandbox: ag.Sandbox) -> None:
-    case = "hinge-middle-tangency"
-    recorded = json.loads((_BUNDLE / "geometry.json").read_bytes())["cases"][case]
-    (pair,) = recorded["pairs"]
-    refusal = ag.ArrisRefusal.model_validate(pair["refusal"])
+def test_a_native_tangent_curve_is_rejected_by_target_policy(sandbox: ag.Sandbox) -> None:
     step = _frozen(_BUNDLE.parent / "regression" / "step-hinge-tangency" / "middle.step.gz")
     target = sandbox.read_target(step)
-    assert target.status is ag.Status.ARRIS_REFUSAL
-    assert target.refusal == refusal
-    assert target.message == refusal.message
+    assert target.status is ag.Status.RUNTIME
+    assert target.refusal is None
+    assert target.message == "the STEP solids at indices 0 and 1 are touching; they must be apart"
     assert target.body is None
 
 
@@ -409,10 +405,13 @@ def test_frozen_real_exports_require_geometry_preservation(sandbox: ag.Sandbox) 
     assert (ready.measures.solids, ready.measures.shells) == (2, 2)
 
     drift = sandbox.read_target(_frozen(_BUNDLE / "exports" / f"{_HOLLOW_TUBE}.step.gz"))
-    assert drift.status is ag.Status.RUNTIME
-    assert drift.message == "the combined STEP body does not preserve component volume"
-    assert drift.body is None
-    assert drift.measures is None
+    assert drift.status is ag.Status.OK, drift.message
+    assert drift.body is not None
+    assert drift.measures is not None
+    assert (drift.measures.solids, drift.measures.shells) == (2, 2)
+    assert drift.measures.volume == pytest.approx(
+        2 * 135.26 * (31.21 * 13.525 - 2 * 0.52**2), abs=TOLERANCE, rel=0
+    )
 
 
 def test_a_solid_the_kernel_refuses_is_arris_refusal_in_its_words(sandbox: ag.Sandbox) -> None:

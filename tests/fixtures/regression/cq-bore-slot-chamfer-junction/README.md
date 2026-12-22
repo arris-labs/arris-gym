@@ -14,3 +14,5 @@ the stock, giving one shell of genus one. The stock extrema survive
 on the unchamfered face and at the upper face away from the cuts.
 
 `oracle.json` is the report from `tools/oracle_run.py` on this fixture.
+
+The regression is active on arris 0.15.0 and requires every repeat to preserve the recorded measures.

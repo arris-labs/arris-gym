@@ -1,4 +1,4 @@
-"""Render the Cadrille validation report from the native-verified replay."""
+"""Render the Cadrille validation report from the pinned replay."""
 
 from __future__ import annotations
 
@@ -12,9 +12,9 @@ from cadrecode_references import _sha, _write_atomic
 _FIXTURES = Path(__file__).resolve().parents[1] / "tests" / "fixtures"
 _FROZEN = _FIXTURES / "cadrille"
 PINNED_REPLAY = _FROZEN / "replay"
-# Summary bytes verified in the final native runs linked in ADR-0059.
-_CADRILLE_SUMMARY_SHA = "4f20db2c13a11b67c040c5a1397d0ec3118d75d4e49cd4321df9c8362ca7177c"
-_ORIGINAL_SUMMARY_SHA = "eaa5efdf7c0368d7285eadbd17663a599edfd65482f732c0c444ae8f50f730f0"
+# Canonical summary bytes for the active wheel.
+_CADRILLE_SUMMARY_SHA = "b446f858004569f234f7b0daafe3e3f4c494582046a6ff8eb7b80fdcdaa27e72"
+_ORIGINAL_SUMMARY_SHA = "4e4fb611fe50e8558bd283fce02b8698c550f90f308a7743b0e67a008634050c"
 _STAGE_NAMES = (
     "input",
     "capture",
@@ -36,7 +36,7 @@ def _read_summary(replay: Path, expected_sha: str) -> _ReportData:
     path = replay / "summary.json"
     payload = path.read_bytes()
     if _sha(payload) != expected_sha:
-        raise ValueError(f"{path} does not match the native-verified summary SHA-256")
+        raise ValueError(f"{path} does not match the pinned summary SHA-256")
     summary: _ReportData = json.loads(payload)
     if _sha((replay / "rows.jsonl").read_bytes()) != summary["rows_sha256"]:
         raise ValueError(f"{replay / 'rows.jsonl'} does not match the replay summary")
@@ -234,16 +234,18 @@ def _evidence(summary: _ReportData, original: _ReportData) -> str:
     )
     return f"""## Offline replay evidence
 
-Both native Ubuntu 24.04 jobs reproduced all {summary["records"]:,} rows and
-the canonical summary byte for byte with zero timeouts. Both timing jobs
-matched the 76 selected rows with at least 2 s of headroom under every
-bounded stage before the full jobs ran. Replay uses one worker,
+The canonical table counts all {summary["records"]:,} rows. On arris 0.14.0
+both Ubuntu 24.04 architectures reproduced the canonical files after
+matching the 76 timing rows with at least 2 s of headroom per bounded
+stage. The arris 0.15.0 report records the wheel-specific evidence.
+Replay uses one worker,
 arris {summary["versions"]["arris"]}, NumPy {summary["versions"]["numpy"]} and
 Manifold {summary["mesh_recipe"]["manifold_version"]} built from the pinned
 source with floating-point contraction disabled. Deadlines are 10 s for
 target admission, 10 s for program execution, 5 s for alignment and 30 s
 for scoring. Timings stay outside the canonical files.
-[Cadrille CI](https://github.com/arris-labs/arris-gym/actions/runs/50216913440) ·
+[Pin replay report](arris-0.15.0.md) ·
+[Cadrille control CI](https://github.com/arris-labs/arris-gym/actions/runs/50216913440) ·
 [Deadline and build calibration](../adr/0059-calibrate-the-cadrille-replay-deadlines.md) ·
 [Original model CI](https://github.com/arris-labs/arris-gym/actions/runs/50216913365) ·
 [Original reference CI](https://github.com/arris-labs/arris-gym/actions/runs/50216913362)
@@ -322,7 +324,7 @@ Gym grades checked B-Rep bodies.
 
 
 def write_report(replay: Path, out: Path) -> None:
-    """Write the comparison only when both replays match the native-verified pins."""
+    """Write the comparison only when both replays match the summary pins."""
     summary = _read_summary(replay, _CADRILLE_SUMMARY_SHA)
     original = _read_summary(_FIXTURES / "cadrecode-model" / "replay", _ORIGINAL_SUMMARY_SHA)
     for name, directory in (

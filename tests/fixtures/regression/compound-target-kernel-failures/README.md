@@ -13,11 +13,21 @@ code_gen revision `5919f578ab09ec283603a082fab07c7639ab56eb`, CC BY 4.0.
 | [`knob_008648_s20260505`](../../benchcad-compound-targets/exports/knob_008648_s20260505.step.gz) | Volume changes when combining the separated pieces | Checked combined body preserving component measures and piece count |
 | [`torus_link_017596_s20260505`](../../benchcad-compound-targets/exports/torus_link_017596_s20260505.step.gz) | Centroid changes when combining the seven separated pieces | Checked combined body preserving component measures and piece count |
 
-All five cases reproduced in the two 600 s CI timing jobs. The gate
-replays each frozen STEP through the isolated workers with one replay
-worker and the calibrated 1,800 s deadline from ADR-0049. When a case
-meets its desired assertion, its strict expected failure becomes an
-unexpected pass and fails the gate.
+All five cases reproduced on arris 0.14.0 in the two 600 s timing jobs.
+The gate reads the frozen STEP with the calibrated 1,800 s deadline
+from ADR-0049. Arris 0.15.0 admits the flat link, knob and torus link.
+The worm screw retains its strict expected failure. The torsion spring
+now returns an ordinary unsupported geometry refusal.
+
+Three two-solid exports pin representative outcomes for the former
+torsion-spring crashes. The target job emits the corresponding message
+without changing the original STEP bytes.
+
+| Frozen export | Target outcome on arris 0.15.0 |
+| --- | --- |
+| [`torsion_spring_011508_s20260505`](../../benchcad-compound-targets/exports/torsion_spring_011508_s20260505.step.gz) | `OpUnsupportedError` on a NURBS surface and curve |
+| [`torsion_spring_004028_s20260505`](../../benchcad-compound-targets/exports/torsion_spring_004028_s20260505.step.gz) | `OpInternalError` in the face arrangement |
+| [`torsion_spring_000679_s20260505`](../../benchcad-compound-targets/exports/torsion_spring_000679_s20260505.step.gz) | `runtime` because both solids overlap |
 [Timing evidence](../../../../docs/reports/benchcad-compound-step-targets.md#deadline-calibration)
 
 ```sh

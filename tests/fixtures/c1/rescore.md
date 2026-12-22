@@ -1,6 +1,6 @@
 # re-scored table
 
-Digest `ff59d6cc2ec6d4b5e240642948376dff2c05b0047d8b432bcab62bd4259cb154`.
+Digest `41c28d5bcd19b43c33d77709eb4b1d66090a6aa7897b344f53c19f70809f6344`.
 
 Over 300 programs (every failure counted):
 
@@ -13,7 +13,7 @@ Over 300 programs (every failure counted):
 - timed out: none
 
 Sources: ` "BenchCAD/BenchCAD (code_gen) (CC-BY-4.0)" `.
-arris and numpy: ` "0.14.0" ` / ` "2.3.4" `; reward version ` "[1]" `.
+arris and numpy: ` "0.15.0" ` / ` "2.3.4" `; reward version ` "[1]" `.
 
 | name | stage | status | reward | IoU route | IoU | surface | measures | topology |
 |---|---|---|---|---|---|---|---|---|

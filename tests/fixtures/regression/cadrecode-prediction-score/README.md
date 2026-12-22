@@ -29,3 +29,5 @@ These reductions and their recorded diagnostics are licensed CC-BY-NC-4.0.
 [Frozen predictions](../../cadrecode-model/predictions/manifest.json) ·
 [Paper](https://arxiv.org/abs/2412.14042) ·
 [Licence](https://creativecommons.org/licenses/by-nc/4.0/)
+
+On arris 0.15.0 each of the three checked bodies scores against itself successfully with exact IoU and reward 1.

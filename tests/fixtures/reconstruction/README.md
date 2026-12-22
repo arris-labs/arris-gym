@@ -129,6 +129,13 @@ pydantic-core 2.50.4, Hypothesis 6.170.15 and pytest 9.2.0.
 | Outcomes | 4 (3 `ok`, 1 `syntax`) | `cfbd29785f63fe65d3c49857768bf930b889c2e8a62399936ac67db534a39057` |
 | Grades (version 2) | 5 | `ea53907a8a0ea03f8b363794151812edc02a6c1fe5d6838b996c98ce79b508ae` |
 
+### Grading version 2 on arris 0.15.0
+
+The same fixture programs produce three distinct descriptions, four
+outcomes and five attempts. Four attempts are undecided and one has
+a syntax failure. The digest file records the active wheel's results.
+[Candidate replay report](../../../docs/reports/arris-0.15.0.md#published-wheel-comparison)
+
 ### Grading version 1
 
 Both Ubuntu 24.04 jobs checked the three pins at revision

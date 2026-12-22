@@ -193,7 +193,7 @@ def test_replay_rescores_luna_offline(pilot: dict[str, bytes]) -> None:
     archived = _RECORD[_LUNA_ARM]["changed"][_LUNA]["after"]
     expected = RescoreRow.model_validate(active_pin_changes(_LUNA_ARM).get(_LUNA, archived))
     assert row.versions == row.score.versions
-    assert row.versions.arris == "0.14.0"
+    assert row.versions.arris == "0.15.0"
     versions = {"arris_gym", "arris"}
     exclude: dict[str, Any] = {"versions": versions, "score": {"versions": versions}}
     assert _row_json(row.model_dump(mode="json", exclude=exclude)) == _row_json(

@@ -1265,7 +1265,7 @@ def test_a_family_fixture_classes_only_its_in_subset_rows(tmp_path: Path) -> Non
         "cotter_pin": "tests/fixtures/regression/cq-cotter-pin-self-contact",
         **{re.sub(r"_\d+_s\d+$", "", e.name): chamfer for e in outside},
     }
-    bellows_fixture = "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+    bellows_fixture = "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
     bugs = {"bellows": bellows_fixture}
     # A replay can supply evidence for a named stem independently of the family rule.
     got = cf.verdicts_for(path, texts, refusals, bugs, frozenset({cotter.name}))
@@ -1290,11 +1290,11 @@ def test_a_row_stem_classes_that_row_alone(tmp_path: Path) -> None:
         for e in table.entries
         if e.name.startswith("bellows_") and e.row.disagreement is DisagreementClass.ARRIS_BUG
     ]
-    assert len(bellows) == 40
+    assert len(bellows) == 36
     path = tmp_path / "fidelity.json.gz"
     path.write_bytes(gzip.compress(fidelity_table(bellows).to_json().encode()))
     texts = {e.name: "" for e in bellows}
-    family = "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+    family = "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
     one = "tests/fixtures/regression/cq-chamfer-slot-bounds"
     got = cf.verdicts_for(path, texts, {}, {"bellows": family, bellows[0].name: one})
     paths = {name: v["evidence"]["path"] for name, v in got.items()}  # type: ignore[index]

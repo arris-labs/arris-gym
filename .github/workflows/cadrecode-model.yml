@@ -2,7 +2,7 @@ name: CAD-Recode validation model replay
 
 on:
   push:
-    branches: [plan/cadrecode-validation-model-rescoring, plan/cadrille-validation-rescoring]
+    branches: [plan/cadrecode-validation-model-rescoring, plan/cadrille-validation-rescoring, plan/bump-arris-0-15]
 
 permissions:
   contents: read

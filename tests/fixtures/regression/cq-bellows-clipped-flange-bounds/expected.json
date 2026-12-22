@@ -1,0 +1,30 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "measures": {
+    "area": 2792.7433747014757,
+    "bounds": [
+      [
+        -15.159747048903878,
+        0,
+        -15.159747048903878
+      ],
+      [
+        15.159747048903878,
+        8,
+        15.159747048903878
+      ]
+    ],
+    "centroid": [
+      0,
+      3.682505764890751,
+      0
+    ],
+    "solids": 1,
+    "volume": 3009.749065091339,
+    "shells": 1,
+    "genus": 1
+  },
+  "note": "Both outer end rims are clipped by four identical notches. Each cardinal extent is the intersection of the rim and notch circles. Rotational symmetry fixes X and Z moments. The bore leaves one shell of genus one.",
+  "xfail": "arris 0.15.0 includes the clipped-away cardinal extrema when both flanges have four notches"
+}

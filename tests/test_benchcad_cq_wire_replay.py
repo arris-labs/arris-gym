@@ -207,7 +207,7 @@ def test_replay_rescores_changed_record_offline(pilot: dict[str, bytes]) -> None
     (row,) = table.rows
     expected = active_pin_changes(arm).get(name, _RECORD[arm]["changed"][name]["after"])
     assert row.versions == row.score.versions
-    assert row.versions.arris == "0.14.0"
+    assert row.versions.arris == "0.15.0"
     versions = {"arris_gym", "arris"}
     exclude: dict[str, Any] = {"versions": versions, "score": {"versions": versions}}
     assert _row_bytes(row.model_dump(mode="json", exclude=exclude)) == _row_bytes(

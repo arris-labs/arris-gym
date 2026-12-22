@@ -3,14 +3,14 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_000367_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_000539_s20260505": {
@@ -95,21 +95,21 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_001795_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_002132_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_002655_s20260505": {
@@ -168,28 +168,28 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_003367_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_003530_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_004132_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_004146_s20260505": {
@@ -218,46 +218,32 @@
    "volume": 313063.0104577692
   }
  },
- "bellows_004190_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
-  }
- },
  "bellows_004544_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_004831_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
-  }
- },
- "bellows_004879_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_005109_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_005535_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_005903_s20260505": {
@@ -290,7 +276,7 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_006447_s20260505": {
@@ -375,21 +361,21 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_008780_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_008847_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_009246_s20260505": {
@@ -422,14 +408,7 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
-  }
- },
- "bellows_009976_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_010022_s20260505": {
@@ -462,14 +441,14 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_010702_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_010796_s20260505": {
@@ -502,7 +481,7 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_011187_s20260505": {
@@ -535,7 +514,7 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_011718_s20260505": {
@@ -568,7 +547,7 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_011847_s20260505": {
@@ -597,39 +576,32 @@
    "volume": 32437.94555678092
   }
  },
- "bellows_011849_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
-  }
- },
  "bellows_012536_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_012993_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_013044_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_013200_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_014604_s20260505": {
@@ -662,7 +634,7 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_015255_s20260505": {
@@ -695,7 +667,7 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_016367_s20260505": {
@@ -754,14 +726,14 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_017493_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_017770_s20260505": {
@@ -846,28 +818,28 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_018626_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_019562_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_019711_s20260505": {
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bellows_019849_s20260505": {
@@ -926,7 +898,7 @@
   "disagreement": "arris_bug",
   "evidence": {
    "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-revolved-cone-notches-bounds"
+   "path": "tests/fixtures/regression/cq-bellows-clipped-flange-bounds"
   }
  },
  "bucket_002516_s20260505": {
@@ -32802,13 +32774,6 @@
    "kind": "closed_form",
    "note": "a ring, bored and filleted at its four rim circles, cut across its wall by a box (the strip |z| < w, radially through, axially from the bottom face to the box's top): each measure is a one-dimensional integral over the radius of the column the cut takes (g(rho) over the strip's arc 2 rho asin(w / rho)), its walls and its floor (tools/cq_closed_forms.py, slotted_ring_measures): SlottedRing(big=52.41, small=41.925, h=1.57, f=0.42, bottom=0.0, w=1.25, hi=1.285, y0=36.182, y1=58.152)",
    "volume": 4800.181744016352
-  }
- },
- "spacer_ring_008375_s20260505": {
-  "disagreement": "arris_bug",
-  "evidence": {
-   "kind": "fixture",
-   "path": "tests/fixtures/regression/cq-chamfer-slot-bounds"
   }
  },
  "spacer_ring_010729_s20260505": {

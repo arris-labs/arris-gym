@@ -7,3 +7,5 @@ the closed-form volume is 12*h*, area is 24 + 14*h* and centroid is
 (*h*/2, 1.5, 2). The native min/max construction in [program.py](program.py)
 returns a body whose checker reports zero signed area on four faces.
 [Oracle report](oracle.json) · [Boundary probe](../../cq-wire/)
+
+On arris 0.15.0 the native and CadQuery entry points pass Full validation for this box. The expected topology is one shell and genus zero.

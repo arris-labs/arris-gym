@@ -201,7 +201,7 @@ def test_scores_each_changed_program_offline(arm: str, pilot: dict[str, bytes]) 
     active = active_pin_changes(arm)
     for row in table.rows:
         assert row.versions == row.score.versions
-        assert row.versions.arris == "0.14.0"
+        assert row.versions.arris == "0.15.0"
         assert row.versions.numpy == "2.3.4"
         assert row.score.reward_version == 1
     assert {row.name: _gym_payload(row.model_dump(mode="json")) for row in table.rows} == {

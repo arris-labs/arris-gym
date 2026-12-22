@@ -89,11 +89,6 @@ def test_a_body_against_itself_scores_exactly_one(sandbox: ag.Sandbox) -> None:
 
 
 @pytest.mark.parametrize("stem", ["26", "297", "954"])
-@pytest.mark.xfail(
-    reason="arris 0.14.0 reports crossing polygon segments while tessellating checked bodies",
-    raises=AssertionError,
-    strict=True,
-)
 def test_checked_cadrecode_prediction_self_scores(sandbox: ag.Sandbox, stem: str) -> None:
     path = fixture_cases.ROOT / "regression" / "cadrecode-prediction-score" / stem / "program.py"
     candidate = sandbox.run(path.read_text(encoding="utf-8"), dialect="cq")

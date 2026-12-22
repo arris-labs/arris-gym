@@ -6,38 +6,38 @@
   "machine": "x86_64",
   "manifest_sha256": "bf75c39d8991d3e3a45cdfe6c93b7cbbc2d05271b9cf4d371b8c556c3c3f0fbf",
   "records": 968,
-  "replay_digest": "05a7066483536f6b214f88ca2c3f575d7da2d6cfe7a16632e55bfe735b8675a6",
+  "replay_digest": "6d0efd88c6254a1aa1090f91bc42528ad838033e754be046c074c0bd661488c6",
   "revision": "17d554bbc50a23de6cf6a742a3e0ed867f000153",
-  "rows_sha256": "5e910a724b7f30e2e7dc0ca19aea0787d60f7d964a50d69f2ea9c03e1fdeda10",
+  "rows_sha256": "c3e3a15b0c508ed559a306939ee75f6f557894ba59a1008675e7b7bc2b3bfcd8",
   "runs": [
-    "initial",
-    "independent repeat"
+    "full replay",
+    "timing selection repeat"
   ],
   "slow_stems": [
     {
       "stem": "262",
       "target_admitted": true,
       "target_seconds": [
-        2.1838228789856657,
-        2.1196426220121793
+        3.1368618248961866,
+        3.154117956990376
       ],
       "target_status": "ok"
     },
     {
       "stem": "983",
-      "target_admitted": false,
+      "target_admitted": true,
       "target_seconds": [
-        1.881831068021711,
-        1.8557564179645851
+        3.079587290994823,
+        3.138004785985686
       ],
-      "target_status": "runtime"
+      "target_status": "ok"
     },
     {
       "stem": "166",
       "target_admitted": true,
       "target_seconds": [
-        1.2530548850190826,
-        1.230899311020039
+        1.854593019001186,
+        1.8836732549825683
       ],
       "target_status": "ok"
     },
@@ -45,8 +45,8 @@
       "stem": "745",
       "target_admitted": true,
       "target_seconds": [
-        0.9702577139833011,
-        0.9666627490078099
+        1.3391519750002772,
+        1.3452832100447267
       ],
       "target_status": "ok"
     },
@@ -54,8 +54,8 @@
       "stem": "229",
       "target_admitted": true,
       "target_seconds": [
-        0.9216094189905562,
-        0.8944636760279536
+        1.320360159035772,
+        1.3269991280976683
       ],
       "target_status": "ok"
     },
@@ -63,8 +63,8 @@
       "stem": "337",
       "target_admitted": true,
       "target_seconds": [
-        0.9136399109847844,
-        0.9004812180064619
+        1.9638770170276985,
+        1.9862716669449583
       ],
       "target_status": "ok"
     },
@@ -72,8 +72,8 @@
       "stem": "335",
       "target_admitted": true,
       "target_seconds": [
-        0.9122634420054965,
-        0.8886414490407333
+        1.9559885429916903,
+        1.9922788969706744
       ],
       "target_status": "ok"
     },
@@ -81,8 +81,8 @@
       "stem": "902",
       "target_admitted": true,
       "target_seconds": [
-        0.8853143540327437,
-        0.8792508890037425
+        1.3288149159634486,
+        1.367508647032082
       ],
       "target_status": "ok"
     },
@@ -90,26 +90,26 @@
       "stem": "483",
       "target_admitted": true,
       "target_seconds": [
-        0.8410208509885706,
-        0.8239204289857298
+        1.905951427994296,
+        1.9132183729670942
       ],
       "target_status": "ok"
     },
     {
       "stem": "380",
-      "target_admitted": false,
+      "target_admitted": true,
       "target_seconds": [
-        0.8382759550004266,
-        0.8181742129963823
+        2.230823112069629,
+        2.226013545994647
       ],
-      "target_status": "runtime"
+      "target_status": "ok"
     },
     {
       "stem": "88",
       "target_admitted": true,
       "target_seconds": [
-        0.8362239680136554,
-        0.8130516809760593
+        1.3019806010415778,
+        1.3395437109284103
       ],
       "target_status": "ok"
     },
@@ -117,8 +117,8 @@
       "stem": "301",
       "target_admitted": true,
       "target_seconds": [
-        0.8289920589886606,
-        0.8124740110361017
+        1.3509235829114914,
+        1.381282035028562
       ],
       "target_status": "ok"
     },
@@ -126,8 +126,8 @@
       "stem": "111",
       "target_admitted": true,
       "target_seconds": [
-        0.7720145260100253,
-        0.7023321129963733
+        1.1447895659366623,
+        1.8637453020783141
       ],
       "target_status": "ok"
     },
@@ -135,36 +135,36 @@
       "stem": "885",
       "target_admitted": true,
       "target_seconds": [
-        0.7664220650331117,
-        0.7622690920252353
+        1.308757759979926,
+        1.3555272100493312
       ],
       "target_status": "ok"
     },
     {
       "stem": "889",
-      "target_admitted": false,
+      "target_admitted": true,
       "target_seconds": [
-        0.7198324549826793,
-        0.7176123789977282
+        1.3596350450534374,
+        1.3798444449203089
       ],
-      "target_status": "runtime"
+      "target_status": "ok"
     },
     {
       "stem": "203",
       "target_admitted": true,
       "target_seconds": [
-        0.6945444740122184,
-        0.6157169960206375
+        1.240017714095302,
+        1.283277181093581
       ],
       "target_status": "ok"
     }
   ],
   "source": "filapro/cad-recode",
-  "summary_sha256": "40d893fe63f0e924fcd94ff145b43804e4abd3e041cbf8776fed6bb3f2a4369e",
+  "summary_sha256": "4f11ce34f3ad2fed266204d4e86b7fc90f3f498b1500148e17012f484c5dd6e6",
   "target_timeout": 5.0,
   "versions": {
-    "arris": "0.14.0",
-    "arris_gym": "0.4.2.dev0",
+    "arris": "0.15.0",
+    "arris_gym": "0.6.0.dev0",
     "numpy": "2.3.4"
   },
   "workers": 1

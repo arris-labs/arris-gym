@@ -2,7 +2,7 @@ name: C2 fidelity replay
 
 on:
   push:
-    branches: [plan/c2-cross-architecture-digest]
+    branches: [plan/c2-cross-architecture-digest, plan/bump-arris-0-15]
   workflow_dispatch:
 
 permissions:

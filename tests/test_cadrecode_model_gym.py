@@ -72,7 +72,7 @@ def sandbox() -> Iterator[Sandbox]:
 def validation_cases() -> dict[str, _Case]:
     c2 = references.read_c2(_C2)
     captures = references._read_manifest(_BUNDLE, c2)
-    return {stem: _Case(_BUNDLE, c2[stem], captures[stem]) for stem in ("10", "380")}
+    return {stem: _Case(_BUNDLE, c2[stem], captures[stem]) for stem in ("10", "380", "983", "986")}
 
 
 @pytest.fixture(scope="module")
@@ -216,10 +216,13 @@ def test_gym_alignment_failure_preserves_successful_execution(
 def test_gym_executes_and_maps_even_when_disputed_target_is_rejected(
     validation_cases: dict[str, _Case], sandbox: Sandbox
 ) -> None:
-    rejected = validation_cases["380"]
+    rejected = validation_cases["986"]
     grade = rejected.run(sandbox, _BOX)
     assert grade.reference.target is not None
     assert grade.reference.target.status is Status.RUNTIME
+    assert grade.reference.target.message == (
+        "the STEP product #1579 requires an identity or pure translation placement"
+    )
     assert not grade.reference.admitted
     assert grade.reference.dispute.check == "unavailable"
     assert grade.target_message == grade.reference.target.message
@@ -233,6 +236,20 @@ def test_gym_executes_and_maps_even_when_disputed_target_is_rejected(
     assert missing.execution is None
     assert missing.alignment is None
     assert missing.score is None
+
+
+@pytest.mark.parametrize("stem", ["380", "983"])
+def test_disputed_compound_target_preserves_the_oracle_measures(
+    validation_cases: dict[str, _Case], sandbox: Sandbox, stem: str
+) -> None:
+    grade = validation_cases[stem].run(sandbox, _BOX)
+    assert grade.reference.admitted
+    assert grade.reference.target is not None
+    assert grade.reference.target.status is Status.OK
+    assert grade.reference.dispute.check == "passed"
+    assert grade.reference.piece_count == "passed"
+    assert grade.score is not None
+    assert grade.score.status is Status.OK
 
 
 @given(st.text())

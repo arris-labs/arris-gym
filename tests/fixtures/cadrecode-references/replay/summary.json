@@ -1,7 +1,7 @@
 {
-  "admitted_targets": 740,
+  "admitted_targets": 771,
   "attribution": "CAD-Recode by Danila Rukhovich, Elona Dupont, Dimitrios Mallis, Kseniya Cherenkova, Anis Kacem and Djamila Aouada. https://arxiv.org/abs/2412.14042",
-  "both": 740,
+  "both": 771,
   "c2_fidelity": {
     "agree": 918,
     "arris_refusal": 28,
@@ -47,13 +47,13 @@
   },
   "config": "val",
   "corpus_programs": 968,
-  "digest": "05a7066483536f6b214f88ca2c3f575d7da2d6cfe7a16632e55bfe735b8675a6",
+  "digest": "6d0efd88c6254a1aa1090f91bc42528ad838033e754be046c074c0bd661488c6",
   "dispute": {
     "not_applicable": 946,
-    "passed": 19,
-    "unavailable": 3
+    "passed": 21,
+    "unavailable": 1
   },
-  "disputed_admitted_targets": 19,
+  "disputed_admitted_targets": 21,
   "disputed_records": 22,
   "export": {
     "ok": 968
@@ -68,8 +68,8 @@
     "ok": 968
   },
   "piece_count": {
-    "passed": 740,
-    "unavailable": 228
+    "passed": 771,
+    "unavailable": 197
   },
   "records": 968,
   "reference_solids": {
@@ -77,17 +77,17 @@
     "single": 384
   },
   "revision": "17d554bbc50a23de6cf6a742a3e0ed867f000153",
-  "rows_sha256": "5e910a724b7f30e2e7dc0ca19aea0787d60f7d964a50d69f2ea9c03e1fdeda10",
+  "rows_sha256": "c3e3a15b0c508ed559a306939ee75f6f557894ba59a1008675e7b7bc2b3bfcd8",
   "source": "filapro/cad-recode",
   "target": {
     "arris_refusal": 31,
-    "ok": 740,
-    "runtime": 197
+    "ok": 771,
+    "runtime": 166
   },
   "usable_inputs": 968,
   "version": 1,
   "versions": {
-    "arris": "0.14.0",
+    "arris": "0.15.0",
     "numpy": "2.3.4"
   }
 }

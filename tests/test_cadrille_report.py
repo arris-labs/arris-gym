@@ -1,4 +1,4 @@
-"""The report is reproducible and only accepts the native-verified replay."""
+"""The report is reproducible and only accepts the pinned replay."""
 
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def test_report_rejects_modified_summary_with_recomputed_digest(tmp_path: Path) 
 
     result = _report(out, "--replay", str(tmp_path))
     assert result.returncode == 1
-    assert "does not match the native-verified summary SHA-256" in result.stderr
+    assert "does not match the pinned summary SHA-256" in result.stderr
     assert not out.exists()
 
 
