@@ -48,7 +48,7 @@ changes, new captures, paid calls or release. Leave grader acceptance open.
 semantic work within a design. **[3]** unproven, correctness to establish.
 Grades are tiers under `.agents/tiers.md`.
 
-- [ ] Step 1 **[2]** **[conductor-run]** — Compare published wheel stubs with `docs/ARRIS_API.md`
+- [x] Step 1 **[2]** **[conductor-run]** — Compare published wheel stubs with `docs/ARRIS_API.md`
   and Gym uses. In an isolated candidate environment run both pins through
   `tests/test_target.py`, `tests/test_benchcad_compound_replay.py` and
   `tests/describe`. Report the hollow tube volume residual, both unit-cube
