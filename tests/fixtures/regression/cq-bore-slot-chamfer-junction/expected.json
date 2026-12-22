@@ -1,0 +1,31 @@
+{
+  "dialect": "cq",
+  "status": "ok",
+  "measures": {
+    "area": 3980.8079414427716,
+    "bounds": [
+      [
+        -5,
+        -20,
+        -15
+      ],
+      [
+        5,
+        20,
+        15
+      ]
+    ],
+    "centroid": [
+      -0.02598007373898632,
+      4.0058061485359415e-16,
+      -0.16438010141979115
+    ],
+    "faces": 22,
+    "solids": 1,
+    "volume": 9552.518030866473,
+    "shells": 1,
+    "genus": 1
+  },
+  "note": "The connected bore and rectangular cut leave one through-opening; the far face retains the stock extrema. Volume, area, centroid and face count are from the pinned oracle.",
+  "xfail": "arris 0.14.0 refuses the junction between the bore-rim and slot-edge chamfers"
+}

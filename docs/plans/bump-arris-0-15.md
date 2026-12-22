@@ -58,7 +58,7 @@ Grades are tiers under `.agents/tiers.md`.
   the candidate wheel override with the timing selections below. Record
   margins and compare selected rows on both CPUs before full runs.
   Measure any replacement limits here and amend affected deadline ADRs.
-- [ ] Step 3 **[2]** **[conductor-run]** — In a temporary candidate tree
+- [x] Step 3 **[2]** **[conductor-run]** — In a temporary candidate tree
   replay C1 and both C2 corpora. Commit the report's per-class changes,
   independent checks and reduced regressions with assertions valid on the
   current pin. Keep candidate tables for step 5. Verify the canonical

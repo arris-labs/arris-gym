@@ -73,7 +73,7 @@ Both Ubuntu 24.04 jobs ran the candidate wheel override at
 `bf2363effb8db67f46aaba563217365c6330ffbe`. The current limits held on
 both architectures. The C2 fidelity and oracle archives and the Terra
 rescore and comparison tables match byte for byte across the two
-runners. All 15 C1 scores on each runner share the same digest and
+CI jobs. All 15 C1 scores on each runner share the same digest and
 match the local candidate score. The four C2 rows retain their prior
 verdicts. The C2 table digest is
 `2fa9da844536369209c811598242846fb8b31d68b5329b9a61e5954994de4953`,
@@ -113,3 +113,94 @@ The matched Terra replay returned a score identical to the local timing
 call. All four concurrent scores had the serial digest. The smallest
 margins were 2.81 s for the program, 3.93 s for the target and 56.16 s
 for the concurrent scores.
+
+## Local C1 and C2 replays
+
+The candidate worktree at `3f4027eb` ran Linux x86-64, CPython 3.12.13,
+arris 0.15.0, NumPy 2.3.4 and reward version 1. C1 and both C2 corpora
+used four workers and the frozen inputs. The rescore ran with
+`arris-gym rescore benchcad --workers 4 --program-timeout 15 --score-timeout 60`.
+The C2 runs used `tools/cq_corpus.py --replay-oracle-rows` with the full
+verdict files and deadlines of 240 s for BenchCAD and 30 s for CAD-Recode.
+
+### C1 self-rescore
+
+All 300 rows returned `ok` with exact IoU 1. The mean reward is
+`0.9645609971924419`. `tools/rescore_diff.py` found version changes on all
+300 rows. Comparing after removing version fields found 179 changes to
+the measures score and 42 last-bit changes to reward. Program, target,
+candidate and STEP digests match the control on all rows.
+
+Fidelity independently agrees on all 300 programs without verdicts.
+293 fidelity rows change a measure delta and seven change only versions.
+The nine C1 slice and target tests passed against an isolated copy with
+the candidate tables and pin. The fidelity digest is
+`44f70d09951b30b79e2c1531fd28da1e6785afe3beaac6f85865c4f35abbbbfa`.
+
+Candidate rescore digest
+`41c28d5bcd19b43c33d77709eb4b1d66090a6aa7897b344f53c19f70809f6344`.
+
+### CAD-Recode fidelity
+
+Reach is 968/968. The 918 agreements, 28 kernel refusals and 22
+`occt_wrong` disagreements match the control. There are zero Gym
+timeouts, unclassified rows and in-subset `cq_bug` rows. The oracle
+archive matches the frozen bytes. 852 rows change a measure delta and
+116 change only software versions.
+
+Candidate fidelity digest
+`9b1a0ea282128a071ab972fa625f73e2524667b84c3bdd7866bac80da6cfec73`.
+Frozen oracle digest
+`8d28ce1199f0b98f0878bdd63789fcfed2ee2e2648178b9a7289b17f2c1f195f`.
+
+### BenchCAD fidelity
+
+Reach is 15,656/17,900. All 17,900 rows were counted, with zero Gym
+timeouts, unclassified rows and in-subset `cq_bug` rows. The oracle
+archive matches the frozen bytes. The local execution took about 92
+minutes, with a slowest program of 27.54 s. All programs ran before
+the cached canonical pass removed five verdicts that the comparator
+rejected because their rows now agree.
+
+| Class | arris 0.14.0 | arris 0.15.0 |
+| --- | ---: | ---: |
+| `agree` | 13,106 | 13,112 |
+| `arris_bug` | 54 | 49 |
+| `arris_refusal` | 592 | 591 |
+| `cq_bug` | 2,243 | 2,243 |
+| `occt_wrong` | 1,903 | 1,903 |
+| `by_design` | 2 | 2 |
+
+4,496 rows change only software versions. 13,397 more change a measure
+delta. The other seven changes are as follows.
+
+- `bellows_004190_s20260505`, `bellows_004879_s20260505`,
+  `bellows_009976_s20260505` and `bellows_011849_s20260505` move
+  from `arris_bug` to `agree`. Both wheels build the reduced
+  notched frustum. The candidate's X extent is within 2.01e−7 of
+  ±9.8, while the control extends to ±10 with padding. The clipped-rim
+  calculation independently checks both kernels' bounds on each changed
+  corpus row. [Reduced frustum](../../tests/fixtures/regression/cq-revolved-cone-notches-bounds/README.md)
+- `spacer_ring_008375_s20260505` moves from `arris_bug` to
+  `agree`. The reduced slot's positive X maximum is 21.153099263730606
+  with padding, within the acceptance tolerance of the surviving
+  cylinder at the slot wall. Both bounds classes exercise the padded
+  refinement for fitted cone trims.
+  [Reduced slot](../../tests/fixtures/regression/cq-chamfer-slot-bounds/README.md) ·
+  [Arris cone-trim refinement](https://github.com/arris-labs/arris/commit/7e5bfb30)
+- `mounting_plate_016379_s20260505` moves from `OpDegenerateError`
+  to `agree`. The reduction retains a bore, the intersecting slot
+  and the final chamfer. The candidate and pinned oracle agree on
+  volume, area, bounds and face count. The control still refuses the
+  junction.
+  [Reduced bore and slot](../../tests/fixtures/regression/cq-bore-slot-chamfer-junction/README.md)
+- `slotted_plate_010849_s20260505` remains `arris_refusal` with
+  `OpDegenerateError`. The old corner refusal named `+e120`,
+  `+e135` and `+v80`. The candidate reports a blend fit refusal
+  naming `+e22` and `+f60`. The frozen oracle row is invalid.
+  [Reduced slotted plate](../../tests/fixtures/regression/cq-slotted-plate-chamfer-after-fillet/README.md)
+
+Candidate fidelity digest
+`119a581f2248ec192b5bf0fa34f4dbe789f6cd0c8dffd3871d9fb314d01241d6`.
+Frozen oracle digest
+`db298f073af368bc5a73f6856134cd0c8bcafa4bb3a9f6a7911de668fd49136b`.
