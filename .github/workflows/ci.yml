@@ -39,6 +39,10 @@ jobs:
         if: matrix.os == 'ubuntu-24.04'
         run: uv sync --locked --project tools/oracle --python /usr/bin/python3.12
       - run: tools/gate.sh
+        env:
+          # Concurrent groups on native x86-64 timed out in otherwise passing
+          # geometry tests. Preserve the deadlines and the fixed test groups.
+          ARRIS_GATE_CAP: ${{ matrix.os == 'ubuntu-24.04' && '1' || '' }}
 
   # plans/m5-rescore step 9: the re-scored table on both architectures. Needs
   # the network (the pinned corpus), so it is not in the gate. Fails unless the

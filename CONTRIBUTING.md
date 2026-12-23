@@ -34,6 +34,8 @@ keeps modules together in three groups. Compound replay runs alone,
 module, including a new one, runs in the default group. The scheduler
 checks each test ID against independent collection and runs up to three
 groups within CPU affinity. Set `ARRIS_GATE_CAP=1` to run one group at a time.
+The native x86-64 CI gate uses that cap to keep concurrent test groups
+from competing with deadline-bound geometry workers.
 
 A failed group prints its log when it finishes. Check the fixed-order
 summary and the evidence path printed by the gate for logs and reports.
