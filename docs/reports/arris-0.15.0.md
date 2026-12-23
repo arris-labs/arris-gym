@@ -392,3 +392,112 @@ and grading version 2 credits 0/5.
 [Directed-use tests](../../tests/describe/test_grader_evidence.py) ·
 [Arris ADR-0152](https://github.com/arris-labs/arris/blob/v0.15.0/docs/adr/0152-decode-cardinal-cylinder-trims.md) ·
 [Arris ADR-0153](https://github.com/arris-labs/arris/blob/v0.15.0/docs/adr/0153-certify-cardinal-plate-trims.md)
+
+## Cross-architecture verification
+
+All 26 jobs across the seven workflows passed at
+[`2ccfa38b80f0dd14bcf7ae0305a3aa536d2ec71b`](https://github.com/arris-labs/arris-gym/commit/2ccfa38b80f0dd14bcf7ae0305a3aa536d2ec71b)
+on `plan/bump-arris-0-15`. They used native Linux x86-64 and aarch64
+runners with locked arris 0.15.0 and NumPy 2.3.4. Both gate jobs used
+Ubuntu 24.04. C1, C2 and
+Vision2Code used four workers. The compound and validation workflows
+used one worker and completed their timing jobs before the full replays.
+
+- Both CI gates passed `uv sync --locked` and `tools/gate.sh`, including
+  the reconstruction tests. The three [C4 digests](#c4-reconstruction-readback)
+  reproduced with four undecided attempts and one syntax failure, for 0/5
+  credit under grading version 2.
+- `tools/rescore_diff.py` found both [C1 tables](#c1-self-rescore) equal
+  to the local candidate table. All 300 programs returned exact self-IoU
+  1. Replay wall time was 251.09 s on x86-64 and 191.14 s on aarch64.
+- Both [C2 fidelity tables](#local-c1-and-c2-replays), frozen oracle rows
+  and reports matched the local evidence. BenchCAD counted 17,900 inputs,
+  with reach 15,656 and 13,112 agreements. CAD-Recode counted 968 inputs,
+  with reach 968 and 918 agreements. Both had zero timeouts, unclassified
+  rows and in-subset `cq_bug` rows.
+- All eleven [Vision2Code](#vision2code) Gym and comparison digest pairs
+  and their tables matched the local candidate. The [frozen retries](#frozen-retries)
+  reproduced the attempt rows and comparison at all four budgets.
+- The [compound and validation replays](#compound-step-and-validation-replays)
+  matched the local canonical rows and digests, including the timing
+  selections. The two worm-screw controls completed in 713.90 s on
+  x86-64 and 733.67 s on aarch64. The full compound replays took
+  3,333.31 s and 4,037.32 s respectively. The Cadrille timing jobs passed the
+  Manifold prism control with at least 3.99 s of headroom across the
+  bounded stages. There were zero Gym timeouts.
+
+### Gate concurrency
+
+The initial candidate `b429a871` hit 5 s worker deadlines in all three
+x86-64 attempts. The first timed out on CAD-Recode stem `983`. The
+second timed out on BenchCAD flanged tee `000436` and the Vision2Code
+expansion Terra program `lobed_knob_007894_s20260505`. The third timed
+out on stem `983` and the XZ tee case `16.915-16.7-13.85-14.065-XZ`.
+The matching aarch64 gate passed. The full CAD-Recode reference replay
+imported stem `983` in 3.61 s on x86-64 and 2.94 s on aarch64 under
+the calibrated 10 s deadline with the pinned row. All 24 replay and
+timing artifacts from the initial candidate matched the corresponding
+local outputs.
+[x86-64 attempt 1](https://github.com/arris-labs/arris-gym/actions/runs/51328340463/job/158568841538) ·
+[x86-64 attempt 2](https://github.com/arris-labs/arris-gym/actions/runs/51328340463/job/158583215572) ·
+[x86-64 attempt 3](https://github.com/arris-labs/arris-gym/actions/runs/51328340463/job/158596319937)
+
+The first three affected tests passed locally in sequence, including
+with the process pinned to one logical CPU. Running the same three
+tests concurrently on one logical CPU reproduced the target timeout
+on `983` and a worker timeout on the flanged tee. The x86-64 CI gate
+uses the existing `ARRIS_GATE_CAP=1` setting under
+[ADR-0056](../adr/0056-split-the-offline-gate-into-fixed-pytest-groups.md)
+to run its fixed groups one at a time with the same deadlines. The local
+pre-commit gate passed every group and the offline oracle suite at that cap.
+The x86-64 CI gate ran all pytest groups in 1,521 s and passed 69 offline
+oracle tests with the two recorded xfails.
+
+### Native jobs and artifacts
+
+The job links show whole-job durations. The ZIP hashes include runner
+metadata and timings. Each downloaded archive matched its GitHub
+artifact hash.
+
+| Check | x86-64 job | aarch64 job |
+| --- | --- | --- |
+| Locked gate and C4 | [1701 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485172/job/158623918030) | [790 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485172/job/158623917789) |
+| C1 self-rescore | [270 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485172/job/158623918237) | [205 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485172/job/158623918157) |
+| BenchCAD fidelity | [4573 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485321/job/158623916216) | [2285 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485321/job/158623915875) |
+| CAD-Recode fidelity | [82 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485321/job/158623916352) | [70 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485321/job/158623916329) |
+| Vision2Code and frozen retries | [447 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485262/job/158623916244) | [368 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485262/job/158623915985) |
+| Compound timing | [730 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485167/job/158623915809) | [748 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485167/job/158623915427) |
+| Compound targets | [3355 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485167/job/158632564573) | [4058 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485167/job/158632564429) |
+| Reference timing | [37 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485261/job/158623915565) | [31 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485261/job/158623916018) |
+| CAD-Recode references | [192 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485261/job/158624415754) | [115 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485261/job/158624415706) |
+| CAD-Recode model timing | [75 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485285/job/158623916275) | [65 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485285/job/158623915798) |
+| CAD-Recode model | [232 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485285/job/158624860088) | [350 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485285/job/158624860179) |
+| Cadrille timing and Manifold control | [257 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485180/job/158623916264) | [292 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485180/job/158623915514) |
+| Cadrille | [1911 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485180/job/158627353942) | [2200 s](https://github.com/arris-labs/arris-gym/actions/runs/51344485180/job/158627353806) |
+
+| Downloaded artifact | SHA-256 of archive |
+| --- | --- |
+| [rescore-ubuntu-24.04-arm](https://github.com/arris-labs/arris-gym/actions/runs/51344485172/artifacts/17667877983) | `6b75d6caaf36d33a5609f64d9a1160ffd1ca96741d235ddbd49d4121e21c8dde` |
+| [rescore-ubuntu-latest](https://github.com/arris-labs/arris-gym/actions/runs/51344485172/artifacts/17666539247) | `a33655a194defe4e9da2511f8ad2dc130b816dd24c8d46062aca42fa24a0c6e9` |
+| [fidelity-benchcad-ubuntu-24.04-arm](https://github.com/arris-labs/arris-gym/actions/runs/51344485321/artifacts/17670946163) | `599e18c4f655b687ebc6e94b787a9384cafef8bb7ed32d4ff393cf7a33325733` |
+| [fidelity-benchcad-ubuntu-latest](https://github.com/arris-labs/arris-gym/actions/runs/51344485321/artifacts/17674001963) | `4827bed463ca3ebbe2596bf2eb046f22c7891aff72ad1e0609592ec5203190e9` |
+| [fidelity-cadrecode-ubuntu-24.04-arm](https://github.com/arris-labs/arris-gym/actions/runs/51344485321/artifacts/17667981037) | `fe715301a5e98c4919e9dedff9b93f80944932c75f663c061b7e22a38b0b8615` |
+| [fidelity-cadrecode-ubuntu-latest](https://github.com/arris-labs/arris-gym/actions/runs/51344485321/artifacts/17668580115) | `377ed0c34c01ffe22472aab971c412fb45df6175ddf90293ae01ab7fada2c853` |
+| [arris-0.15.0-replay-ubuntu-24.04](https://github.com/arris-labs/arris-gym/actions/runs/51344485262/artifacts/17667599487) | `e5aecfbe9b01eaf5831b143f37de268d148bd7aeafc3b6fcfe94a9c6c8aaca0c` |
+| [arris-0.15.0-replay-ubuntu-24.04-arm](https://github.com/arris-labs/arris-gym/actions/runs/51344485262/artifacts/17667744144) | `7a885079c9c9206fdabe985ddbf2c4799cf73b95f7520134e742800e554f1cb1` |
+| [compound-replay-ubuntu-24.04-arm](https://github.com/arris-labs/arris-gym/actions/runs/51344485167/artifacts/17675180497) | `e50162bf2fda66f66ea8ffa7b04f8c339c2695bbb8497a3742b7dbb1be3e4711` |
+| [compound-replay-ubuntu-latest](https://github.com/arris-labs/arris-gym/actions/runs/51344485167/artifacts/17673098657) | `b070ae0ce752fecd9f6abbcfdbdd4acecef087e1d818e68d0372fe5de152b2f0` |
+| [compound-timing-ubuntu-24.04-arm](https://github.com/arris-labs/arris-gym/actions/runs/51344485167/artifacts/17668027245) | `ab88301bcd007e76c0137b08c60f2c4571664f4455fb2ce6cbb5d5f070ffe06e` |
+| [compound-timing-ubuntu-latest](https://github.com/arris-labs/arris-gym/actions/runs/51344485167/artifacts/17668246747) | `b512632958fad081abd734fa2aeada651198478835f810bfe5848176c8d4f05c` |
+| [cadrecode-replay-ubuntu-24.04-arm](https://github.com/arris-labs/arris-gym/actions/runs/51344485261/artifacts/17667317551) | `4a669f04f8a969592cf12be99f08db2662f36b6da31f783a33cb312dc21eadd8` |
+| [cadrecode-replay-ubuntu-latest](https://github.com/arris-labs/arris-gym/actions/runs/51344485261/artifacts/17668850044) | `4b863b147d0ec2b33d4bac9aa4e1e139b6e7643de11e479f4415c2ddce0a9c8b` |
+| [cadrecode-timing-ubuntu-24.04-arm](https://github.com/arris-labs/arris-gym/actions/runs/51344485261/artifacts/17668240234) | `41a650925c5aff83534bfeb1cb4d07de48625e16d5ed7be03d97e00ccfd67095` |
+| [cadrecode-timing-ubuntu-latest](https://github.com/arris-labs/arris-gym/actions/runs/51344485261/artifacts/17668111278) | `4423530efd6fd175a255b5f26eeb7fa7f4cf9140d3c91e409615a09ba1d86c45` |
+| [cadrecode-model-replay-ubuntu-24.04](https://github.com/arris-labs/arris-gym/actions/runs/51344485285/artifacts/17667559270) | `50120ea63faae2ed1082e89388017752cd10d7d8e87b0418508ee20aa20f211e` |
+| [cadrecode-model-replay-ubuntu-24.04-arm](https://github.com/arris-labs/arris-gym/actions/runs/51344485285/artifacts/17668256302) | `0e936dd88ed5148dd240b403c59caa5743e74fcf934781da4f8ac4163af63d7d` |
+| [cadrecode-model-timing-ubuntu-24.04](https://github.com/arris-labs/arris-gym/actions/runs/51344485285/artifacts/17667492051) | `82682d4198e2ecb40da7870f41dfce136656f63b0bc1f418eb54a9562efb99e7` |
+| [cadrecode-model-timing-ubuntu-24.04-arm](https://github.com/arris-labs/arris-gym/actions/runs/51344485285/artifacts/17667157191) | `b2fb4e6122d3f3e02b4bc90a8e8e50c71b3aab83ef7fe7188f718518acfc26d4` |
+| [cadrille-replay-ubuntu-24.04](https://github.com/arris-labs/arris-gym/actions/runs/51344485180/artifacts/17671350929) | `0160d759afd7dae97ab127d055e1fc13fa63b9a9c3461e8ae631e23a5ac7b000` |
+| [cadrille-replay-ubuntu-24.04-arm](https://github.com/arris-labs/arris-gym/actions/runs/51344485180/artifacts/17671805184) | `4b9c3ee72f360e797da0ab669956e07de16fe7aa66e56646a5e0b26eb9fedac0` |
+| [cadrille-timing-ubuntu-24.04](https://github.com/arris-labs/arris-gym/actions/runs/51344485180/artifacts/17668135800) | `a571c03a65d31a7d7cea88fe312ae2136147d3c4b5aae1e7afcd1e0455b5f11c` |
+| [cadrille-timing-ubuntu-24.04-arm](https://github.com/arris-labs/arris-gym/actions/runs/51344485180/artifacts/17667981701) | `f5535fd38305496d22f83762cf5de0351a874aa33f315be91fdf82a4bd795996` |

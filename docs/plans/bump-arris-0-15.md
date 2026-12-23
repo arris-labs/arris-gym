@@ -81,7 +81,7 @@ Grades are tiers under `.agents/tiers.md`.
   `test_grader_evidence.py` with the trim controls below. Run
   `uv run --locked pytest -q tests/describe`. Record the per-body findings
   alongside the three C4 digests. Keep raw chart counterexamples.
-- [ ] Step 7 **[2]** **[CI]** **[conductor-run]** — Verify the gate and
+- [x] Step 7 **[2]** **[CI]** **[conductor-run]** — Verify the gate and
   full matrix at one candidate SHA on both architectures. Compare downloaded
   canonical rows and digests with local evidence. Record job links and
   hashes. Resolve discrepancies and repeat affected checks before merge.
@@ -148,3 +148,8 @@ Grades are tiers under `.agents/tiers.md`.
 - *Settled* in step 5. Use the existing target policy. The replay report
   records the changed admitted targets, the independent checks on disputed
   CAD-Recode targets and the typed outcomes of the former torsion-spring crashes.
+- *Settled* in step 7. Use the existing single-group cap in native x86-64
+  CI to avoid worker timeouts observed with concurrent gate groups.
+  All native jobs passed on `2ccfa38b`, and the
+  [verification report](../reports/arris-0.15.0.md#cross-architecture-verification)
+  records the matching replay artifacts.
