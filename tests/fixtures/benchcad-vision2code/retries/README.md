@@ -4,7 +4,7 @@
 Gym program diagnostics. The preparation command replays all 300 originals
 with four workers, the default 5 s program and target deadlines and a 60 s
 scoring deadline. It verifies the six Gym digests and the pinned comparison
-digests under the historical Gym package label, and compares the eleven
+digests under the Gym package label for the selected arris pin, and compares the eleven
 eligibility records byte for byte with this file. The staged bundles retain
 the original predictions, upstream grades, STEP files and PNGs.
 
@@ -20,7 +20,8 @@ The underlying BenchCAD tasks are by the BenchCAD authors and licensed
 predictions carry OpenAI API terms.
 [BenchCAD](https://huggingface.co/datasets/BenchCAD/BenchCAD) ·
 [Matched capture](../matched/README.md) · [Expansion capture](../expansion/README.md) ·
-[arris 0.14.0 evidence](../arris-0.14.0/README.md)
+[arris 0.14.0 control](../arris-0.14.0/README.md) ·
+[arris 0.15.0 replay](../../../../docs/reports/arris-0.15.0.md#frozen-retries)
 
 ## Live retry capture
 
@@ -38,7 +39,9 @@ files hold the extracted text and Gym execution observations.
 x86-64 with the locked oracle and BenchCAD checkout pinned in `grades.json`.
 To regenerate the grades, run `grade-retries` against that checkout and
 compare both files. The offline replay reads the frozen grades and regenerates
-the three files under `replay/`.
+the three files for the installed pin. The committed `replay/` holds
+the 0.14.0 control. On 0.15.0 check the attempt and comparison digests
+against the [native replay](../../../../.github/workflows/vision2code-arris-0.15.0-replay.yml).
 
 ```sh
 V=tools/benchcad/vision2code.py
@@ -49,9 +52,11 @@ uv run --locked --offline python "$V" grade-retries \
 cmp "$W/grades/upstream.jsonl" "$R/upstream.jsonl"
 cmp "$W/grades/grades.json" "$R/grades.json"
 uv run --locked --offline python "$V" replay-retries --capture "$R" --out "$W/replay"
-for name in attempts.jsonl comparison.json comparison.md; do
-  cmp "$W/replay/$name" "$R/replay/$name"
-done
+(cd "$W/replay" && printf '%s  attempts.jsonl\n' \
+  1f33c96f706ed1d24cc600c3658f2d9b84b8eb39325cbee45f434593af584a04 | sha256sum -c -)
+jq -e '.attempts_sha256 == "1f33c96f706ed1d24cc600c3658f2d9b84b8eb39325cbee45f434593af584a04"
+  and .digest == "d6b873ad2f38a4ea805c94f73afc0bb20f2c63e6cd5c8a494011f69fdc5eaf7d"' \
+  "$W/replay/comparison.json"
 ```
 
 The grade manifest binds the dispatch journal, dated rates, observed

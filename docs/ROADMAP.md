@@ -176,6 +176,7 @@ their papers. The pinned evidence covers the
 [one-shot comparison](reports/benchcad-vision2code-model-comparison.md),
 [held-out expansion](reports/benchcad-vision2code-expansion.md),
 [arris 0.14.0 replay](reports/arris-0.14.0.md#cross-architecture-verification),
+[arris 0.15.0 replay](reports/arris-0.15.0.md#cross-architecture-verification),
 [retry replay](reports/benchcad-vision2code-retries.md),
 [compound targets](reports/benchcad-compound-step-targets.md#calibrated-replay-verification),
 [CAD-Recode references](reports/cadrecode-validation-references.md),
@@ -199,12 +200,14 @@ reconstruction tests and both digest pins in the native gates
 ([x86-64](https://github.com/arris-labs/arris-gym/actions/runs/50546812229/job/155966725761),
 [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/50546812229/job/155966725813)).
 
-The [grading version 2 diagnostic replay](../tests/fixtures/reconstruction/README.md#grade-verification)
-reproduces on x86-64 and aarch64 at `cb5d9f9e`. Both gates match all three
-pins. The five attempts yield four undecided comparisons and one syntax
-failure for a lower bound of 0/5. Vertical cylinders need exact trim
-images at seams and shared edges and coverage of axial subdivisions.
-Two-bore plates need exact world trim evidence for the cap and bore rim.
+On arris 0.15.0 the [native replays](reports/arris-0.15.0.md#cross-architecture-verification)
+at `2ccfa38b` reproduce C1–C3 and all three C4 digests on x86-64 and
+aarch64. The [readback probe](reports/arris-0.15.0.md#c4-reconstruction-readback)
+confirms exact world trim images for each face of the four cylinder
+and three two-bore plate controls. Gym still needs to prove that the
+regions cover the same boundary across seams and subdivisions.
+Grading version 2 credits 0/5 attempts, with four undecided comparisons
+and one syntax failure.
 Both families are deferred under [ADR-0061](adr/0061-grade-proven-reconstruction-boundary-agreement.md)
 and [ADR-0062](adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md).
 Grader acceptance and the editability track remain open.

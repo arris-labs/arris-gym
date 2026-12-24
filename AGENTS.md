@@ -45,10 +45,9 @@ architectures (ADR-0030). **0.4.1 published** (2026-12-13).
 architectures and count every frozen input, with zero unclassified fidelity
 rows on arris 0.14.0 (ADR-0031 to ADR-0059).
 **0.5.0 published** (2026-12-18).
-**C4 open.** Descriptions and the version 2 diagnostic replay reproduce
-on x86-64 and aarch64. The replay credits 0/5 (four undecided, one syntax
-failure). Vertical cylinders and two-bore plates lack exact trim evidence
-(ADRs 0060–0062).
+**C4 open.** On arris 0.15.0 all frozen replays reproduce on x86-64 and
+aarch64, and the cylinder and plate probes confirm per-face world trim
+images, but grading version 2 still credits 0/5 pending proof across regions.
 [Grader acceptance and editability remain open](docs/ROADMAP.md#c4--editability-and-b-rep-reconstruction).
 
 ## Rules that are not derivable from the code

@@ -973,3 +973,19 @@ BENCHCAD_ARRIS_0_14_0_BEFORE="$control" \
 
 [CI verification](../../docs/reports/arris-0.14.0.md#cross-architecture-verification) ·
 [Pin replay report](../../docs/reports/arris-0.14.0.md#vision2code-replay)
+
+### arris 0.15.0 replay
+
+Run the [eleven arms](#translation-replay) with the locked wheel.
+Use the 0.14.0 replay directory as `$control` and the fresh output
+as `$root/replay`. The test checks both digest pairs for each arm and
+compares changed rows by official ID against the frozen inputs.
+
+```sh
+BENCHCAD_ARRIS_0_15_0_BEFORE="$control" \
+  BENCHCAD_ARRIS_0_15_0_REPLAY="$root/replay" \
+  uv run --locked --offline pytest tests/test_benchcad_arris_0_15_0_replay.py
+```
+
+[Native verification](../../docs/reports/arris-0.15.0.md#cross-architecture-verification) ·
+[Frozen retry checks](../../tests/fixtures/benchcad-vision2code/retries/README.md#retry-grades-and-replay)

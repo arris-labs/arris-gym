@@ -7,6 +7,7 @@ ideas keep one line below with the reason, so the same idea is not
 re-brainstormed. A *measured* defect is not a raw idea: it goes under
 [Findings](#findings) below, in the fixed shape.
 
+- Check that the [two dangling section edges](reports/arris-0.15.0.md#benchcad-compound-step-targets) receive ordinary target verdicts when arris resolves the spring arrangement failures.
 - Extend the [cap center check](../tests/describe/test_grader_evidence.py) to the [single-bore reproducer](../tests/fixtures/regression/arris-bore-cap-trim-center/) so a readback assertion cannot mask the expected one-ULP offset.
 - Consider revalidating durable Vision2Code retry observations with the pinned extractor and a fresh Gym worker when resuming a capture after an interruption.
 - Consider requiring the private reconstruction reader's surface histogram to agree with the decoded face kinds before adding callers that accept externally authored descriptions.
@@ -103,16 +104,15 @@ A defect a run measured, one block each:
 
 ### reconstruction-exact-trim-evidence
 
-- Vertical cylinder trims need exact shared images for angular and axial
-  subdivisions. Two-bore plates need exact agreement between the cap trim
-  and bore rim in world coordinates.
-- The [version 2 diagnostic replay](../tests/fixtures/reconstruction/README.md#grade-verification)
-  reproduced at `cb5d9f9e` on x86-64 and aarch64. Four comparisons were
-  undecided and one candidate failed with `syntax`, for a 0/5 lower bound.
-- Reproduce with `uv run --locked pytest -q tests/describe`.
-- Both families are deferred. Revisit admission when arris can establish the
-  required trim images. [Plate evidence](adr/0061-grade-proven-reconstruction-boundary-agreement.md#plate-proof-deferred) and
-  [cylinder evidence](adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md).
+- Arris 0.15.0 supplies [per-face world trim images](reports/arris-0.15.0.md#c4-reconstruction-readback)
+  for all seven cylinder and plate controls. The raw chart discrepancies
+  remain. Tied-caps returns incomplete evidence for face 0.
+- Prove equal boundary coverage across cylinder seams and angular and axial subdivisions.
+- Prove equal boundary coverage across plate caps and inward bore walls, including split bores, and distinguish shifted centers.
+- Reproduce with `uv run --locked pytest -q tests/describe`. Both families
+  remain deferred under [ADR-0061](adr/0061-grade-proven-reconstruction-boundary-agreement.md)
+  and [ADR-0062](adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md).
+  Grading version 2 credits 0/5 on both architectures.
 
 ### cadrille-sft-296-sketch-union
 
@@ -205,7 +205,7 @@ merging and usable joined boundaries.
 - Reproduce — `uv run --locked pytest --runxfail tests/test_regression.py -k arris-box-oracle-minimum`.
 - Measured — Width `nextafter(1e-7, inf)` with the other sides 3 and 4.
   The closed form and locked oracle give one six-face solid.
-- State — [Strict regression](../tests/fixtures/regression/arris-box-oracle-minimum/).
+- Fixed on arris 0.15.0. The [thin box](../tests/fixtures/regression/arris-box-oracle-minimum/) passes Full validation.
   Filed with arris in `../arris/docs/ideas/box-checker-thin-face-area.md`.
 
 ### oracle-empty-cut
@@ -228,11 +228,10 @@ merging and usable joined boundaries.
 
 ### step-compound-volume
 
-- Fix volume additivity when the pinned wheel combines the two separated
-  chamfered plates from the BenchCAD export `hollow_tube_013566_s20260505`
-  at revision `5919f578ab09ec283603a082fab07c7639ab56eb`. The residual
-  appears before body serialization, and ADR-0048 keeps the target
-  ineligible. [Strict regression](../tests/fixtures/regression/step-compound-volume/)
+- Fixed on arris 0.15.0. Combining the separated chamfered plates in
+  `hollow_tube_013566_s20260505` preserves their summed volume exactly.
+  The checked target passes ADR-0048.
+  [Volume control](../tests/fixtures/regression/step-compound-volume/)
 
 ### compound-omission-iou
 
@@ -241,7 +240,7 @@ merging and usable joined boundaries.
   with arris 0.14.0. The closed form is 0.5 for either omission.
 - Seen — Step 7 of the compound STEP targets plan.
 - Reproduce with `uv run --locked --offline pytest -rx tests/test_benchcad_compound_replay.py -k compound_omission_iou`.
-- State — The strict xfail requires 0.5 for both candidates.
+- State — Fixed on arris 0.15.0. Both omissions score exactly 0.5.
   [Omission regression](../tests/fixtures/regression/compound-omission-iou/)
 
 ### compound-impeller-check-deadline
@@ -261,9 +260,10 @@ merging and usable joined boundaries.
   torsion spring targets, four internal worm screw refusals, and changed
   volume or centroid after combining separated pieces on 11 targets.
 - Seen — Step 9 of the compound STEP targets plan, using arris 0.14.0.
-- State — The reader counts and rejects these failures. The regressions
-  exercise the frozen STEP inputs and require checked geometry or a typed
-  target verdict as appropriate.
+- State — On arris 0.15.0 all 51 springs return typed outcomes, with
+  22 overlaps, 21 unsupported operations and eight internal refusals.
+  Worm screw sections and spring arrangements remain open. The flat link,
+  knob and torus link controls pass. [Replay](reports/arris-0.15.0.md#benchcad-compound-step-targets) ·
   [Regression fixtures](../tests/fixtures/regression/compound-target-kernel-failures/) ·
   [Timing evidence](reports/benchcad-compound-step-targets.md#deadline-calibration) ·
   [Arris consumer idea](../../arris/docs/ideas/benchcad-compound-target-kernel-failures.md)
@@ -396,6 +396,7 @@ merging and usable joined boundaries.
   draws at its own diagonal and hits the same class of mesh refusal when
   a detached unit box changes the chord.
 - Reproduce with `uv run --locked pytest tests/test_picture.py -k sketch_cut_at_a_shared_ruling`.
+- Fixed on arris 0.15.0. The reduced cut renders at the original chord.
 - The picture failure and the collar and blade bounds reductions are filed in
   `../arris/docs/ideas/arris-gym-0-14-bounds-and-tessellation.md`.
   [Reduced picture fixture](../tests/fixtures/regression/cq-sketch-contact-394/).
@@ -407,7 +408,7 @@ merging and usable joined boundaries.
   architectures. The reduced predictions reproduce the errors when
   self-scored. The arris follow-up is
   `../arris/docs/ideas/cadrecode-prediction-score-tessellation.md`.
-  [Strict regression fixtures](../tests/fixtures/regression/cadrecode-prediction-score/).
+- Fixed on arris 0.15.0. The [three reductions](../tests/fixtures/regression/cadrecode-prediction-score/) score exact self-IoU 1 and the full predictions have paired IoUs.
 
 ### spindle-torus-revolve
 - What: arris refuses a revolve of an arc that stays on one side of the axis while its circle crosses it (the outer part of a spindle torus), `OpDegenerateError` "an arc's circle crosses the revolve axis: a spindle torus"; Open CASCADE builds it, V = pi (236 + 225 pi - 225 asin(4/5)) / 3 on the fixtures; the horn-torus finding (a circle that touches the axis) is its neighbour
@@ -439,7 +440,7 @@ merging and usable joined boundaries.
 - Seen again: plans/lift-edges-and-blends step 7c: 81 `clevis_pin` programs (a cylinder chamfered at both rims, one or two cross holes; bounds 1e-3 to 5e-3 wide, the oracle's volume to 2.2e-5 off) and `spacer_ring_008375` (a chamfered ring slotted to a floor inside its thickness: the slot's walls cut the chamfer's cone in two NURBS hyperbolas, x max 0.037 past the part)
 - State: arris 0.14.0 passes the reduced transverse bore. Two end-drilled
   shaft collars still have loose bounds where the bore crosses the
-  filleted end. The chamfer-slot fixture also remains a strict xfail.
+  filleted end. The chamfer-slot fixture passes on arris 0.15.0.
   [Filleted collar](../tests/fixtures/regression/cq-cross-hole-through-filleted-rims/) ·
   [Chamfer slot](../tests/fixtures/regression/cq-chamfer-slot-bounds/).
 
@@ -447,9 +448,12 @@ merging and usable joined boundaries.
 - What: a blind cut clips a conical rim, but the reported X bounds still extend to the uncut rim.
 - Where: arris 0.12.0 `Model.bounds(body)`, read by the sandbox into `Measures.bounds`.
 - Seen: the BenchCAD 0.12.0 replay at revision `5919f578ab09ec283603a082fab07c7639ab56eb`, detailed in `tests/fixtures/c2/benchcad/measure-replay.md`.
-- Reproduce: `uv run --locked pytest --runxfail tests/test_regression.py -k cq-revolved-cone-notches-bounds`.
+- Reproduce with `uv run --locked pytest -rx tests/test_regression.py -k "cq-revolved-cone-notches-bounds or cq-bellows-clipped-flange-bounds"`.
 - Measured: 40 `bellows` programs exceed the constructed extents. The reduced case gives X ≈ ±10.000000115 against the closed form ±9.8.
-- State: strict `xfail`, `regression/cq-revolved-cone-notches-bounds`. Reported in `../arris/docs/ideas/revolved-cone-notch-bounds.md`.
+- On arris 0.15.0 the frustum and four corpus rows pass. The other
+  36 rows still exceed their constructed bounds. The [clipped flanges](../tests/fixtures/regression/cq-bellows-clipped-flange-bounds/)
+  reach about 15.159747 mm, while the wheel reports about 15.19 mm.
+  [Arris investigation](../../arris/docs/ideas/revolved-cone-notch-bounds.md)
 
 ### Tangent cylinder bore
 

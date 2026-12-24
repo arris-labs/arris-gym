@@ -115,15 +115,15 @@ The small sample and different token budgets limit model comparisons.
 
 ### Which multi-piece STEP targets can Gym read?
 
-In the [compound STEP replay][compound], Gym verified 86 of 827 targets.
-Of those, 83 also passed BenchCAD's preflight checks. The replay used a
-1,800-second deadline per target and counted all 51 worker crashes.
+In the [compound STEP replay][compound], Gym verified 157 of 827 targets.
+Of those, 145 also passed BenchCAD's preflight checks. With a 1,800-second
+deadline per target, the replay recorded zero crashes and zero timeouts.
 
 ### How often do both graders score point-cloud reconstructions?
 
 On the 968-input CAD-Recode validation split, both graders returned IoU
-for 25 original CAD-Recode predictions, 486 Cadrille SFT predictions and
-673 Cadrille RL predictions. The Cadrille checkpoints share the same
+for 28 original CAD-Recode predictions, 545 Cadrille SFT predictions and
+744 Cadrille RL predictions. The Cadrille checkpoints share the same
 input clouds. The original model uses its own cloud recipe. Both CI
 architectures reproduced every row with zero timeouts.
 [CAD-Recode replay][cadrecode-model] · [Cadrille replay][cadrille]
@@ -146,7 +146,7 @@ Dual-licensed under [MIT][mit] or [Apache-2.0][apache], at your option.
 [replay]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/arris-0.15.0.md
 [vision]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/arris-0.15.0.md#vision2code
 [matched]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/benchcad-vision2code-model-comparison.md
-[compound]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/benchcad-compound-step-targets.md
+[compound]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/arris-0.15.0.md#benchcad-compound-step-targets
 [cadrecode-model]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/cadrecode-validation-model-rescoring.md
 [cadrille]: https://github.com/arris-labs/arris-gym/blob/main/docs/reports/cadrille-validation-rescoring.md
 [tolerances]: https://github.com/arris-labs/arris-gym/blob/main/docs/adr/0005-the-agreement-tolerance-is-set-from-a-calibration-set.md

@@ -8,6 +8,6 @@ geometry controls. It also moves the candidate to the other cube.
 The intersection volume is one and the union volume is two for either
 candidate, giving IoU 0.5. With arris 0.14.0 both omissions take the
 exact route and return `0.49999999999999994`. The regression asserts
-the closed form. The companion test pins the observed values and
-checks that the pair containing both cubes scores exactly one.
+the closed form. On arris 0.15.0 both omissions score exactly 0.5
+and the pair containing both cubes scores exactly one.
 [Reproduction](../../../test_benchcad_compound_replay.py)

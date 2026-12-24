@@ -11,9 +11,9 @@ The oracle's STEP data digest matches the upstream reduction.
 
 `render.py` adds a detached unit box at `(0, -100, 0)`. The box increases
 the body diagonal and therefore the default picture chord. The result
-passes body validation. At this chord the kernel reports
+passes body validation. At this chord arris 0.14.0 reports
 `MeshFaceError` for a crossing polygon segment during tessellation.
-The strict xfail in `test_picture.py` requires `dump_png` to draw the
+The regression in `test_picture.py` requires `dump_png` to draw the
 checked body.
 With the box at `(0, -75, 0)` or `(0, -110, 0)`, the picture succeeds.
 [Pin report](../../../../docs/reports/arris-0.14.0.md#cad-recode)

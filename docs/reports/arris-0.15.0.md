@@ -40,8 +40,8 @@ fields on both wheels.
 A radius-2, height-3 vertical cylinder built via `Sandbox.run` was read
 into a fresh 0.15.0 model. Full check passed with zero unchecked items.
 `Model.world_trim_images` returned complete evidence with three regions.
-The query is new in 0.15.0. Directed-use and unsupported-body controls
-remain for step 6.
+The query is new in 0.15.0. The [readback controls](#c4-reconstruction-readback)
+cover directed uses and an unsupported body.
 
 The candidate target tests record two changes against the control
 expectations. The hollow-tube target now passes the existing volume
@@ -60,8 +60,8 @@ Both omission assertions marked strict xfail pass on the candidate, as
 do the torsion-spring verdict assertion and the checked-target assertions
 for `flat_link_009653_s20260505`, `knob_008648_s20260505` and
 `torus_link_017596_s20260505`. The worm-screw assertion remains an
-expected failure. These local results leave the full replay and
-cross-architecture checks for subsequent steps.
+expected failure. The [native verification](#cross-architecture-verification)
+covers the full replays with the revised expectations.
 
 [Hollow-tube volume fixture](../../tests/fixtures/regression/step-compound-volume/README.md) ·
 [Middle hinge tangency fixture](../../tests/fixtures/regression/step-hinge-tangency/README.md) ·
@@ -132,6 +132,8 @@ the measures score and 42 last-bit changes to reward. Program, target,
 candidate and STEP digests match the control on all rows.
 
 Fidelity independently agrees on all 300 programs without verdicts.
+Each committed C1 entry matches the corresponding entry in the
+BenchCAD C2 table reproduced on both architectures.
 293 fidelity rows change a measure delta and seven change only versions.
 The nine C1 slice and target tests passed against an isolated copy with
 the candidate tables and pin. The fidelity digest is
@@ -200,7 +202,8 @@ delta. The other seven changes are as follows.
   naming `+e22` and `+f60`. The frozen oracle row is invalid.
   [Reduced slotted plate](../../tests/fixtures/regression/cq-slotted-plate-chamfer-after-fillet/README.md)
 
-Candidate fidelity digest
+Before the [bellows evidence update](#remaining-bellows-bounds), the
+intermediate fidelity digest was
 `119a581f2248ec192b5bf0fa34f4dbe789f6cd0c8dffd3871d9fb314d01241d6`.
 Frozen oracle digest
 `db298f073af368bc5a73f6856134cd0c8bcafa4bb3a9f6a7911de668fd49136b`.
@@ -369,7 +372,7 @@ reproduces the loose extent. The independently calculated extent is
 15.159747 mm, while the candidate reports about 15.19 mm, including
 padding. The new fixture supplies the evidence for the 36 existing
 verdicts. A repeat of those rows changes only their evidence paths.
-The final BenchCAD fidelity digest is
+The final BenchCAD fidelity digest on both architectures is
 `555e8ec415fea99cc1e9d6a3cd8521fe095fd2a153fbf8764aca273bc9ca2ec8`.
 [Reduced flanges](../../tests/fixtures/regression/cq-bellows-clipped-flange-bounds/README.md)
 

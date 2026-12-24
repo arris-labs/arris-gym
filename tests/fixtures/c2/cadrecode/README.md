@@ -61,7 +61,7 @@ the library's code licence does not replace it.
 
 ## The table
 
-`fidelity.json.gz` compares all 968 programs under `cq` on arris 0.14.0
+`fidelity.json.gz` compares all 968 programs under `cq` on arris 0.15.0
 with the committed oracle rows from CadQuery 2.3.0 and Open CASCADE 7.9.3.0.
 `arris-report.json` and `.md` carry the refusals. `reach-report.json`
 checks this table against the census and `cq.subset()`.
@@ -86,10 +86,10 @@ agreements are two successful builds. The 50 disagreements are 28
 `ok` on all 968. arris ends `ok` on 940 and `arris_refusal` on 28.
 
 The table digest is
-`dfa2e37f2eb63916237e5ffa86bc7f62286532b5d9d58a85e451a09abde9716f`.
+`9b1a0ea282128a071ab972fa625f73e2524667b84c3bdd7866bac80da6cfec73`.
 The oracle reports reproduce byte-for-byte, with uncompressed SHA-256
 `8d28ce1199f0b98f0878bdd63789fcfed2ee2e2648178b9a7289b17f2c1f195f`.
-[CI verification](../../../../docs/reports/arris-0.14.0.md#cross-architecture-verification) ·
+[CI verification](../../../../docs/reports/arris-0.15.0.md#cross-architecture-verification) ·
 [arris 0.14.0 comparison](../../../../docs/reports/arris-0.14.0.md#cad-recode)
 
 ### arris 0.12.0 control

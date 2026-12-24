@@ -489,7 +489,8 @@ STEP files, clouds, oracle rows and upstream grades. The regenerated
 tables retain their source attribution and licences. The retry
 baseline selects a verified record for its arris version while the
 captured retry history retains its diagnostic text.
-[Pin report](docs/reports/arris-0.15.0.md)
+[Pin report](docs/reports/arris-0.15.0.md) ·
+[Native jobs and archive hashes](docs/reports/arris-0.15.0.md#native-jobs-and-artifacts)
 
 The BenchCAD construction checks derive the clevis pin, shaft collar and
 piston measures from the frozen source programs. The pull-handle checks

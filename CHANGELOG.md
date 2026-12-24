@@ -7,7 +7,9 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 - Pin arris 0.15.0. Checked compound STEP targets preserve component
   volumes in more cases, some curved trims report tighter bounds, and
-  the tessellator can score more checked bodies. Result rows record the
+  more checked bodies tessellate successfully during scoring. A tangent
+  plate and tube can now return `runtime` for touching solids where the
+  kernel previously returned `arris_refusal`. Result rows record the
   new kernel version. Some measures and scores move under reward version 1.
 
 - `run` preserves text entity IDs in `ExecResult.refusal.entities` without

@@ -139,7 +139,7 @@ the original, turned-seam, angular split and axial split cylinders
 and all three two-bore plates. Tied-caps returns incomplete evidence
 with the boundary reason and face entity. The raw chart counterexamples
 remain in the suite and grading credit stays at 0/5.
-[Candidate replay report](../../../docs/reports/arris-0.15.0.md#c4-reconstruction-readback)
+[Native replay report](../../../docs/reports/arris-0.15.0.md#c4-reconstruction-readback)
 
 ### Grading version 1
 

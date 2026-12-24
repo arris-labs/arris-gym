@@ -12,8 +12,7 @@ The planar plate has its positive x face at 23.235 mm. The exterior
 cylinder axis is at x = 28.465 mm and its radius is 5.23 mm. The plate
 and outer cylinder are tangent along the tube's extent in the plate's
 face. Arris 0.14.0 reports `OpUnsupportedError` on the middle pair and
-point contact on the end pair. The desired interference for each
-reduction is `touching` with `curve` contact.
+point contact on the end pair. Arris 0.15.0 classifies both reductions as `touching` with `curve` contact.
 [Geometry test](../../../test_benchcad_compound_geometry.py)
 
 The reductions derive from BenchCAD code_gen

@@ -28,7 +28,7 @@ establishes how much evidence a successful combination provides.
 | `bounds-overlap` | A cube fits in the missing corner of an L-shaped prism with a gap of 1, even though its bounding box lies inside the prism's. |
 | `sealed-cavity` | A cubical shell and a separate box give two material pieces and three shells, volume 68 and area 152. |
 | Ball knob | The rod's world bounds agree with upstream. The sphere leaf has a rotation and solid #154 is refused for its vertex loop at #157. |
-| Hinge | All four identity leaves cover the four world-space bodies. Two plate/tube pairs report point contact and the middle plate/tube pair receives an `OpUnsupportedError`. |
+| Hinge | All four identity leaves cover the four world-space bodies. All three plate/tube pairs report curve contact. |
 
 For all combinations with body readback, the worker measures were equal
 before and after serialization. The absolute residuals against component
@@ -45,11 +45,11 @@ these observations and the two real exports below.
 The geometry command also reads two exports from the cohort using
 their manifest hashes. `gridfinity_bin_003403_s20260505` has two pieces
 under one identity root. Its combined readback has the same two pieces
-and two shells, with the volume residual at most 6.4 × 10⁻¹¹ mm³.
+and two shells, with the volume residual at most 10⁻¹² mm³.
 Its upstream meshes attribute all 44 triangles to the two pieces and
 its self-IoU is 1. `hollow_tube_013566_s20260505` has two separated
-pieces whose combined volume drifts from their sum before serialization.
-The checked readback reproduces that value.
+pieces. Their combined volume equals the component sum before and after
+checked readback.
 [Admission decision](../../../docs/adr/0048-admit-verified-compound-step-targets.md) ·
 [Volume regression](../regression/step-compound-volume/)
 
@@ -136,7 +136,9 @@ trace verifies transferred pieces and world-space triangle attribution.
 
 ## Frozen Gym replay
 
-`replay.json` records the x86-64 probe of all 827 IDs with one worker,
+### arris 0.14.0 control
+
+The historical replay records the x86-64 probe of all 827 IDs with one worker,
 the pinned arris 0.14.0 wheel and a shared 600 s deadline per target.
 Its canonical digest is
 `3df0ce585bd01ac231fbefcdb8e5f287584fdbcae5df42c7fbe81050d487a4ad`.
@@ -161,12 +163,11 @@ probe took 2,544.2 seconds summed over the sequential preflight jobs.
 
 ### arris 0.15.0 replay
 
-The active replay counts all 827 exports. It admits 157 checked targets,
+The active `replay.json` counts all 827 exports at 1,800 s per target. It admits 157 checked targets,
 with 145 eligible after upstream preflight. There are 330 policy
 rejections and 340 kernel refusals. The 51 former step-worker crashes
 have typed outcomes. The active digest is
 `904f1104cb8de4df6867bf2e7569d281387566743d99574313aa055cd77e9953`.
-The counts and digest above describe the arris 0.14.0 control.
 [Pin report](../../../docs/reports/arris-0.15.0.md#benchcad-compound-step-targets)
 
 ### Timing cases

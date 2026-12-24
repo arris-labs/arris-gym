@@ -15,6 +15,9 @@ the discrepancy. As a diagnostic on a copy, replacing the eight
 `−67.6300002` X coordinates with `−67.63` restores volume additivity
 and the closed form. The regression uses the original STEP bytes.
 
+On arris 0.15.0 the sum and combined volume agree exactly, within
+7.28e−11 mm³ of the closed form. The target passes checked readback.
+
 Regenerate the observations with the compound geometry command. The
 test asserts the desired closed form for the original combined body.
 The frozen input and captured evidence derive from BenchCAD code_gen

@@ -59,7 +59,7 @@ Candidate statuses are 15,058 `ok`, 2,243 `unsupported_api`, 591
 `555e8ec415fea99cc1e9d6a3cd8521fe095fd2a153fbf8764aca273bc9ca2ec8`.
 The oracle reports reproduce byte-for-byte, with uncompressed SHA-256
 `db298f073af368bc5a73f6856134cd0c8bcafa4bb3a9f6a7911de668fd49136b`.
-[Candidate replay](../../../../docs/reports/arris-0.15.0.md#benchcad-fidelity) ·
+[Native replay](../../../../docs/reports/arris-0.15.0.md#benchcad-fidelity) ·
 [arris 0.14.0 comparison](../../../../docs/reports/arris-0.14.0.md#benchcad)
 
 ### arris 0.12.0 control

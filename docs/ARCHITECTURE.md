@@ -442,13 +442,17 @@ JSON write refusals by side and exception class. An invalid target blocks
 publication whether it fails during execution or comparison readback.
 Rows include the native refusal fields only when an exception occurred.
 
-Grading version 2 defers vertical cylinders and two-bore plates on arris
-0.14.0. Cylindrical walls' stored angular trim parameters give different
-raw images for uses of the same generator. An exact proof also needs to
-cover axial subdivisions. A planar cap's circular pcurve can map to a
-different world center than its shared bore rim. The comparison worker
-returns undecided after checked readback while neither family has exact
-world trim evidence. [ADR-0062](adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md)
+Grading version 2 returns undecided for vertical cylinders and two-bore
+plates after checked readback. Raw angular trims can disagree on a shared
+generator and a cap pcurve can place a bore center one representable
+value away from the spatial rim. On arris 0.15.0 the isolated
+[readback probe](reports/arris-0.15.0.md#c4-reconstruction-readback)
+uses `Model.world_trim_images` to check directed uses against the
+constructions, including both seam uses, the axial join and split bores.
+It retains the entity and reason for incomplete evidence. The comparison
+worker does not use this per-face evidence for credit. A proof must
+still establish equal boundary coverage across regions and subdivisions.
+[ADR-0062](adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md)
 records the cylinder reproducers and supersedes the
 [vertical cylinder proof](adr/0061-grade-proven-reconstruction-boundary-agreement.md#vertical-cylinder-proof)
 in ADR-0061.
@@ -1766,10 +1770,16 @@ The [compound preflight](reports/benchcad-compound-step-targets.md) checks
 all 827 frozen BenchCAD exports independently of the C1 oracle targets.
 The benchmark uses one replay worker and a shared 1,800 s deadline per
 target (ADR-0049). The library default remains 5 s. On both architectures
-86 targets pass with the expected piece count. Of those, 83 also have a
+[157 targets](reports/arris-0.15.0.md#benchcad-compound-step-targets) pass
+with the expected piece count on arris 0.15.0. Of those, 145 also have a
 successful render, complete piece attribution in all three mesh inputs
 and upstream self-IoU 1. The preflight counts every ID and records no
 model grades. Only eligible IDs can enter a later model comparison.
+
+The [validation replays](reports/arris-0.15.0.md#cad-recode-reference-targets)
+admit 771 of 968 CAD-Recode targets, including 21 of the 22 disputed
+stems. The original model yields 28 paired IoUs, Cadrille SFT 545 and
+Cadrille RL 744. Each table counts all 968 stems.
 
 The Vision2Code replay reads the frozen bundle offline and reuses the
 re-scored table for the captured predictions. The Vision2Code manifest

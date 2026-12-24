@@ -1,5 +1,9 @@
 # BenchCAD compound STEP targets
 
+This report records the arris 0.14.0 control. Use revision `ada6f984`
+for its locked environment and fixtures. On the [arris 0.15.0 replay](arris-0.15.0.md#benchcad-compound-step-targets),
+157 of 827 targets pass admission.
+
 The local, x86-64 CI and aarch64 CI replays reproduce the same 827 frozen
 rows byte for byte with the calibrated 1,800 s deadline. All 86 checked
 targets match the reference piece count, including the two-piece Gridfinity

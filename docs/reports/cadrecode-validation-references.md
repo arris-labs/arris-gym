@@ -1,5 +1,9 @@
 # CAD-Recode validation references
 
+This report records the arris 0.14.0 control. Use revision `ada6f984`
+for its locked environment and fixtures. On the [arris 0.15.0 replay](arris-0.15.0.md#cad-recode-reference-targets),
+771 of 968 targets pass admission.
+
 All 968 original validation stems have a usable model input. Gym admits
 740/968 targets, all of which also have an input. The local, x86-64 CI
 and aarch64 CI replays reproduce all 968 canonical rows and their summary
