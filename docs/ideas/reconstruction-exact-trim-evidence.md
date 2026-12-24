@@ -1,6 +1,6 @@
 # Idea: reconstruction-exact-trim-evidence
 
-- Status: Open
+- Status: Accepted (A)
 - Raised: 2026-12-24
 - Prompt (verbatim from the human): "reconstruction-exact-trim-evidence"
 
@@ -122,3 +122,7 @@ controls still need evidence.
 lacks evidence, retain its reproducer and defer that family under ADR-0061.
 
 ## Decision
+
+- **Q1 (2026-12-25)** “yes”. Choose A. Prove boundary agreement for
+  vertical cylinders first, then reuse the wall coverage proof for
+  two-bore plates. Admit each family independently under ADR-0061.
