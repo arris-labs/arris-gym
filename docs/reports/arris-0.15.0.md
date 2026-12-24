@@ -281,6 +281,51 @@ SFT stem 560. Its target, program, alignment and score took 0.26 s,
 0.73 s, 0.20 s and 0.43 s respectively. The Manifold source build from
 ADR-0059 passed the exact prism intersection control.
 
+### Changes by replay
+
+Compare the ordered canonical rows at `ada6f984` and `2ccfa38b` in
+`tests/fixtures/`. For each pair, remove only the nested `versions`
+fields and compare sorted-key JSON, preserving signed zero. The last
+column counts rows with any remaining difference, including measures.
+
+| Replay | Rows | Versions only | Other changes |
+| --- | ---: | ---: | ---: |
+| BenchCAD compound | 827 | 619 | 208 |
+| CAD-Recode references | 968 | 271 | 697 |
+| CAD-Recode model | 968 | 251 | 717 |
+| Cadrille SFT and RL | 1,936 | 114 | 1822 |
+
+The 71 newly admitted compound targets and 31 newly admitted reference
+targets acquire body hashes. Previously admitted target hashes are
+stable. The reference changes also appear in each prediction table.
+Among existing score records, 19 CAD-Recode IoUs and 13 rewards change,
+including the three recovered scores. Cadrille gains 47 score records
+and changes 880 IoUs and 937 rewards among existing records, including
+the 84 recovered scores. These counts overlap.
+
+Three frozen CAD-Recode predictions change both execution and aligned
+body hashes. The table gives SHA-256 prefixes from
+[the model rows](../../tests/fixtures/cadrecode-model/replay/rows.jsonl),
+in 0.14.0 → 0.15.0 order. No Cadrille prediction body hash changes.
+
+| Stem | Execution | Alignment | Values changed in native readback |
+| --- | --- | --- | --- |
+| 473 | `0abf2c5623b2` → `824961aaa366` | `4afad1eafbc8` → `386884ff2fc3` | 545 pcurve, 4 vertex and 4 edge values |
+| 750 | `e41dabb8d137` → `ffcaa9669a79` | `32e71b182c94` → `aab96e51136e` | 146 pcurve, 8 vertex and 1 edge value |
+| 912 | `abcc35bacc10` → `2bceb2c99ac2` | `0e82ad51a1ab` → `1e1e180c141e` | Only vertex tolerances 29 and 30, both now 1e−7 |
+
+Replay the same [prediction bytes](../../tests/fixtures/cadrecode-model/predictions/manifest.json)
+through Gym `run` on each pin. Read each checked body into a fresh model
+and compare its native JSON by field. The differences are confined to
+pcurve knots and control points, vertices and edges. These are consistent
+with the kernel's [change to intersection point evaluation](https://github.com/arris-labs/arris/commit/0e678b25).
+The [kernel controls](https://github.com/arris-labs/arris/commit/f21d44d8)
+independently show pcurve and seam vertex changes. The two-wheel comparison does not isolate a single kernel commit.
+All three retain their bounds, face kinds and topology. Stem 473 stays
+unscored. Stem 750 keeps its sampled IoU and its reward moves from
+0.879151736702763 to 0.8791517367028194. Stem 912 keeps both its exact
+IoU and its reward.
+
 ### CAD-Recode reference targets
 
 There are 771 admitted targets and 197 target failures among 968 usable
@@ -340,7 +385,10 @@ preserves the frozen oracle material-piece count.
 The 51 torsion-spring crashes now return 22 overlap rejections, 21
 `OpUnsupportedError` refusals and eight `OpInternalError` refusals.
 The internal refusals report either a face arrangement cycle that
-does not turn once or a dangling section edge. The overlap policy
+does not turn once or a dangling section edge. The latter affects
+`torsion_spring_004946_s20260505` and `torsion_spring_018565_s20260505`.
+Both report `kernel bug: the face arrangement is not a subdivision: a section edge of f6 ends at a node nothing else reaches`.
+The overlap policy
 continues to reject the target. Three representative frozen exports
 preserve the exact status and message in the target regression tests.
 The two worm-screw timing rows match the same rows in the full replay.
