@@ -102,18 +102,6 @@ A defect a run measured, one block each:
 - State: raw | measured | regression/<slug> | fixed
 ```
 
-### reconstruction-exact-trim-evidence
-
-- Arris 0.15.0 supplies [per-face world trim images](reports/arris-0.15.0.md#c4-reconstruction-readback)
-  for all seven cylinder and plate controls. The raw chart discrepancies
-  remain. Tied-caps returns incomplete evidence for face 0.
-- Prove equal boundary coverage across cylinder seams and angular and axial subdivisions.
-- Prove equal boundary coverage across plate caps and inward bore walls, including split bores, and distinguish shifted centers.
-- Reproduce with `uv run --locked pytest -q tests/describe`. Both families
-  remain deferred under [ADR-0061](adr/0061-grade-proven-reconstruction-boundary-agreement.md)
-  and [ADR-0062](adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md).
-  Grading version 2 credits 0/5 on both architectures.
-
 ### cadrille-sft-296-sketch-union
 
 - Gym rejects the union of an extruded curved sketch and a disjoint
