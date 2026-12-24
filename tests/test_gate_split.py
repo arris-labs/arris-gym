@@ -678,8 +678,42 @@ def test_group_failure_is_reported_with_completed_siblings(
     assert summary["first_failure_seconds"] > 0
 
 
+def _isolated_git_env() -> dict[str, str]:
+    # A linked worktree's commit hook exports an absolute GIT_DIR.
+    env = _group_env()
+    for key in subprocess.check_output(
+        ["git", "rev-parse", "--local-env-vars"], text=True
+    ).splitlines():
+        env.pop(key, None)
+    return env
+
+
+def test_gate_suite_preserves_linked_worktree_config(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    parent = tmp_path / "parent"
+    linked = tmp_path / "linked"
+    clean = _isolated_git_env()
+    subprocess.run(["git", "init", "-q", str(parent)], env=clean, check=True)
+    git = ["git", "-C", str(parent), "-c", "user.name=test", "-c", "user.email=test@example.org"]
+    subprocess.run([*git, "commit", "--allow-empty", "-qm", "base"], env=clean, check=True)
+    subprocess.run([*git, "worktree", "add", "-q", "--detach", str(linked)], env=clean, check=True)
+    config = parent / ".git/config"
+    before = config.read_bytes()
+    git_dir = (linked / ".git").read_text().strip().removeprefix("gitdir: ")
+    monkeypatch.setenv("GIT_DIR", git_dir)
+    monkeypatch.setenv("GIT_INDEX_FILE", str(Path(git_dir) / "index"))
+    suite = _group_suite(tmp_path, {})
+    env = _gate_env(suite, tmp_path)
+    assert config.read_bytes() == before
+    assert (suite / ".git/config").is_file()
+    assert "GIT_DIR" not in env
+    assert "GIT_INDEX_FILE" not in env
+
+
 def _gate_env(suite: Path, tmp_path: Path) -> dict[str, str]:
-    subprocess.run(["git", "init", "--quiet"], cwd=suite, check=True)
+    env = _isolated_git_env()
+    subprocess.run(["git", "init", "--quiet"], cwd=suite, env=env, check=True)
     tools_path = suite / "tools"
     tools_path.mkdir()
     for filename in ("gate.sh", "gate_groups.py", "gate_pytest.py", "gate-groups.json"):
@@ -715,7 +749,7 @@ fi
     real_uv = shutil.which("uv")
     assert real_uv is not None
     return {
-        **{key: value for key, value in _group_env().items() if not key.startswith("ARRIS_GATE_")},
+        **{key: value for key, value in env.items() if not key.startswith("ARRIS_GATE_")},
         "PATH": os.pathsep.join((str(tmp_path), os.environ["PATH"])),
         "TMPDIR": str(temporary),
         "GATE_TEST_PYTHON": sys.executable,
