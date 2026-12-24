@@ -44,7 +44,7 @@ architectures (ADR-0030). **0.4.1 published** (2026-12-13).
 [replays](docs/ROADMAP.md#c3--re-scored-benchmarks) reproduce on both
 architectures and count every frozen input, with zero unclassified fidelity
 rows on arris 0.14.0 (ADR-0031 to ADR-0059).
-**0.5.0 published** (2026-12-18).
+**0.5.0 published** (2026-12-18). **0.5.1 tagged** (2026-12-24).
 **C4 open.** On arris 0.15.0 all frozen replays reproduce on x86-64 and
 aarch64, and the cylinder and plate probes confirm per-face world trim
 images, but grading version 2 still credits 0/5 pending proof across regions.

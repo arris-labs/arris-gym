@@ -5,6 +5,8 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+## 0.5.1 — 2026-12-24
+
 - Pin arris 0.15.0. Checked compound STEP targets preserve component
   volumes in more cases, some curved trims report tighter bounds, and
   more checked bodies tessellate successfully during scoring. A tangent
