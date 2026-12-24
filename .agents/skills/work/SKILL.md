@@ -64,6 +64,11 @@ question, a second miss). Reporting after one step and waiting for another
    and exact diagnostic, including singletons. For CAD-Recode and Cadrille
    run `python3 tools/replay_failures.py DIR/rows.jsonl`. Inspect examples
    of new failures and commit any required regression fixtures with the pins.
+   Before replacing BenchCAD compound, CAD-Recode or Cadrille replay pins,
+   run `python3 tools/replay_diff.py OLD NEW --details FILE` on each pair of
+   `replay.json` or `rows.jsonl` files. Use a fresh details file in `.scratch/`.
+   Record the version-only and payload counts in the pin report and trace
+   changed body hashes, diagnostics, measures and score terms before committing.
    For a change to what a program builds or scores, look at the result
    (`inspect` skill) before trusting a green test.
 4. Read your own `git diff --cached` against `.agents/review.md` and
