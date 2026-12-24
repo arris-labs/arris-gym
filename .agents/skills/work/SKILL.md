@@ -20,10 +20,11 @@ question, a second miss). Reporting after one step and waiting for another
 
 1. Open `docs/plans/<slug>.md`; target the first unchecked step or the
    given range. Re-read its *Design deltas* and any `⚠ OPEN:` naming it.
-   For **[CI]** work, check the plan's refs and runs against the human's
-   existing authorization. Ask once for the outstanding actions the plan
-   anticipates, including any diagnostic ref and verification reruns. State
-   which actions the human will take and which the agent may take. Continue
+   Before requesting CI authorization, list every unchecked **[CI]** step
+   in the plan with its refs (including diagnostic refs), pushes, workflows
+   and anticipated reruns. Check them against existing authorization and
+   ask once for all outstanding actions. Respect any narrower approval.
+   State which actions the human will take and which the agent may take. Continue
    authorized local preparation while approval is pending. If a needed
    action falls outside the approved scope, ask about that action.
    When the normal checkout is clean and idle, use it to prepare the
