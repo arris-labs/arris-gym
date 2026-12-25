@@ -160,6 +160,13 @@ shells. Its trim evidence is incomplete with reason `boundary` and entity
 credit stays at 0/5.
 [Native replay report](../../../docs/reports/arris-0.15.0.md#c4-reconstruction-readback)
 
+The [inventory tests](../../describe/test_native.py) check the adapter
+against a cylinder whose handles the native writer compacts. They
+exercise missing and duplicate seam uses, wrong loop roles, incorrect
+opposites and directed images, unresolved references, duplicate
+occurrences, unused records and free entities. The isolated probe runs
+the same adapter on all ten cylinder controls after checked readback.
+
 ### Grading version 1
 
 Both Ubuntu 24.04 jobs checked the three pins at revision

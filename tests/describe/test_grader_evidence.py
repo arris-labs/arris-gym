@@ -7,7 +7,7 @@ import math
 import sys
 import time
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from itertools import pairwise
 from pathlib import Path
@@ -37,7 +37,10 @@ _ChartPoint = tuple[Fraction, Fraction]
 @pytest.fixture(scope="module")
 def readback_spec() -> _exec.ExecSpec:
     """Run the trusted evidence probe under the isolated interpreter's limits."""
-    return _exec.interpreter_spec(sys.executable, str(_PROBE), ENVIRONMENT)
+    spec = _exec.interpreter_spec(sys.executable, str(_PROBE), ENVIRONMENT)
+    # The exec starts a new interpreter, which discovers the adapter via the editable install.
+    readable = (*spec.readable, str(_FIXTURES.parents[1] / "src"))
+    return replace(spec, readable=readable)
 
 
 def _checked_body(path: Path) -> bytes:
@@ -566,6 +569,7 @@ def test_world_trim_images_match_directed_cylinder_construction(
         [region for region in regions if region["shell"] == index]
         for index in range(len(components))
     ]
+    assert record["reconciled"] == [[region["face"] for region in shell] for shell in shells]
     for shell, component in zip(
         sorted(shells, key=lambda shell: min(r["support"][1][:2] for r in shell)),
         components,
@@ -700,3 +704,4 @@ def test_world_trim_images_keep_incomplete_boundary_entity(readback_spec: _exec.
         "reason": "boundary",
         "regions": [],
     }
+    assert record["reconciled"] is None

@@ -67,7 +67,7 @@ Grade sets the execution tier.
   Extend the isolated probe to all cylinder controls below. Check observed
   supports, directed uses and component inventory against construction,
   especially reversed axes, adjacent radii and the two-shell body.
-- [ ] Step 2 **[3]** — Reconcile each checked body's complete regions with
+- [x] Step 2 **[3]** — Reconcile each checked body's complete regions with
   native inventory in `describe/`. Require reciprocal positions, same edge,
   reversed bounded images and correct loop roles. Test missing seam copies,
   unused geometry, duplicate occurrences, broken references and free entities.

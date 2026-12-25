@@ -8,6 +8,8 @@ import sys
 
 import arris
 
+from arris_gym.describe._native import reconcile_cylinder_regions
+
 
 def _position(position: arris.TrimPosition) -> tuple[int, int, int, int]:
     return position.shell, position.face, position.loop_index, position.coedge
@@ -40,8 +42,7 @@ def _trim_support(
     return ("vertical", kind.origin, kind.normal_xy)
 
 
-def _world_trims(model: arris.Model, body: arris.Body) -> dict[str, object]:
-    evidence = model.world_trim_images(body)
+def _world_trims(evidence: arris.TrimEvidence) -> dict[str, object]:
     return {
         "complete": evidence.complete,
         "entity": (
@@ -117,12 +118,20 @@ def _probe(payload_fd: int, result_fd: int) -> None:
                 "edges": edges,
             }
         )
+    native = model.write_body_json(body)
+    evidence = model.world_trim_images(body)
+    reconciled = reconcile_cylinder_regions(model, body, native, evidence)
     with os.fdopen(result_fd, "w", encoding="utf-8") as result:
         json.dump(
             {
                 "walls": walls,
-                "native": json.loads(model.write_body_json(body)),
-                "world_trims": _world_trims(model, body),
+                "native": json.loads(native),
+                "world_trims": _world_trims(evidence),
+                "reconciled": (
+                    [[region.face.index for region in shell] for shell in reconciled]
+                    if reconciled is not None
+                    else None
+                ),
             },
             result,
         )
