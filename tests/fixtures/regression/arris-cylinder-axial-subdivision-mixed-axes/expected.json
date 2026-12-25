@@ -1,0 +1,15 @@
+{
+  "dialect": "arris",
+  "status": "ok",
+  "message": "",
+  "violations": [],
+  "measures": {
+    "volume": 37.69911184307752,
+    "area": 62.83185307179586,
+    "centroid": [0, 0, 1.5],
+    "bounds": [[-2, -2, 0], [2, 2, 3]],
+    "shells": 1,
+    "solids": 1,
+    "genus": 0
+  }
+}

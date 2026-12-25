@@ -94,6 +94,68 @@ def test_cylinder_admission_controls(
     _expect_pair(zygote, candidate, cylinder, grade)
 
 
+@pytest.fixture(
+    scope="module",
+    params=[
+        pytest.param(
+            ("arris-cylinder-axial-subdivision-mixed-axes", "boundary", ("Face", 2)),
+            id="native",
+        ),
+        pytest.param(
+            ("arris-cylinder-split-bands-mixed-axes", "support", ("Edge", 5)),
+            id="extruded",
+        ),
+    ],
+)
+def mixed_axes_cylinder(request: pytest.FixtureRequest) -> tuple[bytes, IncompleteTrim]:
+    """Build a cylinder whose wall charts have opposite axes in adjacent bands."""
+    slug, reason, entity = request.param
+    return _body(_REGRESSIONS / slug / "program.py"), IncompleteTrim(reason=reason, entity=entity)
+
+
+@pytest.mark.parametrize("as_candidate", [True, False], ids=["candidate", "target"])
+@pytest.mark.xfail(
+    strict=True,
+    raises=AssertionError,
+    reason="arris 0.15.0 leaves cylinder trims between opposite wall chart axes uncertified",
+)
+def test_mixed_axes_cylinder_matches_unpartitioned_boundary(
+    zygote: Zygote,
+    cylinder: bytes,
+    mixed_axes_cylinder: tuple[bytes, IncompleteTrim],
+    as_candidate: bool,
+) -> None:
+    mixed_axes, _ = mixed_axes_cylinder
+    candidate, target = (mixed_axes, cylinder) if as_candidate else (cylinder, mixed_axes)
+    reply = compare(zygote, candidate, target)
+    assert isinstance(reply, ComparisonFrame)
+    assert reply.grade is BoundaryGrade.MATCH
+
+
+def test_mixed_axes_cylinder_reports_incomplete_trim(
+    zygote: Zygote, cylinder: bytes, mixed_axes_cylinder: tuple[bytes, IncompleteTrim]
+) -> None:
+    mixed_axes, diagnostic = mixed_axes_cylinder
+    assert mixed_axes != cylinder
+    model = arris.Model()
+    body = model.read_body(mixed_axes).body
+    report = model.check(body, "full")
+    assert report.ok
+    assert not report.unchecked
+    assert compare(zygote, mixed_axes, cylinder) == ComparisonFrame(
+        grade=BoundaryGrade.UNDECIDED,
+        candidate_failure=None,
+        target_failure=None,
+        candidate_incomplete_trim=diagnostic,
+    )
+    assert compare(zygote, cylinder, mixed_axes) == ComparisonFrame(
+        grade=BoundaryGrade.UNDECIDED,
+        candidate_failure=None,
+        target_failure=None,
+        target_incomplete_trim=diagnostic,
+    )
+
+
 @pytest.mark.parametrize("extra_origin", [(3, 4, 0), (0, 0, 4)])
 def test_reordered_strictly_separated_components(
     zygote: Zygote, extra_origin: tuple[int, int, int]

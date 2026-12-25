@@ -167,6 +167,11 @@ in both argument orders with zero wrong and zero undecided cylinder grades.
   axial rim between opposite chart axes uncertified under the
   circle-axis requirement of
   [arris ADR-0152](../../../arris/docs/adr/0152-decode-cardinal-cylinder-trims.md).
+  Full passes for the [native regression](../../tests/fixtures/regression/arris-cylinder-axial-subdivision-mixed-axes/README.md)
+  and the [extruded regression](../../tests/fixtures/regression/arris-cylinder-split-bands-mixed-axes/README.md).
+  In both argument orders the desired matches are strict expected failures.
+  The undecided grades carry `boundary` at Face 2 and `support` at Edge 5,
+  respectively, on the side with incomplete evidence.
 - **Exact coordinates.** Native JSON supplies incidence. Cardinal rays
   and integer half turns come from complete trim evidence. A one-step
   change to the stored seam column leaves Full green and evidence
