@@ -71,7 +71,7 @@ Grade sets the execution tier.
   native inventory in `describe/`. Require reciprocal positions, same edge,
   reversed bounded images and correct loop roles. Test missing seam copies,
   unused geometry, duplicate occurrences, broken references and free entities.
-- [ ] Step 3 **[3]** — Prove disk closure and exact wall tiling per shell.
+- [x] Step 3 **[3]** — Prove disk closure and exact wall tiling per shell.
   Test wraps, complementary half turns, the z = 1 join, simultaneous splits
   in both directions and defects confined to one band. Reject gaps, overlaps,
   wrong material sides, extra winding and mismatched incident patches.

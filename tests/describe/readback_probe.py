@@ -5,9 +5,11 @@ from __future__ import annotations
 import json
 import os
 import sys
+from dataclasses import asdict
 
 import arris
 
+from arris_gym.describe._cylinder import prove_cylinder_shell
 from arris_gym.describe._native import reconcile_cylinder_regions
 
 
@@ -121,6 +123,7 @@ def _probe(payload_fd: int, result_fd: int) -> None:
     native = model.write_body_json(body)
     evidence = model.world_trim_images(body)
     reconciled = reconcile_cylinder_regions(model, body, native, evidence)
+    cylinders = [prove_cylinder_shell(shell) for shell in reconciled] if reconciled else []
     with os.fdopen(result_fd, "w", encoding="utf-8") as result:
         json.dump(
             {
@@ -132,6 +135,7 @@ def _probe(payload_fd: int, result_fd: int) -> None:
                     if reconciled is not None
                     else None
                 ),
+                "cylinders": [asdict(cylinder) if cylinder else None for cylinder in cylinders],
             },
             result,
         )

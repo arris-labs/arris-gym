@@ -20,6 +20,10 @@ the constructions below.
 - [cylinder-split](cylinder-split/program.py) extrudes the same disk from
   two complementary semicircles. The two outward wall patches share both
   generators and have different trim intervals.
+- [cylinder-split-bands](cylinder-split-bands/program.py) fuses two
+  extrusions of a two-semicircle disk at z = 1 mm. Each of the two bands
+  has half walls with generators on world +Y and −Y. One half starts on
+  −Y and passes through +X before reaching +Y.
 - [cylinder-turned-seam](cylinder-turned-seam/program.py) extrudes the
   same disk with the sketch X axis pointing along world +Y. The seam
   moves from (2, 0) mm to (0, 2) mm.
@@ -149,6 +153,7 @@ one step above 2 mm in its disks, wall and rim images.
 | Original, turned seam, reversed axis, shifted, shorter, next radius | 1 | 3 | 6 | 2 | 3 |
 | Split cylinder and angular reproducer | 1 | 4 | 12 | 4 | 6 |
 | Axial reproducer | 1 | 4 | 10 | 3 | 5 |
+| Combined angular and axial splits | 1 | 6 | 20 | 6 | 10 |
 | Extra material | 2 | 6 | 12 | 4 | 6 |
 
 Each cylinder control has one native solid body with forward shell
@@ -165,7 +170,12 @@ against a cylinder whose handles the native writer compacts. They
 exercise missing and duplicate seam uses, wrong loop roles, incorrect
 opposites and directed images, unresolved references, duplicate
 occurrences, unused records and free entities. The isolated probe runs
-the same adapter on all ten cylinder controls after checked readback.
+the same adapter on every cylinder control after checked readback. The
+shell proof checks the directed disk and wall loops against their analytic
+supports and requires one wall per angular sector in each height band.
+The [shell tests](../../describe/test_cylinder_boundary.py) exercise
+one-step gaps and overlaps at the join and changes to individual trim
+images.
 
 ### Grading version 1
 

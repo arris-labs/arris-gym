@@ -528,6 +528,11 @@ def _check_native_inventory(
         ),
         pytest.param(_AXIAL_REGRESSION, (_Cylinder(heights=(0, 1, 3)),), id="axial-reproducer"),
         pytest.param(
+            _RECONSTRUCTION / "cylinder-split-bands/program.py",
+            (_Cylinder(heights=(0, 1, 3), rays=((0, 1), (0, -1))),),
+            id="angular-and-axial",
+        ),
+        pytest.param(
             _RECONSTRUCTION / "cylinder-shifted/program.py",
             (_Cylinder(axis=(1, -2)),),
             id="shifted",
@@ -570,6 +575,15 @@ def test_world_trim_images_match_directed_cylinder_construction(
         for index in range(len(components))
     ]
     assert record["reconciled"] == [[region["face"] for region in shell] for shell in shells]
+    assert sorted(record["cylinders"], key=lambda cylinder: cylinder["axis"]) == [
+        {
+            "axis": list(part.axis),
+            "radius": part.radius,
+            "low": min(part.heights),
+            "high": max(part.heights),
+        }
+        for part in components
+    ]
     for shell, component in zip(
         sorted(shells, key=lambda shell: min(r["support"][1][:2] for r in shell)),
         components,
@@ -606,19 +620,11 @@ def _check_cylinder_shell(regions: list[dict[str, Any]], component: _Cylinder) -
     ):
         uses.extend(_wall_uses(wall, axis, radius, band, ray, sweep))
     for join in heights[1:-1]:
-        (ray,) = rays
-        outgoing, incoming = (
-            use
-            for use in uses
-            if use["image"]
-            in (
-                _ray_arc([*axis, join], radius, ray, -width),
-                _ray_arc([*axis, join], radius, ray, width),
-            )
-        )
-        assert outgoing["image"][-1] == -width
-        assert incoming["image"][-1] == width
-        assert outgoing["opposite"] == incoming["position"]
+        for ray in rays:
+            forward = _ray_arc([*axis, join], radius, ray, sweep)
+            (incoming,) = (use for use in uses if use["image"] == forward)
+            (outgoing,) = (use for use in uses if use["image"] == _reverse_image(forward))
+            assert outgoing["opposite"] == incoming["position"]
 
 
 @pytest.mark.parametrize(
