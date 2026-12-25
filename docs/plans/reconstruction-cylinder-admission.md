@@ -98,7 +98,7 @@ Grade sets the execution tier.
   `_grading.py`, reconstruction and both cylinder regression READMEs,
   Architecture and Roadmap together. Keep historical ADRs and reports.
   Assert the rows below before measuring and pinning only `grades_sha256`.
-- [ ] Step 8 **[2]** **[CI]** — Run both locked gates at one reviewed revision.
+- [x] Step 8 **[2]** **[CI]** — Run both locked gates at one reviewed revision.
   Record revision, job links, counts and all three matching SHA-256 values
   in `tests/fixtures/reconstruction/README.md`. Admit only on agreement.
 

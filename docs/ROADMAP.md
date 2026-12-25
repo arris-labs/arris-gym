@@ -188,8 +188,8 @@ and [Cadrille replay](reports/cadrille-validation-rescoring.md).
 **Goal.** Measure whether a CAD program preserves design intent when edited
 and whether it reconstructs the exact boundary of a target.
 
-**Status: open since 2026-12-18.** Grading version 3 proves vertical
-cylinder boundaries. Native verification of cylinder admission is pending.
+**Status: open since 2026-12-18.** Grading version 3 admits proved vertical
+solid cylinders on arris 0.15.0.
 
 Reconstruction descriptions preserve exact binary64 parameters and measures
 under [ADR-0060](adr/0060-preserve-binary64-reconstruction-parameters.md).
@@ -205,10 +205,11 @@ at `2ccfa38b` reproduce C1–C3 and all three C4 digests on x86-64 and
 aarch64 under grading version 2. Grading version 3 uses the world trim
 evidence under [ADR-0063](adr/0063-grade-proved-cylinder-boundaries.md)
 to prove cylinder coverage across seams, angular subdivisions and axial
-subdivisions. The local frozen replay credits 1/5 attempts. The cylinder
-rebuild matches, the three plate comparisons remain undecided and the
-syntax attempt has no grade. The two-bore plate proof, overall grader
-acceptance and editability remain open.
+subdivisions. The [frozen replay](../tests/fixtures/reconstruction/README.md#grading-version-3-on-arris-0150)
+credits 1/5 attempts and reproduces all three digests on x86-64 and
+aarch64 at `a919e26f`. The cylinder rebuild matches, the three plate
+comparisons remain undecided and the syntax attempt has no grade. The
+two-bore plate proof, overall grader acceptance and editability remain open.
 
 **In.** Build a narrow benchmark with two tracks. In editability, perturb
 parameters and use provenance to check that tagged features survive and

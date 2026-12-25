@@ -113,14 +113,28 @@ distinct, and must reproduce the grade digest.
 
 ### Grading version 3 on arris 0.15.0
 
-Two local replays in fresh workers agree on the active grade pin.
+Both Ubuntu 24.04 jobs ran `uv sync --locked` and `tools/gate.sh` at
+revision `a919e26f151b53655b070e4a62ce4f97d4eda499`. The reconstruction
+suite in each gate checked all three pins and replayed the grade table
+twice in fresh workers. The cylinder controls pass in both argument
+orders with zero wrong and zero undecided grades. Grading version 3
+admits proved vertical solid cylinders under ADR-0063.
+
+- [x86-64 on Ubuntu 24.04](https://github.com/arris-labs/arris-gym/actions/runs/51785398190/job/160094252339)
+- [aarch64 on Ubuntu 24.04](https://github.com/arris-labs/arris-gym/actions/runs/51785398190/job/160094251910)
+
 All five targets build `ok`. The candidates yield four `ok` builds and
-one `syntax` failure. The comparisons return one match and three undecided
-grades, with zero proven differences, readback failures, native write
-refusals, trim query refusals or worker failures. The lower bound is 1/5.
-The three target descriptions are distinct. The description and outcome
-pins remain at the arris 0.15.0 baseline. Native verification of the
-grade pin is pending.
+one `syntax` failure. The grades in order are undecided, undecided, match
+and undecided, followed by the syntax attempt with no grade. There are
+zero proven differences, readback failures, native write refusals, trim
+query refusals or worker failures. The lower bound is 1/5. The three
+target descriptions are distinct.
+
+| Payload | Count | SHA-256 |
+| --- | ---: | --- |
+| Descriptions | 3 | `954c16b5623f0305d35f9f376e69d5c1e951faf62a4dfefd9d70dbd5577ce418` |
+| Outcomes | 4 (3 `ok`, 1 `syntax`) | `2cfed339887ebf2c2ec7810c0410645456daf13ccb88ead35f43731df0029e52` |
+| Grades (version 3) | 5 | `1e596b22e422b91679bfb9ac6f874c559a7b258c1bec65acae941125868d70bd` |
 
 ### Grading version 2 on arris 0.14.0
 
