@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import math
 from collections.abc import Iterator
+from fractions import Fraction
 from pathlib import Path
 
+import arris
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
@@ -151,6 +153,57 @@ def _cylinder_program(
         "from arris.build import Solid\n"
         f"result = Solid.cylinder({origin!r}, (0, 0, {axis_z}), {radius!r}, {high - low!r})"
     )
+
+
+def test_combined_splits_with_reversed_wall_charts(proof_worker: Zygote, cylinder: bytes) -> None:
+    reversed_bands = _build(
+        """from arris import Loop, Segment
+from arris.build import Sketch, Workplane
+outline = Loop.path((2, 0), [Segment.arc((-2, 0), (0, 2)), Segment.arc((2, 0), (0, -2))])
+lower = Sketch(Workplane.of((0, 0, 1), (0, 0, -1), (0, 1, 0)), outline).extrude(1)
+upper = Sketch(Workplane.of((0, 0, 3), (0, 0, -1), (0, 1, 0)), outline).extrude(2)
+result = lower.fuse(upper)
+"""
+    )
+    model = arris.Model()
+    body = model.read_body(reversed_bands).body
+    evidence = model.world_trim_images(body)
+    assert evidence.complete
+    assert sorted(
+        (wall.low, wall.high, wall.start, wall.sweep)
+        for region in evidence.regions
+        if isinstance(wall := region.kind, arris.TrimWall)
+    ) == [(0, 1, (0, -1), -1), (0, 1, (0, 1), -1), (1, 3, (0, -1), -1), (1, 3, (0, 1), -1)]
+    _expect_pair(proof_worker, reversed_bands, cylinder, BoundaryGrade.MATCH)
+
+
+def test_signed_zero_coordinates_compare_equal(proof_worker: Zygote, cylinder: bytes) -> None:
+    signed_zero = _build(_cylinder_program(-0.0, -0.0, 2, -0.0, 3))
+    assert signed_zero != cylinder
+    _expect_pair(proof_worker, signed_zero, cylinder, BoundaryGrade.MATCH)
+
+
+@pytest.mark.parametrize("operation", ["radial-endpoint", "axial-span"])
+def test_rounding_a_spatial_sum_leaves_grade_undecided(
+    proof_worker: Zygote, cylinder: bytes, operation: str
+) -> None:
+    if operation == "radial-endpoint":
+        radius = math.nextafter(2.0, math.inf)
+        assert Fraction(2 + radius) != Fraction(2) + Fraction(radius)
+        program = _cylinder_program(2, 0, radius, 0, 3)
+    else:
+        assert Fraction(1.1 - 0.1) != Fraction(1.1) - Fraction(0.1)
+        program = _cylinder_program(0, 0, 2, 0.1, 1.1)
+    rounded = _build(program)
+    model = arris.Model()
+    body = model.read_body(rounded).body
+    report = model.check(body, "full")
+    assert report.ok
+    assert not report.unchecked
+    evidence = model.world_trim_images(body)
+    assert not evidence.complete
+    assert evidence.reason == "arithmetic"
+    _expect_pair(proof_worker, rounded, cylinder, BoundaryGrade.UNDECIDED)
 
 
 @pytest.mark.parametrize("changed", range(5), ids=["x", "y", "radius", "low", "high"])

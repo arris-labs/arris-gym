@@ -9,7 +9,7 @@ import arris
 
 _TABLES = ("bodies", "shells", "faces", "edges", "vertices", "surfaces", "curves", "curve2s")
 type _Position = tuple[int, int, int, int]
-type _Handle = arris.Body | arris.Shell | arris.Face | arris.Edge
+type _Handle = arris.Body | arris.Shell | arris.Face | arris.Edge | arris.Vertex
 
 
 class _Unproved(ValueError):
@@ -132,10 +132,15 @@ def _check_curve(record: object, *, circle: bool, chart: bool) -> None:
         _record(_record(record, "Line")["Line"], "origin", "direction")
 
 
-def _visit_edge(inventory: _Inventory, ref: _Id, *, arc: bool) -> None:
+def _visit_edge(
+    inventory: _Inventory, ref: _Id, handle: arris.Edge, model: arris.Model, *, arc: bool
+) -> None:
     edge = _record(inventory.resolve("edges", ref), "geometry", "start", "end", "tolerance")
-    for endpoint in ("start", "end"):
-        vertex = inventory.resolve("vertices", _id(edge[endpoint]))
+    start, end = _id(edge["start"]), _id(edge["end"])
+    refs = (end, start) if handle.reversed else (start, end)
+    for vertex_ref, vertex_handle in zip(refs, model.vertices_of(handle), strict=True):
+        inventory.check_handle("vertices", vertex_ref, False, vertex_handle, model)
+        vertex = inventory.resolve("vertices", vertex_ref)
         _record(vertex, "point", "tolerance")
     geometry = _record(edge["geometry"], "Curve")
     curve = _record(geometry["Curve"], "curve", "range")
@@ -214,7 +219,7 @@ def _visit_face(
         inventory.check_handle("edges", edge, edge_reversed, use.edge, model)
         image = use.image
         _require(isinstance(image, arris.TrimLine | arris.TrimArc))
-        _visit_edge(inventory, edge, arc=isinstance(image, arris.TrimArc))
+        _visit_edge(inventory, edge, use.edge, model, arc=isinstance(image, arris.TrimArc))
         _check_curve(inventory.resolve("curve2s", _id(fields["pcurve"])), circle=disc, chart=True)
         uses_by_edge.setdefault(edge, []).append(use)
 

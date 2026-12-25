@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from typing import Any
 from unittest.mock import Mock
 
@@ -112,6 +113,53 @@ def test_refuse_unknown_records_and_unresolved_references(
         parent = parent[key]
     parent[path[-1]] = replacement
     assert reconcile_cylinder_regions(model, body, json.dumps(data), evidence) is None
+
+
+@pytest.mark.parametrize("fault", ["open-loop", "swapped-vertices", "swapped-vertex-map"])
+def test_refuse_native_endpoints_that_disagree_with_trim_edge_handles(
+    cylinder: tuple[arris.Model, arris.Body, dict[str, Any], arris.TrimEvidence], fault: str
+) -> None:
+    model, body, data, evidence = cylinder
+    edges = [row["value"] for row in data["model"]["edges"]]
+    lower_rim, _, upper_rim = edges
+    assert lower_rim["start"] == lower_rim["end"]
+    assert upper_rim["start"] == upper_rim["end"]
+    assert lower_rim["end"] != upper_rim["end"]
+    if fault == "open-loop":
+        lower_rim["end"] = upper_rim["end"]
+    elif fault == "swapped-vertices":
+        low, high = lower_rim["end"], upper_rim["end"]
+        for edge in edges:
+            for endpoint in ("start", "end"):
+                edge[endpoint] = high if edge[endpoint] == low else low
+    else:
+        first, second = data["map"]["vertices"]
+        first[0], second[0] = second[0], first[0]
+    # All references remain resolved. Both swaps preserve loop closure.
+    assert reconcile_cylinder_regions(model, body, json.dumps(data), evidence) is None
+
+
+def test_one_step_seam_column_cannot_be_decoded_as_a_cardinal_ray(
+    cylinder: tuple[arris.Model, arris.Body, dict[str, Any], arris.TrimEvidence],
+) -> None:
+    _, _, data, _ = cylinder
+    (seam,) = (
+        row["value"]["Line"]
+        for row in data["model"]["curve2s"]
+        if "Line" in row["value"]
+        and row["value"]["Line"]["origin"] == [math.tau, 0]
+        and row["value"]["Line"]["direction"] == [0, 1]
+    )
+    seam["origin"][0] = math.nextafter(math.tau, math.inf)
+    model = arris.Model()
+    body = model.read_body_json(json.dumps(data)).body
+    report = model.check(body, "full")
+    assert report.ok
+    assert not report.unchecked
+    evidence = model.world_trim_images(body)
+    assert not evidence.complete
+    assert evidence.reason == "chart"
+    assert reconcile_cylinder_regions(model, body, model.write_body_json(body), evidence) is None
 
 
 @pytest.mark.parametrize(

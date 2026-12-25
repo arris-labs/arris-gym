@@ -79,7 +79,7 @@ Grade sets the execution tier.
   below, reordered components, strict separation, touching and nested shells.
   Use Hypothesis through `run` for exactly representable constructions,
   equivalent builds and single-coordinate changes with independent expectations.
-- [ ] Step 5 **[3]** — Obtain independent proof review before freezing grades
+- [x] Step 5 **[3]** — Obtain independent proof review before freezing grades
   or starting CI. Have a separate reviewer challenge each subdivision direction,
   their combination, topology completeness and every rounded-to-exact conversion.
   Record findings in the plan, fix counterexamples with regression
@@ -139,3 +139,42 @@ in both argument orders with zero wrong and zero undecided cylinder grades.
   Step 2 verifies topology in the comparison path. If review finds an
   unresolved proof gap, retain a minimal undecided reproducer, record the
   missing capability for arris and keep v2 under ADR-0061.
+
+## Independent proof review
+
+- **Topology.** The step 2 walk accepted a lower rim ending at the upper
+  vertex and accepted two swaps preserving native loop closure. Every
+  reference still resolved and every record remained reachable. Now each
+  native endpoint must map to the corresponding oriented model vertex.
+  The three [inventory regressions](../../tests/describe/test_native.py)
+  challenge the edge references and the writer map independently. Checked
+  face and edge occurrences, loop roles, seam copies, opposite positions,
+  bounded images, and the absence of free entities still account for the
+  whole solid.
+- **Angular and axial subdivisions.** Each wall's four ordered uses pin
+  both rims and generators to the same rectangle. Complementary arcs
+  with the same ordered endpoints have different signed sweeps. For a negative
+  sweep, the world lower rim starts at the end of the declared interval.
+  The active wall count is constant between successive exact height
+  bounds and equals one in every open sector. Opposing uses close the
+  shared rims and generators, including the z = 1 join and both uses of
+  a periodic seam. The two outward cap loops each traverse one complete
+  ring. The [shell tests](../../tests/describe/test_cylinder_boundary.py)
+  challenge a gap, overlap and wrong incident arc in a single band.
+  The [comparison tests](../../tests/describe/test_cylinder_grade.py)
+  also match four negative-sweep half walls across two bands against
+  the original in both orders. The pinned evidence leaves a shared
+  axial rim between opposite chart axes uncertified under the
+  circle-axis requirement of
+  [arris ADR-0152](../../../arris/docs/adr/0152-decode-cardinal-cylinder-trims.md).
+- **Exact coordinates.** Native JSON supplies incidence. Cardinal rays
+  and integer half turns come from complete trim evidence. A one-step
+  change to the stored seam column leaves Full green and evidence
+  uncertified. Inexact radial endpoints and axial spans likewise pass
+  Full and leave comparison undecided. The proof checks generator
+  coordinates with exact dyadic sums. Component separation uses exact
+  squared distances and a strict test, including when a binary64 sum
+  would erase a gap. Each component boundary is connected and strictly
+  separated from the others. Its axis, radius and cap heights uniquely
+  specify it, so sorted proved collections decide equality with signed
+  zeros equal. Both argument orders are exercised.
