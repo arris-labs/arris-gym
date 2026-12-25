@@ -180,6 +180,26 @@ def test_full_checks_use_two_fresh_models_and_keep_the_checker_words(
             },
         },
         {"grade": "match", "target_incomplete_trim": None},
+        {"grade": "different"},
+        {
+            "grade": "different",
+            "candidate_incomplete_trim": None,
+            "target_incomplete_trim": None,
+            "candidate_serialization_refusal": {
+                "kind": "StaleHandleError",
+                "message": "native JSON write refused",
+                "entities": [],
+            },
+        },
+        {
+            "grade": "different",
+            "target_incomplete_trim": None,
+            "target_trim_refusal": {
+                "kind": "StaleHandleError",
+                "message": "native trim query refused",
+                "entities": [],
+            },
+        },
         {"target_incomplete_trim": {"reason": "boundary"}},
         {"target_incomplete_trim": {"reason": "boundary", "entity": ["Face", "0"]}},
         {

@@ -188,8 +188,9 @@ and [Cadrille replay](reports/cadrille-validation-rescoring.md).
 **Goal.** Measure whether a CAD program preserves design intent when edited
 and whether it reconstructs the exact boundary of a target.
 
-**Status: open since 2026-12-18.** Grading version 3 admits proved vertical
-solid cylinders on arris 0.15.0.
+**Status: open since 2026-12-18.** Grading version 4 proves vertical solid
+cylinders and rectangular plates with two vertical through bores on
+arris 0.15.0. The v4 native replay is pending.
 
 Reconstruction descriptions preserve exact binary64 parameters and measures
 under [ADR-0060](adr/0060-preserve-binary64-reconstruction-parameters.md).
@@ -208,9 +209,13 @@ evidence under [ADR-0063](adr/0063-grade-proved-cylinder-boundaries.md)
 to prove cylinder coverage across seams, angular subdivisions and axial
 subdivisions. The [frozen replay](../tests/fixtures/reconstruction/README.md#grading-version-3-on-arris-0150)
 credits 1/5 attempts and reproduces all three digests on x86-64 and
-aarch64 at `a919e26f`. The cylinder rebuild matches, the three plate
-comparisons remain undecided and the syntax attempt has no grade. The
-two-bore plate proof, overall grader acceptance and editability remain open.
+aarch64 at `a919e26f`. In version 3 the cylinder rebuild matches, the three
+plate comparisons are undecided and the syntax attempt has no grade.
+Grading version 4 adds the
+[two-bore plate proof](adr/0064-grade-proved-two-bore-plates.md). The local
+replay credits 3/5 attempts. Both plate rebuilds match, and the shifted
+bores prove a difference. Overall grader acceptance and editability remain
+open.
 The [mixed-axis regressions](BACKLOG.md#mixed-axis-cylinder-trims) track
 the case where adjacent walls use opposite chart axes and the kernel
 leaves their shared rim uncertified.

@@ -99,7 +99,7 @@ a rule. Each grade is its tier.
   axes separately and together, every rounded-to-exact conversion, topology,
   uniqueness and both witnesses. Add regressions, repeat review after fixes
   and record the decision and proof in ADR-0064.
-- [ ] Step 7 **[3]** — Wire reviewed proofs in `sandbox/_comparison.py`
+- [x] Step 7 **[3]** — Wire reviewed proofs in `sandbox/_comparison.py`
   and v4 in `describe/_grading.py`. Run step 5 through real comparison.
   Move deferred expectations in `tests/describe/test_grader_evidence.py`,
   `test_cylinder_grade.py` and `test_grading.py` together. Test diagnostic

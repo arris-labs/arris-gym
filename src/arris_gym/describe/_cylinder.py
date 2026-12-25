@@ -11,7 +11,6 @@ from typing import Literal
 import arris
 
 from arris_gym.describe._native import reconcile_cylinder_regions
-from arris_gym.describe._records import BoundaryGrade
 
 type _Point2 = tuple[float, float]
 type _Point3 = tuple[float, float, float]
@@ -200,13 +199,3 @@ def prove_cylinder_collection(
             return None
         cylinders.append(cylinder)
     return _separated_collection(cylinders)
-
-
-def compare_cylinder_collections(
-    candidate: tuple[CylinderBoundary, ...] | None,
-    target: tuple[CylinderBoundary, ...] | None,
-) -> BoundaryGrade:
-    """Compare exact component coordinates when both collections have been proved."""
-    if candidate is None or target is None:
-        return BoundaryGrade.UNDECIDED
-    return BoundaryGrade.MATCH if candidate == target else BoundaryGrade.DIFFERENT

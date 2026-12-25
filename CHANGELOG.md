@@ -5,6 +5,11 @@ break with its fix. Pre-1.0, `0.y.z` is `y` breaking.
 
 ## Unreleased
 
+- Reconstruction grading version 4 proves boundary matches and differences
+  for rectangular plates with two vertical through bores. It also proves
+  differences for checked blind-bore and enclosed-cavity variants when an
+  interior horizontal patch supplies exact evidence.
+
 ## 0.5.1 — 2026-12-24
 
 - Pin arris 0.15.0. Checked compound STEP targets preserve component

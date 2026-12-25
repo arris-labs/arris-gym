@@ -77,11 +77,10 @@ def _expect_pair(worker: Zygote, first: bytes, second: bytes, grade: BoundaryGra
                 "cylinder-shorter",
                 "cylinder-next-radius",
                 "cylinder-extra-material",
+                "plate-4001",
+                "plate-4002",
+                "plate-split-bore",
             )
-        ),
-        *(
-            pytest.param(_FIXTURES / slug / "program.py", BoundaryGrade.UNDECIDED, id=slug)
-            for slug in ("plate-4001", "plate-4002", "plate-split-bore")
         ),
     ],
 )

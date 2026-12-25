@@ -430,8 +430,8 @@ worker crash or timeout carries its own job outcome. These failures have
 no grade. A refusal to write native body JSON after successful readback
 or a refusal from the world trim query leaves the grade undecided and
 carries the same native diagnostics by side. Incomplete trim evidence
-also leaves the grade undecided and retains the native reason and local
-entity when present.
+retains the native reason and local entity when present. A local witness
+can prove a difference even when whole-body trim evidence is incomplete.
 
 The frozen table keeps one row per attempt in input order, including
 failed builds. Comparison requires a successful build on both sides. Rows keep
@@ -446,8 +446,9 @@ and incomplete evidence by side and reason. An invalid target blocks
 publication whether it fails during execution or comparison readback.
 Rows include proof diagnostic fields only when present.
 
-Under [ADR-0063](adr/0063-grade-proved-cylinder-boundaries.md), grading
-version 3 compares proved vertical solid cylinders on arris 0.15.0.
+Grading version 4 uses the vertical solid cylinder proof in
+[ADR-0063](adr/0063-grade-proved-cylinder-boundaries.md) and the two-bore
+plate proof in [ADR-0064](adr/0064-grade-proved-two-bore-plates.md) on arris 0.15.0.
 The worker reconciles complete `Model.world_trim_images` evidence with
 the native topology of each checked solid. Two complete outward-facing
 disks cap a wall tiled exactly once in every angular sector of every
@@ -468,6 +469,13 @@ uses close the cap rims, seams and interior joins. The six box bounds and
 the sorted bore centers and radii determine agreement between proved plates.
 A vertical planar patch proves a difference from every proved collection
 of solid cylinders.
+
+A checked body's exact, nonzero horizontal disc or rectangle strictly
+between a proved plate's cap heights proves a difference. The witness
+resolves a reachable face and its oppositely directed edge uses from
+native JSON. The frame, row and counts keep the incomplete whole-body
+trim diagnostic on the side that reports it. The single-bore reproducer
+and mixed-axis cylinder regressions remain undecided.
 
 ## Dialects
 
@@ -1073,6 +1081,9 @@ measurements below give the tested scope.
   hashes compact UTF-8 JSON rows in frozen attempt order with sorted keys
   and one LF per row. Both executions retain their versions in the table.
   The digest omits only the arris-gym version from each side (ADR-0011).
+  Grading version 4 decodes defining coordinates as exact dyadics for
+  clearance tests and local witness calculations. Plate proofs use
+  sorted world-space bore centers and radii with signed zeros equal.
 - The [CAD-Recode reference replay](reports/cadrecode-validation-references.md)
   regenerates each cloud from its frozen mesh and per-stem PCG64 seed.
   At a 10 s target deadline, the local run and both CI architectures

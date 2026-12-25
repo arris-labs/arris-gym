@@ -65,20 +65,24 @@ under [ADR-0063](../../../docs/adr/0063-grade-proved-cylinder-boundaries.md).
 
 The [single-bore reproducer](../regression/arris-bore-cap-trim-center/)
 isolates the different cap and rim centers. The evidence tests verify an
-undecided grade for the reproducer, same-plate, shifted-bore and split-bore
-comparisons on arris 0.15.0. The two-bore plate family is deferred.
+undecided grade for the reproducer on arris 0.15.0. Grading version 4
+uses the plate proof in
+[ADR-0064](../../../docs/adr/0064-grade-proved-two-bore-plates.md).
+The same-plate and split-bore comparisons match and shifted bores prove
+a difference.
 
 The [grading tests](../../describe/test_grading.py) keep five ordered
 attempts. They compare the rebuilt plate-4001, plate-4002 and cylinder to
 their own targets, then the rebuilt plate-4002 against plate-4001, then
 the syntax fixture against the cylinder. Four builds succeed and one
-returns `syntax`. The two plate rebuilds are undecided, the cylinder
-rebuild matches, the cross-plate attempt is undecided and the syntax
-attempt has no grade. The lower bound is 1/5. The comparison controls
-retain the incomplete trim reason `boundary` and entity `Face` 0 for
-tied-caps by side. Fault controls exercise native readback, JSON write
-and trim query refusals, worker failure and recovery. The table keeps one
-row per attempt for arbitrary program text.
+returns `syntax`. The three rebuilds match, the cross-plate attempt
+proves a difference and the syntax attempt has no grade. The lower
+bound is 3/5. The comparison controls retain the incomplete trim reason
+`boundary` and entity `Face` 0 for tied-caps by side. The witnessed
+differences retain and count the blind-bore and cavity trim diagnostics
+by side. Fault controls exercise native readback, JSON write and trim
+query refusals, worker failure and recovery. The table keeps one row
+per attempt for arbitrary program text.
 
 ## Interior horizontal witnesses
 
@@ -107,8 +111,9 @@ The tests challenge each witness with a collapsed trim, an unreferenced
 face, an absent opposing use and equality with each cap of the comparison
 interval. The witness runs even when whole-body trim images are incomplete.
 
-The [isolated plate comparison controls](../../describe/test_plate_comparison.py)
-exercise the proposed plate proof in both candidate and target orders.
+The [plate comparison controls](../../describe/test_plate_comparison.py)
+exercise the plate proof through the private worker in both candidate
+and target orders.
 They match reordered cuts and a split bore, and distinguish the shifted
 plate, a proved solid cylinder and the two witnessed variants. Each
 witness preserves the incomplete trim reason and face on the side that
@@ -152,6 +157,9 @@ comparison workers, checks that the three target descriptions are
 distinct, and must reproduce the grade digest.
 
 ## Grade verification
+
+Grading version 4 reproduces all three pins locally on Linux x86-64.
+The Ubuntu 24.04 CI gates for v4 on x86-64 and aarch64 are pending.
 
 ### Grading version 3 on arris 0.15.0
 

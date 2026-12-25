@@ -320,24 +320,35 @@ def test_single_bore_caps_have_the_exact_world_rim_center(readback_spec: _exec.E
 
 
 @pytest.mark.parametrize(
-    ("candidate", "target"),
+    ("candidate", "target", "grade"),
     [
-        (_CAP_REGRESSION, _CAP_REGRESSION),
-        (_RECONSTRUCTION / "plate-4001/program.py", _RECONSTRUCTION / "plate-4001/program.py"),
-        (_RECONSTRUCTION / "plate-4002/program.py", _RECONSTRUCTION / "plate-4001/program.py"),
+        (_CAP_REGRESSION, _CAP_REGRESSION, BoundaryGrade.UNDECIDED),
+        (
+            _RECONSTRUCTION / "plate-4001/program.py",
+            _RECONSTRUCTION / "plate-4001/program.py",
+            BoundaryGrade.MATCH,
+        ),
+        (
+            _RECONSTRUCTION / "plate-4002/program.py",
+            _RECONSTRUCTION / "plate-4001/program.py",
+            BoundaryGrade.DIFFERENT,
+        ),
         (
             _RECONSTRUCTION / "plate-split-bore/program.py",
             _RECONSTRUCTION / "plate-4001/program.py",
+            BoundaryGrade.MATCH,
         ),
     ],
     ids=["reproducer", "same-plate", "shifted-bores", "split-bore"],
 )
-def test_unproved_plate_boundaries_receive_undecided(candidate: Path, target: Path) -> None:
+def test_plate_grade_follows_the_proved_boundary(
+    candidate: Path, target: Path, grade: BoundaryGrade
+) -> None:
     candidate_body, target_body = _checked_body(candidate), _checked_body(target)
     with Zygote() as worker:
-        assert compare(worker, candidate_body, target_body) == ComparisonFrame(
-            grade=BoundaryGrade.UNDECIDED, candidate_failure=None, target_failure=None
-        )
+        expected = ComparisonFrame(grade=grade, candidate_failure=None, target_failure=None)
+        assert compare(worker, candidate_body, target_body) == expected
+        assert compare(worker, target_body, candidate_body) == expected
 
 
 def _reverse_image(image: list[Any]) -> list[Any]:

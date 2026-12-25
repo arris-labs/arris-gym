@@ -45,9 +45,9 @@ architectures (ADR-0030). **0.4.1 published** (2026-12-13).
 architectures and count every frozen input, with zero unclassified fidelity
 rows on arris 0.14.0 (ADR-0031 to ADR-0059).
 **0.5.0 published** (2026-12-18). **0.5.1 tagged** (2026-12-24).
-**C4 open.** On arris 0.15.0, grading version 3 admits proved vertical
-solid cylinders and credits 1/5 frozen attempts on x86-64 and aarch64.
-[Plate admission, overall grader acceptance and editability remain open](docs/ROADMAP.md#c4--editability-and-b-rep-reconstruction).
+**C4 open.** On arris 0.15.0, grading version 4 proves vertical solid
+cylinders and two-bore plates, with 3/5 frozen attempts credited locally.
+[Native v4 replay, overall grader acceptance and editability remain open](docs/ROADMAP.md#c4--editability-and-b-rep-reconstruction).
 
 ## Rules that are not derivable from the code
 

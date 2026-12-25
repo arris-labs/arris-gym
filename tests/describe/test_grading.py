@@ -79,13 +79,13 @@ def _frozen_grades_digest() -> str:
         "syntax/program.py",
     ]
     assert [row.grade for row in table.rows] == [
-        BoundaryGrade.UNDECIDED,
-        BoundaryGrade.UNDECIDED,
         BoundaryGrade.MATCH,
-        BoundaryGrade.UNDECIDED,
+        BoundaryGrade.MATCH,
+        BoundaryGrade.MATCH,
+        BoundaryGrade.DIFFERENT,
         None,
     ]
-    assert [row.credit for row in table.rows] == [0, 0, 1, 0, 0]
+    assert [row.credit for row in table.rows] == [1, 1, 1, 0, 0]
     assert table.counts == {
         "candidate": {"ok": 4, "syntax": 1},
         "target": {"ok": 5},
@@ -98,14 +98,14 @@ def _frozen_grades_digest() -> str:
         "candidate_incomplete_trim": {},
         "target_incomplete_trim": {},
         "worker_failure": {},
-        "grade": {"match": 1, "undecided": 3},
+        "grade": {"match": 3, "different": 1},
     }
-    assert table.lower_bound == Fraction(1, 5)
+    assert table.lower_bound == Fraction(3, 5)
     assert not table.publication_blocked
 
     for row, attempt in zip(table.rows, attempts, strict=True):
         data = json.loads(row.model_dump_json())
-        assert data["grading_version"] == 3
+        assert data["grading_version"] == 4
         assert data["licence"] == "MIT"
         for side, outcome in (("candidate", attempt.candidate), ("target", attempt.target)):
             assert data[side] == {
@@ -302,6 +302,86 @@ def test_incomplete_trim_evidence_is_retained_and_counted_by_side(
     assert table.counts["candidate_incomplete_trim"] == {"boundary": 2}
     assert table.counts["target_incomplete_trim"] == {"boundary": 2}
     assert not table.publication_blocked
+
+
+@pytest.mark.parametrize(("slug", "face"), [("plate-blind-bore", 6), ("plate-cavity", 4)])
+def test_witnessed_difference_retains_incomplete_trim_in_rows_and_counts(
+    slug: str, face: int
+) -> None:
+    plate = run(_program_text("plate-4001"))
+    variant = run(_program_text(slug))
+    assert plate.status is variant.status is Status.OK
+    with Zygote() as worker:
+        table = grade_attempts(
+            worker,
+            (
+                Attempt(f"{slug}/program.py", "MIT", variant, plate),
+                Attempt("plate-4001/program.py", "MIT", plate, variant),
+            ),
+        )
+    expected = IncompleteTrim(reason="boundary", entity=("Face", face))
+    for row, side in zip(table.rows, ("candidate", "target"), strict=True):
+        assert row.grade is BoundaryGrade.DIFFERENT
+        assert row.credit == 0
+        data = json.loads(row.model_dump_json())
+        for name in ("candidate", "target"):
+            key = f"{name}_incomplete_trim"
+            if name == side:
+                assert getattr(row, key) == expected
+                assert data[key] == {"reason": "boundary", "entity": ["Face", face]}
+            else:
+                assert getattr(row, key) is None
+                assert key not in data
+    assert table.counts["candidate_incomplete_trim"] == {"boundary": 1}
+    assert table.counts["target_incomplete_trim"] == {"boundary": 1}
+    assert table.counts["grade"] == {"different": 2}
+    assert table.lower_bound == 0
+    assert not table.publication_blocked
+
+
+@pytest.mark.parametrize(
+    ("marker", "field", "message"),
+    [
+        (TRIM_MARKER, "trim_refusal", TRIM_MESSAGE),
+        (WRITE_MARKER, "serialization_refusal", WRITE_MESSAGE),
+        (UNCHECKED_MARKER, None, None),
+    ],
+)
+def test_refusal_or_unchecked_report_prevents_the_local_witness(
+    monkeypatch: pytest.MonkeyPatch, marker: bytes, field: str | None, message: str | None
+) -> None:
+    plate = run(_program_text("plate-4001"))
+    variant = run(_program_text("plate-cavity"))
+    assert plate.status is variant.status is Status.OK
+    assert variant.body is not None
+    marked = variant.model_copy(update={"body": BodyRef.of(marker + variant.body.data)})
+    monkeypatch.setattr(_zygote, "_ENTRY", "comparison_faults")
+    monkeypatch.setitem(_zygote.ENVIRONMENT, "PYTHONPATH", str(Path(__file__).parent))
+    with Zygote() as worker:
+        table = grade_attempts(
+            worker,
+            (
+                Attempt("faulted candidate", "MIT", marked, plate),
+                Attempt("faulted target", "MIT", plate, marked),
+                Attempt("plate-cavity/program.py", "MIT", variant, plate),
+            ),
+        )
+    candidate, target, control = table.rows
+    assert candidate.grade is target.grade is BoundaryGrade.UNDECIDED
+    assert control.grade is BoundaryGrade.DIFFERENT
+    assert candidate.candidate_incomplete_trim is candidate.target_incomplete_trim is None
+    assert target.candidate_incomplete_trim is target.target_incomplete_trim is None
+    if field is not None:
+        assert message is not None
+        expected = ArrisRefusal(kind="StaleHandleError", message=message, entities=("+f0",))
+        assert getattr(candidate, f"candidate_{field}") == expected
+        assert getattr(target, f"target_{field}") == expected
+        assert getattr(candidate, f"target_{field}") is None
+        assert getattr(target, f"candidate_{field}") is None
+        assert table.counts[f"candidate_{field}"] == {"StaleHandleError": 1}
+        assert table.counts[f"target_{field}"] == {"StaleHandleError": 1}
+    assert table.counts["grade"] == {"undecided": 2, "different": 1}
+    assert table.lower_bound == 0
 
 
 @pytest.mark.parametrize("side", ["candidate", "target", "both"])
