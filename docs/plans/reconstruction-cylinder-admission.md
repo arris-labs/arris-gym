@@ -63,7 +63,7 @@ and axial cylinders yielded 6, 6, 12 and 10 directed uses. Fresh runs required.
 within this design. **[3]** unproven, correctness must be established.
 Grade sets the execution tier.
 
-- [ ] Step 1 **[3]** — Establish evidence sufficiency before changing credit.
+- [x] Step 1 **[3]** — Establish evidence sufficiency before changing credit.
   Extend the isolated probe to all cylinder controls below. Check observed
   supports, directed uses and component inventory against construction,
   especially reversed axes, adjacent radii and the two-shell body.
@@ -125,8 +125,15 @@ in both argument orders with zero wrong and zero undecided cylinder grades.
 
 ## Open questions
 
-- ⚠ OPEN: Can the query and native inventory account for every entity on
-  all controls? Agent settles feasibility in step 1 and verifies in step 2.
-  If evidence falls short, retain a minimal undecided reproducer, record the
-  missing capability for arris and keep v2 under ADR-0061. Apply the same
-  deferral if review finds an unresolved proof gap.
+- **Settled in step 1.** Fresh isolated readback after Full checking yields
+  complete supports and reciprocal directed uses for all ten cylinder
+  programs. The native inventory accounts for every record, including both
+  outward shells of the extra-material control. The reversed chart has an
+  outward wall with sweep −2 and the cap normals still point down and up
+  in increasing Z order. The adjacent binary64 radius survives in both
+  disks and the wall. Tied-caps has two native shells and incomplete
+  evidence at `Face` 0 with reason `boundary`. See the
+  [constructed controls](../../tests/fixtures/reconstruction/README.md#grading-version-2-on-arris-0150).
+  Step 2 verifies topology in the comparison path. If review finds an
+  unresolved proof gap, retain a minimal undecided reproducer, record the
+  missing capability for arris and keep v2 under ADR-0061.

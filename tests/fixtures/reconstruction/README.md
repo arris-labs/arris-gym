@@ -134,11 +134,30 @@ pydantic-core 2.50.4, Hypothesis 6.170.15 and pytest 9.2.0.
 The same fixture programs produce three distinct descriptions, four
 outcomes and five attempts. Four attempts are undecided and one has
 a syntax failure. The digest file records the active wheel's results.
-The isolated readback probe also checks directed world trim images for
-the original, turned-seam, angular split and axial split cylinders
-and all three two-bore plates. Tied-caps returns incomplete evidence
-with the boundary reason and face entity. The raw chart counterexamples
-remain in the suite and grading credit stays at 0/5.
+The [isolated readback probe](../../describe/test_grader_evidence.py) checks
+all cylinder controls and all three two-bore plates after Full checking
+with zero unchecked items. Every cylinder control returns complete world
+trim images. The probe checks the supports and directed loops against
+construction and checks that every use has a reciprocal opposite with
+the same edge and reversed world trim image. The reversed-axis wall is
+outward with start ray −X and sweep −2, with cap normals down at z = 0
+and up at z = 3. The next-radius control retains the binary64 value
+one step above 2 mm in its disks, wall and rim images.
+
+| Cylinder controls | Shells | Regions | Directed uses | Vertices | Edges |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original, turned seam, reversed axis, shifted, shorter, next radius | 1 | 3 | 6 | 2 | 3 |
+| Split cylinder and angular reproducer | 1 | 4 | 12 | 4 | 6 |
+| Axial reproducer | 1 | 4 | 10 | 3 | 5 |
+| Extra material | 2 | 6 | 12 | 4 | 6 |
+
+Each cylinder control has one native solid body with forward shell
+occurrences and empty free edge and vertex lists. The probe resolves the
+references to the native shells, faces, edges, vertices, surfaces, curves
+and face-chart curves. Tied-caps also has one native solid body and two
+shells. Its trim evidence is incomplete with reason `boundary` and entity
+`Face` 0. The raw chart counterexamples remain in the suite. Grading
+credit stays at 0/5.
 [Native replay report](../../../docs/reports/arris-0.15.0.md#c4-reconstruction-readback)
 
 ### Grading version 1

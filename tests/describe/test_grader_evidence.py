@@ -6,7 +6,10 @@ import json
 import math
 import sys
 import time
+from collections.abc import Iterable
+from dataclasses import dataclass
 from fractions import Fraction
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -403,31 +406,33 @@ def _wall_uses(
     heights: tuple[float, float],
     ray: list[float],
     sweep: int,
+    *,
+    side: str = "outward",
 ) -> list[dict[str, Any]]:
-    low, high = heights
-    side = "outward" if sweep > 0 else "inward"
+    start_z, end_z = heights
+    low, high = sorted(heights)
     assert region["support"] == ["wall", axis, radius, low, high, ray, sweep, side]
-    # For an inward half turn, the negative traversal starts at the end of
-    # the corresponding positive interval.
-    positive_start = [-value for value in ray] if sweep == -1 else ray
-    bottom_arc = _ray_arc([*axis, low], radius, positive_start, abs(sweep))
-    end_ray = bottom_arc[4]
+    # Construct the forward chart loop before applying any face reversal.
+    chart_ray = [-value for value in ray] if side == "inward" and abs(sweep) == 1 else ray
+    chart_sweep = -sweep if side == "inward" else sweep
+    first_arc = _ray_arc([*axis, start_z], radius, chart_ray, chart_sweep)
+    end_ray = first_arc[4]
     # The fixture rays are cardinal and their spatial offsets are exact dyadics.
     start_xy = [
         coordinate + radius * direction
-        for coordinate, direction in zip(axis, positive_start, strict=True)
+        for coordinate, direction in zip(axis, chart_ray, strict=True)
     ]
     end_xy = [
         coordinate + radius * direction for coordinate, direction in zip(axis, end_ray, strict=True)
     ]
-    top_arc = _ray_arc([*axis, high], radius, end_ray, -abs(sweep))
+    last_arc = _ray_arc([*axis, end_z], radius, end_ray, -chart_sweep)
     expected = [
-        bottom_arc,
-        ["line", [*end_xy, low], [*end_xy, high]],
-        top_arc,
-        ["line", [*start_xy, high], [*start_xy, low]],
+        first_arc,
+        ["line", [*end_xy, start_z], [*end_xy, end_z]],
+        last_arc,
+        ["line", [*start_xy, end_z], [*start_xy, start_z]],
     ]
-    if sweep < 0:
+    if side == "inward":
         expected = [_reverse_image(image) for image in reversed(expected)]
     (loop,) = region["loops"]
     _directed_loop(loop, "outer", expected)
@@ -439,46 +444,177 @@ def _wall_uses(
     return uses
 
 
+@dataclass(frozen=True)
+class _Cylinder:
+    axis: tuple[float, float] = (0, 0)
+    radius: float = 2
+    heights: tuple[float, ...] = (0, 3)  # In chart order, including any axial join.
+    rays: tuple[tuple[float, float], ...] = ((1, 0),)
+
+
+def _native_records(
+    records: list[dict[str, Any]], references: Iterable[dict[str, Any]], count: int
+) -> list[dict[str, Any]]:
+    assert len(records) == count
+    assert {(ref["index"], ref["generation"]) for ref in references} == {
+        (index, row["generation"]) for index, row in enumerate(records)
+    }
+    return [row["value"] for row in records]
+
+
+def _check_native_inventory(
+    native: dict[str, Any], *, shells: int, faces: int, edges: int, vertices: int
+) -> None:
+    model = native["model"]
+    assert set(model) == {
+        "precision",
+        "bodies",
+        "shells",
+        "faces",
+        "edges",
+        "vertices",
+        "curves",
+        "surfaces",
+        "curve2s",
+    }
+    root = native["body"]
+    assert root["orientation"] == "Forward"
+    (body,) = _native_records(model["bodies"], [root["id"]], 1)
+    assert (body["kind"], body["free_edges"], body["free_vertices"]) == ("Solid", [], [])
+    assert [shell["orientation"] for shell in body["shells"]] == ["Forward"] * shells
+    shell_records = _native_records(model["shells"], (s["id"] for s in body["shells"]), shells)
+    face_records = _native_records(
+        model["faces"], (face["id"] for shell in shell_records for face in shell["faces"]), faces
+    )
+    coedges = [use for face in face_records for loop in face["loops"] for use in loop["coedges"]]
+    assert len(coedges) == 2 * edges
+    edge_records = _native_records(model["edges"], (use["edge"] for use in coedges), edges)
+    _native_records(
+        model["vertices"],
+        (edge[end] for edge in edge_records for end in ("start", "end")),
+        vertices,
+    )
+    _native_records(
+        model["curves"], (edge["geometry"]["Curve"]["curve"] for edge in edge_records), edges
+    )
+    _native_records(model["surfaces"], (face["surface"] for face in face_records), faces)
+    _native_records(model["curve2s"], (use["pcurve"] for use in coedges), 2 * edges)
+
+
 @pytest.mark.parametrize(
-    ("slug", "ray", "angular", "axial"),
+    ("program", "components"),
     [
-        ("cylinder", [1, 0], False, False),
-        ("cylinder-turned-seam", [0, 1], False, False),
-        ("cylinder-split", [1, 0], True, False),
-        ("axial", [1, 0], False, True),
+        pytest.param(_RECONSTRUCTION / "cylinder/program.py", (_Cylinder(),), id="original"),
+        pytest.param(
+            _RECONSTRUCTION / "cylinder-turned-seam/program.py",
+            (_Cylinder(rays=((0, 1),)),),
+            id="turned-seam",
+        ),
+        pytest.param(
+            _RECONSTRUCTION / "cylinder-reversed-axis/program.py",
+            (_Cylinder(heights=(3, 0), rays=((-1, 0),)),),
+            id="reversed-axis",
+        ),
+        pytest.param(
+            _RECONSTRUCTION / "cylinder-split/program.py",
+            (_Cylinder(rays=((1, 0), (-1, 0))),),
+            id="split-cylinder",
+        ),
+        pytest.param(
+            _ANGULAR_REGRESSION, (_Cylinder(rays=((1, 0), (-1, 0))),), id="angular-reproducer"
+        ),
+        pytest.param(_AXIAL_REGRESSION, (_Cylinder(heights=(0, 1, 3)),), id="axial-reproducer"),
+        pytest.param(
+            _RECONSTRUCTION / "cylinder-shifted/program.py",
+            (_Cylinder(axis=(1, -2)),),
+            id="shifted",
+        ),
+        pytest.param(
+            _RECONSTRUCTION / "cylinder-shorter/program.py",
+            (_Cylinder(heights=(0, 2)),),
+            id="shorter",
+        ),
+        pytest.param(
+            _RECONSTRUCTION / "cylinder-next-radius/program.py",
+            (_Cylinder(radius=math.nextafter(2.0, math.inf)),),
+            id="next-radius",
+        ),
+        pytest.param(
+            _RECONSTRUCTION / "cylinder-extra-material/program.py",
+            (_Cylinder(), _Cylinder(axis=(8, 0), radius=1)),
+            id="extra-material",
+        ),
     ],
-    ids=["original", "turned-seam", "angular-split", "axial-split"],
 )
 def test_world_trim_images_match_directed_cylinder_construction(
-    readback_spec: _exec.ExecSpec, slug: str, ray: list[float], angular: bool, axial: bool
+    readback_spec: _exec.ExecSpec, program: Path, components: tuple[_Cylinder, ...]
 ) -> None:
-    program = _AXIAL_REGRESSION if axial else _RECONSTRUCTION / slug / "program.py"
-    regions = _complete_regions(_readback(readback_spec, program))
+    record = _readback(readback_spec, program)
+    regions = _complete_regions(record)
+    # Each ray contributes one vertex and one rim segment at each height,
+    # and one generator and wall per band. Each cylinder has two caps.
+    vertices = sum(len(part.rays) * len(part.heights) for part in components)
+    patches = sum(len(part.rays) * (len(part.heights) - 1) for part in components)
+    _check_native_inventory(
+        record["native"],
+        shells=len(components),
+        faces=patches + 2 * len(components),
+        edges=vertices + patches,
+        vertices=vertices,
+    )
+    shells = [
+        [region for region in regions if region["shell"] == index]
+        for index in range(len(components))
+    ]
+    for shell, component in zip(
+        sorted(shells, key=lambda shell: min(r["support"][1][:2] for r in shell)),
+        components,
+        strict=True,
+    ):
+        _check_cylinder_shell(shell, component)
+
+
+def _check_cylinder_shell(regions: list[dict[str, Any]], component: _Cylinder) -> None:
+    axis = list(component.axis)
+    radius = component.radius
+    heights = component.heights
+    rays = [list(ray) for ray in sorted(component.rays)]
+    width = 2 // len(rays)
+    sweep = width if heights[0] < heights[-1] else -width
     walls = [region for region in regions if region["support"][0] == "wall"]
     discs = [region for region in regions if region["support"][0] == "disc"]
-    assert len(walls) == (2 if angular or axial else 1)
     assert len(regions) == len(walls) + len(discs)
     lower_cap, upper_cap = sorted(discs, key=lambda region: region["support"][1][2])
-    rays = [ray, [-value for value in ray]] if angular else [ray]
-    sweep = 1 if angular else 2
-    for region, z, sign in ((lower_cap, 0, -1), (upper_cap, 3, 1)):
-        center: list[float] = [0, 0, z]
-        assert region["support"] == ["disc", center, 2, sign]
+    for region, z, sign in ((lower_cap, min(heights), -1), (upper_cap, max(heights), 1)):
+        center = [*axis, z]
+        assert region["support"] == ["disc", center, radius, sign]
         (loop,) = region["loops"]
-        _directed_loop(loop, "outer", [_ray_arc(center, 2, start, sign * sweep) for start in rays])
+        _directed_loop(
+            loop, "outer", [_ray_arc(center, radius, start, sign * width) for start in rays]
+        )
 
-    if axial:
-        lower, upper = sorted(walls, key=lambda region: region["support"][3])
-        lower_uses = _wall_uses(lower, [0, 0], 2, (0, 1), ray, 2)
-        upper_uses = _wall_uses(upper, [0, 0], 2, (1, 3), ray, 2)
-        (outgoing,) = (use for use in lower_uses if use["image"] == _ray_arc([0, 0, 1], 2, ray, -2))
-        (incoming,) = (use for use in upper_uses if use["image"] == _ray_arc([0, 0, 1], 2, ray, 2))
+    uses = []
+    bands = sorted(pairwise(heights), key=min)
+    for wall, (band, ray) in zip(
+        sorted(walls, key=lambda region: (region["support"][3], region["support"][5])),
+        ((band, ray) for band in bands for ray in rays),
+        strict=True,
+    ):
+        uses.extend(_wall_uses(wall, axis, radius, band, ray, sweep))
+    for join in heights[1:-1]:
+        (ray,) = rays
+        outgoing, incoming = (
+            use
+            for use in uses
+            if use["image"]
+            in (
+                _ray_arc([*axis, join], radius, ray, -width),
+                _ray_arc([*axis, join], radius, ray, width),
+            )
+        )
+        assert outgoing["image"][-1] == -width
+        assert incoming["image"][-1] == width
         assert outgoing["opposite"] == incoming["position"]
-    else:
-        for wall, start in zip(
-            sorted(walls, key=lambda region: region["support"][5], reverse=True), rays, strict=True
-        ):
-            _wall_uses(wall, [0, 0], 2, (0, 3), start, sweep)
 
 
 @pytest.mark.parametrize(
@@ -498,7 +634,7 @@ def test_world_trim_images_match_directed_plate_construction(
     )
     bore_patches.append((offset, [1, 0], -2))
     for wall, (x, ray, sweep) in zip(walls, bore_patches, strict=True):
-        _wall_uses(wall, [x, 0], 1, (-1, 1), ray, sweep)
+        _wall_uses(wall, [x, 0], 1, (-1, 1), ray, sweep, side="inward")
 
     # Traverse the plate perimeter counterclockwise as seen from +Z.
     corners = [[-10, -10], [10, -10], [10, 10], [-10, 10]]
@@ -556,6 +692,8 @@ def test_world_trim_images_match_directed_plate_construction(
 
 def test_world_trim_images_keep_incomplete_boundary_entity(readback_spec: _exec.ExecSpec) -> None:
     record = _readback(readback_spec, _RECONSTRUCTION / "tied-caps/program.py")
+    # Two boxes, each with six faces, twelve edges and eight vertices.
+    _check_native_inventory(record["native"], shells=2, faces=12, edges=24, vertices=16)
     assert record["world_trims"] == {
         "complete": False,
         "entity": ["Face", 0],
