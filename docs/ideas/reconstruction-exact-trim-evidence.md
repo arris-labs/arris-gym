@@ -1,6 +1,6 @@
 # Idea: reconstruction-exact-trim-evidence
 
-- Status: Accepted (A); cylinders absorbed by plans/reconstruction-cylinder-admission
+- Status: Accepted (A). [Cylinder admission](../adr/0063-grade-proved-cylinder-boundaries.md) is complete for proved boundaries.
 - Raised: 2026-12-24
 - Prompt (verbatim from the human): "reconstruction-exact-trim-evidence"
 

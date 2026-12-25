@@ -102,6 +102,21 @@ A defect a run measured, one block each:
 - State: raw | measured | regression/<slug> | fixed
 ```
 
+### Mixed-axis cylinder trims
+
+- What — Fusing coaxial cylinders built toward their shared rim leaves
+  the comparison with the unsplit cylinder undecided in both orders.
+- Where — `Model.world_trim_images` on arris 0.15.0 after fresh readback.
+- Seen — Cylinder review at `4727f244` on 2026-12-25.
+- Reproduce with `uv run --locked pytest --runxfail tests/describe/test_cylinder_grade.py -k mixed_axes`.
+- Measured — Both variants pass Full with zero unchecked items. The
+  [full walls](../tests/fixtures/regression/arris-cylinder-axial-subdivision-mixed-axes/)
+  report `boundary` at Face 2. The
+  [half walls](../tests/fixtures/regression/arris-cylinder-split-bands-mixed-axes/)
+  report `support` at Edge 5.
+- State — Four strict expected failures require a match. Recheck when
+  arris can [certify the shared rim](../../arris/docs/ideas/mixed-axis-cylinder-trim-images.md).
+
 ### cadrille-sft-296-sketch-union
 
 - Gym rejects the union of an extruded curved sketch and a disjoint

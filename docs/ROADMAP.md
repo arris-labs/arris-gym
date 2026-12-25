@@ -194,8 +194,9 @@ solid cylinders on arris 0.15.0.
 Reconstruction descriptions preserve exact binary64 parameters and measures
 under [ADR-0060](adr/0060-preserve-binary64-reconstruction-parameters.md).
 The [constructed fixtures](../tests/fixtures/reconstruction/README.md)
-rebuild from description bytes and reproduce both digests on x86-64 and
-aarch64. The reader validation repair at `3d4055d6` passes all 42
+rebuild from description bytes and reproduce the description and outcome
+digests on x86-64 and aarch64. The reader validation repair at
+`3d4055d6` passes all 42
 reconstruction tests and both digest pins in the native gates
 ([x86-64](https://github.com/arris-labs/arris-gym/actions/runs/50546812229/job/155966725761),
 [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/50546812229/job/155966725813)).
@@ -210,6 +211,9 @@ credits 1/5 attempts and reproduces all three digests on x86-64 and
 aarch64 at `a919e26f`. The cylinder rebuild matches, the three plate
 comparisons remain undecided and the syntax attempt has no grade. The
 two-bore plate proof, overall grader acceptance and editability remain open.
+The [mixed-axis regressions](BACKLOG.md#mixed-axis-cylinder-trims) track
+the case where adjacent walls use opposite chart axes and the kernel
+leaves their shared rim uncertified.
 
 **In.** Build a narrow benchmark with two tracks. In editability, perturb
 parameters and use provenance to check that tagged features survive and

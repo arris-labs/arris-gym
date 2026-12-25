@@ -123,6 +123,11 @@ admits proved vertical solid cylinders under ADR-0063.
 - [x86-64 on Ubuntu 24.04](https://github.com/arris-labs/arris-gym/actions/runs/51785398190/job/160094252339)
 - [aarch64 on Ubuntu 24.04](https://github.com/arris-labs/arris-gym/actions/runs/51785398190/job/160094251910)
 
+The [x86-64](https://github.com/arris-labs/arris-gym/actions/runs/51792071827/job/160115501527)
+and [aarch64](https://github.com/arris-labs/arris-gym/actions/runs/51792071827/job/160115501507)
+gates reproduced the same three pins at `4727f244` with the mixed-axis
+regressions included.
+
 All five targets build `ok`. The candidates yield four `ok` builds and
 one `syntax` failure. The grades in order are undecided, undecided, match
 and undecided, followed by the syntax attempt with no grade. There are
@@ -166,12 +171,16 @@ pydantic-core 2.50.4, Hypothesis 6.170.15 and pytest 9.2.0.
 
 ### Grading version 2 on arris 0.15.0
 
-The same fixture programs produce three distinct descriptions, four
-outcomes and five attempts. Four attempts are undecided and one has
-a syntax failure. The grade digest was
+The [version 2 replay](../../../docs/reports/arris-0.15.0.md#c4-reconstruction-readback)
+produced three distinct descriptions, four outcomes and five attempts.
+Four attempts were undecided and one had a syntax failure. The lower
+bound was 0/5. The grade digest was
 `6b57fbe183a936cdd3cc8ffe9fb3545f5afcd557a993eab1b3ae957fb1c8d370`.
+
+### Cylinder evidence on arris 0.15.0
+
 The [isolated readback probe](../../describe/test_grader_evidence.py) checks
-all cylinder controls and all three two-bore plates after Full checking
+all admitted cylinder controls and all three two-bore plates after Full checking
 with zero unchecked items. Every cylinder control returns complete world
 trim images. The probe checks the supports and directed loops against
 construction and checks that every use has a reciprocal opposite with
@@ -193,9 +202,10 @@ occurrences and empty free edge and vertex lists. The probe resolves the
 references to the native shells, faces, edges, vertices, surfaces, curves
 and face-chart curves. Tied-caps also has one native solid body and two
 shells. Its trim evidence is incomplete with reason `boundary` and entity
-`Face` 0. The raw chart counterexamples remain in the suite. Grading
-credit stays at 0/5.
-[Native replay report](../../../docs/reports/arris-0.15.0.md#c4-reconstruction-readback)
+`Face` 0. The raw chart counterexamples remain in the suite.
+The [mixed-axis regressions](../../../docs/BACKLOG.md#mixed-axis-cylinder-trims)
+exercise two additional constructions outside the admitted controls.
+Both pass Full but lack complete evidence and remain undecided.
 
 The [inventory tests](../../describe/test_native.py) check the adapter
 against a cylinder whose handles the native writer compacts. They
