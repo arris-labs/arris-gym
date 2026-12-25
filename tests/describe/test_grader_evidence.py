@@ -18,6 +18,7 @@ import pytest
 from arris_gym import run
 from arris_gym.describe._compare import compare
 from arris_gym.describe._records import BoundaryGrade
+from arris_gym.describe._witness import _interior_horizontal_witness
 from arris_gym.sandbox import _exec, _run
 from arris_gym.sandbox._comparison import ComparisonFrame
 from arris_gym.sandbox._isolate import EndKind
@@ -50,8 +51,12 @@ def _checked_body(path: Path) -> bytes:
     return result.body.data
 
 
-def _readback(spec: _exec.ExecSpec, program: Path) -> dict[str, Any]:
+def _readback(
+    spec: _exec.ExecSpec, program: Path, *, interval: tuple[float, float] | None = None
+) -> dict[str, Any]:
     body = _checked_body(program)
+    if interval is not None:
+        spec = replace(spec, argv=(*spec.argv, *map(str, interval)))
     with Zygote() as worker:
         outcome = worker.execute(
             JobKind.EXEC,
@@ -711,3 +716,82 @@ def test_world_trim_images_keep_incomplete_boundary_entity(readback_spec: _exec.
         "regions": [],
     }
     assert record["reconciled"] is None
+
+
+@pytest.mark.parametrize(
+    ("slug", "height"),
+    [("plate-blind-bore", 0), ("plate-cavity", -0.5)],
+)
+def test_interior_patch_witness_survives_incomplete_world_trims(
+    readback_spec: _exec.ExecSpec, slug: str, height: float
+) -> None:
+    target = _readback(readback_spec, _RECONSTRUCTION / "plate-4001/program.py", interval=(-1, 1))
+    regions = _complete_regions(target)
+    # The complete boundary of the authored plate lies on the box sides, its
+    # two caps and two vertical cylinders. It has no open horizontal patch
+    # between those caps, even where an interior-height slice crosses its walls.
+    assert sorted(
+        region["support"][1][2] for region in regions if region["support"][0] == "horizontal"
+    ) == [-1, 1]
+    assert all(region["support"][0] in ("horizontal", "vertical", "wall") for region in regions)
+    assert target["interior_horizontal"] is None
+
+    record = _readback(readback_spec, _RECONSTRUCTION / slug / "program.py", interval=(-1, 1))
+    assert record["interior_horizontal"] == height
+    evidence = record["world_trims"]
+    assert (evidence["complete"], evidence["reason"], evidence["regions"]) == (
+        False,
+        "boundary",
+        [],
+    )
+    assert evidence["entity"][0] == "Face"
+
+
+@pytest.mark.parametrize("slug", ["plate-blind-bore", "plate-cavity"])
+@pytest.mark.parametrize(
+    "fault", ["degenerate", "unreferenced", "missing-opposite", "low-cap", "high-cap"]
+)
+def test_interior_patch_rejects_counterexamples(
+    readback_spec: _exec.ExecSpec, slug: str, fault: str
+) -> None:
+    record = _readback(readback_spec, _RECONSTRUCTION / slug / "program.py")
+    native = record["native"]
+    model = native["model"]
+    height = 0 if slug == "plate-blind-bore" else -0.5
+    (face_index,) = (
+        index
+        for index, row in enumerate(model["faces"])
+        if (plane := model["surfaces"][row["value"]["surface"]["index"]]["value"].get("Plane"))
+        and plane["frame"]["origin"][2] == height
+        and abs(plane["frame"]["z"][2]) == 1
+    )
+    (loop,) = model["faces"][face_index]["value"]["loops"]
+    coedge = loop["coedges"][0]
+    edge = model["edges"][coedge["edge"]["index"]]["value"]
+    # Keep the second cavity cap and both original plate caps outside the interval.
+    low, high = height - 0.25, height + 0.25
+    assert _interior_horizontal_witness(json.dumps(native), low, high) == height
+    if fault == "degenerate":
+        if slug == "plate-blind-bore":
+            circle = model["curves"][edge["geometry"]["Curve"]["curve"]["index"]]["value"]["Circle"]
+            circle["radius"] = 0.0
+            model["curve2s"][coedge["pcurve"]["index"]]["value"]["Circle"]["radius"] = 0.0
+            model["vertices"][edge["start"]["index"]]["value"]["point"] = circle["frame"]["origin"]
+        else:
+            limits = edge["geometry"]["Curve"]["range"]
+            limits["hi"] = limits["lo"]
+    elif fault == "unreferenced":
+        for shell in model["shells"]:
+            faces = shell["value"]["faces"]
+            faces[:] = [face for face in faces if face["id"]["index"] != face_index]
+    elif fault == "missing-opposite":
+        for index, row in enumerate(model["faces"]):
+            if index != face_index:
+                for other in row["value"]["loops"]:
+                    uses = other["coedges"]
+                    uses[:] = [use for use in uses if use["edge"] != coedge["edge"]]
+    elif fault == "low-cap":
+        low = height
+    else:
+        high = height
+    assert _interior_horizontal_witness(json.dumps(native), low, high) is None

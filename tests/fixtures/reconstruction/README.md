@@ -39,6 +39,10 @@ the constructions below.
 - [plate-split-bore](plate-split-bore/program.py) cuts the plate-4001
   left bore with a two-semicircle tool. Two inward wall patches share
   both generators in the finished plate.
+- [plate-blind-bore](plate-blind-bore/program.py) stops the plate-4001 left
+  bore at z = 0 mm and leaves the right bore through the full plate.
+- [plate-cavity](plate-cavity/program.py) adds an enclosed 2 × 2 × 1 mm
+  rectangular cavity between the two through bores of plate-4001.
 - [syntax](syntax/program.py) is the original one-token input `if`. Its
   `syntax` outcome occupies the fourth row of the frozen outcome table.
 
@@ -75,6 +79,35 @@ retain the incomplete trim reason `boundary` and entity `Face` 0 for
 tied-caps by side. Fault controls exercise native readback, JSON write
 and trim query refusals, worker failure and recovery. The table keeps one
 row per attempt for arbitrary program text.
+
+## Interior horizontal witnesses
+
+The [isolated readback tests](../../describe/test_grader_evidence.py) build
+the authored plate and both variants through `run` on arris 0.15.0. Each
+passes Full with zero unchecked items in a fresh model. The whole-body
+trim query gives `boundary` with zero regions for both variants. The local
+Linux x86-64 run reports face 6 for the blind bore and face 4 for the cavity.
+
+| Construction | Patch in the checked native body |
+| --- | --- |
+| Blind bore | The floor at z = 0 has one positively wound full circle of radius 1 mm about (−4.001, 0). The spatial circle and chart circle agree exactly in the horizontal plane frame. The native range is the full-turn encoding and both endpoints reference its exact seam vertex. The wall uses the same edge with the opposite orientation. |
+| Enclosed cavity | The lower cavity face at z = −0.5 has four directed axis-aligned line segments forming a rectangle with corners (±1, ±1). The native ranges carry the exact spatial and chart endpoints. Consecutive segments share their endpoint vertices and every segment has an opposite side-face use in the same shell. The face occurrence is reversed relative to its stored plane. |
+
+Both patches are reached from the solid through an oriented shell and
+face occurrence. The stored chart boundary winds positively and encloses
+a nonzero area. The disc uses the pinned
+[cardinal trim encoding](https://github.com/arris-labs/arris/blob/v0.15.0/docs/adr/0152-decode-cardinal-cylinder-trims.md)
+of two half turns with matching spatial and chart bases. Plate-4001's
+complete trim regions place all its horizontal
+patches at z = −1 or z = 1. Its vertical faces and cylindrical walls
+intersect each strict interior height in curves, so they cannot contain
+either open horizontal patch.
+
+The tests challenge each witness with a collapsed trim, an unreferenced
+face, an absent opposing use and equality with each cap of the comparison
+interval. The witness runs even when whole-body trim images are incomplete.
+
+## Frozen tables
 
 [description-v1.json](description-v1.json) is a hand-authored schema fixture
 under the same MIT licence. It pairs a cylinder and a NURBS record to

@@ -74,7 +74,7 @@ reproduced v3 at 1/5 with three undecided plates. Fresh runs required.
 work within the design. **[3]** unproven, establish correctness or settle
 a rule. Each grade is its tier.
 
-- [ ] Step 1 **[3]** — Build blind-bore and enclosed-cavity variants of
+- [x] Step 1 **[3]** — Build blind-bore and enclosed-cavity variants of
   plate-4001 through `run`. Probe fresh readback in isolation. Demonstrate
   each proposed witness against the authored plate and reject degenerate,
   unreferenced and coincident-cap counterexamples. Record the evidence.
@@ -137,5 +137,11 @@ regressions, record ADR-0064 here and file any kernel capability idea in
 
 ## Open questions
 
-- ⚠ OPEN: Which exact evidence establishes each negative control on the
-  pinned wheel? The agent decides in step 1, subject to independent review.
+- *Settled in step 1, subject to independent review.* Full passes for both
+  variants of plate-4001 on arris 0.15.0. The whole-body trim query returns
+  `boundary` and no regions for either. The checked native body independently
+  proves a nonzero horizontal disc at z = 0 for the blind bore and a
+  nonzero horizontal rectangle at z = −0.5 for the cavity. A proved plate
+  has horizontal patches only at its cap heights, so each local patch
+  strictly between those heights proves a difference. See the
+  [fixtures and exact evidence](../../tests/fixtures/reconstruction/README.md#interior-horizontal-witnesses).

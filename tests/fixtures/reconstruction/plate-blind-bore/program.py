@@ -1,0 +1,6 @@
+from arris.build import Solid
+
+plate = Solid.box((-10, -10, -1), (10, 10, 1))
+left = Solid.cylinder((-4.001, 0, 0), (0, 0, 1), 1, 2)
+right = Solid.cylinder((4.001, 0, -2), (0, 0, 1), 1, 4)
+result = plate.cut(left, right)

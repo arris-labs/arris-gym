@@ -11,6 +11,7 @@ import arris
 
 from arris_gym.describe._cylinder import prove_cylinder_shell
 from arris_gym.describe._native import reconcile_cylinder_regions
+from arris_gym.describe._witness import _interior_horizontal_witness
 
 
 def _position(position: arris.TrimPosition) -> tuple[int, int, int, int]:
@@ -79,7 +80,7 @@ def _world_trims(evidence: arris.TrimEvidence) -> dict[str, object]:
     }
 
 
-def _probe(payload_fd: int, result_fd: int) -> None:
+def _probe(payload_fd: int, result_fd: int, interval: tuple[float, float] | None) -> None:
     with os.fdopen(payload_fd, "rb") as payload:
         data = payload.read()
     model = arris.Model()
@@ -136,10 +137,17 @@ def _probe(payload_fd: int, result_fd: int) -> None:
                     else None
                 ),
                 "cylinders": [asdict(cylinder) if cylinder else None for cylinder in cylinders],
+                "interior_horizontal": (
+                    _interior_horizontal_witness(native, *interval) if interval else None
+                ),
             },
             result,
         )
 
 
 if __name__ == "__main__":
-    _probe(*(int(value) for value in sys.argv[-2:]))
+    interval = None
+    if len(sys.argv) == 5:
+        low, high = map(float, sys.argv[1:-2])
+        interval = low, high
+    _probe(int(sys.argv[-2]), int(sys.argv[-1]), interval)
