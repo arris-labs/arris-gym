@@ -32,15 +32,17 @@ class CylinderBoundary:
     high: float
 
 
-def _closed_disk(disk: arris.TrimDisc, uses: tuple[arris.TrimUse, ...]) -> bool:
+def _closed_ring(
+    center: _Point3, radius: float, winding: int, uses: tuple[arris.TrimUse, ...]
+) -> bool:
     arcs: list[arris.TrimArc] = []
     for use in uses:
         image = use.image
         if (
             not isinstance(image, arris.TrimArc)
-            or image.center != disk.center
-            or image.radius != disk.radius
-            or image.sweep * disk.normal_z not in (1, 2)
+            or image.center != center
+            or image.radius != radius
+            or image.sweep * winding not in (1, 2)
             or image.start not in _RAYS
         ):
             return False
@@ -112,8 +114,8 @@ def prove_cylinder_shell(regions: tuple[arris.TrimRegion, ...]) -> CylinderBound
         or top.center[:2] != axis
         or top.radius != radius
         or (bottom.normal_z, top.normal_z) != (-1, 1)
-        or not _closed_disk(bottom, bottom_uses)
-        or not _closed_disk(top, top_uses)
+        or not _closed_ring(bottom.center, radius, bottom.normal_z, bottom_uses)
+        or not _closed_ring(top.center, radius, top.normal_z, top_uses)
     ):
         return None
 

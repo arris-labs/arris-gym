@@ -84,7 +84,7 @@ a rule. Each grade is its tier.
 - [x] Step 2 **[2]** — Extend inventory reconciliation. In `test_native.py`
   recover all 36/36/42 uses and reject swapped hole positions, wrong
   roles, missing opposites, endpoint substitutions and unused records.
-- [ ] Step 3 **[3]** — Prove the exterior and paired cap holes. Test wrong
+- [x] Step 3 **[3]** — Prove the exterior and paired cap holes. Test wrong
   winding, displaced sides, mismatched caps, touching and overlapping
   circles, one-step clearance and the original rounded chart discrepancy.
 - [ ] Step 4 **[3]** — Prove inward walls tile each bore and compare proved forms.

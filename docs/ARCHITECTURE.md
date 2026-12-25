@@ -454,8 +454,12 @@ disks cap a wall tiled exactly once in every angular sector of every
 height band. Opposite directed uses close both seam copies, generators,
 interior axial rims and cap rims. Exact separation of multiple shells
 lets the worker compare sorted collections of axis locations, radii
-and cap heights. Two-bore plates still require a region coverage and
-closure proof for the exterior and inward bore walls.
+and cap heights. The two-bore plate proof joins the cap perimeters and
+four sides along the twelve box edges. Each cap has two complete inner
+rings using the spatial centers certified by the world trim query.
+Their circles agree between caps and have strict clearance to each
+other and the sides in exact dyadic coordinates. Grading these plates
+also requires proof that inward walls tile and close both bores.
 
 ## Dialects
 
