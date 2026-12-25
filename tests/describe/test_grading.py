@@ -17,6 +17,7 @@ from comparison_faults import (
     READBACK_MESSAGE,
     TRIM_MARKER,
     TRIM_MESSAGE,
+    UNCHECKED_MARKER,
     WRITE_MARKER,
     WRITE_MESSAGE,
 )
@@ -80,11 +81,11 @@ def _frozen_grades_digest() -> str:
     assert [row.grade for row in table.rows] == [
         BoundaryGrade.UNDECIDED,
         BoundaryGrade.UNDECIDED,
-        BoundaryGrade.UNDECIDED,
+        BoundaryGrade.MATCH,
         BoundaryGrade.UNDECIDED,
         None,
     ]
-    assert [row.credit for row in table.rows] == [0, 0, 0, 0, 0]
+    assert [row.credit for row in table.rows] == [0, 0, 1, 0, 0]
     assert table.counts == {
         "candidate": {"ok": 4, "syntax": 1},
         "target": {"ok": 5},
@@ -97,14 +98,14 @@ def _frozen_grades_digest() -> str:
         "candidate_incomplete_trim": {},
         "target_incomplete_trim": {},
         "worker_failure": {},
-        "grade": {"undecided": 4},
+        "grade": {"match": 1, "undecided": 3},
     }
-    assert table.lower_bound == 0
+    assert table.lower_bound == Fraction(1, 5)
     assert not table.publication_blocked
 
     for row, attempt in zip(table.rows, attempts, strict=True):
         data = json.loads(row.model_dump_json())
-        assert data["grading_version"] == 2
+        assert data["grading_version"] == 3
         assert data["licence"] == "MIT"
         for side, outcome in (("candidate", attempt.candidate), ("target", attempt.target)):
             assert data[side] == {
@@ -287,6 +288,9 @@ def test_incomplete_trim_evidence_is_retained_and_counted_by_side(
         if sides:
             assert row.grade is BoundaryGrade.UNDECIDED
             assert row.credit == 0
+        else:
+            assert row.grade is BoundaryGrade.MATCH
+            assert row.credit == 1
         for side in ("candidate", "target"):
             key = f"{side}_incomplete_trim"
             if side in sides:
@@ -339,10 +343,11 @@ def test_native_trim_query_refusal_retains_diagnostic_and_the_next_grade(
             assert getattr(row, key) is None
             assert key not in data
             assert table.counts[key] == {}
-    assert next_row.grade is BoundaryGrade.UNDECIDED
+    assert next_row.grade is BoundaryGrade.MATCH
     assert next_row.candidate_trim_refusal is next_row.target_trim_refusal is None
-    assert table.counts["grade"] == {"undecided": 2}
-    assert table.lower_bound == 0
+    assert next_row.credit == 1
+    assert table.counts["grade"] == {"match": 1, "undecided": 1}
+    assert table.lower_bound == Fraction(1, 2)
     assert not table.publication_blocked
 
 
@@ -384,11 +389,39 @@ def test_json_write_refusal_is_undecided_and_retains_native_diagnostic_by_side(
             assert getattr(row, key) is None
             assert key not in data
             assert table.counts[key] == {}
-    assert next_row.grade is BoundaryGrade.UNDECIDED
+    assert next_row.grade is BoundaryGrade.MATCH
     assert next_row.candidate_serialization_refusal is next_row.target_serialization_refusal is None
-    assert table.counts["grade"] == {"undecided": 2}
-    assert table.lower_bound == 0
+    assert next_row.credit == 1
+    assert table.counts["grade"] == {"match": 1, "undecided": 1}
+    assert table.lower_bound == Fraction(1, 2)
     assert not table.publication_blocked
+
+
+def test_unchecked_full_report_leaves_an_otherwise_proved_pair_undecided(
+    monkeypatch: pytest.MonkeyPatch, checked_cylinder: ExecResult
+) -> None:
+    monkeypatch.setattr(_zygote, "_ENTRY", "comparison_faults")
+    monkeypatch.setitem(_zygote.ENVIRONMENT, "PYTHONPATH", str(Path(__file__).parent))
+    assert checked_cylinder.body is not None
+    unchecked = checked_cylinder.model_copy(
+        update={"body": BodyRef.of(UNCHECKED_MARKER + checked_cylinder.body.data)}
+    )
+    with Zygote() as worker:
+        table = grade_attempts(
+            worker,
+            (
+                Attempt("unchecked candidate", "MIT", unchecked, checked_cylinder),
+                Attempt("unchecked target", "MIT", checked_cylinder, unchecked),
+                Attempt("cylinder/program.py", "MIT", checked_cylinder, checked_cylinder),
+            ),
+        )
+    assert [row.grade for row in table.rows] == [
+        BoundaryGrade.UNDECIDED,
+        BoundaryGrade.UNDECIDED,
+        BoundaryGrade.MATCH,
+    ]
+    assert [row.credit for row in table.rows] == [0, 0, 1]
+    assert table.lower_bound == Fraction(1, 3)
 
 
 def test_comparison_worker_failure_keeps_the_row_and_the_next_grade(
@@ -412,12 +445,12 @@ def test_comparison_worker_failure_keeps_the_row_and_the_next_grade(
     assert failed.worker_failure is not None
     assert failed.worker_failure.status is Status.CRASH
     assert failed.worker_failure.message == f"the comparison worker exited with code {EXIT_CODE}"
-    assert next_row.grade is BoundaryGrade.UNDECIDED
+    assert next_row.grade is BoundaryGrade.MATCH
     assert next_row.worker_failure is None
-    assert next_row.credit == 0
+    assert next_row.credit == 1
     assert table.counts["worker_failure"] == {"crash": 1}
-    assert table.counts["grade"] == {"undecided": 1}
-    assert table.lower_bound == 0
+    assert table.counts["grade"] == {"match": 1}
+    assert table.lower_bound == Fraction(1, 2)
     assert not table.publication_blocked
 
 

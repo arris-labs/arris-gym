@@ -446,20 +446,16 @@ and incomplete evidence by side and reason. An invalid target blocks
 publication whether it fails during execution or comparison readback.
 Rows include proof diagnostic fields only when present.
 
-Grading version 2 returns undecided for vertical cylinders and two-bore
-plates after checked readback. Raw angular trims can disagree on a shared
-generator and a cap pcurve can place a bore center one representable
-value away from the spatial rim. On arris 0.15.0 the isolated
-[readback probe](reports/arris-0.15.0.md#c4-reconstruction-readback)
-uses `Model.world_trim_images` to check directed uses against the
-constructions, including both seam uses, the axial join and split bores.
-It retains the entity and reason for incomplete evidence. The comparison
-worker does not use this per-face evidence for credit. A proof must
-still establish equal boundary coverage across regions and subdivisions.
-[ADR-0062](adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md)
-records the cylinder reproducers and supersedes the
-[vertical cylinder proof](adr/0061-grade-proven-reconstruction-boundary-agreement.md#vertical-cylinder-proof)
-in ADR-0061.
+Under [ADR-0063](adr/0063-grade-proved-cylinder-boundaries.md), grading
+version 3 compares proved vertical solid cylinders on arris 0.15.0.
+The worker reconciles complete `Model.world_trim_images` evidence with
+the native topology of each checked solid. Two complete outward-facing
+disks cap a wall tiled exactly once in every angular sector of every
+height band. Opposite directed uses close both seam copies, generators,
+interior axial rims and cap rims. Exact separation of multiple shells
+lets the worker compare sorted collections of axis locations, radii
+and cap heights. Two-bore plates still require a region coverage and
+closure proof for the exterior and inward bore walls.
 
 ## Dialects
 

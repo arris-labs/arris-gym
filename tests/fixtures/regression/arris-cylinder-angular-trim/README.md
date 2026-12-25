@@ -10,6 +10,10 @@ On arris 0.14.0 the two outward walls pass Full on fresh readback with no
 unchecked rows. Their charts meet the shared negative-X generator at
 binary64 π and −π. The stored edge has Y = 0 mm while evaluating the raw
 chart angles gives opposite nonzero Y. Full checking supplies no proof of
-exact trim image equality. The [grade tests](../../../describe/test_cylinder_grade.py)
-check undecided and keep the desired match as a strict expected failure.
-See [ADR-0062](../../../../docs/adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md).
+exact trim image equality. The raw chart control retains that discrepancy
+under [ADR-0062](../../../../docs/adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md).
+On arris 0.15.0 the certified world trim evidence gives opposing uses
+at both shared generators. The [grade tests](../../../describe/test_cylinder_grade.py)
+prove the two half walls tile the full interval and compare the fixture to
+the unpartitioned cylinder. Both argument orders give a match under
+[ADR-0063](../../../../docs/adr/0063-grade-proved-cylinder-boundaries.md).

@@ -188,8 +188,8 @@ and [Cadrille replay](reports/cadrille-validation-rescoring.md).
 **Goal.** Measure whether a CAD program preserves design intent when edited
 and whether it reconstructs the exact boundary of a target.
 
-**Status: open since 2026-12-18.** The reconstruction diagnostic replay
-is complete. Neither family qualifies for exact grading.
+**Status: open since 2026-12-18.** Grading version 3 proves vertical
+cylinder boundaries. Native verification of cylinder admission is pending.
 
 Reconstruction descriptions preserve exact binary64 parameters and measures
 under [ADR-0060](adr/0060-preserve-binary64-reconstruction-parameters.md).
@@ -202,15 +202,13 @@ reconstruction tests and both digest pins in the native gates
 
 On arris 0.15.0 the [native replays](reports/arris-0.15.0.md#cross-architecture-verification)
 at `2ccfa38b` reproduce C1–C3 and all three C4 digests on x86-64 and
-aarch64. The [readback probe](reports/arris-0.15.0.md#c4-reconstruction-readback)
-confirms exact world trim images for each face of the four cylinder
-and three two-bore plate controls. Gym still needs to prove that the
-regions cover the same boundary across seams and subdivisions.
-Grading version 2 credits 0/5 attempts, with four undecided comparisons
-and one syntax failure.
-Both families are deferred under [ADR-0061](adr/0061-grade-proven-reconstruction-boundary-agreement.md)
-and [ADR-0062](adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md).
-Grader acceptance and the editability track remain open.
+aarch64 under grading version 2. Grading version 3 uses the world trim
+evidence under [ADR-0063](adr/0063-grade-proved-cylinder-boundaries.md)
+to prove cylinder coverage across seams, angular subdivisions and axial
+subdivisions. The local frozen replay credits 1/5 attempts. The cylinder
+rebuild matches, the three plate comparisons remain undecided and the
+syntax attempt has no grade. The two-bore plate proof, overall grader
+acceptance and editability remain open.
 
 **In.** Build a narrow benchmark with two tracks. In editability, perturb
 parameters and use provenance to check that tagged features survive and

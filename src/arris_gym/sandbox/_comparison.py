@@ -120,9 +120,7 @@ def _trim_evidence(
     )
 
 
-def _grade(
-    candidate: _body.CheckedBody, target: _body.CheckedBody, *, prove_cylinders: bool
-) -> ComparisonFrame:
+def _grade(candidate: _body.CheckedBody, target: _body.CheckedBody) -> ComparisonFrame:
     candidate_model, candidate_body, candidate_report = candidate
     target_model, target_body, target_report = target
     grade = BoundaryGrade.UNDECIDED
@@ -136,8 +134,7 @@ def _grade(
         candidate_trim = _trim_evidence(candidate, candidate_json)
         target_trim = _trim_evidence(target, target_json)
         if (
-            prove_cylinders
-            and isinstance(candidate_json, str)
+            isinstance(candidate_json, str)
             and isinstance(target_json, str)
             and isinstance(candidate_trim, arris.TrimEvidence)
             and isinstance(target_trim, arris.TrimEvidence)
@@ -163,8 +160,8 @@ def _grade(
     )
 
 
-def execute(payload_fd: int, result_fd: int, *, prove_cylinders: bool = False) -> None:
-    """Check both bodies in fresh models and grade cylinders only in the proof probe."""
+def execute(payload_fd: int, result_fd: int) -> None:
+    """Check both bodies in fresh models and grade their proved cylinder boundaries."""
     worker = os.getpid()
     job = ComparisonJob.model_validate_json(read_all(payload_fd))
     candidate = _read_checked(job.candidate)
@@ -176,5 +173,5 @@ def execute(payload_fd: int, result_fd: int, *, prove_cylinders: bool = False) -
             target_failure=target if isinstance(target, BodyFrame) else None,
         )
     else:
-        frame = _grade(candidate, target, prove_cylinders=prove_cylinders)
+        frame = _grade(candidate, target)
     write_frame(result_fd, frame, worker)

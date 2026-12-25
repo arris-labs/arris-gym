@@ -51,12 +51,13 @@ one-representable-value gap between the right bore's cap chart center and
 The [cylinder grade tests](../../describe/test_cylinder_grade.py)
 compare the cylinder and the [angular](../regression/arris-cylinder-angular-trim/)
 and [axial](../regression/arris-cylinder-axial-subdivision/) subdivision
-reproducers in both argument orders. The native angular intervals retain
-rounded radian values at the shared generators. The axial split retains
-two wall patches with a shared interior rim. Both reproducers receive
-undecided, and the desired matches remain strict expected failures.
-[ADR-0062](../../../docs/adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md)
-defers vertical cylinder admission.
+reproducers in both argument orders. They match the original, turned
+seam, reversed axis, angular split, axial split and combined split. They
+prove a difference for a shifted or shortened cylinder, a one-step
+radius change and an added separate cylinder. The raw chart regressions
+still exercise rounded angles. Grading version 3 uses the certified
+world trim images and proves coverage and closure across the patches
+under [ADR-0063](../../../docs/adr/0063-grade-proved-cylinder-boundaries.md).
 
 The [single-bore reproducer](../regression/arris-bore-cap-trim-center/)
 isolates the different cap and rim centers. The evidence tests verify an
@@ -67,10 +68,13 @@ The [grading tests](../../describe/test_grading.py) keep five ordered
 attempts. They compare the rebuilt plate-4001, plate-4002 and cylinder to
 their own targets, then the rebuilt plate-4002 against plate-4001, then
 the syntax fixture against the cylinder. Four builds succeed and one
-returns `syntax`. All four comparisons are undecided. The lower bound
-is 0/5. Controlled worker replies exercise counts and credit for match,
-proven difference and undecided. Other controls cover worker failure,
-invalid targets and one row per attempt for arbitrary program text.
+returns `syntax`. The two plate rebuilds are undecided, the cylinder
+rebuild matches, the cross-plate attempt is undecided and the syntax
+attempt has no grade. The lower bound is 1/5. The comparison controls
+retain the incomplete trim reason `boundary` and entity `Face` 0 for
+tied-caps by side. Fault controls exercise native readback, JSON write
+and trim query refusals, worker failure and recovery. The table keeps one
+row per attempt for arbitrary program text.
 
 [description-v1.json](description-v1.json) is a hand-authored schema fixture
 under the same MIT licence. It pairs a cylinder and a NURBS record to
@@ -107,6 +111,19 @@ distinct, and must reproduce the grade digest.
 
 ## Grade verification
 
+### Grading version 3 on arris 0.15.0
+
+Two local replays in fresh workers agree on the active grade pin.
+All five targets build `ok`. The candidates yield four `ok` builds and
+one `syntax` failure. The comparisons return one match and three undecided
+grades, with zero proven differences, readback failures, native write
+refusals, trim query refusals or worker failures. The lower bound is 1/5.
+The three target descriptions are distinct. The description and outcome
+pins remain at the arris 0.15.0 baseline. Native verification of the
+grade pin is pending.
+
+### Grading version 2 on arris 0.14.0
+
 Grading version 2 reproduces the grade pin in fresh workers on x86-64
 and aarch64.
 All five targets build `ok`. The five candidates yield four `ok` builds
@@ -137,7 +154,8 @@ pydantic-core 2.50.4, Hypothesis 6.170.15 and pytest 9.2.0.
 
 The same fixture programs produce three distinct descriptions, four
 outcomes and five attempts. Four attempts are undecided and one has
-a syntax failure. The digest file records the active wheel's results.
+a syntax failure. The grade digest was
+`6b57fbe183a936cdd3cc8ffe9fb3545f5afcd557a993eab1b3ae957fb1c8d370`.
 The [isolated readback probe](../../describe/test_grader_evidence.py) checks
 all cylinder controls and all three two-bore plates after Full checking
 with zero unchecked items. Every cylinder control returns complete world

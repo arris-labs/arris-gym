@@ -79,3 +79,4 @@ training cycle starts from.
 | [0060](0060-preserve-binary64-reconstruction-parameters.md) | Preserve binary64 reconstruction parameters | accepted |
 | [0061](0061-grade-proven-reconstruction-boundary-agreement.md) | Grade proven reconstruction boundary agreement. [ADR-0062](0062-defer-cylinder-grading-with-rounded-angular-trims.md) supersedes the vertical cylinder proof. | accepted |
 | [0062](0062-defer-cylinder-grading-with-rounded-angular-trims.md) | Defer cylinder grading with rounded angular trims | accepted |
+| [0063](0063-grade-proved-cylinder-boundaries.md) | Grade proved cylinder boundaries | accepted |

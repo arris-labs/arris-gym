@@ -89,7 +89,7 @@ Grade sets the execution tier.
   missing fields on success, query errors and existing refusal and isolation
   controls. Adjust tied-caps assertions in `test_cylinder_grade.py` here.
   Keep the v2 frozen grades until activation.
-- [ ] Step 7 **[2]** — Activate grading v3, write ADR-0063 with review
+- [x] Step 7 **[2]** — Activate grading v3, write ADR-0063 with review
   findings and index it. Run the cylinder proof controls through the normal
   comparison worker and remove their temporary isolated proof probe.
   Replace deferred cylinder expectations in `test_cylinder_grade.py`

@@ -1,4 +1,4 @@
-"""Exercise cylinder proofs and deferred credit through isolated comparison."""
+"""Exercise cylinder proofs and undecided controls through isolated comparison."""
 
 from __future__ import annotations
 
@@ -16,7 +16,6 @@ from arris_gym import Status, run
 from arris_gym.describe._compare import compare
 from arris_gym.describe._cylinder import CylinderBoundary, _separated_collection
 from arris_gym.describe._records import BoundaryGrade
-from arris_gym.sandbox import _zygote
 from arris_gym.sandbox._comparison import ComparisonFrame, IncompleteTrim
 from arris_gym.sandbox._zygote import Zygote
 
@@ -45,17 +44,6 @@ def cylinder() -> bytes:
 def zygote() -> Iterator[Zygote]:
     """Reuse the comparison worker's parent process across control pairs."""
     with Zygote() as worker:
-        yield worker
-
-
-@pytest.fixture(scope="module")
-def proof_worker() -> Iterator[Zygote]:
-    """Run the pending proof after ordinary isolated checks and native write."""
-    with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(_zygote, "_ENTRY", "cylinder_comparison_probe")
-        patch.setitem(_zygote.ENVIRONMENT, "PYTHONPATH", str(Path(__file__).parent))
-        worker = Zygote()
-    with worker:
         yield worker
 
 
@@ -97,15 +85,18 @@ def _expect_pair(worker: Zygote, first: bytes, second: bytes, grade: BoundaryGra
         ),
     ],
 )
-def test_pending_cylinder_proof_controls(
-    proof_worker: Zygote, cylinder: bytes, program: Path, grade: BoundaryGrade
+def test_cylinder_admission_controls(
+    zygote: Zygote, cylinder: bytes, program: Path, grade: BoundaryGrade
 ) -> None:
-    _expect_pair(proof_worker, _body(program), cylinder, grade)
+    candidate = _body(program)
+    if program.parent.name != "cylinder":
+        assert candidate != cylinder
+    _expect_pair(zygote, candidate, cylinder, grade)
 
 
 @pytest.mark.parametrize("extra_origin", [(3, 4, 0), (0, 0, 4)])
 def test_reordered_strictly_separated_components(
-    proof_worker: Zygote, extra_origin: tuple[int, int, int]
+    zygote: Zygote, extra_origin: tuple[int, int, int]
 ) -> None:
     program = f"""from arris.build import Solid
 first = Solid.cylinder((0, 0, 0), (0, 0, 1), 2, 3)
@@ -114,7 +105,7 @@ second = Solid.cylinder({extra_origin!r}, (0, 0, 1), 2, 3)
     forward = _build(program + "result = first.fuse(second)")
     backward = _build(program + "result = second.fuse(first)")
     assert forward != backward
-    _expect_pair(proof_worker, forward, backward, BoundaryGrade.MATCH)
+    _expect_pair(zygote, forward, backward, BoundaryGrade.MATCH)
 
 
 @pytest.mark.parametrize(
@@ -155,7 +146,7 @@ def _cylinder_program(
     )
 
 
-def test_combined_splits_with_reversed_wall_charts(proof_worker: Zygote, cylinder: bytes) -> None:
+def test_combined_splits_with_reversed_wall_charts(zygote: Zygote, cylinder: bytes) -> None:
     reversed_bands = _build(
         """from arris import Loop, Segment
 from arris.build import Sketch, Workplane
@@ -174,18 +165,18 @@ result = lower.fuse(upper)
         for region in evidence.regions
         if isinstance(wall := region.kind, arris.TrimWall)
     ) == [(0, 1, (0, -1), -1), (0, 1, (0, 1), -1), (1, 3, (0, -1), -1), (1, 3, (0, 1), -1)]
-    _expect_pair(proof_worker, reversed_bands, cylinder, BoundaryGrade.MATCH)
+    _expect_pair(zygote, reversed_bands, cylinder, BoundaryGrade.MATCH)
 
 
-def test_signed_zero_coordinates_compare_equal(proof_worker: Zygote, cylinder: bytes) -> None:
+def test_signed_zero_coordinates_compare_equal(zygote: Zygote, cylinder: bytes) -> None:
     signed_zero = _build(_cylinder_program(-0.0, -0.0, 2, -0.0, 3))
     assert signed_zero != cylinder
-    _expect_pair(proof_worker, signed_zero, cylinder, BoundaryGrade.MATCH)
+    _expect_pair(zygote, signed_zero, cylinder, BoundaryGrade.MATCH)
 
 
 @pytest.mark.parametrize("operation", ["radial-endpoint", "axial-span"])
 def test_rounding_a_spatial_sum_leaves_grade_undecided(
-    proof_worker: Zygote, cylinder: bytes, operation: str
+    zygote: Zygote, cylinder: bytes, operation: str
 ) -> None:
     if operation == "radial-endpoint":
         radius = math.nextafter(2.0, math.inf)
@@ -210,7 +201,7 @@ def test_rounding_a_spatial_sum_leaves_grade_undecided(
         (rounded, cylinder, "candidate"),
         (cylinder, rounded, "target"),
     ):
-        reply = compare(proof_worker, candidate, target)
+        reply = compare(zygote, candidate, target)
         assert isinstance(reply, ComparisonFrame)
         assert reply.grade is BoundaryGrade.UNDECIDED
         assert getattr(reply, f"{side}_incomplete_trim") == diagnostic
@@ -226,60 +217,16 @@ def test_rounding_a_spatial_sum_leaves_grade_undecided(
     height=st.integers(2, 16),
 )
 def test_dyadic_cylinder_builds_and_single_coordinate_changes(
-    proof_worker: Zygote, changed: int, x: int, y: int, radius: int, low: int, height: int
+    zygote: Zygote, changed: int, x: int, y: int, radius: int, low: int, height: int
 ) -> None:
     dimensions = [x / 4, y / 4, radius / 4, low / 4, (low + height) / 4]
     original = _build(_cylinder_program(*dimensions))
     reversed_axis = _build(_cylinder_program(*dimensions, reverse=True))
-    _expect_pair(proof_worker, original, reversed_axis, BoundaryGrade.MATCH)
+    _expect_pair(zygote, original, reversed_axis, BoundaryGrade.MATCH)
     # Exact quarter-mm inputs keep all cap heights and cardinal endpoints representable.
     dimensions[changed] += 0.25
     different = _build(_cylinder_program(*dimensions))
-    _expect_pair(proof_worker, original, different, BoundaryGrade.DIFFERENT)
-
-
-@pytest.mark.parametrize(
-    ("slug", "grade"),
-    [
-        ("cylinder-turned-seam", BoundaryGrade.MATCH),
-        ("cylinder-reversed-axis", BoundaryGrade.MATCH),
-        ("cylinder-shifted", BoundaryGrade.DIFFERENT),
-        ("cylinder-shorter", BoundaryGrade.DIFFERENT),
-        ("cylinder-next-radius", BoundaryGrade.DIFFERENT),
-        ("cylinder-extra-material", BoundaryGrade.DIFFERENT),
-    ],
-)
-@pytest.mark.xfail(
-    strict=True, raises=AssertionError, reason="arris 0.14.0 has no exact periodic trim proof"
-)
-def test_cylinder_admission_controls(
-    zygote: Zygote, cylinder: bytes, slug: str, grade: BoundaryGrade
-) -> None:
-    candidate = _body(_FIXTURES / slug / "program.py")
-    assert candidate != cylinder
-    expected = ComparisonFrame(grade=grade, candidate_failure=None, target_failure=None)
-    grades = compare(zygote, candidate, cylinder), compare(zygote, cylinder, candidate)
-    assert grades == (expected, expected)
-
-
-@pytest.mark.parametrize(
-    "program",
-    [
-        _FIXTURES / "cylinder/program.py",
-        _REGRESSIONS / "arris-cylinder-angular-trim/program.py",
-        _REGRESSIONS / "arris-cylinder-axial-subdivision/program.py",
-    ],
-    ids=["full-turn", "angular-subdivision", "axial-subdivision"],
-)
-def test_unproved_cylinder_boundaries_receive_undecided(
-    zygote: Zygote, cylinder: bytes, program: Path
-) -> None:
-    candidate = _body(program)
-    expected = ComparisonFrame(
-        grade=BoundaryGrade.UNDECIDED, candidate_failure=None, target_failure=None
-    )
-    assert compare(zygote, candidate, cylinder) == expected
-    assert compare(zygote, cylinder, candidate) == expected
+    _expect_pair(zygote, original, different, BoundaryGrade.DIFFERENT)
 
 
 def test_tied_caps_stay_undecided_with_the_incomplete_face(zygote: Zygote, cylinder: bytes) -> None:
@@ -305,20 +252,3 @@ def test_tied_caps_stay_undecided_with_the_incomplete_face(zygote: Zygote, cylin
         "candidate_trim_refusal",
         "target_trim_refusal",
     }.intersection(complete.model_dump())
-
-
-@pytest.mark.parametrize(
-    "slug", ["arris-cylinder-angular-trim", "arris-cylinder-axial-subdivision"]
-)
-@pytest.mark.xfail(
-    strict=True, raises=AssertionError, reason="exact subdivided cylinder boundary remains unproved"
-)
-def test_subdivision_preserves_exact_cylinder_boundary(
-    zygote: Zygote, cylinder: bytes, slug: str
-) -> None:
-    candidate = _body(_REGRESSIONS / slug / "program.py")
-    expected = ComparisonFrame(
-        grade=BoundaryGrade.MATCH, candidate_failure=None, target_failure=None
-    )
-    grades = compare(zygote, candidate, cylinder), compare(zygote, cylinder, candidate)
-    assert grades == (expected, expected)

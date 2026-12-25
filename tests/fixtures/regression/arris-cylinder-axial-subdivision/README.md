@@ -10,7 +10,9 @@ and Y and [0, 3] mm in Z. The union has the boundary of the unpartitioned
 On arris 0.14.0 Full passes on fresh readback with no unchecked rows.
 One shell keeps two outward wall patches. Their charts span [0, τ]
 with local heights [0, 1] and [0, 2] mm respectively, and their shared
-3D circle at z = 1 mm has opposing uses. The
-[grade tests](../../../describe/test_cylinder_grade.py) check undecided
-and keep the desired match as a strict expected failure.
-See [ADR-0062](../../../../docs/adr/0062-defer-cylinder-grading-with-rounded-angular-trims.md).
+3D circle at z = 1 mm has opposing uses. On arris 0.15.0 the certified
+world trim evidence gives reversed images on that rim. The
+[grade tests](../../../describe/test_cylinder_grade.py) prove both wall
+bands cover every sector and join at the exact shared height. Comparison
+to the unpartitioned cylinder matches in both argument orders under
+[ADR-0063](../../../../docs/adr/0063-grade-proved-cylinder-boundaries.md).

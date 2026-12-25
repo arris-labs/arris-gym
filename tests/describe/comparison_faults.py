@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import sys
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import arris
@@ -19,6 +20,7 @@ WRITE_MARKER = b"controlled JSON write refusal\0"
 WRITE_MESSAGE = "native JSON write refused\n  face 0"
 TRIM_MARKER = b"controlled trim query refusal\0"
 TRIM_MESSAGE = "native trim query refused\n  face 0"
+UNCHECKED_MARKER = b"controlled unchecked body\0"
 
 _MODEL = arris.Model
 
@@ -28,6 +30,11 @@ class _FaultModel:
         self._model = _MODEL()
         self._fail_write = False
         self._fail_trim = False
+        self._unchecked = False
+
+    def __eq__(self, other: object) -> bool:
+        # Native handles identify the backing model.
+        return bool(self._model == other)
 
     def read_body(self, data: bytes) -> arris.Imported:
         if data.startswith(READBACK_MARKER):
@@ -36,10 +43,16 @@ class _FaultModel:
             raise error
         self._fail_write = data.startswith(WRITE_MARKER)
         self._fail_trim = data.startswith(TRIM_MARKER)
-        return self._model.read_body(data.removeprefix(WRITE_MARKER).removeprefix(TRIM_MARKER))
+        self._unchecked = data.startswith(UNCHECKED_MARKER)
+        return self._model.read_body(
+            data.removeprefix(WRITE_MARKER).removeprefix(TRIM_MARKER).removeprefix(UNCHECKED_MARKER)
+        )
 
-    def check(self, body: arris.Body, level: str) -> arris.Report:
-        return self._model.check(body, level)
+    def check(self, body: arris.Body, level: str) -> arris.Report | SimpleNamespace:
+        report = self._model.check(body, level)
+        if self._unchecked:
+            return SimpleNamespace(ok=report.ok, unchecked=("controlled unchecked item",))
+        return report
 
     def write_body_json(self, body: arris.Body) -> str:
         if self._fail_write:
@@ -54,6 +67,9 @@ class _FaultModel:
             error.entity = next(face for face in self._model.faces(body) if face.index == 0)
             raise error
         return self._model.world_trim_images(body)
+
+    def vertices_of(self, edge: arris.Edge) -> tuple[arris.Vertex, arris.Vertex]:
+        return self._model.vertices_of(edge)
 
 
 def _compare(payload_fd: int, result_fd: int) -> None:
