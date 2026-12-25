@@ -53,8 +53,8 @@ and axial cylinders yielded 6, 6, 12 and 10 directed uses. Fresh runs required.
   difference. An incomplete proof or unchecked item leaves the grade undecided.
 - Private `ComparisonFrame` and `_grading` rows retain incomplete evidence
   reason and entity per side when present. Count reasons separately.
-  Preserve native write refusals verbatim and readback and worker failures
-  as distinct outcomes. No public API, description v1 (ADR-0060),
+  Preserve native write and trim query refusals verbatim, separate from
+  readback and worker failures. No public API, description v1 (ADR-0060),
   reward (ADR-0021), glossary or layer change.
 
 ## Steps
@@ -84,7 +84,7 @@ Grade sets the execution tier.
   their combination, topology completeness and every rounded-to-exact conversion.
   Record findings in the plan, fix counterexamples with regression
   fixtures and rerun the proof tests before accepting the rule.
-- [ ] Step 6 **[2]** — Carry incomplete trim diagnostics through private frames,
+- [x] Step 6 **[2]** — Carry incomplete trim diagnostics through private frames,
   rows and counts. Check tied-caps (`boundary`, Face 0) on either or both sides,
   missing fields on success, query errors and existing refusal and isolation
   controls. Adjust tied-caps assertions in `test_cylinder_grade.py` here.

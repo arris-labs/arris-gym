@@ -17,13 +17,18 @@ from arris_gym import Dialect, Status
 from arris_gym.describe._compare import compare
 from arris_gym.describe._records import BoundaryGrade
 from arris_gym.sandbox import _comparison, _program, _run, _zygote
-from arris_gym.sandbox._comparison import ComparisonFrame, ComparisonJob
+from arris_gym.sandbox._comparison import ComparisonFrame, ComparisonJob, IncompleteTrim
 from arris_gym.sandbox._zygote import JobKind, Outcome, Zygote
 
 _CANDIDATE_PROGRAM = "import arris.build as b\nresult = b.Solid.box((0, 0, 0), (1, 2, 3))"
 _TARGET_PROGRAM = "import arris.build as b\nresult = b.Solid.box((0, 0, 1), (2, 3, 5))"
+_BOX_TRIM = IncompleteTrim(reason="boundary", entity=("Face", 0))
 _UNDECIDED = ComparisonFrame(
-    grade=BoundaryGrade.UNDECIDED, candidate_failure=None, target_failure=None
+    grade=BoundaryGrade.UNDECIDED,
+    candidate_failure=None,
+    target_failure=None,
+    candidate_incomplete_trim=_BOX_TRIM,
+    target_incomplete_trim=_BOX_TRIM,
 )
 
 
@@ -166,11 +171,23 @@ def test_full_checks_use_two_fresh_models_and_keep_the_checker_words(
         {"grade": None},
         {
             "grade": "match",
+            "candidate_incomplete_trim": None,
+            "target_incomplete_trim": None,
             "candidate_serialization_refusal": {
                 "kind": "NativeEncodeError",
                 "message": "native JSON write refused",
                 "entities": [],
             },
+        },
+        {"grade": "match", "target_incomplete_trim": None},
+        {"target_incomplete_trim": {"reason": "boundary"}},
+        {"target_incomplete_trim": {"reason": "boundary", "entity": ["Face", "0"]}},
+        {
+            "target_trim_refusal": {
+                "kind": "StaleHandleError",
+                "message": "native trim query refused",
+                "entities": [],
+            }
         },
         {"target_failure": {"status": "timeout"}},
         {

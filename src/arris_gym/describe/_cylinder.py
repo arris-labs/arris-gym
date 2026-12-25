@@ -165,10 +165,10 @@ def _separated_collection(
 
 
 def prove_cylinder_collection(
-    model: arris.Model, body: arris.Body, native_json: str
+    model: arris.Model, body: arris.Body, native_json: str, evidence: arris.TrimEvidence
 ) -> tuple[CylinderBoundary, ...] | None:
     """Prove that a checked body's boundary consists of strictly separated solid cylinders."""
-    shells = reconcile_cylinder_regions(model, body, native_json, model.world_trim_images(body))
+    shells = reconcile_cylinder_regions(model, body, native_json, evidence)
     if shells is None:
         return None
     cylinders = []

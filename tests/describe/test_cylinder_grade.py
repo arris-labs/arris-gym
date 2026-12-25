@@ -17,7 +17,7 @@ from arris_gym.describe._compare import compare
 from arris_gym.describe._cylinder import CylinderBoundary, _separated_collection
 from arris_gym.describe._records import BoundaryGrade
 from arris_gym.sandbox import _zygote
-from arris_gym.sandbox._comparison import ComparisonFrame
+from arris_gym.sandbox._comparison import ComparisonFrame, IncompleteTrim
 from arris_gym.sandbox._zygote import Zygote
 
 _FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "reconstruction"
@@ -93,7 +93,7 @@ def _expect_pair(worker: Zygote, first: bytes, second: bytes, grade: BoundaryGra
         ),
         *(
             pytest.param(_FIXTURES / slug / "program.py", BoundaryGrade.UNDECIDED, id=slug)
-            for slug in ("tied-caps", "plate-4001", "plate-4002", "plate-split-bore")
+            for slug in ("plate-4001", "plate-4002", "plate-split-bore")
         ),
     ],
 )
@@ -203,7 +203,17 @@ def test_rounding_a_spatial_sum_leaves_grade_undecided(
     evidence = model.world_trim_images(body)
     assert not evidence.complete
     assert evidence.reason == "arithmetic"
-    _expect_pair(proof_worker, rounded, cylinder, BoundaryGrade.UNDECIDED)
+    entity = evidence.entity
+    assert entity is not None
+    diagnostic = IncompleteTrim(reason="arithmetic", entity=(type(entity).__name__, entity.index))
+    for candidate, target, side in (
+        (rounded, cylinder, "candidate"),
+        (cylinder, rounded, "target"),
+    ):
+        reply = compare(proof_worker, candidate, target)
+        assert isinstance(reply, ComparisonFrame)
+        assert reply.grade is BoundaryGrade.UNDECIDED
+        assert getattr(reply, f"{side}_incomplete_trim") == diagnostic
 
 
 @pytest.mark.parametrize("changed", range(5), ids=["x", "y", "radius", "low", "high"])
@@ -258,9 +268,8 @@ def test_cylinder_admission_controls(
         _FIXTURES / "cylinder/program.py",
         _REGRESSIONS / "arris-cylinder-angular-trim/program.py",
         _REGRESSIONS / "arris-cylinder-axial-subdivision/program.py",
-        _FIXTURES / "tied-caps/program.py",
     ],
-    ids=["full-turn", "angular-subdivision", "axial-subdivision", "tied-caps"],
+    ids=["full-turn", "angular-subdivision", "axial-subdivision"],
 )
 def test_unproved_cylinder_boundaries_receive_undecided(
     zygote: Zygote, cylinder: bytes, program: Path
@@ -271,6 +280,31 @@ def test_unproved_cylinder_boundaries_receive_undecided(
     )
     assert compare(zygote, candidate, cylinder) == expected
     assert compare(zygote, cylinder, candidate) == expected
+
+
+def test_tied_caps_stay_undecided_with_the_incomplete_face(zygote: Zygote, cylinder: bytes) -> None:
+    tied_caps = _body(_FIXTURES / "tied-caps/program.py")
+    diagnostic = IncompleteTrim(reason="boundary", entity=("Face", 0))
+    assert compare(zygote, tied_caps, cylinder) == ComparisonFrame(
+        grade=BoundaryGrade.UNDECIDED,
+        candidate_failure=None,
+        target_failure=None,
+        candidate_incomplete_trim=diagnostic,
+    )
+    assert compare(zygote, cylinder, tied_caps) == ComparisonFrame(
+        grade=BoundaryGrade.UNDECIDED,
+        candidate_failure=None,
+        target_failure=None,
+        target_incomplete_trim=diagnostic,
+    )
+    complete = compare(zygote, cylinder, cylinder)
+    assert isinstance(complete, ComparisonFrame)
+    assert not {
+        "candidate_incomplete_trim",
+        "target_incomplete_trim",
+        "candidate_trim_refusal",
+        "target_trim_refusal",
+    }.intersection(complete.model_dump())
 
 
 @pytest.mark.parametrize(

@@ -6,7 +6,7 @@ import os
 from typing import Self
 
 import arris
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from arris_gym.describe._cylinder import compare_cylinder_collections, prove_cylinder_collection
 from arris_gym.describe._records import BoundaryGrade
@@ -27,8 +27,17 @@ class ComparisonJob(BaseModel):
     target: bytes
 
 
+class IncompleteTrim(BaseModel):
+    """The native reason and local entity reported for incomplete trim evidence."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid", strict=True)
+
+    reason: str | None
+    entity: tuple[str, int] | None
+
+
 class ComparisonFrame(BaseModel):
-    """A grade or readback failures, with native JSON write refusals on undecided pairs."""
+    """A grade or readback failures, with proof diagnostics on undecided pairs."""
 
     model_config = ConfigDict(frozen=True, extra="forbid", strict=True)
 
@@ -37,6 +46,18 @@ class ComparisonFrame(BaseModel):
     target_failure: BodyFrame | None
     candidate_serialization_refusal: ArrisRefusal | None = None
     target_serialization_refusal: ArrisRefusal | None = None
+    candidate_trim_refusal: ArrisRefusal | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    target_trim_refusal: ArrisRefusal | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    candidate_incomplete_trim: IncompleteTrim | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    target_incomplete_trim: IncompleteTrim | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
@@ -45,11 +66,23 @@ class ComparisonFrame(BaseModel):
             raise ValueError("a grade requires two successful readbacks")
         if any(failure is not None and failure.status is Status.OK for failure in failures):
             raise ValueError("a readback failure requires a failure status")
-        refusals = self.candidate_serialization_refusal, self.target_serialization_refusal
-        if any(refusal is not None for refusal in refusals) and (
-            self.grade is not BoundaryGrade.UNDECIDED
+        for diagnostics in (
+            (
+                self.candidate_serialization_refusal,
+                self.candidate_trim_refusal,
+                self.candidate_incomplete_trim,
+            ),
+            (
+                self.target_serialization_refusal,
+                self.target_trim_refusal,
+                self.target_incomplete_trim,
+            ),
         ):
-            raise ValueError("a native JSON write refusal requires an undecided grade")
+            count = sum(diagnostic is not None for diagnostic in diagnostics)
+            if count and self.grade is not BoundaryGrade.UNDECIDED:
+                raise ValueError("a proof diagnostic requires an undecided grade")
+            if count > 1:
+                raise ValueError("each body has at most one proof diagnostic")
         return self
 
 
@@ -60,13 +93,31 @@ def _read_checked(data: bytes) -> _body.CheckedBody | BodyFrame:
         return _body._runtime(error)
 
 
-def _write_native(checked: _body.CheckedBody, *, keep_json: bool) -> str | ArrisRefusal | None:
+def _write_native(checked: _body.CheckedBody) -> str | ArrisRefusal:
     model, body, _ = checked
     try:
-        native = model.write_body_json(body)
+        return model.write_body_json(body)
     except arris.ArrisError as error:
         return refusal_of(error)
-    return native if keep_json else None
+
+
+def _trim_evidence(
+    checked: _body.CheckedBody, native: str | ArrisRefusal
+) -> arris.TrimEvidence | IncompleteTrim | ArrisRefusal | None:
+    if isinstance(native, ArrisRefusal):
+        return None
+    model, body, _ = checked
+    try:
+        evidence = model.world_trim_images(body)
+    except arris.ArrisError as error:
+        return refusal_of(error)
+    if evidence.complete:
+        return evidence
+    entity = evidence.entity
+    return IncompleteTrim(
+        reason=evidence.reason,
+        entity=None if entity is None else (type(entity).__name__, entity.index),
+    )
 
 
 def _grade(
@@ -76,15 +127,26 @@ def _grade(
     target_model, target_body, target_report = target
     grade = BoundaryGrade.UNDECIDED
     candidate_refusal = target_refusal = None
+    candidate_trim = target_trim = None
     if not (candidate_report.unchecked or target_report.unchecked):
-        candidate_json = _write_native(candidate, keep_json=prove_cylinders)
-        target_json = _write_native(target, keep_json=prove_cylinders)
+        candidate_json = _write_native(candidate)
+        target_json = _write_native(target)
         candidate_refusal = candidate_json if isinstance(candidate_json, ArrisRefusal) else None
         target_refusal = target_json if isinstance(target_json, ArrisRefusal) else None
-        if isinstance(candidate_json, str) and isinstance(target_json, str):
+        candidate_trim = _trim_evidence(candidate, candidate_json)
+        target_trim = _trim_evidence(target, target_json)
+        if (
+            prove_cylinders
+            and isinstance(candidate_json, str)
+            and isinstance(target_json, str)
+            and isinstance(candidate_trim, arris.TrimEvidence)
+            and isinstance(target_trim, arris.TrimEvidence)
+        ):
             grade = compare_cylinder_collections(
-                prove_cylinder_collection(candidate_model, candidate_body, candidate_json),
-                prove_cylinder_collection(target_model, target_body, target_json),
+                prove_cylinder_collection(
+                    candidate_model, candidate_body, candidate_json, candidate_trim
+                ),
+                prove_cylinder_collection(target_model, target_body, target_json, target_trim),
             )
     return ComparisonFrame(
         grade=grade,
@@ -92,6 +154,12 @@ def _grade(
         target_failure=None,
         candidate_serialization_refusal=candidate_refusal,
         target_serialization_refusal=target_refusal,
+        candidate_trim_refusal=candidate_trim if isinstance(candidate_trim, ArrisRefusal) else None,
+        target_trim_refusal=target_trim if isinstance(target_trim, ArrisRefusal) else None,
+        candidate_incomplete_trim=(
+            candidate_trim if isinstance(candidate_trim, IncompleteTrim) else None
+        ),
+        target_incomplete_trim=target_trim if isinstance(target_trim, IncompleteTrim) else None,
     )
 
 

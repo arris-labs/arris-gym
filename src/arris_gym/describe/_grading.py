@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from arris_gym.describe._compare import compare
 from arris_gym.describe._records import BoundaryGrade
+from arris_gym.sandbox._comparison import IncompleteTrim
 from arris_gym.sandbox._frame import BodyFrame
 from arris_gym.sandbox._run import Verdict
 from arris_gym.sandbox._zygote import Zygote
@@ -88,6 +89,18 @@ class _GradeRow(BaseModel):
     target_serialization_refusal: ArrisRefusal | None = Field(
         default=None, exclude_if=lambda value: value is None
     )
+    candidate_trim_refusal: ArrisRefusal | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    target_trim_refusal: ArrisRefusal | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    candidate_incomplete_trim: IncompleteTrim | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    target_incomplete_trim: IncompleteTrim | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     worker_failure: _WorkerFailure | None = None
     grade: BoundaryGrade | None = None
     credit: int
@@ -106,7 +119,7 @@ class _GradeTable(BaseModel):
 
     @property
     def counts(self) -> dict[str, dict[str, int]]:
-        """Count statuses, grades and native JSON write refusals by stage and side."""
+        """Count statuses, grades, native refusals and incomplete trim reasons."""
         return {
             "candidate": _counts(row.candidate.status.value for row in self.rows),
             "target": _counts(row.target.status.value for row in self.rows),
@@ -129,6 +142,28 @@ class _GradeTable(BaseModel):
                 row.target_serialization_refusal.kind
                 for row in self.rows
                 if row.target_serialization_refusal is not None
+            ),
+            "candidate_trim_refusal": _counts(
+                row.candidate_trim_refusal.kind
+                for row in self.rows
+                if row.candidate_trim_refusal is not None
+            ),
+            "target_trim_refusal": _counts(
+                row.target_trim_refusal.kind
+                for row in self.rows
+                if row.target_trim_refusal is not None
+            ),
+            "candidate_incomplete_trim": _counts(
+                row.candidate_incomplete_trim.reason
+                for row in self.rows
+                if row.candidate_incomplete_trim is not None
+                and row.candidate_incomplete_trim.reason is not None
+            ),
+            "target_incomplete_trim": _counts(
+                row.target_incomplete_trim.reason
+                for row in self.rows
+                if row.target_incomplete_trim is not None
+                and row.target_incomplete_trim.reason is not None
             ),
             "worker_failure": _counts(
                 row.worker_failure.status.value
@@ -178,6 +213,10 @@ def _grade_attempt(zygote: Zygote, attempt: Attempt) -> _GradeRow:
             None if frame is None else frame.candidate_serialization_refusal
         ),
         target_serialization_refusal=None if frame is None else frame.target_serialization_refusal,
+        candidate_trim_refusal=None if frame is None else frame.candidate_trim_refusal,
+        target_trim_refusal=None if frame is None else frame.target_trim_refusal,
+        candidate_incomplete_trim=None if frame is None else frame.candidate_incomplete_trim,
+        target_incomplete_trim=None if frame is None else frame.target_incomplete_trim,
         worker_failure=failure,
     )
 

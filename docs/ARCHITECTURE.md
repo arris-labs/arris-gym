@@ -428,7 +428,10 @@ Readback failures carry native exception class, message and entities when
 available, and any checker violations, for each side independently. A
 worker crash or timeout carries its own job outcome. These failures have
 no grade. A refusal to write native body JSON after successful readback
-leaves the grade undecided and carries the same native diagnostics by side.
+or a refusal from the world trim query leaves the grade undecided and
+carries the same native diagnostics by side. Incomplete trim evidence
+also leaves the grade undecided and retains the native reason and local
+entity when present.
 
 The frozen table keeps one row per attempt in input order, including
 failed builds. Comparison requires a successful build on both sides. Rows keep
@@ -437,10 +440,11 @@ available measures and verbatim diagnostics. They contain no body bytes
 or timings. The grading version tracks the proof and credit rule. Each
 proven match earns one credit. The lower bound divides the total credit
 by all attempts. Counts keep each execution status, readback failure,
-worker failure and grade at its own stage and side, and count native body
-JSON write refusals by side and exception class. An invalid target blocks
+worker failure and grade at its own stage and side. Counts group native
+body JSON write refusals and trim query refusals by side and exception class,
+and incomplete evidence by side and reason. An invalid target blocks
 publication whether it fails during execution or comparison readback.
-Rows include the native refusal fields only when an exception occurred.
+Rows include proof diagnostic fields only when present.
 
 Grading version 2 returns undecided for vertical cylinders and two-bore
 plates after checked readback. Raw angular trims can disagree on a shared

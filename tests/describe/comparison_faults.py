@@ -17,6 +17,8 @@ READBACK_MESSAGE = "native body refused\n  face 3"
 READBACK_ENTITY = "+f3"
 WRITE_MARKER = b"controlled JSON write refusal\0"
 WRITE_MESSAGE = "native JSON write refused\n  face 0"
+TRIM_MARKER = b"controlled trim query refusal\0"
+TRIM_MESSAGE = "native trim query refused\n  face 0"
 
 _MODEL = arris.Model
 
@@ -25,6 +27,7 @@ class _FaultModel:
     def __init__(self) -> None:
         self._model = _MODEL()
         self._fail_write = False
+        self._fail_trim = False
 
     def read_body(self, data: bytes) -> arris.Imported:
         if data.startswith(READBACK_MARKER):
@@ -32,7 +35,8 @@ class _FaultModel:
             error.entity = READBACK_ENTITY
             raise error
         self._fail_write = data.startswith(WRITE_MARKER)
-        return self._model.read_body(data.removeprefix(WRITE_MARKER))
+        self._fail_trim = data.startswith(TRIM_MARKER)
+        return self._model.read_body(data.removeprefix(WRITE_MARKER).removeprefix(TRIM_MARKER))
 
     def check(self, body: arris.Body, level: str) -> arris.Report:
         return self._model.check(body, level)
@@ -43,6 +47,13 @@ class _FaultModel:
             error.entity = next(face for face in self._model.faces(body) if face.index == 0)
             raise error
         return self._model.write_body_json(body)
+
+    def world_trim_images(self, body: arris.Body) -> arris.TrimEvidence:
+        if self._fail_trim:
+            error = arris.StaleHandleError(TRIM_MESSAGE)
+            error.entity = next(face for face in self._model.faces(body) if face.index == 0)
+            raise error
+        return self._model.world_trim_images(body)
 
 
 def _compare(payload_fd: int, result_fd: int) -> None:
