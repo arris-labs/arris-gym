@@ -1,4 +1,4 @@
-"""Prove the oriented planar regions of a rectangular plate with two bore openings."""
+"""Prove the oriented boundary of a rectangular plate with two through bores."""
 
 from __future__ import annotations
 
@@ -9,8 +9,9 @@ from math import isfinite
 
 import arris
 
-from ._cylinder import _closed_ring, _Point2, _Point3
-from ._native import _position
+from ._cylinder import CylinderBoundary, _closed_ring, _Point2, _Point3, _WallPatch, _walls_tile
+from ._native import _position, reconcile_plate_regions
+from ._records import BoundaryGrade
 
 type _Bore = tuple[float, float, float]  # World X, world Y, radius.
 type _Uses = tuple[arris.TrimUse, ...]
@@ -26,6 +27,16 @@ class PlateExterior:
     min_corner: _Point3
     max_corner: _Point3
     bores: tuple[_Bore, _Bore]
+
+
+@dataclass(frozen=True)
+class PlateBoundary:
+    """A proved plate with a tiled inward wall joining each pair of cap rims."""
+
+    exterior: PlateExterior
+
+
+type ProvedBoundary = PlateBoundary | tuple[CylinderBoundary, ...]
 
 
 def _directed_rectangle(uses: _Uses, corners: tuple[_Point3, ...]) -> bool:
@@ -175,3 +186,43 @@ def prove_plate_exterior(regions: tuple[arris.TrimRegion, ...]) -> PlateExterior
     ):
         return None
     return PlateExterior((left, front, low), (right, back, high), bores)
+
+
+def prove_plate_shell(regions: tuple[arris.TrimRegion, ...]) -> PlateBoundary | None:
+    """Prove a complete two-bore plate from its sole reconciled shell."""
+    exterior = prove_plate_exterior(regions)
+    if exterior is None:
+        return None
+    walls: dict[_Bore, list[_WallPatch]] = {bore: [] for bore in exterior.bores}
+    for region in regions:
+        if isinstance(wall := region.kind, arris.TrimWall):
+            bore = (*wall.axis, wall.radius)
+            if bore not in walls:
+                return None
+            walls[bore].append((wall, region.loops[0].uses))
+
+    low, high = exterior.min_corner[2], exterior.max_corner[2]
+    for bore, patches in walls.items():
+        x, y, radius = bore
+        if not _walls_tile((x, y), radius, low, high, patches, side="inward"):
+            return None
+    return PlateBoundary(exterior)
+
+
+def prove_plate_boundary(
+    model: arris.Model, body: arris.Body, native_json: str, evidence: arris.TrimEvidence
+) -> PlateBoundary | None:
+    """Prove that a checked body's boundary is a rectangular plate with two through bores."""
+    regions = reconcile_plate_regions(model, body, native_json, evidence)
+    return prove_plate_shell(regions) if regions is not None else None
+
+
+def compare_proved_boundaries(
+    candidate: ProvedBoundary | None, target: ProvedBoundary | None
+) -> BoundaryGrade:
+    """Compare exact coordinates of proved forms, identifying signed zeros."""
+    if candidate is None or target is None:
+        return BoundaryGrade.UNDECIDED
+    # A plate has vertical planar patches. Cylinder collections have none,
+    # so their boundary records use distinct types and always compare unequal.
+    return BoundaryGrade.MATCH if candidate == target else BoundaryGrade.DIFFERENT

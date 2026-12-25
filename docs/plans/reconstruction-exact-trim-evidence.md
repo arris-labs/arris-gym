@@ -87,7 +87,7 @@ a rule. Each grade is its tier.
 - [x] Step 3 **[3]** — Prove the exterior and paired cap holes. Test wrong
   winding, displaced sides, mismatched caps, touching and overlapping
   circles, one-step clearance and the original rounded chart discrepancy.
-- [ ] Step 4 **[3]** — Prove inward walls tile each bore and compare proved forms.
+- [x] Step 4 **[3]** — Prove inward walls tile each bore and compare proved forms.
   Test angular, axial and combined subdivisions, a gap or overlap in one
   band, reversed material, exchanged rims and extra walls. Rerun cylinders.
 - [ ] Step 5 **[3]** — Exercise the proposed comparison in an isolated

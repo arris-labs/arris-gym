@@ -1,4 +1,4 @@
-"""Prove the oriented boundary of a vertical solid cylinder."""
+"""Prove vertical solid cylinders and tiled cylindrical walls."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations
 from math import isfinite
+from typing import Literal
 
 import arris
 
@@ -14,6 +15,7 @@ from arris_gym.describe._records import BoundaryGrade
 
 type _Point2 = tuple[float, float]
 type _Point3 = tuple[float, float, float]
+type _WallPatch = tuple[arris.TrimWall, tuple[arris.TrimUse, ...]]
 
 # Each index denotes the open sector from this ray to the next counterclockwise.
 _RAYS = ((1, 0), (0, 1), (-1, 0), (0, -1))
@@ -64,19 +66,24 @@ def _wall_sectors(wall: arris.TrimWall, uses: tuple[arris.TrimUse, ...]) -> tupl
         return ()
     start = _RAYS.index(wall.start)
     sweep = _SECTORS_PER_HALF_TURN * wall.sweep
-    # A negative sweep starts on the upper rim of an outward patch.
-    # The lower rim traverses the same angular interval counterclockwise.
+    # Find the counterclockwise interval independently of material orientation.
     first = start + min(0, sweep)
     last = first + abs(sweep)
     ray_a, ray_b = _RAYS[first % _SECTORS_PER_TURN], _RAYS[last % _SECTORS_PER_TURN]
+    lower_sweep = abs(wall.sweep)
+    if wall.side == "inward":
+        # Reversing material reverses the directed loop. The lower rim
+        # starts at the other ray and traverses the interval clockwise.
+        ray_a, ray_b = ray_b, ray_a
+        lower_sweep = -lower_sweep
     x, y = wall.axis
     radius = Fraction(wall.radius)
     ax, ay = Fraction(x) + radius * ray_a[0], Fraction(y) + radius * ray_a[1]
     bx, by = Fraction(x) + radius * ray_b[0], Fraction(y) + radius * ray_b[1]
     expected = (
-        ((x, y, wall.low), wall.radius, ray_a, ray_b, abs(wall.sweep)),
+        ((x, y, wall.low), wall.radius, ray_a, ray_b, lower_sweep),
         ((bx, by, wall.low), (bx, by, wall.high)),
-        ((x, y, wall.high), wall.radius, ray_b, ray_a, -abs(wall.sweep)),
+        ((x, y, wall.high), wall.radius, ray_b, ray_a, -lower_sweep),
         ((ax, ay, wall.high), (ax, ay, wall.low)),
     )
     actual = tuple(
@@ -88,10 +95,49 @@ def _wall_sectors(wall: arris.TrimWall, uses: tuple[arris.TrimUse, ...]) -> tupl
     return tuple(sector % _SECTORS_PER_TURN for sector in range(first, last))
 
 
+def _walls_tile(
+    axis: _Point2,
+    radius: float,
+    low: float,
+    high: float,
+    walls: list[_WallPatch],
+    *,
+    side: Literal["outward", "inward"],
+) -> bool:
+    changes = {low: [0] * _SECTORS_PER_TURN, high: [0] * _SECTORS_PER_TURN}
+    for wall, uses in walls:
+        if (
+            wall.axis != axis
+            or wall.radius != radius
+            or wall.side != side
+            or not low <= wall.low < wall.high <= high
+        ):
+            return False
+        sectors = _wall_sectors(wall, uses)
+        if not sectors:
+            return False
+        starts = changes.setdefault(wall.low, [0] * _SECTORS_PER_TURN)
+        ends = changes.setdefault(wall.high, [0] * _SECTORS_PER_TURN)
+        for sector in sectors:
+            starts[sector] += 1
+            ends[sector] -= 1
+
+    # Multiplicity is constant on each open band. Reconciliation has already
+    # paired every bounded, oppositely traversed image. The exact loops above
+    # place those pairs on the incident patches, including seams and cap rims.
+    multiplicity = [0] * _SECTORS_PER_TURN
+    for height in sorted(changes)[:-1]:
+        for sector, change in enumerate(changes[height]):
+            multiplicity[sector] += change
+        if multiplicity != [1] * _SECTORS_PER_TURN:
+            return False
+    return True
+
+
 def prove_cylinder_shell(regions: tuple[arris.TrimRegion, ...]) -> CylinderBoundary | None:
     """Prove a closed outward cylinder from one shell reconciled with native inventory."""
     disks: list[tuple[arris.TrimDisc, tuple[arris.TrimUse, ...]]] = []
-    walls: list[tuple[arris.TrimWall, tuple[arris.TrimUse, ...]]] = []
+    walls: list[_WallPatch] = []
     for region in regions:
         kind = region.kind
         uses = region.loops[0].uses
@@ -102,7 +148,7 @@ def prove_cylinder_shell(regions: tuple[arris.TrimRegion, ...]) -> CylinderBound
         else:
             return None
 
-    if len(disks) != 2 or not walls:
+    if len(disks) != 2:
         return None
     (bottom, bottom_uses), (top, top_uses) = sorted(disks, key=lambda cap: cap[0].center[2])
     x, y, low = bottom.center
@@ -116,36 +162,10 @@ def prove_cylinder_shell(regions: tuple[arris.TrimRegion, ...]) -> CylinderBound
         or (bottom.normal_z, top.normal_z) != (-1, 1)
         or not _closed_ring(bottom.center, radius, bottom.normal_z, bottom_uses)
         or not _closed_ring(top.center, radius, top.normal_z, top_uses)
+        or not _walls_tile(axis, radius, low, high, walls, side="outward")
     ):
         return None
 
-    changes = {low: [0] * _SECTORS_PER_TURN, high: [0] * _SECTORS_PER_TURN}
-    for wall, uses in walls:
-        if (
-            wall.axis != axis
-            or wall.radius != radius
-            or wall.side != "outward"
-            or not low <= wall.low < wall.high <= high
-        ):
-            return None
-        sectors = _wall_sectors(wall, uses)
-        if not sectors:
-            return None
-        starts = changes.setdefault(wall.low, [0] * _SECTORS_PER_TURN)
-        ends = changes.setdefault(wall.high, [0] * _SECTORS_PER_TURN)
-        for sector in sectors:
-            starts[sector] += 1
-            ends[sector] -= 1
-
-    # Multiplicity is constant on each open band. Reconciliation has already
-    # paired every bounded, oppositely traversed image. The exact loops above
-    # place those pairs on the incident patches, including seams and cap rims.
-    coverage = [0] * _SECTORS_PER_TURN
-    for height in sorted(changes)[:-1]:
-        for sector, change in enumerate(changes[height]):
-            coverage[sector] += change
-        if coverage != [1] * _SECTORS_PER_TURN:
-            return None
     return CylinderBoundary(axis, radius, low, high)
 
 
