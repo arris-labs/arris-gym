@@ -8,6 +8,7 @@ from typing import Self
 import arris
 from pydantic import BaseModel, ConfigDict, model_validator
 
+from arris_gym.describe._cylinder import compare_cylinder_collections, prove_cylinder_collection
 from arris_gym.describe._records import BoundaryGrade
 from arris_gym.sandbox import _body
 from arris_gym.sandbox._frame import BodyFrame
@@ -59,25 +60,34 @@ def _read_checked(data: bytes) -> _body.CheckedBody | BodyFrame:
         return _body._runtime(error)
 
 
-def _native_write_refusal(checked: _body.CheckedBody) -> ArrisRefusal | None:
+def _write_native(checked: _body.CheckedBody, *, keep_json: bool) -> str | ArrisRefusal | None:
     model, body, _ = checked
     try:
-        model.write_body_json(body)
+        native = model.write_body_json(body)
     except arris.ArrisError as error:
         return refusal_of(error)
-    return None
+    return native if keep_json else None
 
 
-def _grade(candidate: _body.CheckedBody, target: _body.CheckedBody) -> ComparisonFrame:
-    _, _, candidate_report = candidate
-    _, _, target_report = target
+def _grade(
+    candidate: _body.CheckedBody, target: _body.CheckedBody, *, prove_cylinders: bool
+) -> ComparisonFrame:
+    candidate_model, candidate_body, candidate_report = candidate
+    target_model, target_body, target_report = target
+    grade = BoundaryGrade.UNDECIDED
     candidate_refusal = target_refusal = None
-    # Neither family has exact world trim evidence on the pinned wheel.
     if not (candidate_report.unchecked or target_report.unchecked):
-        candidate_refusal = _native_write_refusal(candidate)
-        target_refusal = _native_write_refusal(target)
+        candidate_json = _write_native(candidate, keep_json=prove_cylinders)
+        target_json = _write_native(target, keep_json=prove_cylinders)
+        candidate_refusal = candidate_json if isinstance(candidate_json, ArrisRefusal) else None
+        target_refusal = target_json if isinstance(target_json, ArrisRefusal) else None
+        if isinstance(candidate_json, str) and isinstance(target_json, str):
+            grade = compare_cylinder_collections(
+                prove_cylinder_collection(candidate_model, candidate_body, candidate_json),
+                prove_cylinder_collection(target_model, target_body, target_json),
+            )
     return ComparisonFrame(
-        grade=BoundaryGrade.UNDECIDED,
+        grade=grade,
         candidate_failure=None,
         target_failure=None,
         candidate_serialization_refusal=candidate_refusal,
@@ -85,8 +95,8 @@ def _grade(candidate: _body.CheckedBody, target: _body.CheckedBody) -> Compariso
     )
 
 
-def execute(payload_fd: int, result_fd: int) -> None:
-    """Read each body in a fresh model, require full checks and write one comparison frame."""
+def execute(payload_fd: int, result_fd: int, *, prove_cylinders: bool = False) -> None:
+    """Check both bodies in fresh models and grade cylinders only in the proof probe."""
     worker = os.getpid()
     job = ComparisonJob.model_validate_json(read_all(payload_fd))
     candidate = _read_checked(job.candidate)
@@ -98,5 +108,5 @@ def execute(payload_fd: int, result_fd: int) -> None:
             target_failure=target if isinstance(target, BodyFrame) else None,
         )
     else:
-        frame = _grade(candidate, target)
+        frame = _grade(candidate, target, prove_cylinders=prove_cylinders)
     write_frame(result_fd, frame, worker)

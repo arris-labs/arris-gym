@@ -4,9 +4,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
+from itertools import combinations
 from math import isfinite
 
 import arris
+
+from arris_gym.describe._native import reconcile_cylinder_regions
+from arris_gym.describe._records import BoundaryGrade
 
 type _Point2 = tuple[float, float]
 type _Point3 = tuple[float, float, float]
@@ -141,3 +145,46 @@ def prove_cylinder_shell(regions: tuple[arris.TrimRegion, ...]) -> CylinderBound
         if coverage != [1] * _SECTORS_PER_TURN:
             return None
     return CylinderBoundary(axis, radius, low, high)
+
+
+def _strictly_separated(left: CylinderBoundary, right: CylinderBoundary) -> bool:
+    if left.high < right.low or right.high < left.low:
+        return True
+    dx = Fraction(left.axis[0]) - Fraction(right.axis[0])
+    dy = Fraction(left.axis[1]) - Fraction(right.axis[1])
+    radii = Fraction(left.radius) + Fraction(right.radius)
+    return dx**2 + dy**2 > radii**2
+
+
+def _separated_collection(
+    cylinders: list[CylinderBoundary],
+) -> tuple[CylinderBoundary, ...] | None:
+    if not cylinders or any(not _strictly_separated(a, b) for a, b in combinations(cylinders, 2)):
+        return None
+    return tuple(sorted(cylinders))
+
+
+def prove_cylinder_collection(
+    model: arris.Model, body: arris.Body, native_json: str
+) -> tuple[CylinderBoundary, ...] | None:
+    """Prove that a checked body's boundary consists of strictly separated solid cylinders."""
+    shells = reconcile_cylinder_regions(model, body, native_json, model.world_trim_images(body))
+    if shells is None:
+        return None
+    cylinders = []
+    for shell in shells:
+        cylinder = prove_cylinder_shell(shell)
+        if cylinder is None:
+            return None
+        cylinders.append(cylinder)
+    return _separated_collection(cylinders)
+
+
+def compare_cylinder_collections(
+    candidate: tuple[CylinderBoundary, ...] | None,
+    target: tuple[CylinderBoundary, ...] | None,
+) -> BoundaryGrade:
+    """Compare exact component coordinates when both collections have been proved."""
+    if candidate is None or target is None:
+        return BoundaryGrade.UNDECIDED
+    return BoundaryGrade.MATCH if candidate == target else BoundaryGrade.DIFFERENT

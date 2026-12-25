@@ -75,7 +75,7 @@ Grade sets the execution tier.
   Test wraps, complementary half turns, the z = 1 join, simultaneous splits
   in both directions and defects confined to one band. Reject gaps, overlaps,
   wrong material sides, extra winding and mismatched incident patches.
-- [ ] Step 4 **[2]** — Compare proved collections privately. Test both orders
+- [x] Step 4 **[2]** — Compare proved collections privately. Test both orders
   below, reordered components, strict separation, touching and nested shells.
   Use Hypothesis through `run` for exactly representable constructions,
   equivalent builds and single-coordinate changes with independent expectations.
@@ -90,9 +90,11 @@ Grade sets the execution tier.
   controls. Adjust tied-caps assertions in `test_cylinder_grade.py` here.
   Keep the v2 frozen grades until activation.
 - [ ] Step 7 **[2]** — Activate grading v3, write ADR-0063 with review
-  findings and index it. Replace deferred cylinder
-  expectations in `test_cylinder_grade.py` (including strict xfails) and
-  `test_grading.py` (including recovery after faults). Update `_comparison.py`,
+  findings and index it. Run the cylinder proof controls through the normal
+  comparison worker and remove their temporary isolated proof probe.
+  Replace deferred cylinder expectations in `test_cylinder_grade.py`
+  (including strict xfails) and `test_grading.py` (including recovery after
+  faults). Update `_comparison.py`,
   `_grading.py`, reconstruction and both cylinder regression READMEs,
   Architecture and Roadmap together. Keep historical ADRs and reports.
   Assert the rows below before measuring and pinning only `grades_sha256`.

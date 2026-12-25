@@ -1,15 +1,20 @@
-"""Exercise deferred cylinder proofs through isolated execution and comparison."""
+"""Exercise cylinder proofs and deferred credit through isolated comparison."""
 
 from __future__ import annotations
 
+import math
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 from arris_gym import Status, run
 from arris_gym.describe._compare import compare
+from arris_gym.describe._cylinder import CylinderBoundary, _separated_collection
 from arris_gym.describe._records import BoundaryGrade
+from arris_gym.sandbox import _zygote
 from arris_gym.sandbox._comparison import ComparisonFrame
 from arris_gym.sandbox._zygote import Zygote
 
@@ -18,7 +23,11 @@ _REGRESSIONS = _FIXTURES.parent / "regression"
 
 
 def _body(program: Path) -> bytes:
-    result = run(program.read_text())
+    return _build(program.read_text())
+
+
+def _build(program: str) -> bytes:
+    result = run(program)
     assert result.status is Status.OK, result.message
     assert result.body is not None
     return result.body.data
@@ -35,6 +44,135 @@ def zygote() -> Iterator[Zygote]:
     """Reuse the comparison worker's parent process across control pairs."""
     with Zygote() as worker:
         yield worker
+
+
+@pytest.fixture(scope="module")
+def proof_worker() -> Iterator[Zygote]:
+    """Run the pending proof after ordinary isolated checks and native write."""
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(_zygote, "_ENTRY", "cylinder_comparison_probe")
+        patch.setitem(_zygote.ENVIRONMENT, "PYTHONPATH", str(Path(__file__).parent))
+        worker = Zygote()
+    with worker:
+        yield worker
+
+
+def _expect_pair(worker: Zygote, first: bytes, second: bytes, grade: BoundaryGrade) -> None:
+    expected = ComparisonFrame(grade=grade, candidate_failure=None, target_failure=None)
+    assert compare(worker, first, second) == expected
+    assert compare(worker, second, first) == expected
+
+
+@pytest.mark.parametrize(
+    ("program", "grade"),
+    [
+        *(
+            pytest.param(_FIXTURES / slug / "program.py", BoundaryGrade.MATCH, id=slug)
+            for slug in (
+                "cylinder",
+                "cylinder-turned-seam",
+                "cylinder-reversed-axis",
+                "cylinder-split",
+                "cylinder-split-bands",
+            )
+        ),
+        *(
+            pytest.param(_REGRESSIONS / slug / "program.py", BoundaryGrade.MATCH, id=slug)
+            for slug in ("arris-cylinder-angular-trim", "arris-cylinder-axial-subdivision")
+        ),
+        *(
+            pytest.param(_FIXTURES / slug / "program.py", BoundaryGrade.DIFFERENT, id=slug)
+            for slug in (
+                "cylinder-shifted",
+                "cylinder-shorter",
+                "cylinder-next-radius",
+                "cylinder-extra-material",
+            )
+        ),
+        *(
+            pytest.param(_FIXTURES / slug / "program.py", BoundaryGrade.UNDECIDED, id=slug)
+            for slug in ("tied-caps", "plate-4001", "plate-4002", "plate-split-bore")
+        ),
+    ],
+)
+def test_pending_cylinder_proof_controls(
+    proof_worker: Zygote, cylinder: bytes, program: Path, grade: BoundaryGrade
+) -> None:
+    _expect_pair(proof_worker, _body(program), cylinder, grade)
+
+
+@pytest.mark.parametrize("extra_origin", [(3, 4, 0), (0, 0, 4)])
+def test_reordered_strictly_separated_components(
+    proof_worker: Zygote, extra_origin: tuple[int, int, int]
+) -> None:
+    program = f"""from arris.build import Solid
+first = Solid.cylinder((0, 0, 0), (0, 0, 1), 2, 3)
+second = Solid.cylinder({extra_origin!r}, (0, 0, 1), 2, 3)
+"""
+    forward = _build(program + "result = first.fuse(second)")
+    backward = _build(program + "result = second.fuse(first)")
+    assert forward != backward
+    _expect_pair(proof_worker, forward, backward, BoundaryGrade.MATCH)
+
+
+@pytest.mark.parametrize(
+    "other",
+    [
+        pytest.param(CylinderBoundary((3, 4), 3, 0, 3), id="side-touch"),
+        pytest.param(CylinderBoundary((0, 0), 2, 3, 6), id="cap-touch"),
+        pytest.param(CylinderBoundary((0, 0), 1, 1, 2), id="nested"),
+        pytest.param(CylinderBoundary((2, 0), 2, 1, 4), id="overlap"),
+    ],
+)
+def test_collection_refuses_nonseparated_shells(other: CylinderBoundary) -> None:
+    # A Boolean union can change topology at contact. Challenge the collection
+    # rule with exact boundaries of individual shells before any union.
+    original = CylinderBoundary((0, 0), 2, 0, 3)
+    separate = CylinderBoundary((-8, 0), 1, 0, 3)
+    assert _separated_collection([separate, original, other]) is None
+    assert _separated_collection([other, original, separate]) is None
+
+
+def test_collection_requires_components_and_preserves_a_dyadic_gap() -> None:
+    assert _separated_collection([]) is None
+    original = CylinderBoundary((0, 0), 1, 0, 3)
+    right = CylinderBoundary((3, 0), math.nextafter(2.0, 0.0), 0, 3)
+    # Binary64 addition rounds the exact sum of the radii up to 3.
+    assert original.radius + right.radius == 3
+    assert _separated_collection([right, original]) == (original, right)
+
+
+def _cylinder_program(
+    x: float, y: float, radius: float, low: float, high: float, *, reverse: bool = False
+) -> str:
+    origin = (x, y, high if reverse else low)
+    axis_z = -1 if reverse else 1
+    return (
+        "from arris.build import Solid\n"
+        f"result = Solid.cylinder({origin!r}, (0, 0, {axis_z}), {radius!r}, {high - low!r})"
+    )
+
+
+@pytest.mark.parametrize("changed", range(5), ids=["x", "y", "radius", "low", "high"])
+@settings(max_examples=12, deadline=None)
+@given(
+    x=st.integers(-16, 16),
+    y=st.integers(-16, 16),
+    radius=st.integers(2, 16),
+    low=st.integers(-16, 16),
+    height=st.integers(2, 16),
+)
+def test_dyadic_cylinder_builds_and_single_coordinate_changes(
+    proof_worker: Zygote, changed: int, x: int, y: int, radius: int, low: int, height: int
+) -> None:
+    dimensions = [x / 4, y / 4, radius / 4, low / 4, (low + height) / 4]
+    original = _build(_cylinder_program(*dimensions))
+    reversed_axis = _build(_cylinder_program(*dimensions, reverse=True))
+    _expect_pair(proof_worker, original, reversed_axis, BoundaryGrade.MATCH)
+    # Exact quarter-mm inputs keep all cap heights and cardinal endpoints representable.
+    dimensions[changed] += 0.25
+    different = _build(_cylinder_program(*dimensions))
+    _expect_pair(proof_worker, original, different, BoundaryGrade.DIFFERENT)
 
 
 @pytest.mark.parametrize(
