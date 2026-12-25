@@ -45,6 +45,9 @@ reproduced v3 at 1/5 with three undecided plates. Fresh runs required.
   Verify roles, positions, vertices and two reciprocal, reversed uses per
   edge. Reject extra shells, free or unused entities and unresolved records
   for a plate. Preserve the cylinder inventory and single-loop constraints.
+  `reconcile_plate_regions` returns the sole shell's regions in native face
+  order after reconciliation. Its cap loops retain native order, which can
+  place the outer loop after the holes.
 - In private `describe/_plate.py` require congruent XY rectangles at distinct
   heights facing down below and up above. Prove each ordered perimeter and
   four outward side rectangles meet along the same twelve box edges.
@@ -78,7 +81,7 @@ a rule. Each grade is its tier.
   plate-4001 through `run`. Probe fresh readback in isolation. Demonstrate
   each proposed witness against the authored plate and reject degenerate,
   unreferenced and coincident-cap counterexamples. Record the evidence.
-- [ ] Step 2 **[2]** — Extend inventory reconciliation. In `test_native.py`
+- [x] Step 2 **[2]** — Extend inventory reconciliation. In `test_native.py`
   recover all 36/36/42 uses and reject swapped hole positions, wrong
   roles, missing opposites, endpoint substitutions and unused records.
 - [ ] Step 3 **[3]** — Prove the exterior and paired cap holes. Test wrong

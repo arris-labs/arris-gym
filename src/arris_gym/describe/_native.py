@@ -1,4 +1,4 @@
-"""Reconcile cylinder trim evidence with the pinned native body inventory."""
+"""Reconcile world trim evidence with the pinned native body inventory."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ type _Handle = arris.Body | arris.Shell | arris.Face | arris.Edge | arris.Vertex
 
 
 class _Unproved(ValueError):
-    """The native inventory and the cylinder trim evidence do not reconcile."""
+    """The native inventory and the world trim evidence do not reconcile."""
 
 
 def _require(condition: bool) -> None:
@@ -149,6 +149,7 @@ def _visit_edge(
 
 
 def _position(position: arris.TrimPosition) -> _Position:
+    _require(isinstance(position, arris.TrimPosition))
     return position.shell, position.face, position.loop_index, position.coedge
 
 
@@ -189,38 +190,74 @@ def _visit_face(
     location: tuple[int, int],
     model: arris.Model,
     uses_by_edge: dict[_Id, list[arris.TrimUse]],
+    *,
+    plate: bool,
 ) -> None:
     inventory.check_handle("faces", face, face_reversed, region.face, model)
     native_face = _record(
         inventory.resolve("faces", face, occurrence=True), "surface", "loops", "tolerance"
     )
     surface = inventory.resolve("surfaces", _id(native_face["surface"]))
-    if isinstance(region.kind, arris.TrimDisc):
+    kind = region.kind
+    planar = isinstance(kind, arris.TrimPlanar | arris.TrimVerticalPlanar)
+    disc = isinstance(kind, arris.TrimDisc)
+    if (plate and planar) or (not plate and disc):
         plane = _record(_record(surface, "Plane")["Plane"], "frame")
         _record(plane["frame"], "origin", "x", "y", "z")
-        disc = True
-    elif isinstance(region.kind, arris.TrimWall):
+    elif isinstance(kind, arris.TrimWall):
         cylinder = _record(_record(surface, "Cylinder")["Cylinder"], "frame", "radius")
         _record(cylinder["frame"], "origin", "x", "y", "z")
-        disc = False
     else:
         raise _Unproved
     native_loops, loops = _array(native_face["loops"]), region.loops
-    _require(len(native_loops) == len(loops) == 1 and loops[0].role == "outer")
-    coedges = _array(_record(native_loops[0], "coedges")["coedges"])
-    uses = loops[0].uses
+    _require(len(native_loops) == len(loops))
+    _require(sum(loop.role == "outer" for loop in loops) == 1)
+    horizontal_plate = isinstance(kind, arris.TrimPlanar)
+    _require(horizontal_plate or len(loops) == 1)
+    for loop_index, (native_loop, loop) in enumerate(zip(native_loops, loops, strict=True)):
+        _require(loop.role == "outer" or (horizontal_plate and loop.role == "inner"))
+        _visit_loop(
+            inventory,
+            native_loop,
+            loop,
+            face_reversed,
+            (*location, loop_index),
+            model,
+            uses_by_edge,
+            planar=planar or disc,
+            circle=disc or loop.role == "inner",
+        )
+
+
+def _visit_loop(
+    inventory: _Inventory,
+    native_loop: object,
+    loop: arris.TrimLoop,
+    face_reversed: bool,
+    location: tuple[int, int, int],
+    model: arris.Model,
+    uses_by_edge: dict[_Id, list[arris.TrimUse]],
+    *,
+    planar: bool,
+    circle: bool,
+) -> None:
+    coedges = _array(_record(native_loop, "coedges")["coedges"])
+    uses = loop.uses
     _require(len(coedges) == len(uses) and bool(uses))
+    # Evidence traverses the oriented loop and retains the native coedge indices.
     ordered_uses = reversed(uses) if face_reversed else iter(uses)
     for coedge_index, (coedge, use) in enumerate(zip(coedges, ordered_uses, strict=True)):
-        _require(_position(use.position) == (*location, 0, coedge_index))
+        _require(_position(use.position) == (*location, coedge_index))
         fields = _record(coedge, "edge", "orientation", "pcurve")
         edge = _id(fields["edge"])
         edge_reversed = _reversed(fields["orientation"]) ^ face_reversed
         inventory.check_handle("edges", edge, edge_reversed, use.edge, model)
         image = use.image
         _require(isinstance(image, arris.TrimLine | arris.TrimArc))
-        _visit_edge(inventory, edge, use.edge, model, arc=isinstance(image, arris.TrimArc))
-        _check_curve(inventory.resolve("curve2s", _id(fields["pcurve"])), circle=disc, chart=True)
+        arc = isinstance(image, arris.TrimArc)
+        _require(not planar or arc == circle)
+        _visit_edge(inventory, edge, use.edge, model, arc=arc)
+        _check_curve(inventory.resolve("curve2s", _id(fields["pcurve"])), circle=circle, chart=True)
         uses_by_edge.setdefault(edge, []).append(use)
 
 
@@ -229,6 +266,8 @@ def _reconcile(
     body: arris.Body,
     inventory: _Inventory,
     regions: tuple[arris.TrimRegion, ...],
+    *,
+    plate: bool,
 ) -> tuple[tuple[arris.TrimRegion, ...], ...]:
     inventory.check_handle("bodies", inventory.body, inventory.body_reversed, body, model)
     root = _record(
@@ -244,7 +283,7 @@ def _reconcile(
         and not _array(root["free_vertices"])
     )
     shells = _array(root["shells"])
-    _require(bool(shells))
+    _require(len(shells) == 1 if plate else bool(shells))
     groups: list[tuple[arris.TrimRegion, ...]] = []
     uses_by_edge: dict[_Id, list[arris.TrimUse]] = {}
     offset = 0
@@ -266,6 +305,7 @@ def _reconcile(
                 (shell_index, face_index),
                 model,
                 uses_by_edge,
+                plate=plate,
             )
         groups.append(group)
         offset += len(faces)
@@ -275,13 +315,32 @@ def _reconcile(
     return tuple(groups)
 
 
+def _reconcile_evidence(
+    model: arris.Model,
+    body: arris.Body,
+    native_json: str,
+    evidence: arris.TrimEvidence,
+    *,
+    plate: bool,
+) -> tuple[tuple[arris.TrimRegion, ...], ...] | None:
+    if not evidence.complete or evidence.reason is not None or evidence.entity is not None:
+        return None
+    try:
+        return _reconcile(model, body, _Inventory(native_json), evidence.regions, plate=plate)
+    except _Unproved:
+        return None
+
+
 def reconcile_cylinder_regions(
     model: arris.Model, body: arris.Body, native_json: str, evidence: arris.TrimEvidence
 ) -> tuple[tuple[arris.TrimRegion, ...], ...] | None:
     """Group cylinder regions by shell if they account for the checked body's native inventory."""
-    if not evidence.complete or evidence.reason is not None or evidence.entity is not None:
-        return None
-    try:
-        return _reconcile(model, body, _Inventory(native_json), evidence.regions)
-    except _Unproved:
-        return None
+    return _reconcile_evidence(model, body, native_json, evidence, plate=False)
+
+
+def reconcile_plate_regions(
+    model: arris.Model, body: arris.Body, native_json: str, evidence: arris.TrimEvidence
+) -> tuple[arris.TrimRegion, ...] | None:
+    """Return the sole shell's regions if they account for the checked plate's native inventory."""
+    groups = _reconcile_evidence(model, body, native_json, evidence, plate=True)
+    return groups[0] if groups is not None else None
