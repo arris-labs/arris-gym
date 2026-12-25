@@ -90,7 +90,7 @@ a rule. Each grade is its tier.
 - [x] Step 4 **[3]** — Prove inward walls tile each bore and compare proved forms.
   Test angular, axial and combined subdivisions, a gap or overlap in one
   band, reversed material, exchanged rims and extra walls. Rerun cylinders.
-- [ ] Step 5 **[3]** — Exercise the proposed comparison in an isolated
+- [x] Step 5 **[3]** — Exercise the proposed comparison in an isolated
   test job with both witnesses and all controls below. Generate valid
   dyadic dimensions, radii and placements with Hypothesis through `run`.
   Check reordered cuts and single-coordinate changes in both orders.

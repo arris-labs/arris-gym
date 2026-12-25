@@ -107,6 +107,15 @@ The tests challenge each witness with a collapsed trim, an unreferenced
 face, an absent opposing use and equality with each cap of the comparison
 interval. The witness runs even when whole-body trim images are incomplete.
 
+The [isolated plate comparison controls](../../describe/test_plate_comparison.py)
+exercise the proposed plate proof in both candidate and target orders.
+They match reordered cuts and a split bore, and distinguish the shifted
+plate, a proved solid cylinder and the two witnessed variants. Each
+witness preserves the incomplete trim reason and face on the side that
+reports it. The single-bore reproducer and mixed-axis cylinder controls
+remain undecided. Generated quarter-millimetre constructions exercise
+reordered cuts and a change to each bound, bore coordinate and radius.
+
 ## Frozen tables
 
 [description-v1.json](description-v1.json) is a hand-authored schema fixture
