@@ -407,6 +407,25 @@ def test_refuse_extra_walls_on_either_unmatched_or_already_tiled_support(
         assert prove_plate_shell(altered) is None
 
 
+def test_equal_wall_area_can_hide_an_angular_gap_in_one_band(banded_plate: _Regions) -> None:
+    index = _upper_wall(banded_plate)
+    wall = banded_plate[index].kind
+    assert isinstance(wall, arris.TrimWall)
+    (opposite,) = (
+        region
+        for region in banded_plate
+        if isinstance(other := region.kind, arris.TrimWall)
+        and (other.axis, other.low, other.high, other.sweep)
+        == (wall.axis, wall.low, wall.high, wall.sweep)
+        and other.start == (-wall.start[0], -wall.start[1])
+    )
+    # Duplicate the complementary half in this band. Each patch still has
+    # an exact loop and the total wall area and patch count are conserved.
+    altered = (*banded_plate[:index], opposite, *banded_plate[index + 1 :])
+    assert prove_plate_exterior(altered) == _PLATE_4001
+    assert prove_plate_shell(altered) is None
+
+
 def test_compare_plates_and_solid_cylinders_only_with_complete_proofs(
     proved_plate: PlateBoundary,
 ) -> None:

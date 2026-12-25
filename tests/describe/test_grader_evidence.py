@@ -749,7 +749,16 @@ def test_interior_patch_witness_survives_incomplete_world_trims(
 
 @pytest.mark.parametrize("slug", ["plate-blind-bore", "plate-cavity"])
 @pytest.mark.parametrize(
-    "fault", ["degenerate", "unreferenced", "missing-opposite", "low-cap", "high-cap"]
+    "fault",
+    [
+        "degenerate",
+        "unreferenced",
+        "missing-opposite",
+        "one-step-chart",
+        "one-step-vertex",
+        "low-cap",
+        "high-cap",
+    ],
 )
 def test_interior_patch_rejects_counterexamples(
     readback_spec: _exec.ExecSpec, slug: str, fault: str
@@ -790,6 +799,16 @@ def test_interior_patch_rejects_counterexamples(
                 for other in row["value"]["loops"]:
                     uses = other["coedges"]
                     uses[:] = [use for use in uses if use["edge"] != coedge["edge"]]
+    elif fault == "one-step-chart":
+        chart = model["curve2s"][coedge["pcurve"]["index"]]["value"]
+        if slug == "plate-blind-bore":
+            origin = chart["Circle"]["frame"]["origin"]
+        else:
+            origin = chart["Line"]["origin"]
+        origin[0] = math.nextafter(origin[0], math.inf)
+    elif fault == "one-step-vertex":
+        point = model["vertices"][edge["start"]["index"]]["value"]["point"]
+        point[0] = math.nextafter(point[0], math.inf)
     elif fault == "low-cap":
         low = height
     else:

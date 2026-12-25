@@ -94,7 +94,7 @@ a rule. Each grade is its tier.
   test job with both witnesses and all controls below. Generate valid
   dyadic dimensions, radii and placements with Hypothesis through `run`.
   Check reordered cuts and single-coordinate changes in both orders.
-- [ ] Step 6 **[3]** — Commission independent proof and counterexample
+- [x] Step 6 **[3]** — Commission independent proof and counterexample
   review before freezing expectations or native CI. Check both subdivision
   axes separately and together, every rounded-to-exact conversion, topology,
   uniqueness and both witnesses. Add regressions, repeat review after fixes
@@ -140,8 +140,8 @@ regressions, record ADR-0064 here and file any kernel capability idea in
 
 ## Open questions
 
-- *Settled in step 1, subject to independent review.* Full passes for both
-  variants of plate-4001 on arris 0.15.0. The whole-body trim query returns
+- *Settled in step 1, confirmed in [ADR-0064](../adr/0064-grade-proved-two-bore-plates.md).*
+  Full passes for both variants of plate-4001 on arris 0.15.0. The whole-body trim query returns
   `boundary` and no regions for either. The checked native body independently
   proves a nonzero horizontal disc at z = 0 for the blind bore and a
   nonzero horizontal rectangle at z = −0.5 for the cavity. A proved plate

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import time
 from collections.abc import Iterator
 from pathlib import Path
@@ -102,6 +103,19 @@ def test_plate_matches_after_reordering_cuts(probe_worker: Zygote, plate: bytes)
     reordered = _build(_PLATE.read_text().replace("cut(left, right)", "cut(right, left)"))
     assert reordered != plate
     _expect_pair(probe_worker, reordered, plate, BoundaryGrade.MATCH)
+
+
+def test_adjacent_world_bores_differ_with_the_same_rounded_cap_center(
+    probe_worker: Zygote, plate: bytes
+) -> None:
+    center = 4.001
+    adjacent = math.nextafter(center, math.inf)
+    # Both caps have their chart origin at x = -10. The forward encoding
+    # from either world center gives the same stored chart coordinate.
+    assert center - (-10.0) == adjacent - (-10.0)
+    shifted = _build(_PLATE.read_text().replace("(4.001, 0, -2)", f"({adjacent!r}, 0, -2)"))
+    assert shifted != plate
+    _expect_pair(probe_worker, shifted, plate, BoundaryGrade.DIFFERENT)
 
 
 @pytest.mark.parametrize(
